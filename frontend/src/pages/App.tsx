@@ -9,6 +9,7 @@ import { MaterialsList, MaterialView, MaterialUpload } from '../materials/Pages'
 import { documentRoute } from '../documents/contracts'
 import type { Citation as DocumentCitation } from '../documents/contracts'
 import { DocumentsList, DocumentView, DocumentUpload } from '../documents/Pages'
+import { PublicHome, WorkspaceHome } from './WorkspaceHome'
 
 const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('campusclaw-context') : undefined
 const auth = createAuthClient(undefined, () => channel?.postMessage('context-changed'))
@@ -99,7 +100,8 @@ function Shell({ path, principal, children }: { path: string; principal: Princip
     <header className="topbar"><Brand /><span className="muted">{roleName(principal.role)} · 班级ID {principal.class_id}</span></header>
     <div className="workspace"><nav aria-label="应用导航">
       <Link to="/app" current={path === '/app'}>工作台</Link>
-      <Link to="/app/materials" current={!!contentRoute(path)}>资料</Link>
+      <Link to="/app/materials" current={!!materialRoute(path) && !documentRoute(path)}>资料</Link>
+      <Link to="/app/materials/documents" current={!!documentRoute(path)}>PDF与Word</Link>
       <Link to="/app/account" current={path === '/app/account'}>账号与班级</Link>
     </nav><main className="account-content">{children}</main></div>
   </div>
@@ -187,10 +189,7 @@ export function App() {
     }, Math.max(1000, expiration - Date.now() - 30000))
     return () => window.clearTimeout(timer)
   }, [view.principal?.expires_at, view.phase, path])
-  if (path === '/') return <PublicPanel title="CampusClawPlus">
-    <p>通过学校提供的账号进入工作台，查看身份和班级。</p>
-    <Link to={view.principal ? '/app' : '/login'}>{view.principal ? '进入工作台' : '登录'}</Link>
-  </PublicPanel>
+  if (path === '/') return <PublicHome signedIn={!!view.principal} />
   if (!authRoute(path)) return <PublicPanel title="页面不存在"><Link to="/">返回首页</Link></PublicPanel>
   if (!checking && (view.phase === 'anonymous' || view.phase === 'logging-in')) return <Login error={view.error} notice={view.notice} busy={view.phase === 'logging-in'} />
   if (view.phase === 'recovery-error') return <Recovery error={view.error} notice={view.notice} onLogin={() => {
@@ -215,8 +214,7 @@ export function App() {
       material?.kind === 'detail' ? <MaterialView key={pageKey + ':' + material.id} client={auth.materials} principal={view.principal} id={material.id} citation={citation.current?.material_id === material.id ? citation.current : undefined} notice={flash.current} /> :
       path === '/app/account' ? <Account key={view.principal.session_id + ':' + view.principal.class_id}
       principal={view.principal} error={view.error} notice={view.notice} target={target} setTarget={setTarget} /> :
-      <><h1>工作台</h1><section className="section"><h2>当前身份</h2><Identity principal={view.principal} /></section>
-      <section className="section"><h2>班级工作区</h2><p>查看本班资料，或核对账号与班级。</p><div className="auth-actions"><Link to="/app/materials">查看班级资料</Link><Link to="/app/account">查看账号与班级</Link></div></section></>}
+      <WorkspaceHome principal={view.principal} />}
   </Shell>
 }
 function Recovery({ error, notice, onLogin }: { error?: AuthError; notice?: string; onLogin: () => void }) {

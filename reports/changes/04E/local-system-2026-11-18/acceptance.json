@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-18T01:52:09.407Z",
+  "url": "https://campus.test:8443",
+  "scope": "real default HTTPS/frontend client/Go/Python/MySQL; not browser automation or OCR acceptance",
+  "results": [
+    {
+      "name": "Teacher real login",
+      "passed": true
+    },
+    {
+      "name": "TXT persisted upload/search/citation/original download",
+      "passed": true
+    },
+    {
+      "name": "PDF real parse/search/citation/original download",
+      "passed": true
+    },
+    {
+      "name": "DOCX real parse/search/citation/original download",
+      "passed": true
+    },
+    {
+      "name": "Same-class student can read and download",
+      "passed": true
+    },
+    {
+      "name": "Other-class student receives 404",
+      "passed": true
+    },
+    {
+      "name": "Teacher real class switch keeps resources isolated",
+      "passed": true
+    },
+    {
+      "name": "Logout clears real sessions",
+      "passed": true
+    }
+  ],
+  "exit_code": 0
+}

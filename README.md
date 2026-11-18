@@ -1,5 +1,16 @@
 # CampusClawPlus
 
+## Windows 本地使用
+
+已完成模块的本地入口为根目录“启动系统.cmd”，启动后用“打开系统.cmd”在Google Chrome中访问真实系统；“停止系统.cmd”只停止本项目，不删除账号和上传文件。也可从本目录执行 `node scripts/local-system.mjs start`、`node scripts/local-system.mjs open`、`node scripts/local-system.mjs stop`。
+
+首次启动需要已安装的Docker、Node 22.19+和Google Chrome；运行配置、随机账号及证书自动保存在忽略的 `output/local-system/`，账号见该目录的“使用说明与账号.txt”，不能提交或分享此目录。仅向本机开放HTTPS；Chrome首次访问本机证书的安全确认由使用者本人完成，启动器不关闭证书验证，不安装系统根证书。独立Chrome配置将campus.test解析到127.0.0.1，不改变Windows DNS/代理设置。
+
+教师可上传TXT、文本PDF、普通.docx，等待解析后检索、查看出处及下载原件；学生只读本班资料。扫描PDF仍提示待文字识别，OCR校对/AI批改/语义检索尚未进入此使用入口。首次检查已经通过真实接口写入三份明确标记的示例资料，可从列表开始体验，也可上传自己的材料。
+
+此入口是本机开发使用版本；完整检查和最新依赖审计的实际状态见共享进度，不代表正式发布或远端合入。
+
+
 2026-11-16当前状态：#59/#60/#61已获实际批准正常合入，最新main909eefd；本地PNG/JPEG为后续新候选，不在#61批准范围内。本候选已完成PDF/PNG/JPEG私有OCR、原始词框、租约事务/校对检索和prepared7迁移/恢复实测，14开发图片正例CER1.55%、10负例诊断全中；准确私有OpenAPI已补齐。生产仍Target6/28 current/15空active，持有人未部署；本批最终CI、公开版本API/图片上传/校对页、混合页、native闭包与正式质量验收仍待。
 
 本分支已将MySQL、离线迁移/初始化、身份HTTP服务和同源HTTPS接入默认Compose。身份及真实资料页面已在main合入，提供资料列表、检索、上传、原文及下载；小张已完成独立复验，合入及最终主干复验见[共享进度表](docs/project-status.md)和PR #30实际记录为准。
