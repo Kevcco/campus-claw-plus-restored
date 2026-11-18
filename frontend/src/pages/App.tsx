@@ -100,8 +100,7 @@ function Shell({ path, principal, children }: { path: string; principal: Princip
     <header className="topbar"><Brand /><span className="muted">{roleName(principal.role)} · 班级ID {principal.class_id}</span></header>
     <div className="workspace"><nav aria-label="应用导航">
       <Link to="/app" current={path === '/app'}>工作台</Link>
-      <Link to="/app/materials" current={!!materialRoute(path) && !documentRoute(path)}>资料</Link>
-      <Link to="/app/materials/documents" current={!!documentRoute(path)}>PDF与Word</Link>
+      <Link to="/app/materials" current={!!contentRoute(path)}>资料</Link>
       <Link to="/app/account" current={path === '/app/account'}>账号与班级</Link>
     </nav><main className="account-content">{children}</main></div>
   </div>
