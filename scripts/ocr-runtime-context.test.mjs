@@ -4,7 +4,16 @@ import {mkdtempSync,mkdirSync,writeFileSync,symlinkSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
-import {validateContextTree,loadRuntimeInputContract} from './ocr-runtime-context.mjs'
+import {validateContextTree,loadRuntimeInputContract,preparationUser} from './ocr-runtime-context.mjs'
+
+test('DI-SC-19 Linux extraction retains caller ownership without running as root',()=>{
+  assert.equal(preparationUser('linux',1001,1001),'1001:1001')
+  assert.equal(preparationUser('linux',1234,4567),'1234:4567')
+  assert.equal(preparationUser('linux',0,0),'65532:65532')
+  assert.equal(preparationUser('win32',undefined,undefined),'65532:65532')
+  assert.throws(()=>preparationUser('linux',-1,1001))
+  assert.throws(()=>preparationUser('linux',1001,-1))
+})
 
 test('DI-SC-19 frozen public bundle matches the exact current 12 application sources',()=>{
   const {profile,context,baseContext,originalMembers}=loadRuntimeInputContract()

@@ -8,6 +8,17 @@ import {acquireLock} from './gate-runner.mjs'
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const json = path => JSON.parse(readFileSync(path))
 
+export function preparationUser(platform=process.platform,uid=process.getuid?.(),gid=process.getgid?.()) {
+  // A Linux bind mount retains numeric ownership. Let the non-root caller
+  // own extracted inputs so it can apply the verified Dockerfile update.
+  if(platform==='linux' && uid!==0){
+    assert.ok(Number.isSafeInteger(uid) && uid>0,'Invalid preparation UID')
+    assert.ok(Number.isSafeInteger(gid) && gid>=0,'Invalid preparation GID')
+    return `${uid}:${gid}`
+  }
+  return '65532:65532'
+}
+
 export function validateContextTree(directory, members) {
   const base=resolve(directory), found=[]
   const walk=path=>{
@@ -83,8 +94,8 @@ export function prepareRuntimeContext({checkOnly=false}={}) {
       mkdirSync(parent,{recursive:true})
       let current=parent
       while(current!==workspace){assert.equal(lstatSync(current).isSymbolicLink(),false,'OCR output parent cannot be a link');const next=dirname(current);assert.notEqual(next,current);current=next}
-      // Public build inputs only, in this narrowly mounted owner-created parent;
-      // allow the fixed unprivileged Docker UID on Linux as well as Windows.
+      // Public build inputs only, in this narrowly mounted owner-created parent.
+      const user=preparationUser()
       chmodSync(parent,0o777)
       const mounts=[
         ['scripts/ocr-sdk-build/restore_runtime_bundle.py','/workspace/scripts/ocr-sdk-build/restore_runtime_bundle.py'],
@@ -106,7 +117,7 @@ export function prepareRuntimeContext({checkOnly=false}={}) {
       }
       let created=false
       try {
-      const cid=run('create',['create','--name',name,'--label','campus.ocr.prepare='+name,'--network','none','--read-only','--user','65532:65532',
+      const cid=run('create',['create','--name',name,'--label','campus.ocr.prepare='+name,'--network','none','--read-only','--user',user,
         '--cap-drop','ALL','--security-opt','no-new-privileges','--memory','256m','--memory-swap','256m','--cpus','1','--pids-limit','32',
         ...mounts,'--mount',`type=bind,source=${parent},target=/workspace/output/ocr-default-runtime/production`,
         '--entrypoint','python',image,'-B','-I','/workspace/scripts/ocr-sdk-build/restore_runtime_bundle.py',
@@ -115,7 +126,7 @@ export function prepareRuntimeContext({checkOnly=false}={}) {
       assert.match(cid,/^[a-f0-9]{64}$/)
       const actual=JSON.parse(run('inspect',['inspect',cid]))[0]
       assert.equal(actual.Config.Labels['campus.ocr.prepare'],name)
-      assert.equal(actual.Config.User,'65532:65532')
+      assert.equal(actual.Config.User,user)
       const h=actual.HostConfig
       assert.equal(h.NetworkMode,'none');assert.equal(h.ReadonlyRootfs,true)
       assert.equal(h.Memory,268435456);assert.equal(h.MemorySwap,268435456)
