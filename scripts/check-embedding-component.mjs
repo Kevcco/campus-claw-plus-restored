@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync, chmodSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createHash, randomBytes } from 'node:crypto'
 import { execFile, spawnSync } from 'node:child_process'
@@ -22,6 +22,10 @@ const name = 'campus-embedding-component-' + randomBytes(6).toString('hex')
 const output = resolve('output/embedding-component/' + name)
 const input = resolve(output, 'input'), fixtures = resolve(output, 'fixtures')
 mkdirSync(input, { recursive: true }); mkdirSync(fixtures)
+// Linux bind mounts retain ownership. The capability-free compiler needs to
+// write here, while generated private fixtures must belong to the native tester.
+chmodSync(fixtures,0o777)
+const fixtureUser=process.platform==='linux' && process.getuid()!==0?`${process.getuid()}:${process.getgid()}`:'65532:65532'
 for (const file of files) copyFileSync('model-service/' + file, input + '/' + file)
 for (const source of sources) {
   const target = resolve(output, 'sources', source)
@@ -30,7 +34,7 @@ for (const source of sources) {
 }
 const results = []
 const ownedContainers = []
-const security = ['--network', 'none', '--user', '65532:65532', '--read-only', '--cap-drop', 'ALL',
+const security = ['--network', 'none', '--user', fixtureUser, '--read-only', '--cap-drop', 'ALL',
   '--security-opt', 'no-new-privileges', '--pids-limit', '32', '--cpus', '1']
 function execute(command, args, options) {
   return new Promise(resolve => execFile(command, args, options, (error, stdout, stderr) => {
@@ -46,6 +50,7 @@ async function run(phase, args, timeout, expected = 0) {
     { encoding: 'utf8', timeout, maxBuffer: 2 << 20 })
   const log = (child.stdout ?? '') + (child.stderr ?? '')
   writeFileSync(output + '/' + phase + '.txt', log)
+  if(child.status!==expected && phase==='compile-certificates')console.error(log)
   results.push({ phase, exit_code: child.status, signal: child.signal, started_ms: started, duration_ms: Date.now()-started,
     log_sha256: hash(output + '/' + phase + '.txt') })
   assert.equal(child.status, expected, `Embedding ${phase} failed: ${output}/${phase}.txt`)
@@ -78,7 +83,7 @@ let exitCode = 1
 try {
   const certificateStarted=Date.now()
   // Reuse only Go's content-addressed compiler cache. Each test still executes
-  // the current helper and generates fresh random certificates as uid 65532.
+  // the current helper and generates fresh random certificates without root.
   await run('compile-certificates', ['--user','0:0','--memory', '512m', '--tmpfs', '/tmp:rw,exec,nosuid,size=192m',
     '--mount', `type=bind,source=${resolve('scripts/fixtures/embedding-tls.go')},target=/input/main.go,readonly`,
     '--mount', `type=bind,source=${fixtures},target=/fixtures`,
@@ -186,8 +191,8 @@ try {
     scope: 'Explicit components only; simulated prices, real SQLite/process/local TLS; no provider API/private config/default activation',
     tests: exitCode === 0 ? 62 : null, source_unchanged: unchanged, sources: before, results, cleanup,
     python_image: tc.documentPythonImage, go_image: tc.goImage,
-    network: 'none', uid: '65532:65532', private_fixture_keys_removed: ['server.key', 'wrong.key'].every(file => !existsSync(fixtures + '/' + file)),
-    certificate_compilation_uid:'0:0', certificate_generation_uid:'65532:65532', certificate_preparation_budget_ms:60000,
+    network: 'none', uid: fixtureUser, private_fixture_keys_removed: ['server.key', 'wrong.key'].every(file => !existsSync(fixtures + '/' + file)),
+    certificate_compilation_uid:'0:0', certificate_generation_uid:fixtureUser, certificate_preparation_budget_ms:60000,
   }, null, 2)+'\n')
   assert.ok(unchanged, 'Source changed during component test')
 }
