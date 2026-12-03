@@ -20,3 +20,5 @@ AI正式质量门槛、自动选择批改方式、组员信息和录屏等未完
 提交历史扫描另外报告10项，已逐项与既有 `docs/contracts/public-source-secret-review.json` 核对整文件及行SHA256：8项公开文件摘要、1项内存测试使用的合成凭据、1项静态错误提示。仅给该提交中的准确路径、规则和行号登记指纹；未扩大规则或目录豁免。公开源码及嵌套归档仍按原字节绑定检查。
 
 远端[第3号合并请求](https://github.com/Kevcco/campus-claw-plus-restored/pull/3)首次检查在 `npm run setup` 失败：[运行记录](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47131617898)。Linux准备容器固定UID65532，宿主安装用户1001无法写入其生成的Dockerfile。修复为Linux非root调用者使用本人的UID/GID，Windows及root调用者仍使用65532；生产OCR服务身份、无网络、只读根目录、256MiB准备上限及输入摘要校验保持。身份选择和原件校验8项测试通过，远端实际安装复验以PR检查为准。
+
+[第二轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47132106651)安装通过，历史验收的12项断言因3份已整理页面仍绑定上一批源码而失败。已从保留的课堂体验源码ZIP提取准确旧文件，逐个SHA256与旧合同一致；在页面整理记录下增加新旧绑定，旧合同和旧快照不改，运行时仍使用当前页面。新增反例验证当前源码或历史快照任一变化都会被拒绝，历史衔接专项16项通过。

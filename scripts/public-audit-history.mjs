@@ -15,9 +15,18 @@ inputs['backend/internal/migrations/assignments.go'] = {
   after_sha256: '59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2',
 }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+const productCopyCandidates = JSON.parse(readFileSync('reports/changes/product-copy-20261203/historical-current-bindings.json')).inputs
+export function readBeforeProductCopy(path, read = readFileSync) {
+  const entry = productCopyCandidates[path], current = read(path)
+  if (!entry) return current
+  assert.equal(digest(current), entry.current_sha256, entry.current_error + path)
+  const before = read(entry.snapshot)
+  assert.equal(digest(before), entry.previous_candidate_sha256, entry.snapshot_error + path)
+  return before
+}
 const trialCandidates = JSON.parse(readFileSync('reports/changes/trial-experience-20261203/historical-current-bindings.json')).inputs
 export function readBeforeTrialExperience(path, read = readFileSync) {
-  const entry = trialCandidates[path], current = read(path)
+  const entry = trialCandidates[path], current = readBeforeProductCopy(path, read)
   if (!entry) return current
   assert.equal(digest(current), entry.current_sha256, entry.current_error + path)
   const before = read(entry.snapshot)

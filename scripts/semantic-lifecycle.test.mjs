@@ -1,10 +1,23 @@
 import {readPreDNSApplication} from './dns-preparation-history.mjs'
-import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience} from './public-audit-history.mjs'
+import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy} from './public-audit-history.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {test} from 'node:test'
 import {reviewLifecycleCalls,validateLifecycleContract,validateBrowserSuccessPredecessor,reviewProcessRecoveryCalls,validateProcessRecoveryContract} from './semantic-default-browser.mjs'
+
+test('Product copy projection keeps verified trial originals and rejects live or archived drift',()=>{
+ const rows=JSON.parse(readFileSync('reports/changes/product-copy-20261203/historical-current-bindings.json')).inputs
+ const previous=JSON.parse(readFileSync('reports/changes/trial-experience-20261203/historical-current-bindings.json')).inputs
+ assert.equal(Object.keys(rows).length,3)
+ for(const [path,row] of Object.entries(rows)){
+  assert.equal(row.previous_candidate_sha256,previous[path].current_sha256)
+  assert.deepEqual(readBeforeProductCopy(path),readFileSync(row.snapshot))
+  assert.throws(()=>readBeforePublicAudit(path,p=>p===path?Buffer.concat([readFileSync(p),Buffer.from('drift')]):readFileSync(p)),/Changed .* candidate/)
+  assert.throws(()=>readBeforePublicAudit(path,p=>p===row.snapshot?Buffer.from('bad snapshot'):readFileSync(p)),/Changed pre-.* snapshot/)
+  readBeforePublicAudit(path)
+ }
+})
 
 test('CJ/LR continuation adds only the optional classroom route to the pinned runtime snapshot',()=>{
  const path='backend/internal/runtimeapp/app.go',before=readFileSync('reports/changes/classroom-journeys-20261130/before/runtimeapp.go.txt','utf8')
