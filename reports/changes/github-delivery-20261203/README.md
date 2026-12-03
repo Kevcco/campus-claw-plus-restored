@@ -22,3 +22,5 @@ AI正式质量门槛、自动选择批改方式、组员信息和录屏等未完
 远端[第3号合并请求](https://github.com/Kevcco/campus-claw-plus-restored/pull/3)首次检查在 `npm run setup` 失败：[运行记录](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47131617898)。Linux准备容器固定UID65532，宿主安装用户1001无法写入其生成的Dockerfile。修复为Linux非root调用者使用本人的UID/GID，Windows及root调用者仍使用65532；生产OCR服务身份、无网络、只读根目录、256MiB准备上限及输入摘要校验保持。身份选择和原件校验8项测试通过，远端实际安装复验以PR检查为准。
 
 [第二轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47132106651)安装通过，历史验收的12项断言因3份已整理页面仍绑定上一批源码而失败。已从保留的课堂体验源码ZIP提取准确旧文件，逐个SHA256与旧合同一致；在页面整理记录下增加新旧绑定，旧合同和旧快照不改，运行时仍使用当前页面。新增反例验证当前源码或历史快照任一变化都会被拒绝，历史衔接专项16项通过。
+
+[第三轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47133626284)历史衔接通过，正式评测拒绝用例因干净检出还没有 `output/identity-wiring` 而报ENOENT。两处同类测试改为同时记录目录是否存在及其成员，仍断言拒绝前后完全一致，未预建目录或跳过用例；本地相关10项通过。此前失败记录均保留，整轮结果仍以最新远端检查为准。

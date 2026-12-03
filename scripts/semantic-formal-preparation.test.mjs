@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
-import {readFileSync,readdirSync} from 'node:fs'
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import {readBeforePublicAudit,readPreviousFormalRunner} from './public-audit-history.mjs'
 import {loadFormalPlan,validateFormalPlan,validatePreparedCounts} from './semantic-formal-preparation.mjs'
 
@@ -61,7 +61,8 @@ test('DI-SC-20/23 checkpoint cannot accept old schema, prebuilt vectors, attempt
  assert.throws(()=>validatePreparedCounts([...v,0]))
 })
 test('DI-SC-24 formal preparation cannot be directly invoked without keyword scope and parent plan before creating fixtures',()=>{
- const before=readdirSync('output/identity-wiring').sort()
+ const snapshot=()=>existsSync('output/identity-wiring')?{exists:true,entries:readdirSync('output/identity-wiring').sort()}:{exists:false,entries:[]}
+ const before=snapshot()
  const p=spawnSync(process.execPath,['scripts/verify-identity-wiring.mjs','--audited-images','--formal-preparation'],{encoding:'utf8',timeout:10000,maxBuffer:1<<20})
- assert.equal(p.status,1);assert.match(p.stderr,/AssertionError/);assert.deepEqual(readdirSync('output/identity-wiring').sort(),before)
+ assert.equal(p.status,1);assert.match(p.stderr,/AssertionError/);assert.deepEqual(snapshot(),before)
 })
