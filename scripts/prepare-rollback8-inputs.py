@@ -126,5 +126,27 @@ def prepare(destination=None, fixtures=FIXTURES):
     return {'verified': len(inputs), 'created': len(missing), 'database_access': False, 'docker_access': False}
 
 
+def prepare_seed(destination=None, fixtures=FIXTURES):
+    contract = json.loads((ROOT / 'docs/contracts/semantic-https-rollback8-v1.json').read_text(encoding='utf-8'))['prepared8_seed']
+    target = Path(destination) if destination else ROOT / contract['path']
+    if target.exists() or target.is_symlink():
+        require(target.is_file() and not target.is_symlink() and target.stat().st_size == contract['bytes']
+                and digest(target) == contract['sha256'], 'Existing synthetic seed differs')
+        return {'verified': 1, 'created': 0}
+    entry = json.loads((fixtures / 'inputs.json').read_text(encoding='utf-8'))['synthetic_seed']
+    packed = fixtures / safe_name(entry['file'])
+    require(packed.stat().st_size == entry['bytes'] and digest(packed) == entry['sha256'], 'Synthetic seed fixture changed')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.seed-', dir=target.parent) as temporary:
+        staged = Path(temporary) / 'backup8.sql'
+        with gzip.open(packed, 'rb') as source, staged.open('xb') as output:
+            shutil.copyfileobj(source, output, 1024 * 1024)
+        require(staged.stat().st_size == contract['bytes'] and digest(staged) == contract['sha256'], 'Synthetic seed differs from the frozen contract')
+        os.link(staged, target)
+    return {'verified': 1, 'created': 1}
+
+
 if __name__ == '__main__':
-    print(json.dumps(prepare()))
+    result = prepare()
+    result['synthetic_seed'] = prepare_seed()
+    print(json.dumps(result))

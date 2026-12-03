@@ -7,6 +7,7 @@ import {resolve,dirname,sep} from 'node:path'
 import {randomBytes} from 'node:crypto'
 import {reviewedPublicFingerprints,publicSourceHash as hash} from './public-secret-review.mjs'
 import {projectPrefixConfig,projectPrefixRuleId} from './public-secret-prefix.mjs'
+import {syntheticSeedFingerprints} from './rollback8-public-seed.mjs'
 
 const root=resolve('.'),directory=resolve('output/public-secret-scan/campus-public-scan-'+randomBytes(6).toString('hex'))
 assert.equal(dirname(directory),resolve('output/public-secret-scan'))
@@ -109,7 +110,8 @@ try{
  assert.ok(!existsSync(resolve(source,'.env')),'Ignored local configuration must stay outside the public snapshot')
  const relocatedReview=JSON.parse(readFileSync(resolve(source,'reports/changes/github-delivery-20261203/rollback8-inputs/relocated-secret-review.json')))
  const accepted=[...reviewedPublicFingerprints(review,path=>readFileSync(resolve(source,path))),
-  ...reviewedPublicFingerprints(relocatedReview,path=>readFileSync(resolve(source,path)))]
+  ...reviewedPublicFingerprints(relocatedReview,path=>readFileSync(resolve(source,path))),
+  ...syntheticSeedFingerprints(path=>readFileSync(resolve(source,path)))]
  const effectiveIgnore=resolve(directory,'effective-ignore')
  writeFileSync(effectiveIgnore,readFileSync('.gitleaksignore','utf8')+'\n'+accepted.join('\n')+'\n')
  report.files=records.length;report.bytes=records.reduce((sum,row)=>sum+row.bytes,0);report.snapshot={linked,copied};report.specific_reviewed_findings=accepted.length

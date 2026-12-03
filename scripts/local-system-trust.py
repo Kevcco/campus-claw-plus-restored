@@ -2,6 +2,7 @@
 import ctypes as c
 import os
 import ssl
+import subprocess
 import sys
 from pathlib import Path
 
@@ -9,6 +10,16 @@ runtime, profile, certificate = map(Path, sys.argv[1:])
 boundary = (Path.cwd() / 'output/local-system').resolve()
 assert profile.resolve().is_relative_to(boundary)
 profile.mkdir(parents=True, exist_ok=True)
+if os.name != 'nt':
+    # Linux CI uses the NSS command-line tool, with the same isolated profile.
+    # Never import the generated CA into an OS or a person's browser store.
+    database = 'sql:' + str(profile)
+    if not (profile / 'cert9.db').exists():
+        subprocess.run(['certutil', '-N', '-d', database, '--empty-password'], check=True, timeout=15)
+    subprocess.run(['certutil', '-A', '-d', database, '-n', 'Local installation Campus CA',
+                    '-t', 'CT,,', '-i', str(certificate)], check=True, timeout=15)
+    print('CA trusted only in local installation Firefox profile; OS stores unchanged')
+    sys.exit(0)
 os.add_dll_directory(str(runtime))
 nss = c.CDLL(str(runtime / 'nss3.dll'))
 def function(name, result, arguments):

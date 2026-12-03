@@ -4,6 +4,8 @@ import tempfile
 import unittest
 import zipfile
 import hashlib
+import gzip
+import re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('retained_inputs', Path(__file__).with_name('prepare-rollback8-inputs.py'))
@@ -12,6 +14,26 @@ spec.loader.exec_module(inputs)
 
 
 class RetainedInputsTest(unittest.TestCase):
+    def test_seed_has_only_unusable_test_user_and_no_sessions(self):
+        raw = gzip.decompress((inputs.FIXTURES / 'synthetic-seed8.sql.gz').read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), '444c6c9e3a89a0be0c8d927a819dd5329d907d633f07c1fcef11025dd378f082')
+        sql = raw.decode('utf-8')
+        rows = re.findall(r'^INSERT INTO `users` VALUES (.*);$', sql, re.M)
+        self.assertEqual(rows, ["(1,'ocr_migration_teacher','unusable','teacher',1,1)"])
+        tables = set(re.findall(r'^INSERT INTO `([^`]+)`', sql, re.M))
+        self.assertEqual(tables, {'classes', 'document_idempotency', 'document_ocr_chunks', 'document_ocr_heads',
+            'document_ocr_jobs', 'document_ocr_review_keys', 'document_ocr_revisions', 'document_ocr_sources',
+            'document_parse_jobs', 'documents', 'identity_migration_checksums', 'material_idempotency',
+            'materials', 'schema_migrations', 'users'})
+        with tempfile.TemporaryDirectory(prefix='campus-seed8-') as name:
+            target = Path(name) / 'backup8.sql'
+            self.assertEqual(inputs.prepare_seed(target), {'verified': 1, 'created': 1})
+            self.assertEqual(inputs.prepare_seed(target), {'verified': 1, 'created': 0})
+            target.write_bytes(b'foreign contents')
+            with self.assertRaisesRegex(ValueError, 'Existing synthetic seed differs'):
+                inputs.prepare_seed(target)
+            self.assertEqual(target.read_bytes(), b'foreign contents')
+
     def test_relocated_findings_are_exact_previously_reviewed_public_hashes(self):
         review = json.loads((inputs.FIXTURES / 'relocated-secret-review.json').read_text(encoding='utf-8'))
         archive = inputs.FIXTURES / 'source-differences.zip'

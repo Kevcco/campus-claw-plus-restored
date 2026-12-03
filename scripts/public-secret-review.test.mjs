@@ -2,6 +2,16 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {reviewedPublicFingerprints,publicSourceHash} from './public-secret-review.mjs'
+import {syntheticSeedFingerprints,seedPath} from './rollback8-public-seed.mjs'
+import {gunzipSync,gzipSync} from 'node:zlib'
+
+test('Exact synthetic recovery seed hash cannot exempt a changed SQL row or credential',()=>{
+ assert.deepEqual(syntheticSeedFingerprints(),[seedPath+':generic-api-key:453'])
+ const raw=gunzipSync(readFileSync(seedPath)),lines=raw.toString().split('\n')
+ lines[452]=lines[452].replace('old-material-key01','replacement-credential')
+ assert.throws(()=>syntheticSeedFingerprints(()=>gzipSync(lines.join('\n'))))
+ assert.throws(()=>syntheticSeedFingerprints(()=>Buffer.from('not the frozen archive')))
+})
 
 test('DO-SC-04/13 exact public findings stay bound to current outer bytes and cannot suppress a replacement credential',()=>{
  const bytes=Buffer.from('public checksum fixture'),hash=publicSourceHash(bytes)

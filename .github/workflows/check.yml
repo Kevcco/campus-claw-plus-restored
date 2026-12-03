@@ -26,6 +26,15 @@ jobs:
             frontend/package-lock.json
       - run: npm ci
       - run: npm run setup
+      - name: Prepare Linux Firefox and isolated certificate trust
+        run: |
+          python -m venv output/ci-browser
+          output/ci-browser/bin/python -m pip install -r scripts/browser-check-requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y libnss3-tools
+          output/ci-browser/bin/python -m playwright install --with-deps firefox
+          echo "$GITHUB_WORKSPACE/output/ci-browser/bin" >> "$GITHUB_PATH"
+          output/ci-browser/bin/python -B scripts/check-ci-browser.py
       - name: Prepare and check exact historical recovery inputs
         run: |
           python -B scripts/prepare-rollback8-inputs.py

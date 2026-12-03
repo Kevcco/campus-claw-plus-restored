@@ -34,3 +34,5 @@ AI正式质量门槛、自动选择批改方式、组员信息和录屏等未完
 [第七轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47140642882)的 check、audit、secret-scan 通过，verify 因干净环境缺少旧 schema8 回滚原件失败。补入三个无损压缩镜像、190份旧源码成员和归档结构，其余3849份成员复用已提交的准确 Git blob；重建的8个输入逐个匹配原合同，262,518,217字节源码ZIP摘要完全一致。现有文件不一致即拒绝且不覆盖，既有OCI/二进制/漏洞/HTTPS恢复检查不删减。旧源码含嵌套归档及三个镜像全部层、配置的 Gitleaks 8.30.1 和项目前缀扫描通过；17项原门禁测试及4项新增重建/拒绝与原审查衔接测试通过。准备过程不访问数据库、不启动容器。完整远端门禁仍以新一轮实际结果为准。
 
 [第八轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47147270186)已完成干净Linux上的准确归档重建，随后历史回归发现新增 npm 准备别名改变了原 package.json 绑定。保留该文件原样，将准备步骤放到 CI 和原 verify 入口；原命令、历史绑定和回归断言均保留。相关73项接线/历史检查及17项门禁检查重新通过，4项准备输入测试由CI单独执行；旧失败不删除。
+
+[第九轮检查](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47148630217)的 check、audit、secret-scan 及准确旧镜像扫描通过，最后HTTPS恢复缺少合同冻结的合成 seed8。核对原生成器及SQL后，仅有密码标记为 unusable 的测试教师，没有会话或真实用户数据；将原件无损压缩保留，继续核对原合同SHA256。唯一秘密扫描提示是材料请求幂等摘要，按整份原件及准确行摘要绑定，任何替换都会拒绝。进一步核对发现恢复浏览器只具备Windows NSS入口，补上Linux独立profile的 certutil 导入及固定版本Firefox准备；CI先实际启动浏览器并检查私有profile证书，再运行完整门禁。没有导入系统证书或持有人浏览器，原Windows路径保持。
