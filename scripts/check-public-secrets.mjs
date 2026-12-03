@@ -107,7 +107,9 @@ try{
   return {path:name,bytes:bytes.length,sha256:hash(bytes)}
  })).filter(Boolean)
  assert.ok(!existsSync(resolve(source,'.env')),'Ignored local configuration must stay outside the public snapshot')
- const accepted=reviewedPublicFingerprints(review,path=>readFileSync(resolve(source,path)))
+ const relocatedReview=JSON.parse(readFileSync(resolve(source,'reports/changes/github-delivery-20261203/rollback8-inputs/relocated-secret-review.json')))
+ const accepted=[...reviewedPublicFingerprints(review,path=>readFileSync(resolve(source,path))),
+  ...reviewedPublicFingerprints(relocatedReview,path=>readFileSync(resolve(source,path)))]
  const effectiveIgnore=resolve(directory,'effective-ignore')
  writeFileSync(effectiveIgnore,readFileSync('.gitleaksignore','utf8')+'\n'+accepted.join('\n')+'\n')
  report.files=records.length;report.bytes=records.reduce((sum,row)=>sum+row.bytes,0);report.snapshot={linked,copied};report.specific_reviewed_findings=accepted.length
