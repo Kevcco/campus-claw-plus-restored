@@ -6,7 +6,7 @@ import {randomBytes} from 'node:crypto'
 import {ProjectBudget,testProfile,removeTestBudget} from './model-budget-project.mjs'
 import {recoveryState,claimRecovery} from './development-calibration-recovery.mjs'
 const root=resolve('.'),id=randomBytes(6).toString('hex'),directory=resolve(root,'output/model-budget-lifecycle/recovery-'+id)
-mkdirSync(directory,{recursive:true})
+mkdirSync(directory,{recursive:true,mode:0o700})
 const profile=testProfile(directory,id)
 
 test('DI-SC-24 recovery cannot use a test budget for an actual model plan',()=>{

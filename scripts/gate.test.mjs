@@ -114,6 +114,10 @@ test('DO-SC-03/06 Make remains a thin npm wrapper, stable CI delegates complete 
   assert.match(ci, /run: npm ci/)
   assert.match(ci, /run: npm run setup/)
   assert.match(ci, /make gate/)
+  const jobMinutes=Number(ci.match(/timeout-minutes: (\d+)/)?.[1])
+  const stageLimits=JSON.parse(readFileSync('docs/contracts/gate-wait-v2.json')).limits_ms
+  assert.ok(jobMinutes*60000>=Object.values(stageLimits).reduce((sum,ms)=>sum+ms,0)+180000,'CI must leave time for every approved stage and setup')
+  assert.ok(jobMinutes<=45,'CI keeps a bounded overall job deadline')
   assert.doesNotMatch(ci, /continue-on-error|paths-ignore|\n\s+paths:/)
 })
 

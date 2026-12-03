@@ -36,6 +36,7 @@ try{
  writeFileSync(path,original);const green=run('formal-guard-restored',0,'CalibrationTests.test_formal_scope_and_changed_input_refuse_before_any_dispatch');assert.match(green,/\nOK\s*$/)
  const recovery=spawnSync(process.execPath,['--test','scripts/development-calibration-recovery.test.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:1<<20})
  const recoveryLog=(recovery.stdout??'')+(recovery.stderr??'');writeFileSync(resolve(output,'real-recovery-ledger.txt'),recoveryLog)
+ if(recovery.status!==0)console.error(recoveryLog)
  assert.equal(recovery.status,0,'Real owned recovery ledger test failed: '+output);assert.match(recoveryLog,/pass 2/)
  assert.ok(before.every(s=>hash(s.path)===s.sha256));code=0
 }finally{
