@@ -2,11 +2,14 @@ import { spawn } from 'node:child_process'
 import { openSync, closeSync, writeFileSync, unlinkSync } from 'node:fs'
 
 // DO-SC-04/05: no shell, fail fast, bound every stage and stop its process tree.
-export function runStage(step, { signal, stdio = 'inherit', onStart = () => {} } = {}) {
+export function runStage(step, { signal, stdio = 'inherit', onStart = () => {}, onMessage = () => {} } = {}) {
   if (signal?.aborted) return Promise.resolve({ name: step.name, exitCode: 130, reason: 'cancelled' })
+  if (step.ipc === true && step.command !== process.execPath) throw new Error('Private stage IPC requires the current Node executable')
+  const streams = Array.isArray(stdio) ? stdio : [stdio, stdio, stdio]
+  if (step.ipc === true && streams.length !== 3) throw new Error('Private stage IPC requires exactly three ordinary streams')
   return new Promise(resolve => {
     const started = performance.now()
-    const child = spawn(step.command, step.args, { stdio, detached: process.platform !== 'win32' })
+    const child = spawn(step.command, step.args, { stdio: step.ipc === true ? [...streams, 'ipc'] : stdio, detached: process.platform !== 'win32' })
     let reason
     let escalation
     const stop = cause => {
@@ -25,6 +28,10 @@ export function runStage(step, { signal, stdio = 'inherit', onStart = () => {} }
       escalation.unref()
     }
     const cancel = () => stop('cancelled')
+    if (step.ipc === true) child.on('message', message => {
+      try { onMessage(step.name, message, child.pid) }
+      catch { stop('message_error') }
+    })
     signal?.addEventListener('abort', cancel, { once: true })
     const timer = setTimeout(() => stop('timeout'), step.timeoutMs)
     child.once('spawn', () => { onStart(step.name); if (signal?.aborted) cancel() })
@@ -35,7 +42,7 @@ export function runStage(step, { signal, stdio = 'inherit', onStart = () => {} }
       clearTimeout(escalation)
       signal?.removeEventListener('abort', cancel)
       resolve({ name: step.name,
-        exitCode: reason === 'timeout' ? 124 : reason === 'cancelled' ? 130 : code ?? 1,
+        exitCode: reason === 'timeout' ? 124 : reason === 'cancelled' ? 130 : reason ? 1 : code ?? 1,
         reason: reason ?? spawnError ?? (childSignal ? 'signal' : code === 0 ? 'passed' : 'failed'),
         signal: childSignal, durationMs: Math.round(performance.now() - started) })
     })

@@ -1,0 +1,236 @@
+{
+  "local_date": "2026-11-23",
+  "scope": "本机对v15固定100题执行一次真实模型复验，新的混合检索p95门槛为8000ms。保留原测试结果和所有费用。",
+  "exit_code": 1,
+  "driver_exit_code": 1,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "evaluated_matrices": {
+    "vector": {
+      "samples": 100,
+      "http": {
+        "200": 86,
+        "504": 14
+      },
+      "warmup_http": {
+        "200": 3
+      },
+      "valid_rows": 86
+    },
+    "hybrid": {
+      "samples": 100,
+      "http": {
+        "200": 50,
+        "504": 50
+      },
+      "warmup_http": {
+        "200": 3
+      },
+      "valid_rows": 50
+    }
+  },
+  "formal_queries_sent": 200,
+  "source_job_posts": 0,
+  "vector_artifacts": 1000,
+  "sources_verified": 1000,
+  "quality": {
+    "vector": {
+      "passed": false,
+      "unscorable_dependency_or_contract_rows": 14,
+      "not_no_answer": true
+    },
+    "hybrid": {
+      "passed": false,
+      "unscorable_dependency_or_contract_rows": 50,
+      "not_no_answer": true
+    }
+  },
+  "quality_gate": {
+    "passed": false,
+    "reason": "Incomplete or failed actual model queries; never coerced to empty no-answer"
+  },
+  "performance": {
+    "vector": {
+      "samples": 100,
+      "p95_ms": 10286.978,
+      "p50_ms": 5034.7515,
+      "maximum_ms": 10482.64,
+      "successful_http": 86,
+      "passed": false,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true,
+      "target_p95_ms": 6000
+    },
+    "hybrid": {
+      "samples": 100,
+      "p95_ms": 10283.208,
+      "p50_ms": 9580.3695,
+      "maximum_ms": 10317.292,
+      "successful_http": 50,
+      "passed": false,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true,
+      "target_p95_ms": 8000
+    }
+  },
+  "permissions": {
+    "requests": 200,
+    "leaks": 0,
+    "provider_dispatches": 0,
+    "invalid_stale_version_is_rejected_before_model": true
+  },
+  "quota": {
+    "actual_admissions": 30,
+    "successful_http_queries": 0,
+    "dependency_errors": 30,
+    "request31": 429,
+    "duration_ms": 5010.476,
+    "provider_dispatches": 0,
+    "explicit_keyword": 200,
+    "restart_health": true,
+    "no_automatic_sends": true
+  },
+  "checked_responses": {
+    "exit_code": 0,
+    "dual_path_responses": 440,
+    "operations": 10,
+    "network_schema_resolution": false
+  },
+  "model_failure_counts": {
+    "504/model_timeout/unknown": 64
+  },
+  "model_timeout_stages": {
+    "headers": 64
+  },
+  "accounting": {
+    "calls": 206,
+    "document": 0,
+    "query": 206,
+    "prompt_tokens": 5826,
+    "new_charged_micro_cny": 642,
+    "new_unknown": 64,
+    "old_held_micro_cny": 110592
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 16241,
+    "held": 110592,
+    "breached": false,
+    "available": 19873167
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 16883,
+    "held": 372736,
+    "breached": false,
+    "available": 19610381
+  },
+  "original_unknown_retained": 15,
+  "unknown_count_after": 79,
+  "readiness": {
+    "exit_code": 0,
+    "model_calls": 0,
+    "first_attempt_failed_because_fixture_certificates_expired": true,
+    "renewal_kept_exact_sql_checkpoint": "7f72adfa893e8dff1b89c54a5faf993cd58b3edd6f6af8afc92ca4a6daf2a868"
+  },
+  "audit": [
+    {
+      "role": "mysql",
+      "image_id": "sha256:6e7b1a8e37bca96e8e2b3a37332c25dcae0eee9662072c64451230269140584f",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "8c4f20bb149143d47c1c3f5a3ed4859a27de49b67e7f58438cf7df7237d2ee53"
+    },
+    {
+      "role": "backend",
+      "image_id": "sha256:d3670ae34fa40f6731136aacda8d1bc5966c0860211a3f4dbd4e05534d2df537",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "60d88ef30beccf9c848e577d1fa89d62ecc63fb4c17da5af0b4b9d26282194cc"
+    },
+    {
+      "role": "admin",
+      "image_id": "sha256:3e5078478fc2a70a8afafecfdaefc1ede2787ef3ab8c4c4221057b0dd023b921",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "aacff9b038be2ee6bcf1c464280a41bd950ece26581596722d74bc99c81e424a"
+    },
+    {
+      "role": "frontend",
+      "image_id": "sha256:4f31a72191c134a9d2d847ad5fd9e3e8fa728721999249e59e4f171b72bf1228",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "4527eac516d5ee8b4a87dabf4e8b81fee8e0799e5c25a6019ccaf29861f4767c"
+    },
+    {
+      "role": "document-parser",
+      "image_id": "sha256:05790029ea378ea0ae2c41518e634488e7d4b72011ac8ee601988b5645a0a4d9",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "bea9b4c6ef2bf00b27cb6770fca0d6d501717214bc7c473972aa3f2d3c2b3cc3"
+    },
+    {
+      "role": "document-ocr",
+      "image_id": "sha256:3bbca47deff605f337eefcca2b80da475d79320ff269ae23920e4799b32f8a80",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "442ed9b79dd72c658a03c35de96f2cf80229c585183d4578ab980cb66c8c2f12"
+    },
+    {
+      "role": "model-gateway",
+      "image_id": "sha256:caf2644dded7eef67bb55b3b084678dee556d6d6a2fda1ae5a3d3c033cdceef0",
+      "high": 0,
+      "critical": 0,
+      "raw_scan_sha256": "8e5cc9f569ef5922b5cb372f929d96f99962333590e67c4e2468fedf49bc3779"
+    }
+  ],
+  "driver_duration_ms": 1427031,
+  "cleanup": {
+    "runtime": [
+      {
+        "owned_runtime": true,
+        "ok": true
+      }
+    ],
+    "scanned_tags": [
+      {
+        "tag": "campus-mysql-audit-498311795b03:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-backend:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-admin:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-frontend:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-document-parser:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-document-ocr:verification",
+        "ok": true
+      },
+      {
+        "tag": "campus-app-audit-a1977e869800-model-gateway:verification",
+        "ok": true
+      }
+    ],
+    "complete": true
+  },
+  "contract_sha256": "8b2ebe47680423e19b178896a0ebb3687dbe9d4cc8c27c7be19c8bb812443d1c",
+  "private_proof_reference": {
+    "controller_sha256": "97cdb2cbd071cf74ebba3d00215358b766712bf7f81df8f4f1d79e7b00c8ceff",
+    "driver_sha256": "bf08db135e712daa1f0916d2b36ed050203a0bc16e854cad19dd3ba872e18c85"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "run_id": "campus-schema8-https-9883194e7ae1",
+  "finished_at_utc": "2026-11-24T16:39:03.526899+08:00",
+  "exit_code": 0,
+  "scope": "Independent retained schema 8 HTTPS restore, isolated database, audited immutable artifacts",
+  "audit_wall_ms": 122368,
+  "restore_wall_ms": 120610,
+  "recovery_interval_ms": 36741.495,
+  "restored_target": 8,
+  "old_sessions_valid": 2,
+  "old_firefox_cookie_refresh": true,
+  "dual_path_http_responses": 33,
+  "exact_restored_images": {
+    "backend": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+    "admin": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+    "frontend": "sha256:c8f0908f0371803a4f9c6f3b916c53151e28d3835b2f36c0cd0c27fd97a51db9"
+  },
+  "source_fingerprint": "9d79f472f19765373ae1c4d036764c44f835284039ae510a53fabffb6943eecc",
+  "source_unchanged": true,
+  "real_budget_unchanged": true,
+  "real_budget_mounted": false,
+  "real_model_calls": 0,
+  "isolated_cleanup": [
+    {
+      "project": "campus-wiring-e3131b2cb9bc",
+      "resource": "project-and-test-volume",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-e3131b2cb9bc",
+      "resource": "proxy",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-92a04825e3a4",
+      "resource": "project-and-test-volume",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-92a04825e3a4",
+      "resource": "proxy",
+      "ok": true
+    }
+  ],
+  "artifact_cleanup": {
+    "current": [
+      {
+        "tag": "campus-mysql-audit-8f6e0a6e9c17:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 1447
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-backend:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 1617
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-admin:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 686
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-frontend:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 669
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-document-parser:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 341
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-document-ocr:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 310
+      },
+      {
+        "tag": "campus-app-audit-465a889ad945-model-gateway:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 304
+      }
+    ],
+    "rollback": [
+      {
+        "resource": "campus-schema8-audit-5a9496ac5e7d-frontend:verification",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "campus-schema8-audit-5a9496ac5e7d-frontend:retained-base",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+        "absent": true,
+        "ok": true
+      },
+      {
+        "resource": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "exit_code": 0,
+        "ok": true
+      }
+    ]
+  }
+}

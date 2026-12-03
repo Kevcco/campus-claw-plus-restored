@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {documentLegacyInvariantView} from './ocr-runtime.mjs'
 
 export const documentChange='openspec/changes/2026-11-13-materials-document-intelligence'
 export const documentOperations=[
@@ -13,6 +14,7 @@ const ref=name=>({$ref:`./schemas/${name}.schema.json`})
 const points=value=>[...value]
 const trim=value=>value.replace(/^\p{White_Space}+|\p{White_Space}+$/gu,'')
 export function validateDocumentOperationProfiles(api){
+ api=documentLegacyInvariantView(api)
  for(const [method,path,success,errors,schema] of documentOperations){
   const op=api.paths[path]?.[method.toLowerCase()];assert.ok(op)
   assert.equal(op['x-contract-status'],'current','DI-SC-01: exactly the six reviewed Document operations are active')

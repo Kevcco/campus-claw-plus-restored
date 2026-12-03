@@ -1,0 +1,96 @@
+{
+  "date_local": "2026-11-23",
+  "project_model_requests": 0,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "888f2bfe7394d047fb95c7825c30ab09c2e2d6ba4609b53f90c1bd8a05000ac7"
+  },
+  "source_stable": true,
+  "run_id": "377134f054b8",
+  "tested_backend": {
+    "image_id": "sha256:d9f628dc7bd56d00e757a0a300fdc5bc5f5a77b9d4349b985ec82ad9a5b6b6fd",
+    "high_critical": 0,
+    "report_sha256": "321e4470ef4654d27035e561b889a8b806f4102cfdea29e4eb07465a2f920266"
+  },
+  "scope": "Two fresh seven-role local projects. Current audited backend with retained dependency images and isolated schema9 fixtures.",
+  "encrypted_restore": {
+    "rto_seconds": 39.45,
+    "backup_age_at_declaration_seconds": 5.068,
+    "rejections": [
+      {
+        "reason": "missing",
+        "destination_started": false,
+        "source_marker": 1
+      },
+      {
+        "reason": "damaged",
+        "destination_started": false,
+        "source_marker": 1
+      },
+      {
+        "reason": "expired",
+        "destination_started": false,
+        "source_marker": 1
+      }
+    ],
+    "expiry_clock": "authenticated snapshot time + 24h + 1ns (injected validation clock only)",
+    "plaintext_bytes": 37729615,
+    "backup_sha256": "7b1569bc4ee62f8b38102d9be8d7294a9c97c71d5acacc7805b2244cd98d1a4e",
+    "encrypted_bytes": 37729932,
+    "ciphertext_sha256": "47a1654a5cbfd9b2e34c7b03ef88ca8a6fb6330ce15457108b81ce936fddca2a",
+    "protection": "Windows current-user DPAPI",
+    "source_only_marker_isolated": true,
+    "corrupt_backup_rejected_before_import": true,
+    "before_after_equal": {
+      "documents": {
+        "rows": 148,
+        "sha256": "8c90c23e09878ec7d0b34cf6d198374935a015497fe232ba52cf004c4cd9459d"
+      },
+      "citations": {
+        "rows": 1214,
+        "sha256": "1875f9029abe0e9a027cf5b9c765f3b697bcb15f95a78e2b6e996d206cb0a63f"
+      },
+      "vectors": {
+        "rows": 1000,
+        "sha256": "ea5fcb9f981c1ce4488303ce06b38c1415a4f306017d6d26f04e85e92b8b94af"
+      },
+      "schema": {
+        "rows": 9,
+        "sha256": "e311aeb4a64a2c63b274a0bbe5cf89e764230fedfa4087d50be6a38f5a8b4aea"
+      }
+    },
+    "business": {
+      "document": "4d39ed2aff5f5c34f7aaa57c0944eeb5a3a0b506b474c78ef573dfe5aed02f4f",
+      "cross_class": 404,
+      "task_state": "pending",
+      "task_attempt": 0,
+      "replay_202": "85e6aa37dfcfabf04064c150c1b4e67b046f645ca142c619dd2cc55ed0b296bf"
+    },
+    "restored_sessions": 3
+  },
+  "public_audit_restore": {
+    "committed_event_preserved": true,
+    "pending_event_preserved": true,
+    "original_fields_preserved": true,
+    "compensation_seconds": 1.433,
+    "primary_rows_after_redelivery": 1,
+    "source_queue_unchanged": true,
+    "class_scope_verified": true,
+    "anonymous_http": 401,
+    "student_http": 403
+  },
+  "synthetic_wallet_attempts": [
+    0,
+    0
+  ],
+  "cleanup_projects": 2,
+  "receipts": {
+    "scripts/run-local-delivery-drill.mjs": "d5619fbfae4b5e50cf09fdaa843570650cbb878ffc05fa26c8fd572548e573c2",
+    "scripts/local_delivery_drill.py": "31461fa6edec3d298590378ab955623da07884f501769fe9d44ffcf77496b2a2",
+    "scripts/local_delivery_public_audit.py": "3af71443bd6f98198c7c66086d23f4e5aecf04952c2277f572bce6b0d8ad25a0",
+    "output/local-delivery-drill/377134f054b8/run.json": "e6712d8d74a0b994e3a1aa79cf956271d53640a608898b6289c37fd1dc4c9236",
+    "output/local-delivery-drill/377134f054b8/results.json": "d2954d5626862a4d231b51ca283e626e04a14eaafdb04b34ce6f145ba593023e",
+    "output/local-delivery-drill/377134f054b8/audit-image.json": "321e4470ef4654d27035e561b889a8b806f4102cfdea29e4eb07465a2f920266"
+  }
+}

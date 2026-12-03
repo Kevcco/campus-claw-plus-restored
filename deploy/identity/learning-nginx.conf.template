@@ -1,0 +1,34 @@
+user nginx;
+worker_processes auto;
+error_log /dev/stderr crit;
+pid /var/run/nginx.pid;
+events { worker_connections 1024; }
+http {
+    include /etc/nginx/mime.types;
+    large_client_header_buffers 2 32k;
+    access_log off;
+    server_tokens off;
+    server {
+        listen 443 ssl;
+        server_name ${IDENTITY_HTTPS_HOST};
+        ssl_certificate /run/https/cert.pem;
+        ssl_certificate_key /run/https/key.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        client_max_body_size 0;
+        client_body_timeout 10s;
+        root /usr/share/nginx/html;
+        location = /health { include /etc/nginx/identity-proxy.conf; }
+        location ^~ /api/ {
+            include /etc/nginx/identity-proxy.conf;
+            location ~ ^/api/v1/(?:(?:learning-workspace|assignments)/[1-9][0-9]*/files|learning-workspace/rechecks/(?:from/[1-9][0-9]*/[1-9][0-9]*/[1-9][0-9]*|[1-9][0-9]*/submit)|conversations/[1-9][0-9]*/skills/guided-solving|submissions/[1-9][0-9]*/grade/publications/[1-9][0-9]*/mistakes/[1-9][0-9]*/explanation)$ {
+                proxy_pass http://backend:${HTTP_PORT};
+                proxy_read_timeout 65s;
+            }
+            location ~ "^/api/v1/assignment-files/[a-f0-9]{32}/transcription$" {
+                proxy_pass http://backend:${HTTP_PORT};
+                proxy_read_timeout 80s;
+            }
+        }
+        location / { try_files $uri $uri/ /index.html; }
+    }
+}

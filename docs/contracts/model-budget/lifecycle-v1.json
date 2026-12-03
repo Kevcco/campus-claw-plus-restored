@@ -1,0 +1,21 @@
+{
+  "status": "owner-frozen-explicit-lifecycle",
+  "owner": "小张",
+  "date": "2026-11-19",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": ["DI-SC-23", "DI-SC-24"],
+  "authority": "用户授权chat和embedding合计20CNY，先本机实现/验收，不提交或访问远端；本合同只授权一次持久账本配置，不授权本合同之外的模型请求",
+  "volume": "campusclaw-model-budget-v1",
+  "ledger_path": "/ledger/shared.sqlite",
+  "binding": "Windows当前用户AppData/Local/CampusClawPlus/model-budget-v1/ledger-binding.json；Linux当前用户.local/state/campus-claw-plus/model-budget-v1/ledger-binding.json。绑定独立于工作树/output/MySQL/索引/Compose项目，不按预览、夹具、模型或密钥建立新额度。固定命令无路径/卷名/额度覆盖参数。",
+  "limit_units": 20000000,
+  "currency": "CNY",
+  "schema": 1,
+  "initialization": "只有绑定与准确卷同时不存在才可显式initialize。先独占wx创建并fsync initializing意图与随机nonce；再创建准确项目/用途/scope/nonce标签卷并重新核对实际标签。root仅对已核对空卷的根目录设置0700及UID65532，不读密钥/数据库或联网；以非root在固定路径O_EXCL初始化原SQLite。获取实际持久identity后原子发布ready绑定。任何中断保留已有意图/卷/DB，绝不删除、重置、force或新建第二余额。",
+  "completion": "显式complete只允许已有initializing意图和相同nonce卷，采用已存在的有效SQLite identity和全部原余额/收费/未知预留；不执行prepare或initialize，不创建缺失DB。ready状态重复初始化拒绝；status重新inspect实际卷并按独立绑定identity验证真实账本，不把旧JSON当运行状态。缺失/损坏/单边丢失/标签或identity不符均拒绝。",
+  "binding_fields": "闭合JSON：version=1、application=campus-claw-plus、scope=project或test、volume、nonce32小写hex、currency=CNY、limit_units=20000000、state=initializing或ready；ready额外且必需identity32小写hex。无凭据、正文、模型输入、学生信息或可回滚的余额快照。文件仅小体积、普通非链接，0600；Unix专属目录0700，Windows新专属目录使用当前用户/SYSTEM/Administrators的ACL。",
+  "protection": "真实卷以后必须external=true；仅模型网关取得卷，其他服务/普通SQL/索引恢复不挂载它。生命周期模块没有删除真实卷、重置预算或修改限额方法。测试只能使用固定test前缀及独占test标签卷和workspace/output内专属绑定，真实供应商调用必须另验证固定project配置，不能拿测试账本调用。",
+  "tools": "固定Python3.14.10摘要镜像，网络none、只读根/显式源码、128MiB/1CPU/32PIDs；无.env、用户配置或Docker socket。初始化目录单个root工具仅增加CHOWN/FOWNER权限，后续UID65532全cap-drop。容器每次准确唯一名字/标签，超时终止并等待自己容器；不清理真实卷。",
+  "runtime_boundary": "仅新增显式生命周期命令，不变当前Target8/current35/active17/六制品/公开MySQL健康，不读取模型密钥或默认启动服务；全C1.2、出站/真实模型调用及后续语义实现仍分别完成。既有binding-v1/profile金额和SQL1规则不变。",
+  "acceptance": "真实Docker测试：初始化/并发独占/部分失败complete/重启和容器重建保留模拟收费与unknown预留，错误identity/标签/缺失DB/损坏/重复初始化拒绝；测试清理不能选择真实卷。关键身份或再初始化保护受控破坏须红1→原源码恢复0。模拟费用不记真实消费，真实卷最后单独显式初始化并实际核对。"
+}

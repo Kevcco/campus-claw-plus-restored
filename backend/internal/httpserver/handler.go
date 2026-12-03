@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"log/slog"
 	"net/http"
 	"time"
@@ -61,6 +62,7 @@ func Observe(logger *slog.Logger, next http.Handler) http.Handler {
 		}
 		id := hex.EncodeToString(bytes[:])
 		w.Header().Set("X-Request-ID", id)
+		publicaudit.BindID(r.Context(), id)
 		result := &responseWriter{ResponseWriter: w}
 		defer func() {
 			status := result.status
@@ -71,7 +73,7 @@ func Observe(logger *slog.Logger, next http.Handler) http.Handler {
 				"method", r.Method, "path", r.URL.Path, "status", status,
 				"duration_ms", float64(time.Since(started).Microseconds())/1000)
 		}()
-		next.ServeHTTP(result, r)
+		publicaudit.Serve(next, result, r)
 	})
 }
 func healthHandler(db Pinger) http.Handler {

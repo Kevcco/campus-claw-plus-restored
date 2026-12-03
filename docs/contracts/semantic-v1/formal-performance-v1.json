@@ -1,0 +1,20 @@
+{
+  "revision": 1,
+  "date": "2026-11-23",
+  "authorization": "user-authorized-formal-retest-with-hybrid-p95-8000ms",
+  "primary_mode": "hybrid",
+  "samples": 100,
+  "fixed_warmups_per_mode": 3,
+  "p95_upper_ms": 8000,
+  "vector_diagnostic_p95_reference_ms": 6000,
+  "query_model_ms": 10000,
+  "public_search_ms": 11000,
+  "budget_limit_micro_cny": 20000000,
+  "maximum_provider_calls": 206,
+  "source_artifacts_reused": 1000,
+  "source_jobs": 0,
+  "automatic_retry": false,
+  "all_samples_required": true,
+  "previous_result": "reports/changes/04E/semantic-formal-evaluation/query-v15-failed-manifest.json",
+  "baseline_runtime": "docs/contracts/semantic-v1/formal-runtime-v9.json"
+}

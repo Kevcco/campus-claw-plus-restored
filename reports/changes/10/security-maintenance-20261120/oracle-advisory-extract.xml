@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='utf-8'?>
+<updates><update status="final" type="security" version="1" from="el-errata@oss.oracle.com">
+    <id>ELSA-2026-99715</id>
+    <title> krb5 security, bug fix, and enhancement update</title>
+    <severity>Important</severity>
+    <release>Oracle Linux 9</release>
+    <issued date="2026-11-18 00:00:00" />
+    <updated date="2026-11-18 00:00:00" />
+    <rights>Copyright 2026 Oracle, Inc.</rights>
+    <description>[1.21.1-10.0.1.el9_9.2]
+- Fixed race condition in krb5_set_password() [Orabug: 33609767]
+
+[1.21.1-10.2]
+- KDC unauthenticated memory leak DoS in KDB keytab key decryption error path (CVE-2026-112317)
+  Resolves: RHEL-292704
+- KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding (CVE-2026-119079)
+  Resolves: RHEL-297144
+- kadmind authenticated DoS exploiting dereference of null policy name pointers (CVE-2026-112318)
+  Resolves: RHEL-292689
+- process_chpw_request leak
+  Resolves: RHEL-296062
+- xdr_krb5_principal decode leak
+  Resolves: RHEL-296051
+- RPCSEC_GSS context lifecycle leaks
+  Resolves: RHEL-296039
+- xdr_bytes() does not free its allocation on partial decode failure
+  Resolves: RHEL-296030
+- auth_gssapi_wrap_data xdr_bytes failure leak
+  Resolves: RHEL-296018
+- GSS-RPC client memory leak on XID mismatch retries (CVE-2026-112314)
+  Resolves: RHEL-292746
+- kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure (CVE-2026-112315)
+  Resolves: RHEL-292749
+- kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure (CVE-2026-112316)
+  Resolves: RHEL-292735
+- kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation (CVE-2026-112319)
+  Resolves: RHEL-292679
+- kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching (CVE-2026-112320)
+  Resolves: RHEL-292652
+- kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths (CVE-2026-112321)
+  Resolves: RHEL-292645
+- kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup (CVE-2026-112322)
+  Resolves: RHEL-292622
+- kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests (CVE-2026-112323)
+  Resolves: RHEL-292610
+- kadmind: request alteration and protected information disclosure (CVE-2026-118380)
+  Resolves: RHEL-297086
+- Memory leak on krb5 gss_accept_sec_context() failure
+  Resolves: RHEL-296119
+- Improper authorization via flawed PAC checksum verification (CVE-2026-111423)
+  Resolves: RHEL-297185
+- Unauthorized key reset of protected principal via kpasswd (CVE-2026-107884)
+  Resolves: RHEL-296756
+- Unauthenticated KDC DoS based on ASN.1 decoder read overrun (CVE-2026-107364)
+  Resolves: RHEL-303622
+- KDC DoS based on otherName value in PKINIT SAN code
+  Resolves: RHEL-296103
+- Null dereference in KDC dispatch corner case
+  Resolves: RHEL-296085
+- Read overruns in GSSRPC svcauth_unix
+  Resolves: RHEL-296073
+- KDC authdata filter does not catch KDC-issued types nested inside AD-IF-RELEVANT containers
+  Resolves: RHEL-296134
+- Alteration of authentication indicators in CAMMAC container (CVE-2026-71199)
+  Resolves: RHEL-297179
+- Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request (CVE-2026-71200)
+  Resolves: RHEL-296907
+- Prevent unsigned int overflow in iakerb_save_token()
+  Resolves: RHEL-299754
+- Fix ksu memory leak in fcmd_resolve()
+  Resolves: RHEL-299755
+- Fix hex key input handling in ktutil addent
+  Resolves: RHEL-299750
+- Check reply length before V4 reply check
+  Resolves: RHEL-299751
+- Fix memory leak in mpool_get() error paths
+  Resolves: RHEL-299752
+- json: Correctly abort parse on invalid array
+  Resolves: RHEL-299753
+- Fix validation issues for trusted inputs
+  Resolves: RHEL-299746
+- Skip expired keys when iterating over KEYRING ccache
+  Resolves: RHEL-299747
+- Pass through null deleg_cred from SPNEGO to mech
+  Resolves: RHEL-299748
+- Fix leaks on error in PKINIT signed-data creation
+  Resolves: RHEL-299749
+- Denial of Service via malformed PAC in S4U2Proxy requests (CVE-2026-107708)
+  Resolves: RHEL-296151
+- Dereference of empty first credential list element in GSS mechanism
+  Resolves: RHEL-297015
+- Null dereference of principal names in krb5_rd_cred()
+  Resolves: RHEL-297007
+- Denial of Service via crafted forwarded credentials (CVE-2026-107778)
+  Resolves: RHEL-296152
+- Set PKINIT CMS signatureAlgorithm based on certificate public key type
+  Resolves: RHEL-278059</description>
+    <solution>This update is available via the Unbreakable Linux Network (ULN) and the Oracle Public Yum Server. Details on how to use ULN or http://public-yum.oracle.com to apply this update are available at http://linux.oracle.com/applying_updates.html.</solution>
+    <references>
+      <reference href="https://linux.oracle.com/errata/ELSA-2026-99715.html" type="self" title="ELSA-2026-99715" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-107364.html" id="CVE-2026-107364" type="cve" title="CVE-2026-107364" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-107708.html" id="CVE-2026-107708" type="cve" title="CVE-2026-107708" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-107778.html" id="CVE-2026-107778" type="cve" title="CVE-2026-107778" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-107884.html" id="CVE-2026-107884" type="cve" title="CVE-2026-107884" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-111423.html" id="CVE-2026-111423" type="cve" title="CVE-2026-111423" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112314.html" id="CVE-2026-112314" type="cve" title="CVE-2026-112314" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112315.html" id="CVE-2026-112315" type="cve" title="CVE-2026-112315" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112316.html" id="CVE-2026-112316" type="cve" title="CVE-2026-112316" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112317.html" id="CVE-2026-112317" type="cve" title="CVE-2026-112317" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112318.html" id="CVE-2026-112318" type="cve" title="CVE-2026-112318" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112319.html" id="CVE-2026-112319" type="cve" title="CVE-2026-112319" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112320.html" id="CVE-2026-112320" type="cve" title="CVE-2026-112320" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112321.html" id="CVE-2026-112321" type="cve" title="CVE-2026-112321" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112322.html" id="CVE-2026-112322" type="cve" title="CVE-2026-112322" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-112323.html" id="CVE-2026-112323" type="cve" title="CVE-2026-112323" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-118380.html" id="CVE-2026-118380" type="cve" title="CVE-2026-118380" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-119079.html" id="CVE-2026-119079" type="cve" title="CVE-2026-119079" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-71199.html" id="CVE-2026-71199" type="cve" title="CVE-2026-71199" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-71200.html" id="CVE-2026-71200" type="cve" title="CVE-2026-71200" />
+    </references>
+    <pkglist>
+      
+      <collection short="ol9_x86_64_baseos_latest">
+        <name>ol9_x86_64_baseos_latest</name>
+        <package name="krb5-libs" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-libs-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">683ac9421e2990abd3acfeb9178bed78864db9d32baed0000d0f088ff1db5501</sum>
+        </package>
+        <package name="libkadm5" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>libkadm5-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">25f5139f4e6e77b8827d732840bc621f83e8ac6de45dfad36f97a266a2cacb26</sum>
+        </package>
+        <package name="libkadm5" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>libkadm5-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">2acf2d4df09b0a42d845182b1bac50c619e1e7d2ba442a10d6d0c5c8bd0ac7e0</sum>
+        </package>
+        <package name="krb5-server" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>krb5-server-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">e0bd4a43349e832fa714be5417e546c53b65c4a72cedd75375ca4d633ff0f5a2</sum>
+        </package>
+        <package name="krb5-libs" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>krb5-libs-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">20832e78b22b5976efa39c4f79bad4450fcc162fa4aaf25750e7a2fa9c976dbc</sum>
+        </package>
+        <package name="krb5-server-ldap" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>krb5-server-ldap-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">d76e9fbf678881fd234b9adf1e719e49411aa069e26bac5b204448e71cac7021</sum>
+        </package>
+        <package name="krb5-server" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-server-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">5645aeb1a096c246b847f2154d12019c4693c6609f9e8dc9a228efc18624b99c</sum>
+        </package>
+        <package name="krb5-pkinit" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-pkinit-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">eab1091e362f830d39224a234e51f49030139855f92dd26e7b056444b8f9dfeb</sum>
+        </package>
+        <package name="krb5-server-ldap" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-server-ldap-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">3b40851ed513279f218b4ea52873c181eaeb2ef353d8214b0f07f59048c95410</sum>
+        </package>
+        <package name="krb5-xrealmauthz" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-xrealmauthz-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">53897d68840591a665f66c7d8ac18e4747e2d77b89f3594439f9f10e7b9cfb61</sum>
+        </package>
+        <package name="krb5-workstation" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="x86_64">
+          <filename>krb5-workstation-1.21.1-10.0.1.el9_9.2.x86_64.rpm</filename>
+          <sum type="sha256">4b7c935724b7bbc3aecf083924e19063c3dcabb39d62ed7925b74b461120e85a</sum>
+        </package>
+        <package name="krb5" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="src">
+          <filename>krb5-1.21.1-10.0.1.el9_9.2.src.rpm</filename>
+          <sum type="sha256">6e20d178877ef0b959e04c4cbd6fd88612b7e6ce2fe11390d6517303e1009bf0</sum>
+        </package>
+        <package name="krb5-pkinit" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>krb5-pkinit-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">1928d2b085c4852b091764cfd08571c891ecc388329a05f3b40f23861fb46fdf</sum>
+        </package>
+        <package name="krb5-xrealmauthz" version="1.21.1" release="10.0.1.el9_9.2" epoch="0" arch="i686">
+          <filename>krb5-xrealmauthz-1.21.1-10.0.1.el9_9.2.i686.rpm</filename>
+          <sum type="sha256">79b7c056ad893b103d99daa3725c4730719308488b4ff7e45d4ed62039410584</sum>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+  <update status="final" type="security" version="1" from="el-errata@oss.oracle.com">
+    <id>ELSA-2026-98519</id>
+    <title> util-linux security update</title>
+    <severity>Important</severity>
+    <release>Oracle Linux 9</release>
+    <issued date="2026-11-18 00:00:00" />
+    <updated date="2026-11-18 00:00:00" />
+    <rights>Copyright 2026 Oracle, Inc.</rights>
+    <description>[2.37.4-28.0.1.el9_9.1]
+- Orabug 35995271 - report lost loop device
+
+[2.37.4-28.1]
+- fix RHEL-283376 - libblkid: validate EBR data [CVE-2026-53615]</description>
+    <solution>This update is available via the Unbreakable Linux Network (ULN) and the Oracle Public Yum Server. Details on how to use ULN or http://public-yum.oracle.com to apply this update are available at http://linux.oracle.com/applying_updates.html.</solution>
+    <references>
+      <reference href="https://linux.oracle.com/errata/ELSA-2026-98519.html" type="self" title="ELSA-2026-98519" />
+      <reference href="https://linux.oracle.com/cve/CVE-2026-53615.html" id="CVE-2026-53615" type="cve" title="CVE-2026-53615" />
+    </references>
+    <pkglist>
+      
+      <collection short="ol9_x86_64_baseos_latest">
+        <name>ol9_x86_64_baseos_latest</name>
+        <package name="libmount" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>libmount-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">de6281b1c12cf0133d946455fd417bc7ea1610db6ff1eea3c20640d92c8ba010</sum>
+        </package>
+        <package name="libsmartcols" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>libsmartcols-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">c5b2f13377c8d2be5d2eb7408fee5b57e99bc34d185d021526dae1a585eba041</sum>
+        </package>
+        <package name="util-linux" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="src">
+          <filename>util-linux-2.37.4-28.0.1.el9_9.1.src.rpm</filename>
+          <sum type="sha256">a8212d67bc5ac6927212650211f9f6292207674a3f94ddf50229da3dc1e93524</sum>
+        </package>
+        <package name="libblkid" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="i686">
+          <filename>libblkid-2.37.4-28.0.1.el9_9.1.i686.rpm</filename>
+          <sum type="sha256">2ba607a03e3b5c657bf3616a36cfd32df200aa3d8e21f8c3a463353cc46789f5</sum>
+        </package>
+        <package name="libuuid" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>libuuid-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">8db6da6e9f7613dedf06a2becf5202c3e5ab02fdb0380366ea514cf7a68d40ce</sum>
+        </package>
+        <package name="libfdisk" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>libfdisk-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">68c94dd9632263c158d2dcaa13211ab5870c31e85ab78f9642540d18fad24451</sum>
+        </package>
+        <package name="util-linux-core" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>util-linux-core-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">4aa6b66662f26a2e4df68814ff25c37fc858b47356337fa0c560763c35f580b8</sum>
+        </package>
+        <package name="libuuid" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="i686">
+          <filename>libuuid-2.37.4-28.0.1.el9_9.1.i686.rpm</filename>
+          <sum type="sha256">c2d0203c9b82e3633cefb4e902a4ac1a28ceabc31b3b05f9975485db01ef9153</sum>
+        </package>
+        <package name="util-linux-user" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>util-linux-user-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">d371cabc31e8aacaaa30a99441039b61c7c3b847533c60cf853fdd1619465336</sum>
+        </package>
+        <package name="libmount" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="i686">
+          <filename>libmount-2.37.4-28.0.1.el9_9.1.i686.rpm</filename>
+          <sum type="sha256">0a45b9ca4cfa302d9883ba5c6e3f113f7015df4e0da9d65580b17496f126403d</sum>
+        </package>
+        <package name="util-linux" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>util-linux-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">9f7b297cae5814ff2ce203f0aeabf92ebd5be2a4e2d8b7386c612bc036496a82</sum>
+        </package>
+        <package name="libblkid" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="x86_64">
+          <filename>libblkid-2.37.4-28.0.1.el9_9.1.x86_64.rpm</filename>
+          <sum type="sha256">a813cd0981f32be4fc91ee23093d23467dc011cc7d9dcf4166325580e6bc862b</sum>
+        </package>
+        <package name="libfdisk" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="i686">
+          <filename>libfdisk-2.37.4-28.0.1.el9_9.1.i686.rpm</filename>
+          <sum type="sha256">06917fe4947d7deb13f57761d52c348a734f3be0469f99ae9b545c9d93c04fb5</sum>
+        </package>
+        <package name="libsmartcols" version="2.37.4" release="28.0.1.el9_9.1" epoch="0" arch="i686">
+          <filename>libsmartcols-2.37.4-28.0.1.el9_9.1.i686.rpm</filename>
+          <sum type="sha256">a5d0f8e841220aeb9b1e0f59d87e9c6a1d6d09461647eea9e1612f7b16f90eeb</sum>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+  </updates>

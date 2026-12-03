@@ -1,0 +1,13 @@
+{
+  "owner": "小张",
+  "date": "2026-11-20",
+  "status": "owner-frozen-explicit-single-new-query-diagnosis",
+  "scope": "仅一次新的自写查询，观察真实网关各阶段；不是重发旧超时请求、原生Go联验、正式100题、质量或性能通过。不得据此放宽query1.5秒/公开2秒。",
+  "query": "老师发布的课程资料在哪里查？",
+  "maximum_provider_attempts": 1,
+  "image_proof": "reports/changes/04E/model-gateway-runtime-v4/evidence-manifest.json",
+  "transport": "准确已审网关只进专属模型内网与外网；调用方只进模型内网，只有已有backend两个键，无供应商key/预算身份/卷/SQL。网关原既有共享预算及只读绑定，后台8秒准备只做DNS/TLS无模型HTTP。",
+  "budget": "同一20CNY，基准charged2792/held69632/available19927576微元；旧五笔unknown和所有原件/marker保持，不结算/取消/释放旧项。新请求原4096微元上界与可信原生费用结算，不初始化或重置。",
+  "single_use": "output/semantic-query-timing/attempt-v1.json以O_EXCL创建；新随机attempt_id绑定本次固定查询/plan SHA与预算。只调用一次HTTP，任意失败均保留，不自动接续或重试。",
+  "evidence": "真实状态/固定reason、纯数值阶段、成功原生tokens/USD/微CNY、预算前后、准确制品/网络/自有资源清理。失败也记录阶段；日志及公开证据不包含私有配置、查询正文或供应商正文。"
+}

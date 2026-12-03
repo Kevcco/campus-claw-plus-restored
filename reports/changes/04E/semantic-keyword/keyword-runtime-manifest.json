@@ -1,0 +1,287 @@
+{
+  "scope": "Actual keyword-only C1.1 evidence, full default runtime success and preserved first failure, no model/semantic/four-stage-gate claim",
+  "archive": "keyword-runtime-originals.zip",
+  "archive_sha256": "1e011fda1cc34633b681fa13a93b9df21d5d5bccaaffd0a6bd186088814c144f",
+  "members": [
+    {
+      "path": "backend/internal/integration/fixture/main.go",
+      "bytes": 4813,
+      "sha256": "a2d18479a7af8669e5c446a41702d1e4038e5a437e35fdb32b60c5ac99d1a9d7"
+    },
+    {
+      "path": "backend/internal/integration/fixture/main_test.go",
+      "bytes": 1584,
+      "sha256": "dfdb98c6e9ce577f1c90e2b3422702473ce21aa073e9433dfdcfb0856498d722"
+    },
+    {
+      "path": "docs/contracts/semantic-corpus/keyword-baseline.json",
+      "bytes": 5987,
+      "sha256": "164083f3c3fc508fb938a1c51483e64debd5b09ed3df906aaf3ae4f2465039d1"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/LICENSE.md",
+      "bytes": 1862,
+      "sha256": "3288287a2ca2d44f03a531edff1c6fc797135ce346b2fccfe12efd28e0b4f070"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-8d817d2436d4/driver.txt",
+      "bytes": 136,
+      "sha256": "dd1e9692d0a81d3dfece852b28fa97aac160f400971b28ec6b3d4b3e931a7edb"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-8d817d2436d4/metrics.json",
+      "bytes": 15249,
+      "sha256": "8ed821e453f4e83ea6c7ac9bcb40d199cd21adec2d0ae69affd14b2ff6b79c7f"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-8d817d2436d4/persistent-rows.json",
+      "bytes": 651152,
+      "sha256": "d476fdb1d9661f6151d24bc5a99f63e93b83adbb2d24b1ebd493d22a00c96351"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-8d817d2436d4/rankings.json",
+      "bytes": 32103,
+      "sha256": "e80ce86ee1004e3b7b0b4a0321ff53a70f10be17e5bf934ef645da4d6130bf67"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-8d817d2436d4/results.json",
+      "bytes": 689290,
+      "sha256": "250d6711f18d7b488d67e66df92e5633dd0f7c85ac64e1f872c80a123dfa369a"
+    },
+    {
+      "path": "output/semantic-preparation/audit_keyword_evidence.py",
+      "bytes": 3490,
+      "sha256": "7edd1d972714334149ca8d28087cd431b972d84f0e26e041bc640ff00015d450"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/backend__internal__integration__fixture__main.go",
+      "bytes": 4476,
+      "sha256": "2dc55b85b58a6f482c64f99b4bb23644d4383fc823d1dda77e7df87299d5089e"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/docs__contracts__semantic-corpus__keyword-baseline.json",
+      "bytes": 5481,
+      "sha256": "4269c674d5bb4cfe068082befce3f4cd82d05ddd8f71f39daa89395a6baf0836"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/driver-driver.txt",
+      "bytes": 62,
+      "sha256": "98d429261b4ac2787081af0082c86251c8726f02599e418e11e379920ff802dc"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/driver-results.json",
+      "bytes": 394,
+      "sha256": "4621f356b2e6fab60bde8e766c0ef8834cc742ebfce4ba778ae31ff15421c138"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/output__identity-wiring__results.json",
+      "bytes": 315121,
+      "sha256": "75a883eb84d58f46287f4cd8e829d6d08fe2c2cdfbefe8b9aefec64c90cfda08"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/output__semantic-preparation__keyword-first-default-run-result.json",
+      "bytes": 307,
+      "sha256": "807470e1420778bebd9f88f94f93bc372af09843a8fb401ce32b192708e261ad"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/output__semantic-preparation__keyword-first-default-run.txt",
+      "bytes": 8811,
+      "sha256": "c19c80b4f8b021545108018bb0aa0ce147625b4b41e3c31ebbec8fc868778175"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/scripts__semantic-keyword-baseline.mjs",
+      "bytes": 3583,
+      "sha256": "a58c7cbf8a6bc010ae1935b11fe59cfed9ab65f0cba0561bb5afadb46068dce7"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/scripts__verify-identity-wiring.mjs",
+      "bytes": 27004,
+      "sha256": "01f25253d239c098322a450f739ada7137f19f7628c1bc8073cb84ed5b27238f"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-first-failure/scripts__verify-semantic-keyword.py",
+      "bytes": 16325,
+      "sha256": "1ab0b1b0396c8c425b215ea58d053cba15eb8869aa182011eb46b0116ffac754"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-fixture-tests.txt",
+      "bytes": 277,
+      "sha256": "7aa76d81b831f438a7af76a2c6ba517c745b236c8f3592e7d2fa5d60d3d8fd2a"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-independent-evidence-audit.json",
+      "bytes": 16913,
+      "sha256": "44376f311b4bafa433320f7ec7d8b286b3e0d3f3114bfeb11a75ab7fe70b6dd6"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-second-default-run-result.json",
+      "bytes": 337,
+      "sha256": "d42acb1b6c13aa0d22772aa68081c38343d1115d1d16eb11d623183cc5718ac8"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-second-default-run.txt",
+      "bytes": 8664,
+      "sha256": "fe8034ce76ae16b33cb81d229ced9c231b6fa935e02e5b83660ab3477db02ce2"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/backend__internal__integration__fixture__main.go",
+      "bytes": 4813,
+      "sha256": "a2d18479a7af8669e5c446a41702d1e4038e5a437e35fdb32b60c5ac99d1a9d7"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/backend__internal__integration__fixture__main_test.go",
+      "bytes": 1584,
+      "sha256": "dfdb98c6e9ce577f1c90e2b3422702473ce21aa073e9433dfdcfb0856498d722"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/docs__contracts__semantic-corpus__keyword-baseline.json",
+      "bytes": 5987,
+      "sha256": "164083f3c3fc508fb938a1c51483e64debd5b09ed3df906aaf3ae4f2465039d1"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/output__identity-wiring__results.json",
+      "bytes": 1081113,
+      "sha256": "aa882a1fa4d11a7febf4de76eade9f7deb56279feca1f539c492ca234860bad4"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/output__semantic-preparation__audit_keyword_evidence.py",
+      "bytes": 3490,
+      "sha256": "7edd1d972714334149ca8d28087cd431b972d84f0e26e041bc640ff00015d450"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/output__semantic-preparation__keyword-independent-evidence-audit.json",
+      "bytes": 16913,
+      "sha256": "44376f311b4bafa433320f7ec7d8b286b3e0d3f3114bfeb11a75ab7fe70b6dd6"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/output__semantic-preparation__keyword-second-default-run-result.json",
+      "bytes": 337,
+      "sha256": "d42acb1b6c13aa0d22772aa68081c38343d1115d1d16eb11d623183cc5718ac8"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/output__semantic-preparation__keyword-second-default-run.txt",
+      "bytes": 8664,
+      "sha256": "fe8034ce76ae16b33cb81d229ced9c231b6fa935e02e5b83660ab3477db02ce2"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/scripts__semantic-keyword-baseline.mjs",
+      "bytes": 3583,
+      "sha256": "a58c7cbf8a6bc010ae1935b11fe59cfed9ab65f0cba0561bb5afadb46068dce7"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/scripts__semantic-keyword-baseline.test.mjs",
+      "bytes": 1671,
+      "sha256": "5d2b2f43733851ef451371b725d8ae270fba27dfe308aa6d3a890bacb7eec615"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/scripts__test-disposable-tls.py",
+      "bytes": 2517,
+      "sha256": "b43a2fce728fbb22a0b41e3fe4889fbe5bd02632d7924796b8eac9d006147459"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/scripts__verify-identity-wiring.mjs",
+      "bytes": 27004,
+      "sha256": "01f25253d239c098322a450f739ada7137f19f7628c1bc8073cb84ed5b27238f"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/scripts__verify-semantic-keyword.py",
+      "bytes": 16325,
+      "sha256": "1ab0b1b0396c8c425b215ea58d053cba15eb8869aa182011eb46b0116ffac754"
+    },
+    {
+      "path": "output/semantic-preparation/keyword-success/snapshot.json",
+      "bytes": 3468,
+      "sha256": "0efb6823bf708395ec390f2c0d65cd6690f5f7e03b5b3dfcdbd88c1b1bf11914"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/ca.pem",
+      "bytes": 1099,
+      "sha256": "bf1c98653569a3a7b40eb38ae9598429d8f1d5703065eaf90183a5810d07ff05"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/generator.txt",
+      "bytes": 56,
+      "sha256": "2f3f05c18e337ac03dbe5fccf713e4ea2c82fec639a6da45564b78cbc068d73e"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/https.pem",
+      "bytes": 1099,
+      "sha256": "e8e0e9ca5e6393614ed118885ddae80bc58c3a6dba30376f6042a5db079451ab"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/server.pem",
+      "bytes": 1111,
+      "sha256": "d65f3169ecc0998aa4fd9e55b2190b419ff6a40f2b97bb5e22a3d232856bc63a"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/strict-tls.txt",
+      "bytes": 464,
+      "sha256": "cd9613b67e9676885b88301c0e2683f9dbb3a64e812072b002362b29c96dfaa2"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/new/tls-result.json",
+      "bytes": 581,
+      "sha256": "d1c44f68b941ff48a2c8da5bd9a249bd0ef6be0b0ff0d11d89e52453e7735f41"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/ca.pem",
+      "bytes": 1099,
+      "sha256": "0f4cb2a747f32b8a708b4761386f8c888d4ab0de13674d813a640352295e4cce"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/generator.txt",
+      "bytes": 56,
+      "sha256": "2f3f05c18e337ac03dbe5fccf713e4ea2c82fec639a6da45564b78cbc068d73e"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/https.pem",
+      "bytes": 1054,
+      "sha256": "3ac5a24aa4dc6dd63b74218d6e232d401bd29a6ba7c375f375eaa3caa06d8524"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/server.pem",
+      "bytes": 1066,
+      "sha256": "6d02eea17f06010c4b3a39e1398905fcbebb8af4363fde91fbe244502991a909"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/strict-tls.txt",
+      "bytes": 476,
+      "sha256": "d04087deeca9c05053b3d9c7d62e82475bd76e6aac900890ed128583805696b8"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/old/tls-result.json",
+      "bytes": 600,
+      "sha256": "93fb2b30c089c01cbacbfa32647ce53c33d834c4616055a5710b3237e996cd5d"
+    },
+    {
+      "path": "output/semantic-preparation/tls-probes/probe-0c164dc43ed9/results.json",
+      "bytes": 1751,
+      "sha256": "50a8c0797a1a9a13cb4310dac86c6e0df4968e9a2591f22ff26ab2d34f46dd57"
+    },
+    {
+      "path": "scripts/semantic-keyword-baseline.mjs",
+      "bytes": 3583,
+      "sha256": "a58c7cbf8a6bc010ae1935b11fe59cfed9ab65f0cba0561bb5afadb46068dce7"
+    },
+    {
+      "path": "scripts/semantic-keyword-baseline.test.mjs",
+      "bytes": 1671,
+      "sha256": "5d2b2f43733851ef451371b725d8ae270fba27dfe308aa6d3a890bacb7eec615"
+    },
+    {
+      "path": "scripts/test-disposable-tls.py",
+      "bytes": 2517,
+      "sha256": "b43a2fce728fbb22a0b41e3fe4889fbe5bd02632d7924796b8eac9d006147459"
+    },
+    {
+      "path": "scripts/verify-identity-wiring.mjs",
+      "bytes": 27004,
+      "sha256": "01f25253d239c098322a450f739ada7137f19f7628c1bc8073cb84ed5b27238f"
+    },
+    {
+      "path": "scripts/verify-semantic-keyword.py",
+      "bytes": 16325,
+      "sha256": "1ab0b1b0396c8c425b215ea58d053cba15eb8869aa182011eb46b0116ffac754"
+    }
+  ]
+}

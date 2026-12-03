@@ -1,0 +1,13 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-local-C2-candidate",
+  "date": "2026-11-20",
+  "runtime_activation": false,
+  "scenarios": ["DI-SC-23", "DI-SC-24", "DI-SC-25"],
+  "recipe": "model-service/Dockerfile；固定既有Python3.14.10官方摘要，无第三方pip依赖，去除与parser相同的未使用pip/ensurepip；保留其余运行文件/元数据/许可证。隔离Python显式加入固定只读/app路径，PID1直接gateway_main。",
+  "context": "仅通过model-gateway-context.mjs复制准确9个公开文件：Dockerfile、budget/embeddings/google_embeddings/runtime_wallet/gateway_core/gateway_http/gateway_main七个.py及profile-v1.json；逐文件SHA、精确文件集合验证，不发送仓库/output私有配置/测试/金标准/凭据到构建器。",
+  "runtime": "65532:65532、read-only、128MiB无额外swap、1CPU、32PIDs、16MiB noexec/nosuid tmpfs、ALL cap-drop/no-new-privileges、无hostports。最终网络仅backend/gateway专属internal semantic_model和gateway独占egress；本轮候选无网络，仅探针，不发模型请求。",
+  "probe": "固定私有500ms绝对探针，Docker1秒/间隔10秒/开始5秒/失败2次。只验证账本绑定/profile，不请求模型；公开MySQL health原3秒保持。",
+  "audit": "导出准确候选image ID为TAR，既有固定Trivy及真实新鲜DB，全部OS包和语言元数据保留，HIGH/CRITICAL原阈值0/原3分钟扫描，不忽略。另实际核Python3.14.10/OpenSSL/CA与源码/文件集合，记录许可及未覆盖限制，不能把空扫描当应用覆盖。",
+  "acceptance": "准确候选无网络以私有env+既有预算/投影卷启动，真实探针0和PID1 SIGTERM15秒内退出0、OOMfalse、日志无配置值；启动负例/profile漂移拒绝。前后真实费用/held不变，绝不删除真实卷。只清自己准确名字/标签容器和本次候选tag；不部署默认七服务、不动其他预览。活动请求停机/完整资源/网络隔离和默认C2仍分别实测。"
+}

@@ -1,0 +1,146 @@
+{
+  "success": true,
+  "conversation": "1",
+  "chat_events": [
+    {
+      "kind": "meta",
+      "data": {
+        "assistant_version": 1,
+        "citations": [],
+        "conversation_id": "1",
+        "request_id": "f7404da54ee80b3332414831f64c80bb",
+        "skill": null,
+        "turn_id": "1"
+      }
+    },
+    {
+      "kind": "token",
+      "data": {
+        "seq": 1,
+        "text": "因为1米等于100厘米，所以把376厘米除以100就得到3.76米。",
+        "turn_id": "1"
+      }
+    },
+    {
+      "kind": "done",
+      "data": {
+        "duration_ms": 4968,
+        "status": "completed",
+        "turn_id": "1",
+        "usage": {
+          "input_tokens": 348,
+          "output_tokens": 86
+        },
+        "usage_unavailable_reason": null
+      }
+    }
+  ],
+  "answer": "因为1米等于100厘米，所以把376厘米除以100就得到3.76米。",
+  "assignment": "1",
+  "file": "ce717a57265a1db07c00b2517ab6826a",
+  "transcription": {
+    "state": "succeeded",
+    "version": 2,
+    "text": "376 / 100 = 3.76 m",
+    "model_text": "376 / 100 = 3.76 m",
+    "reason": "",
+    "editable": true,
+    "available": true
+  },
+  "text-grading": {
+    "submission_id": "1",
+    "task_id": "1",
+    "status": "pending",
+    "task": {
+      "task_id": "1",
+      "submission_id": "1",
+      "status": "succeeded",
+      "attempt": 1,
+      "execution_epoch": 1,
+      "version": 3,
+      "cancel_requested": false,
+      "created_at": "2026-12-01T12:35:58.397Z",
+      "updated_at": "2026-12-01T12:36:01.205Z",
+      "error": null
+    },
+    "review": {
+      "submission_id": "1",
+      "version": 1,
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "376除以100等于3.76米，过程结果都正确得10000；否则0。"
+        }
+      ],
+      "suggestion": {
+        "schema_version": "1",
+        "submission_id": "1",
+        "submission_version": 1,
+        "rubric_version": 1,
+        "skill_id": "grading",
+        "skill_version": "1",
+        "items": [
+          {
+            "criterion_id": "1",
+            "score": 10000,
+            "max_score": 10000,
+            "reason": "原作答写出“376 / 100 = 3.76 m”，正确完成了376除以100的换算过程，结果3.76米与3.76 m一致。",
+            "citations": []
+          }
+        ],
+        "total_score": 10000,
+        "max_total": 10000
+      }
+    },
+    "published": true
+  },
+  "vision-grading": {
+    "submission_id": "2",
+    "task_id": "2",
+    "status": "pending",
+    "task": {
+      "task_id": "2",
+      "submission_id": "2",
+      "status": "succeeded",
+      "attempt": 1,
+      "execution_epoch": 1,
+      "version": 3,
+      "cancel_requested": false,
+      "created_at": "2026-12-01T12:36:04.099Z",
+      "updated_at": "2026-12-01T12:36:11.861Z",
+      "error": null
+    },
+    "review": {
+      "submission_id": "2",
+      "version": 1,
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "376除以100等于3.76米，过程结果都正确得10000；否则0。"
+        }
+      ],
+      "suggestion": {
+        "schema_version": "1",
+        "submission_id": "2",
+        "submission_version": 1,
+        "rubric_version": 1,
+        "skill_id": "grading",
+        "skill_version": "1",
+        "items": [
+          {
+            "criterion_id": "1",
+            "score": 10000,
+            "max_score": 10000,
+            "reason": "作答中写出376 ÷ 100 = 3.76 m，过程与结果均正确，符合评分标准要求",
+            "citations": []
+          }
+        ],
+        "total_score": 10000,
+        "max_total": 10000
+      }
+    },
+    "published": true
+  }
+}

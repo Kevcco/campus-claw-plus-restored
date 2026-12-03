@@ -1,0 +1,163 @@
+{
+  "owner": "小张",
+  "scope": "DO-SC-03/05/06原13编排用例在实际Linux GNU Make执行；不是完整make gate或CI，安装/并行用例内仍用原fake npm",
+  "exit_code": 0,
+  "runtime": {
+    "node": "v22.23.4",
+    "make": "GNU Make 4.4.1"
+  },
+  "host_make_installed": false,
+  "all_owned_cleanup": true,
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 24487,
+    "sha256": "0b7a13d3dcbf1f05f8065cf8080dd5f999ac443828b53219bede566f1234b857",
+    "entries": [
+      {
+        "path": "output/verification/check-linux-make-current-2.mjs",
+        "bytes": 2743,
+        "sha256": "69bbeddc35cbb50df207b915b53d414c2f5f44794e4f21bb0b10ca8b2089bf40"
+      },
+      {
+        "path": "output/verification/check-linux-make-current-3.mjs",
+        "bytes": 2748,
+        "sha256": "9971f17ee558ba95c4c8aa1c774e5fb05734760f168c78049383ab6803333803"
+      },
+      {
+        "path": "output/verification/check-linux-make-current.mjs",
+        "bytes": 2668,
+        "sha256": "144298abaa697dfa800c1a3f0ecf44c382874cf5484fe91999adf6f564ecc30e"
+      },
+      {
+        "path": "output/verification/linux-make-current-2-driver.txt",
+        "bytes": 1536,
+        "sha256": "336d6948bb1a454c8f334653eaac03be24b6b896c1dfc2ee743f5ef341b5c1c0"
+      },
+      {
+        "path": "output/verification/linux-make-current-2/results.json",
+        "bytes": 915,
+        "sha256": "733e2142965c4770ad98d641b9a4e00917c02e47a64ad24f8a51eed75d3864fd"
+      },
+      {
+        "path": "output/verification/linux-make-current-2/tests.txt",
+        "bytes": 6987,
+        "sha256": "2c1b2973e95113e1181dc4a9e3d926d01b7ade145ff7a85c039d10c919c358ae"
+      },
+      {
+        "path": "output/verification/linux-make-current-3-driver.txt",
+        "bytes": 850,
+        "sha256": "a7ad3ec8b244a5183e8d7f694ce7c05252c9ba519172e09e3fc442d19dfe1cb4"
+      },
+      {
+        "path": "output/verification/linux-make-current-3/results.json",
+        "bytes": 915,
+        "sha256": "2b235718d2592432325c57459be78d6900cb0d90350e219aa9e4259fd70e73f9"
+      },
+      {
+        "path": "output/verification/linux-make-current-3/tests.txt",
+        "bytes": 3177,
+        "sha256": "af274f4c3ee95551eacee458a24b41dca2a3355cf522b972a66ab82f5beade31"
+      },
+      {
+        "path": "output/verification/linux-make-current-driver.txt",
+        "bytes": 1539,
+        "sha256": "331c5f2ac3752455616085f2badce1b245ff47d6f6f64f81c562c2c90d136dee"
+      },
+      {
+        "path": "output/verification/linux-make-current/results.json",
+        "bytes": 920,
+        "sha256": "9fdbdc670ab89ce5439560a42495624231b0f99cd364b8a097041cd0b6b26601"
+      },
+      {
+        "path": "output/verification/linux-make-current/tests.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/linux-make-tool/Dockerfile-original",
+        "bytes": 325,
+        "sha256": "82c8041e7a85e495f4ad3daaf5460e0db572d658c30f5f5e81bd44ab277b2936"
+      },
+      {
+        "path": "output/verification/linux-make-tool/baseline-missing-make.json",
+        "bytes": 39,
+        "sha256": "b09d3eef1d5957b7ed8e0e38f2a215ddb9155b13f24625017e85a43656791c0c"
+      },
+      {
+        "path": "output/verification/linux-make-tool/build-original.txt",
+        "bytes": 2617,
+        "sha256": "83b237d06e7e04aacacf477f4182adae56e2a827d29cd7db967e5769ffbb0be4"
+      },
+      {
+        "path": "output/verification/linux-make-tool/build.txt",
+        "bytes": 2055,
+        "sha256": "91598ce8a90092992943a500758ebad62db560b30e099607bd3713d8f16eeb17"
+      },
+      {
+        "path": "output/verification/linux-make-tool/cleanup.json",
+        "bytes": 126,
+        "sha256": "79ea254e0f3b6b2c7921587dc210818713c01b7042c9e7449642869f48cbd139"
+      },
+      {
+        "path": "output/verification/linux-make-tool/context/.dockerignore",
+        "bytes": 41,
+        "sha256": "df8b1dbd51b596c7c130607b740993e5a4859566f21bd527bcf1f4abf48f1328"
+      },
+      {
+        "path": "output/verification/linux-make-tool/context/Dockerfile",
+        "bytes": 328,
+        "sha256": "1ad00879ac5c65a4c3a4862c0afdafbb6231beaf67571c747d5b23e83470d8ac"
+      },
+      {
+        "path": "output/verification/linux-make-tool/context/verify.mjs",
+        "bytes": 379,
+        "sha256": "a8c6324cd63dd99ca3f591ad5e5055dcf73e780b0dead6f028555b39984bff03"
+      },
+      {
+        "path": "output/verification/linux-make-tool/image.json",
+        "bytes": 144,
+        "sha256": "e5d03fb36f46323d607c0b7f63e91651713fbfc8c6773121acdac7504a28b1ce"
+      },
+      {
+        "path": "output/verification/linux-make-tool/profile.json",
+        "bytes": 1011,
+        "sha256": "26f398f59fc436d284d891e74d3d7e27d4fac2f8a28c88b78d088ef202d6c91e"
+      },
+      {
+        "path": "output/verification/linux-make-tool/tmp-exec-probe.json",
+        "bytes": 394,
+        "sha256": "e155b868ac0946c94c19b31e8cc579b0953b3e6831a177f689f2309c1520bc01"
+      },
+      {
+        "path": "output/verification/linux-make-tool/verified-runtime.json",
+        "bytes": 48,
+        "sha256": "82555dfcdb4bcbee7870d532af38e6b4570a4c0b9e047c4156451c085e05292b"
+      },
+      {
+        "path": "source/.github/workflows/check.yml",
+        "bytes": 2087,
+        "sha256": "d9f250177c17ab4a6f5685bcd74886cddc4f11b7a400d168e8907bf7cca305ae"
+      },
+      {
+        "path": "source/Makefile",
+        "bytes": 145,
+        "sha256": "bc9f5262464a9850cb9a4dadfefca9f5c2aff1718b3f32dd482b1858b024a3c8"
+      },
+      {
+        "path": "source/scripts/gate-runner.mjs",
+        "bytes": 3281,
+        "sha256": "431a524737c54f6e91910d68881d417ddc233cfe0a9eb202bb361fea720746cb"
+      },
+      {
+        "path": "source/scripts/gate.test.mjs",
+        "bytes": 7115,
+        "sha256": "de7cdf0fdc9702146de272103c40ed5494e8f75d0e46dcfdb217feed6d4339cd"
+      },
+      {
+        "path": "source/scripts/verification-resources.mjs",
+        "bytes": 766,
+        "sha256": "b423fb7aa7ae591b5a11bd920169e93347c833c0295a7f3f47bd43b7fd891a01"
+      }
+    ]
+  }
+}

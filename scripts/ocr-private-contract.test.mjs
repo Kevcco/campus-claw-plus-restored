@@ -7,10 +7,10 @@ import SwaggerParser from '@apidevtools/swagger-parser'
 
 const root=new URL('../docs/contracts/ocr-draft/',import.meta.url)
 const read=name=>JSON.parse(readFileSync(new URL(name,root)))
-const result=read('OCRResult.schema.json'),source=read('private-openapi.json')
+const result=read('OCRResult.schema.json'),source=read('private-openapi.json'),v2=read('../ocr-v2/OCRSource.schema.json')
 const canonical=value=>process.platform==='win32'?value.replaceAll('\\','/').replace(/^[A-Z]:/,v=>v.toLowerCase()):value
-const allowed=[fileURLToPath(new URL('private-openapi.json',root)),fileURLToPath(new URL('OCRResult.schema.json',root)),result.$id].map(canonical)
-const api=await SwaggerParser.validate(fileURLToPath(new URL('private-openapi.json',root)),{resolve:{file:false,http:false,ocr:{order:1,canRead:f=>allowed.includes(canonical(f.url)),read:f=>JSON.stringify(f.url.endsWith('private-openapi.json')?source:result)}},dereference:{circular:false}})
+const allowed=new Map([[fileURLToPath(new URL('private-openapi.json',root)),source],[fileURLToPath(new URL('OCRResult.schema.json',root)),result],[result.$id,result],[fileURLToPath(new URL('../ocr-v2/OCRSource.schema.json',root)),v2],[v2.$id,v2]].map(([p,v])=>[canonical(p),v]))
+const api=await SwaggerParser.validate(fileURLToPath(new URL('private-openapi.json',root)),{resolve:{file:false,http:false,ocr:{order:1,canRead:f=>allowed.has(canonical(f.url)),read:f=>JSON.stringify(allowed.get(canonical(f.url)))}},dereference:{circular:false}})
 const strip=value=>Array.isArray(value)?value.map(strip):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([k])=>!['$id','$schema'].includes(k)).map(([k,v])=>[k,strip(v)])):value
 const direct=new Ajv2020({strict:true}).compile(result)
 
@@ -40,4 +40,21 @@ test('DI-SC-17/19 exact HTTP status and single-source success/failure data agree
  for(const response of Object.values(responses)){assert.equal(response.headers['Cache-Control'].schema.const,'no-store');assert.equal(response.headers['X-Request-ID'].schema.pattern,'^[a-f0-9]{32}$')}
  const healthy=new Ajv2020({strict:true}).compile(api.paths['/health'].get.responses[200].content['application/json'].schema)
  assert.equal(healthy({status:'ok'}),true);assert.equal(healthy({status:'ok',dependencies:{}}),false)
+})
+
+test('DI-SC-17/18 v2 source uses old single-source fields and keeps both historical and selected engine markers closed',()=>{
+ const selected=JSON.parse(readFileSync('docs/contracts/ocr-quality/v2/candidate.json')).engine
+ assert.equal(v2.properties.engine.const,selected)
+ for(const field of ['status','body','pages','quality'])assert.equal(v2.properties[field].$ref,result.$id+'#/oneOf/0/properties/'+field)
+ const legacy=JSON.parse(readFileSync('reports/changes/04E/ocr-rpc/actual-source.json')),next={...legacy,engine:selected}
+ const directV2=new Ajv2020({strict:true}).addSchema(result).compile(v2)
+ const via=new Ajv2020({strict:true}).compile(strip(api.paths['/internal/ocr'].post.responses[200].content['application/json'].schema))
+ assert.equal(direct(legacy),true);assert.equal(direct(next),false);assert.equal(directV2(next),true);assert.equal(directV2(legacy),false)
+ for(const value of [legacy,next]){assert.equal(via(value),true);assert.equal(via({...value,document_id:'1'}),false);assert.equal(via({...value,engine:selected+'-unknown'}),false)}
+ for(const name of ['mixed.pdf','text-only.pdf']){
+  const value=JSON.parse(readFileSync(`reports/changes/04E/ocr-selected-runtime/responses/${name}.response.json`))
+  assert.equal(directV2(value),true);assert.equal(via(value),true)
+  const bad=structuredClone(value);bad.pages[0].rotation_applied=90;assert.equal(directV2(bad),false);assert.equal(via(bad),false)
+  bad.pages[0].rotation_applied=0;bad.pages[0].words=next.pages[0].words;assert.equal(directV2(bad),false)
+ }
 })

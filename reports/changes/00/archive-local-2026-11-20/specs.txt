@@ -1,0 +1,28 @@
+
+> campus-claw-plus@0.0.1 check:spec
+> node --test scripts/openspec-glob.test.mjs && openspec validate --all --strict
+
+✔ FPS OpenSpec artifact discovery retains sorting, file filtering and path containment (147.663ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 316.8773
+- Validating...
+✓ change/2026-11-05-delivery-observability
+✓ change/2026-11-13-materials-document-intelligence
+✓ spec/assignment-tasks
+✓ spec/business-contracts
+✓ change/complete-assignment-frontend
+✓ spec/frontend-foundation
+✓ spec/identity-foundation
+✓ spec/identity-public-contracts
+✓ spec/materials-frontend
+✓ spec/materials-retrieval
+✓ change/polish-frontend-and-add-seed-login
+✓ spec/project-bootstrap
+✓ spec/reviewer-fix-workflow
+Totals: 13 passed, 0 failed (13 items)

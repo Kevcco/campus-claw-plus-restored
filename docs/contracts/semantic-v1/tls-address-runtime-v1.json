@@ -1,0 +1,52 @@
+{
+  "status": "owner-frozen-tls-address-default-context-v1",
+  "authorization": "docs/contracts/semantic-v1/tls-address-preparation-v1.json",
+  "before": [
+    {
+      "path": "compose.yaml",
+      "sha256": "ffd1f9ea5b68c746bf5de3fac311fe403b9e3c8a32abc108f156e941dcb8d904"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "7c0e1d9fa1a0617455fdad6e58fc11a8f4b710efeef13cba0d8ce9397b11a9f8"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "47c797f23982852ac66f8cc6d43ef376d34c837c8d5acb7db05bbe9b9b13d939"
+    }
+  ],
+  "previous_inputs": [
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/tls-address-preparation/before-compose.yaml",
+      "sha256": "ffd1f9ea5b68c746bf5de3fac311fe403b9e3c8a32abc108f156e941dcb8d904"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/tls-address-preparation/before-service-batches.json",
+      "sha256": "7c0e1d9fa1a0617455fdad6e58fc11a8f4b710efeef13cba0d8ce9397b11a9f8"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/tls-address-preparation/before-document-integration.json",
+      "sha256": "47c797f23982852ac66f8cc6d43ef376d34c837c8d5acb7db05bbe9b9b13d939"
+    }
+  ],
+  "after": [
+    {
+      "path": "compose.yaml",
+      "sha256": "71d748d343a8719b277c5af390647a76a751cd7f82e78bd20fc2b82e6b33fe40"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "19a6a86bd1e1ad7fe64e5ccdf1bf76b5ab012985655ff3df3f0aa3fda576ded9"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "85e1f2c2fbcf20e251241fc2eee033130c8e7872a91229432ad8f63f03bf6137"
+    }
+  ],
+  "new_context": "output/model-gateway-default-runtime/context-e41aa9b09add",
+  "digest": "e41aa9b09adddd48b0b2db9a966f93a4c1c8960f8497a490472cb85778c42f69",
+  "public_files": 10
+}

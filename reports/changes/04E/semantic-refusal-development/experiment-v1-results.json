@@ -1,0 +1,5278 @@
+{
+  "precommit_sha256": "80bb111ec15aeed463b6731acb785ed494036667279cd7fa59935ba4243e4c4b",
+  "formal_inputs_read": 0,
+  "provider_calls": 0,
+  "trials": [
+    {
+      "passages": 1,
+      "coverage": 0.1,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 8,
+        "false_answer": 3,
+        "missed_answer": 2,
+        "recall_at_5": 0.54,
+        "mrr_at_10": 0.75,
+        "paraphrase_recall_at_5": 0.54,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.7619047619047619,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.2,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 6,
+        "false_answer": 3,
+        "missed_answer": 4,
+        "recall_at_5": 0.4333333333333333,
+        "mrr_at_10": 0.55,
+        "paraphrase_recall_at_5": 0.4333333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.631578947368421,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.3,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 5,
+        "false_answer": 3,
+        "missed_answer": 5,
+        "recall_at_5": 0.3833333333333333,
+        "mrr_at_10": 0.5,
+        "paraphrase_recall_at_5": 0.3833333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5555555555555556,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.4,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 4,
+        "false_answer": 2,
+        "missed_answer": 6,
+        "recall_at_5": 0.31666666666666665,
+        "mrr_at_10": 0.4,
+        "paraphrase_recall_at_5": 0.31666666666666665,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.5,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.6,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.7,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.8,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 1,
+      "coverage": 0.9,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 10,
+        "true_answer": 0,
+        "false_answer": 0,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.1,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 9,
+        "false_answer": 3,
+        "missed_answer": 1,
+        "recall_at_5": 0.64,
+        "mrr_at_10": 0.85,
+        "paraphrase_recall_at_5": 0.64,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.8181818181818182,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.2,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 8,
+        "false_answer": 3,
+        "missed_answer": 2,
+        "recall_at_5": 0.5733333333333334,
+        "mrr_at_10": 0.75,
+        "paraphrase_recall_at_5": 0.5733333333333334,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.7619047619047619,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.3,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 5,
+        "false_answer": 3,
+        "missed_answer": 5,
+        "recall_at_5": 0.3833333333333333,
+        "mrr_at_10": 0.5,
+        "paraphrase_recall_at_5": 0.3833333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5555555555555556,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.4,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 4,
+        "false_answer": 2,
+        "missed_answer": 6,
+        "recall_at_5": 0.31666666666666665,
+        "mrr_at_10": 0.4,
+        "paraphrase_recall_at_5": 0.31666666666666665,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.5,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 2,
+        "false_answer": 2,
+        "missed_answer": 8,
+        "recall_at_5": 0.16666666666666666,
+        "mrr_at_10": 0.2,
+        "paraphrase_recall_at_5": 0.16666666666666666,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.2857142857142857,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.6,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 1,
+        "false_answer": 1,
+        "missed_answer": 9,
+        "recall_at_5": 0.06666666666666667,
+        "mrr_at_10": 0.1,
+        "paraphrase_recall_at_5": 0.06666666666666667,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.16666666666666666,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.7,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.8,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 3,
+      "coverage": 0.9,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 10,
+        "true_answer": 0,
+        "false_answer": 0,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.1,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 9,
+        "false_answer": 3,
+        "missed_answer": 1,
+        "recall_at_5": 0.64,
+        "mrr_at_10": 0.85,
+        "paraphrase_recall_at_5": 0.64,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.8181818181818182,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.2,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 9,
+        "false_answer": 3,
+        "missed_answer": 1,
+        "recall_at_5": 0.64,
+        "mrr_at_10": 0.85,
+        "paraphrase_recall_at_5": 0.64,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.8181818181818182,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.3,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 5,
+        "false_answer": 3,
+        "missed_answer": 5,
+        "recall_at_5": 0.3833333333333333,
+        "mrr_at_10": 0.5,
+        "paraphrase_recall_at_5": 0.3833333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5555555555555556,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.4,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 5,
+        "false_answer": 2,
+        "missed_answer": 5,
+        "recall_at_5": 0.3833333333333333,
+        "mrr_at_10": 0.5,
+        "paraphrase_recall_at_5": 0.3833333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5882352941176471,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.5,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 4,
+        "false_answer": 2,
+        "missed_answer": 6,
+        "recall_at_5": 0.2833333333333333,
+        "mrr_at_10": 0.4,
+        "paraphrase_recall_at_5": 0.2833333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.6,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 2,
+        "false_answer": 1,
+        "missed_answer": 8,
+        "recall_at_5": 0.13333333333333333,
+        "mrr_at_10": 0.2,
+        "paraphrase_recall_at_5": 0.13333333333333333,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.3076923076923077,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.7,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.8,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 5,
+      "coverage": 0.9,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 10,
+        "true_answer": 0,
+        "false_answer": 0,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.1,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 9,
+        "false_answer": 3,
+        "missed_answer": 1,
+        "recall_at_5": 0.64,
+        "mrr_at_10": 0.85,
+        "paraphrase_recall_at_5": 0.64,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.8181818181818182,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.2,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 9,
+        "false_answer": 3,
+        "missed_answer": 1,
+        "recall_at_5": 0.64,
+        "mrr_at_10": 0.85,
+        "paraphrase_recall_at_5": 0.64,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.8181818181818182,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 0.5
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.3,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 7,
+        "true_answer": 7,
+        "false_answer": 3,
+        "missed_answer": 3,
+        "recall_at_5": 0.49000000000000005,
+        "mrr_at_10": 0.7,
+        "paraphrase_recall_at_5": 0.49000000000000005,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.7,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.4,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.4,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 6,
+        "false_answer": 2,
+        "missed_answer": 4,
+        "recall_at_5": 0.45,
+        "mrr_at_10": 0.6,
+        "paraphrase_recall_at_5": 0.45,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.6666666666666666,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.5,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 8,
+        "true_answer": 5,
+        "false_answer": 2,
+        "missed_answer": 5,
+        "recall_at_5": 0.35,
+        "mrr_at_10": 0.5,
+        "paraphrase_recall_at_5": 0.35,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5882352941176471,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.5,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.6,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 4,
+        "false_answer": 1,
+        "missed_answer": 6,
+        "recall_at_5": 0.3,
+        "mrr_at_10": 0.4,
+        "paraphrase_recall_at_5": 0.3,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.5333333333333333,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.7,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 1,
+        "false_answer": 1,
+        "missed_answer": 9,
+        "recall_at_5": 0.06666666666666667,
+        "mrr_at_10": 0.1,
+        "paraphrase_recall_at_5": 0.06666666666666667,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.16666666666666666,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.6666666666666666,
+            "reciprocal_rank_at_10": 1.0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.8,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 9,
+        "true_answer": 0,
+        "false_answer": 1,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": false
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    },
+    {
+      "passages": 10,
+      "coverage": 0.9,
+      "metrics": {
+        "scope": "offline metric calculation; runtime provenance must be supplied separately",
+        "cohort": "development",
+        "mode": "hybrid",
+        "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+        "answerable_count": 10,
+        "no_answer_count": 10,
+        "correct_empty": 10,
+        "true_answer": 0,
+        "false_answer": 0,
+        "missed_answer": 10,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "paraphrase_recall_at_5": 0.0,
+        "exact_recall_at_5": null,
+        "answerability_f1": 0.0,
+        "per_question": [
+          {
+            "id": "dev-01",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-02",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-03",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-04",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-05",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-06",
+            "kind": "paraphrase",
+            "relevant_count": 1,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-07",
+            "kind": "paraphrase",
+            "relevant_count": 2,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-08",
+            "kind": "paraphrase",
+            "relevant_count": 5,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-09",
+            "kind": "paraphrase",
+            "relevant_count": 4,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-10",
+            "kind": "paraphrase",
+            "relevant_count": 3,
+            "recall_at_5": 0.0,
+            "reciprocal_rank_at_10": 0
+          },
+          {
+            "id": "dev-11",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-12",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-13",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-14",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-15",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-16",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-17",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-18",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-19",
+            "kind": "no_answer",
+            "correct_empty": true
+          },
+          {
+            "id": "dev-20",
+            "kind": "no_answer",
+            "correct_empty": true
+          }
+        ]
+      }
+    }
+  ],
+  "features": {
+    "dev-01": {
+      "1": 0.3922881814310914,
+      "3": 0.3922881814310914,
+      "5": 0.6010657433734058,
+      "10": 0.6010657433734058
+    },
+    "dev-02": {
+      "1": 0.4855525377864527,
+      "3": 0.6720538517205112,
+      "5": 0.6720538517205112,
+      "10": 0.6720538517205112
+    },
+    "dev-03": {
+      "1": 0.4499396176217952,
+      "3": 0.4499396176217952,
+      "5": 0.4499396176217952,
+      "10": 0.4499396176217952
+    },
+    "dev-04": {
+      "1": 0.05717328726881979,
+      "3": 0.23640025318270033,
+      "5": 0.23640025318270033,
+      "10": 0.23640025318270033
+    },
+    "dev-05": {
+      "1": 0.2766649529103608,
+      "3": 0.2766649529103608,
+      "5": 0.2766649529103608,
+      "10": 0.2766649529103608
+    },
+    "dev-06": {
+      "1": 0.4196193382311962,
+      "3": 0.5849843416147573,
+      "5": 0.5849843416147573,
+      "10": 0.5849843416147573
+    },
+    "dev-07": {
+      "1": 0.4340206048736352,
+      "3": 0.4340206048736352,
+      "5": 0.5009970153812374,
+      "10": 0.5009970153812374
+    },
+    "dev-08": {
+      "1": 0.1642923651106902,
+      "3": 0.24547041202112777,
+      "5": 0.24547041202112777,
+      "10": 0.3356713071499677
+    },
+    "dev-09": {
+      "1": 0.4121412910303854,
+      "3": 0.5518433642013718,
+      "5": 0.5518433642013718,
+      "10": 0.6897649280802227
+    },
+    "dev-10": {
+      "1": 0.13687062125567226,
+      "3": 0.13687062125567226,
+      "5": 0.2110817916264398,
+      "10": 0.7304603020693161
+    },
+    "dev-11": {
+      "1": 0.04373456636626819,
+      "3": 0.13240959779297012,
+      "5": 0.13240959779297012,
+      "10": 0.13240959779297012
+    },
+    "dev-12": {
+      "1": 0.14549052555634773,
+      "3": 0.14549052555634773,
+      "5": 0.14549052555634773,
+      "10": 0.14549052555634773
+    },
+    "dev-13": {
+      "1": 0.08349425492524894,
+      "3": 0.08349425492524894,
+      "5": 0.15851632746616112,
+      "10": 0.15851632746616112
+    },
+    "dev-14": {
+      "1": 0.4392908809707814,
+      "3": 0.4392908809707814,
+      "5": 0.5441885105082743,
+      "10": 0.6906975366535895
+    },
+    "dev-15": {
+      "1": 0.4135077922837187,
+      "3": 0.5172867978200832,
+      "5": 0.5172867978200832,
+      "10": 0.5172867978200832
+    },
+    "dev-16": {
+      "1": 0.24479543406303247,
+      "3": 0.33511731816199986,
+      "5": 0.33511731816199986,
+      "10": 0.40993058833075663
+    },
+    "dev-17": {
+      "1": 0.1906545655288406,
+      "3": 0.30198020802554193,
+      "5": 0.30198020802554193,
+      "10": 0.30198020802554193
+    },
+    "dev-18": {
+      "1": 0.31658635044784117,
+      "3": 0.31658635044784117,
+      "5": 0.31658635044784117,
+      "10": 0.31658635044784117
+    },
+    "dev-19": {
+      "1": 0.803116584763341,
+      "3": 0.8688955162411797,
+      "5": 0.8688955162411797,
+      "10": 0.8688955162411797
+    },
+    "dev-20": {
+      "1": 0.32392034019607674,
+      "3": 0.32392034019607674,
+      "5": 0.32392034019607674,
+      "10": 0.32392034019607674
+    }
+  },
+  "selected": null
+}

@@ -1,0 +1,8 @@
+{
+  "status": "local-p0-independent-prefix-schedule",
+  "maximum_suites": 2,
+  "root_timeout_ms": 900000,
+  "lanes": [["check:backend", "check:spec", "check:document-parser"], ["check:application-regressions"]],
+  "current_check": "npm run check:foundation && npm run check:application && npm run check:independent-services",
+  "invariants": ["Every original check executes once", "Go and parser never overlap", "Independent service checks start only after both lanes pass", "All original commands and deadlines remain unchanged", "Failures stop queued work and await started cleanup"]
+}

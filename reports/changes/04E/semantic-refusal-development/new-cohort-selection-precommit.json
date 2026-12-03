@@ -1,0 +1,35 @@
+{
+  "version": "fresh-formal-cohort-v3-selection",
+  "authority": "2026-11-22 user approved new unseen formal questions after development-only refusal improvement",
+  "policy_frozen_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+  "sources": "same original100DOCX1000chunks; no new embedding inputs",
+  "paraphrase": {
+    "count": 50,
+    "quotas": {
+      "python": 18,
+      "stats": 16,
+      "bayes": 16
+    },
+    "selection": "one paragraph per distinct document;100..900chars,>=20ASCIIwords,noquestionmark/no solution heading; exclude previous formal relevant chunk keys solely for cohort separation; stableSHA(policyid|chunkkey), then document_key; manual question and exhaustive keyword-supported annotation review before rankings"
+  },
+  "exact": {
+    "count": 30,
+    "quotas": {
+      "python": 10,
+      "stats": 10,
+      "bayes": 10
+    },
+    "selection": "different documents from paraphrases; deterministic SHA order; one unique literal sentence/code phrase; all literal-support evidence annotated before model queries"
+  },
+  "no_answer": {
+    "count": 20,
+    "strata": {
+      "unreported_numerical_counterfactual": 5,
+      "unprovided_method_or_platform": 5,
+      "unreported_empirical_measurement": 5,
+      "missing_context_or_limitation": 5
+    },
+    "rule": "near-domain questions, explicit excerpt-only absence review; no model/ranking results used to choose labels"
+  },
+  "prohibited": "No policy/threshold change after this selection; no scoring on new questions before sealing gold; no old formal score/false-answer inspection for selection. Any failed new cohort kept intact."
+}

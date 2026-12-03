@@ -1,0 +1,404 @@
+{
+  "status": "P0 implementation and focused tests complete; full gate and classroom deployment pending",
+  "deployment_performed": false,
+  "original_classroom": "https://localhost:32821/app",
+  "gates": [
+    {
+      "exit_code": 1,
+      "duration_seconds": 99.047,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v1",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 94374
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 612.382,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v2",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600797
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 1,
+      "duration_seconds": 488.248,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v3",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 480098
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 609.196,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v4",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600911
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 606.931,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v5",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600643
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 1,
+      "duration_seconds": 540.323,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v6",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 535005
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 607.513,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v7",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600790
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 609.227,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v8",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600917
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 605.148,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v9",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600858
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    },
+    {
+      "exit_code": 124,
+      "duration_seconds": 609.316,
+      "all_stages_passed": false,
+      "source_unchanged": true,
+      "marker": "gate-v10",
+      "stages": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600725
+        }
+      ],
+      "not_run": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    }
+  ],
+  "independent_tail": {
+    "exit_code": 124,
+    "duration_seconds": 794.178,
+    "source_unchanged": true,
+    "budget_unchanged": true,
+    "stages": {
+      "exitCode": 124,
+      "results": [
+        {
+          "name": "audit",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 8496
+        },
+        {
+          "name": "secret-scan",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 184851
+        },
+        {
+          "name": "verify",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600669
+        }
+      ],
+      "notRun": []
+    }
+  },
+  "browser": {
+    "success": true,
+    "viewport_checks": [
+      [
+        "student",
+        "skills",
+        360
+      ],
+      [
+        "student",
+        "skills",
+        1440
+      ],
+      [
+        "student",
+        "skills",
+        1920
+      ],
+      [
+        "student",
+        "tools",
+        360
+      ],
+      [
+        "student",
+        "tools",
+        1440
+      ],
+      [
+        "student",
+        "tools",
+        1920
+      ],
+      [
+        "student",
+        "assistant/settings",
+        360
+      ],
+      [
+        "student",
+        "assistant/settings",
+        1440
+      ],
+      [
+        "student",
+        "assistant/settings",
+        1920
+      ],
+      [
+        "student",
+        "",
+        360
+      ],
+      [
+        "student",
+        "",
+        1440
+      ],
+      [
+        "student",
+        "",
+        1920
+      ],
+      [
+        "teacher",
+        "skills",
+        360
+      ],
+      [
+        "teacher",
+        "skills",
+        1440
+      ],
+      [
+        "teacher",
+        "skills",
+        1920
+      ],
+      [
+        "teacher",
+        "tools",
+        360
+      ],
+      [
+        "teacher",
+        "tools",
+        1440
+      ],
+      [
+        "teacher",
+        "tools",
+        1920
+      ],
+      [
+        "teacher",
+        "assistant/settings",
+        360
+      ],
+      [
+        "teacher",
+        "assistant/settings",
+        1440
+      ],
+      [
+        "teacher",
+        "assistant/settings",
+        1920
+      ],
+      [
+        "teacher",
+        "",
+        360
+      ],
+      [
+        "teacher",
+        "",
+        1440
+      ],
+      [
+        "teacher",
+        "",
+        1920
+      ]
+    ],
+    "extra_success": true,
+    "keyboard_modal_focus_return": true,
+    "paid_calls_extra": 0
+  },
+  "restore": {
+    "success": true,
+    "cleanup_pending": false
+  },
+  "budget_micro_cny": {
+    "limit": 20000000,
+    "charged": 982017,
+    "held": 646752,
+    "available": 18371231,
+    "new_charged_this_task": 9119
+  },
+  "old_environments_restored": {
+    "success": true,
+    "restored_demos": 58,
+    "restored_previews": 8,
+    "all_running_and_healthy": true,
+    "ids_and_mounts_unchanged": true
+  },
+  "audit_cleanup": {
+    "success": true,
+    "current_tags": 7,
+    "historical_tags": 2,
+    "synthetic_wallet_removed": true
+  },
+  "candidate_environment_retained_stopped": true,
+  "no_staging_commit_or_remote": true
+}

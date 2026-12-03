@@ -1,0 +1,13 @@
+{
+  "status": "owner-frozen-unpaid-diagnostic",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "reason": "第一开发探针实际在metadata解析阶段因系统DNS给出198.18非公网而拒绝；容器终态1/已清理/真实账本charged0 held0，原marker和失败证据保留。不准放行假IP、关闭TLS或重发模型请求。",
+  "scope": "只比较两条官方固定加密DNS接口的公开解析，均不发送认证、模型输入或用户数据，不挂真实账本/绑定/配置/钥，不请求模型，不授权付费重试。",
+  "targets": [
+    {"address":"1.1.1.1","tls_host":"cloudflare-dns.com","path":"/dns-query?name=openrouter.ai&type=A","accept":"application/dns-json","source":"https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/"},
+    {"address":"8.8.8.8","tls_host":"dns.google","path":"/resolve?name=openrouter.ai&type=A&edns_client_subnet=0.0.0.0/0","accept":"application/json","source":"https://developers.google.com/speed/public-dns/docs/doh/json"}
+  ],
+  "limits":"每目标一次GET、无重试/代理/重定向、TCP/TLS各3秒/响应5秒/128KiB；原生CA/SAN/SNI严格验证，先验证固定目标为原生公网IP，TLS名字不改为IP。只记录HTTP/解析状态、公网结果/类型/耗时或固定错误类别，不记录原响应。独占临时bridge网络/固定Python镜像/非root/128MiB/全cap-drop/只读/无host ports，仅挂诊断源码，结束删除自己容器/网络。",
+  "result_boundary":"本诊断不修改已冻结模型resolver或默认服务；选择后的真实运行DNS策略须另准确冻结、拒绝所有非公网答案并保留模型原CA/SAN/SNI/Host。原未发出的探针不能靠删除marker或重置账本重跑，后续须按实际无attempt的真实证据另规定接续。"
+}

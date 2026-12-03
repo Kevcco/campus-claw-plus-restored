@@ -1,0 +1,892 @@
+{
+  "owner": "小张",
+  "scope": "真实开发358输入/90批及原失败/费用保留；不是完整C1.2/正式100题/性能或新完整gate",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 3668146,
+    "sha256": "97ab856e24493266d236896f412a6f2ee91aeead9a665d9653060cbef3f5bc49"
+  },
+  "actual_budget_micro_cny": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "breached": false,
+    "available": 19931676
+  },
+  "selected_vector_charged_units": 2776,
+  "formal_model_executions": 0,
+  "redactions": [
+    {
+      "path": "actual/run-3c1f04ad8c59/results.json",
+      "original_sha256": "35315c89e1b2854d9ff9a0b2880b7be7e633ffad94903e10037293fb0a493631",
+      "redacted_field": "retained_prior_attempt.identity",
+      "reason": "私有账本绑定标识不进入公共副本；真实原件保留本机忽略目录"
+    }
+  ],
+  "partial_vector_prefixes": [
+    {
+      "run": "run-ebc1ef935652",
+      "original_vectors_bytes": 1310720,
+      "original_vectors_sha256": "721ad0f80f642e7b394d0a6a2f7c3b538ae69903b5fb25925876e92a9896ac03",
+      "reconstruct_from": "vectors.f32 prefix"
+    },
+    {
+      "run": "run-3c1f04ad8c59",
+      "original_vectors_bytes": 1638400,
+      "original_vectors_sha256": "c1607dcec7fd65507644d620e13d8d690f653316dc73598d77348ba0455cb359",
+      "reconstruct_from": "vectors.f32 prefix"
+    },
+    {
+      "run": "run-5cb04158d27e",
+      "original_vectors_bytes": 1900544,
+      "original_vectors_sha256": "c5411d630186c75cdb24c71d001ff4e9c6b413c4a11a872c34d42e645b306200",
+      "reconstruct_from": "vectors.f32 prefix"
+    },
+    {
+      "run": "run-fc7a63937e75",
+      "original_vectors_bytes": 1966080,
+      "original_vectors_sha256": "66efd5b264a73f3d65737f13e68fedc68d449434b2b2aa0355fd58cd1d04e909",
+      "reconstruct_from": "vectors.f32 prefix"
+    },
+    {
+      "run": "run-7888d25678b8",
+      "original_vectors_bytes": 2031616,
+      "original_vectors_sha256": "56d398cd7b9ccb5c400afefdeffd36586bf346ced0ee7935eea49c8f6c8c145b",
+      "reconstruct_from": "vectors.f32 prefix"
+    },
+    {
+      "run": "run-936b91fcd2db",
+      "original_vectors_bytes": 5865472,
+      "original_vectors_sha256": "bf2017abed0eae11299e8db640fe3fcefd39f9f8f7cec080fdce840f007c2d8e",
+      "reconstruct_from": "vectors.f32 prefix"
+    }
+  ],
+  "immutable_evaluator": {
+    "path": "scripts/semantic_evaluation.py",
+    "sha256": "0ce01c92d911269efc350e847b2e8310199c536c0495511fbf02d650ce8e1f40",
+    "note": "既有公开准确原件保持，不在新包重复其已审诊断行"
+  },
+  "members": [
+    {
+      "path": "actual/run-3c1f04ad8c59/intent.json",
+      "bytes": 6639,
+      "sha256": "3953c39bb70365b36a924af35ddb1e4644e51b4497edde9c54838f94fc363a04"
+    },
+    {
+      "path": "actual/run-3c1f04ad8c59/preparation.json",
+      "bytes": 2757,
+      "sha256": "782fed3bb8501d2bcca2f54938a3662de9b3aa6115e6242342151ac3a4aff9f1"
+    },
+    {
+      "path": "actual/run-3c1f04ad8c59/progress.json",
+      "bytes": 56776,
+      "sha256": "95752b5d66a57d88e705412b58cc113faeb1a6813cc0342c12992f0e9345b78a"
+    },
+    {
+      "path": "actual/run-3c1f04ad8c59/results.json",
+      "bytes": 10630,
+      "sha256": "9525f5998d3a1927575a94f6e3bd8dc0c5409992b9df3a585832fcfaedadbc29"
+    },
+    {
+      "path": "actual/run-5cb04158d27e/intent.json",
+      "bytes": 6639,
+      "sha256": "526b2d06682e929fae817ae3b3ccb163fc679a4d7ae5c7485a2653e664046813"
+    },
+    {
+      "path": "actual/run-5cb04158d27e/preparation.json",
+      "bytes": 2757,
+      "sha256": "9ea3dab78b5b61aaacf203f4cdb00077edf8f135d6f0df2bba53f872b8ea0408"
+    },
+    {
+      "path": "actual/run-5cb04158d27e/progress.json",
+      "bytes": 65624,
+      "sha256": "c242018e2b9643366829251950e38ad418c92d23d8898b55f549a07aa843ccf9"
+    },
+    {
+      "path": "actual/run-5cb04158d27e/results.json",
+      "bytes": 10959,
+      "sha256": "e840146bca3848ed86348617927e2ff34c00e9965cc8cf42ea9baba115d781ea"
+    },
+    {
+      "path": "actual/run-7888d25678b8/intent.json",
+      "bytes": 6640,
+      "sha256": "f065a772d623d9d16428c683830e39dab3864c05a2c186fdafc9ff574cab2eff"
+    },
+    {
+      "path": "actual/run-7888d25678b8/preparation.json",
+      "bytes": 2758,
+      "sha256": "b1f10cd270af8f80f92b89db8ce9e56cb6c976a572f2c35feabdc87c62460bb4"
+    },
+    {
+      "path": "actual/run-7888d25678b8/progress.json",
+      "bytes": 70134,
+      "sha256": "d15f6d576d58ca4493a1d998e4bdde1fc718b3af9fa09af947ecb9f097a7e910"
+    },
+    {
+      "path": "actual/run-7888d25678b8/results.json",
+      "bytes": 11121,
+      "sha256": "5c981faa2aeb4973ab6b9a856211827eea56d8eb5baa9619cb6e62f497c487da"
+    },
+    {
+      "path": "actual/run-936b91fcd2db/intent.json",
+      "bytes": 6800,
+      "sha256": "aa839224e55ea1f6c65546b4c586262c587c5f85481708ff74bd993498bd34bd"
+    },
+    {
+      "path": "actual/run-936b91fcd2db/preparation.json",
+      "bytes": 2918,
+      "sha256": "f31472d537c008257331a6570529b64b58ca567f5768dc700c45c2308bacaf0f"
+    },
+    {
+      "path": "actual/run-936b91fcd2db/progress.json",
+      "bytes": 202855,
+      "sha256": "8b2069b1a85056a08f9a5aa0bb14fb6d1ad8e7f9bdab633281fc0ad40550249b"
+    },
+    {
+      "path": "actual/run-936b91fcd2db/results.json",
+      "bytes": 16072,
+      "sha256": "d807ff8b70fd87c0d99d94d8b813e36339221a38f80f314f287c6206dfdc965a"
+    },
+    {
+      "path": "actual/run-ebc1ef935652/intent.json",
+      "bytes": 6132,
+      "sha256": "6f867a28884f752d984f47dee3c871897fe89648add9ed2f8f3b8e9ccf979a66"
+    },
+    {
+      "path": "actual/run-ebc1ef935652/preparation.json",
+      "bytes": 2250,
+      "sha256": "4e621e0a1099d559e44363892690dbbe35335e34cc399c4a8a0090e8ed86046e"
+    },
+    {
+      "path": "actual/run-ebc1ef935652/progress.json",
+      "bytes": 45608,
+      "sha256": "40c45f01b84ade0e898e570e2582b19d1b2e1380fb0d240d220cacf4c765acea"
+    },
+    {
+      "path": "actual/run-ebc1ef935652/results.json",
+      "bytes": 9414,
+      "sha256": "107c82445fb14ad4ec4930af313de19aa9fbe18ea757e5d612fcf5ba427565f2"
+    },
+    {
+      "path": "actual/run-fc7a63937e75/intent.json",
+      "bytes": 6640,
+      "sha256": "1517ba175640b8b5d616b5f3130d54ffa25f9f1aa1a86d541920e63a7b2631ba"
+    },
+    {
+      "path": "actual/run-fc7a63937e75/preparation.json",
+      "bytes": 2758,
+      "sha256": "c067db5fa52d2ab7ad5053bd896a629228f012a2f1b5ed1eb531e5e3cbe6edbe"
+    },
+    {
+      "path": "actual/run-fc7a63937e75/progress.json",
+      "bytes": 67907,
+      "sha256": "acd4460e0a7b3ed3eaff39085ab20a392f5ce4e322b21fac88811516a14871aa"
+    },
+    {
+      "path": "actual/run-fc7a63937e75/results.json",
+      "bytes": 11041,
+      "sha256": "683ef22512e4d80b75eab4a80720835aeeb5b5eefe0795535a0b458b3b340c03"
+    },
+    {
+      "path": "calibration-check/formal-guard-red.txt",
+      "bytes": 2096,
+      "sha256": "eb68ca71e81395d43ab8855e70b190ce5ab86e7a57925268235a05dae2cb4c0d"
+    },
+    {
+      "path": "calibration-check/formal-guard-restored.txt",
+      "bytes": 258,
+      "sha256": "0cb98e1113a6f47df76b022151f6a036e1fb27d9dd80700a956470c064e27668"
+    },
+    {
+      "path": "calibration-check/normal.txt",
+      "bytes": 2078,
+      "sha256": "1f541896abce275bfe9011de285e4136b12640986b6b034f5b79cdc1e029436b"
+    },
+    {
+      "path": "calibration-check/real-recovery-ledger.txt",
+      "bytes": 294,
+      "sha256": "5b9f420b7633a9b8b4c3d3c9e704b7e829bcb5eb75c12ddfe7bada832ac981e8"
+    },
+    {
+      "path": "calibration-check/results.json",
+      "bytes": 3367,
+      "sha256": "396bcaaaa21a605fa30b176eb7db1b40be8e28eb426fdea3c8f62ecb4fd744a3"
+    },
+    {
+      "path": "components46/address-red.txt",
+      "bytes": 803,
+      "sha256": "683150703cf7dc037a5c1066d2bd4b7f9bf2f25c981f1fbaa54bb591219bda64"
+    },
+    {
+      "path": "components46/address-restored.txt",
+      "bytes": 226,
+      "sha256": "2bf0ae18e310dbe7162ba420faaa82cbf95ae0b270f85d9ddc1bcbca90da4470"
+    },
+    {
+      "path": "components46/identity-red.txt",
+      "bytes": 817,
+      "sha256": "8030d3cd8e40f831c3cd6139d68ef980028e1e6a12b8aefaa05fe3d7f2508dfe"
+    },
+    {
+      "path": "components46/identity-restored.txt",
+      "bytes": 233,
+      "sha256": "ee04bd3d4f175f0c58f6874c9c2b6b0449ec302eb12191bb8ff4bf7a25c36fa6"
+    },
+    {
+      "path": "components46/price-red.txt",
+      "bytes": 926,
+      "sha256": "f5dae2c0da267ff3b7fe9b5921c89de5b3fc9b107b52b5d115bb25ac8469779c"
+    },
+    {
+      "path": "components46/price-restored.txt",
+      "bytes": 270,
+      "sha256": "ae250d64b7dedf53d9d320d89951fd0a337446a08660bf46f7404b6d40666b8b"
+    },
+    {
+      "path": "components46/results.json",
+      "bytes": 6446,
+      "sha256": "bc28980a8fc5c93932e9b5a4bf3244abdfc85b2263f5eed9e6daa44c43d32826"
+    },
+    {
+      "path": "components46/tests.txt",
+      "bytes": 7420,
+      "sha256": "55c64885598dbf860848cafe2b909e60d66d472397bf6994fe673e513acb2eee"
+    },
+    {
+      "path": "components46/timer-red.txt",
+      "bytes": 831,
+      "sha256": "1791ca94c446bae4a1dfb71f788a0ed5a48c97cf4e7335c6636d10468185524b"
+    },
+    {
+      "path": "components46/timer-restored.txt",
+      "bytes": 238,
+      "sha256": "6ff4ce410c7fec22d2686fc2196aa4246fd18cc05f754ee030962a81c4448c22"
+    },
+    {
+      "path": "components46/windows.txt",
+      "bytes": 7481,
+      "sha256": "28d2b863e1698b7ad8e0664360830813741e946f581f02f9774237f70d0a52d4"
+    },
+    {
+      "path": "current-source/docs/contracts/model-budget/development-probe-v3.json",
+      "bytes": 5415,
+      "sha256": "ff0069ce9c3a4c570bd6883d6d03724b7b4a833cca23fd4c3058c848f3660743"
+    },
+    {
+      "path": "current-source/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-corpus/development-recovery-v1.json",
+      "bytes": 2965,
+      "sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-corpus/development-recovery-v2.json",
+      "bytes": 3422,
+      "sha256": "efa52b50a77411eb43108b52e8bdd38b26eea68a0df139d12920339c41d1b684"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-corpus/evaluation-precommit-v1.json",
+      "bytes": 3706,
+      "sha256": "e28395ec2d6fb5edca229f91321ee5f954f0d66ab565e1d85b9ab457c95f26dc"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-v1/architecture.json",
+      "bytes": 5546,
+      "sha256": "4c25692a2b3c40e4f3fabf04703c87cbf214d2f2abbbcf44036a61f7a9013cb8"
+    },
+    {
+      "path": "current-source/docs/contracts/semantic-v1/profile-v1.json",
+      "bytes": 2617,
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    },
+    {
+      "path": "current-source/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "current-source/model-service/development_calibration.py",
+      "bytes": 9589,
+      "sha256": "a1491dad15db0812dc1811db3d28758bbd2093846edae720b8229783c03420dd"
+    },
+    {
+      "path": "current-source/model-service/development_calibration_batch.py",
+      "bytes": 823,
+      "sha256": "113dd533c40d9cfc1ee6113df961ae23da96fcc179838656a2f73ff9f70bd041"
+    },
+    {
+      "path": "current-source/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "current-source/model-service/embeddings.py",
+      "bytes": 14626,
+      "sha256": "446e3ee7ec445fff85780682491a4963df272f62af87f84f9848a40b512d6690"
+    },
+    {
+      "path": "current-source/model-service/google_embeddings.py",
+      "bytes": 4702,
+      "sha256": "4a3ac58599c8f1fb2682ebbdb07618fb7be4948cc34379b827a6b45acce68c44"
+    },
+    {
+      "path": "current-source/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "current-source/scripts/development-calibration-recovery.mjs",
+      "bytes": 10392,
+      "sha256": "2e21290224fec50ef8b89701858ad003f526f5b5130add171b61689a303dc87c"
+    },
+    {
+      "path": "current-source/scripts/evaluate-development-calibration.py",
+      "bytes": 5217,
+      "sha256": "b9aa89100991653a97bc21bbd567cede5d0593fad42db107b62ffaa499bb467d"
+    },
+    {
+      "path": "current-source/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "current-source/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "current-source/scripts/run-development-calibration.mjs",
+      "bytes": 11945,
+      "sha256": "5469fc85a9b09a0893dbe60d8430d8a08e330d9ac4b1d7c96d71720c55cd41b9"
+    },
+    {
+      "path": "current-source/scripts/semantic_retrieval.py",
+      "bytes": 4097,
+      "sha256": "f321a85916f0d0c7b865ab4148f37dd497eaa25b58d973691daaed98b78b0632"
+    },
+    {
+      "path": "development-plan.json",
+      "bytes": 146249,
+      "sha256": "ac149b52e25479822a36b40657479e4e61f3a0cad9c06db42f29a62bfc61f1fd"
+    },
+    {
+      "path": "diagnostics/actual-recovery-downgrade-refused.txt",
+      "bytes": 106,
+      "sha256": "92e3f740a86729bdf9114de5f33ce2a4a895e9d8f53ba28ddec9c793e2a8a4cd"
+    },
+    {
+      "path": "diagnostics/openrouter-public-provider-metadata.json",
+      "bytes": 1077,
+      "sha256": "60ba1e6ce36813a2f2a0db2b0d4cb43b56a819843ae1f8f778d432aed281445a"
+    },
+    {
+      "path": "diagnostics/partial-calibration-selection-refused.txt",
+      "bytes": 995,
+      "sha256": "f09a01d40503fef8eb41aa5fef8059c73290f37ebcca086355d7dab21bfee753"
+    },
+    {
+      "path": "diagnostics/recovery-profile-v2-readonly-audit.txt",
+      "bytes": 253,
+      "sha256": "382589a272cbb93986c5048e097385c32468f58febe89d8934105c8d6508ad85"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/docs/contracts/semantic-corpus/development-recovery-v1.json",
+      "bytes": 2965,
+      "sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/development_calibration.py",
+      "bytes": 9439,
+      "sha256": "b311812b3b043230f2ceb9fdc0f2ab2dc4faad7d5eed695f3a929809478ba678"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/embeddings.py",
+      "bytes": 14379,
+      "sha256": "372d4329e074b0ece17941b058e0bbad5c296e106c5c11b346981b581177302b"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/scripts/development-calibration-recovery.mjs",
+      "bytes": 10123,
+      "sha256": "deffd1c756888b9e31c3880e2d610e897c0dc5b7ac4fadc43bfdc8d42547e735"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-3c1f04ad8c59/scripts/run-development-calibration.mjs",
+      "bytes": 11601,
+      "sha256": "8d4d985e7777ab8ce971aec2555d9336ed5c6d33e62e45459dbd341571e5d36e"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/docs/contracts/semantic-corpus/development-recovery-v1.json",
+      "bytes": 2965,
+      "sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/development_calibration.py",
+      "bytes": 9439,
+      "sha256": "b311812b3b043230f2ceb9fdc0f2ab2dc4faad7d5eed695f3a929809478ba678"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/embeddings.py",
+      "bytes": 14379,
+      "sha256": "372d4329e074b0ece17941b058e0bbad5c296e106c5c11b346981b581177302b"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/scripts/development-calibration-recovery.mjs",
+      "bytes": 10123,
+      "sha256": "deffd1c756888b9e31c3880e2d610e897c0dc5b7ac4fadc43bfdc8d42547e735"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-5cb04158d27e/scripts/run-development-calibration.mjs",
+      "bytes": 11645,
+      "sha256": "95f2b49329f0bab2039a9670b8ac0c383cd7e92cf761c86cb6dfa56079c78a5d"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/docs/contracts/semantic-corpus/development-recovery-v1.json",
+      "bytes": 2965,
+      "sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/development_calibration.py",
+      "bytes": 9439,
+      "sha256": "b311812b3b043230f2ceb9fdc0f2ab2dc4faad7d5eed695f3a929809478ba678"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/embeddings.py",
+      "bytes": 14379,
+      "sha256": "372d4329e074b0ece17941b058e0bbad5c296e106c5c11b346981b581177302b"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/scripts/development-calibration-recovery.mjs",
+      "bytes": 10123,
+      "sha256": "deffd1c756888b9e31c3880e2d610e897c0dc5b7ac4fadc43bfdc8d42547e735"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-7888d25678b8/scripts/run-development-calibration.mjs",
+      "bytes": 11645,
+      "sha256": "95f2b49329f0bab2039a9670b8ac0c383cd7e92cf761c86cb6dfa56079c78a5d"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/docs/contracts/semantic-corpus/development-recovery-v2.json",
+      "bytes": 3422,
+      "sha256": "efa52b50a77411eb43108b52e8bdd38b26eea68a0df139d12920339c41d1b684"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/development_calibration.py",
+      "bytes": 9589,
+      "sha256": "a1491dad15db0812dc1811db3d28758bbd2093846edae720b8229783c03420dd"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/development_calibration_batch.py",
+      "bytes": 823,
+      "sha256": "113dd533c40d9cfc1ee6113df961ae23da96fcc179838656a2f73ff9f70bd041"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/embeddings.py",
+      "bytes": 14626,
+      "sha256": "446e3ee7ec445fff85780682491a4963df272f62af87f84f9848a40b512d6690"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/google_embeddings.py",
+      "bytes": 4702,
+      "sha256": "4a3ac58599c8f1fb2682ebbdb07618fb7be4948cc34379b827a6b45acce68c44"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/scripts/development-calibration-recovery.mjs",
+      "bytes": 10392,
+      "sha256": "2e21290224fec50ef8b89701858ad003f526f5b5130add171b61689a303dc87c"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-936b91fcd2db/scripts/run-development-calibration.mjs",
+      "bytes": 11945,
+      "sha256": "5469fc85a9b09a0893dbe60d8430d8a08e330d9ac4b1d7c96d71720c55cd41b9"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/development_calibration.py",
+      "bytes": 5904,
+      "sha256": "c9e074b11eadd4ddfb7e04eda1cb3c1b6a3fd47a5e3490bb5997dceaeb2edde0"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/embeddings.py",
+      "bytes": 14379,
+      "sha256": "372d4329e074b0ece17941b058e0bbad5c296e106c5c11b346981b581177302b"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-ebc1ef935652/scripts/run-development-calibration.mjs",
+      "bytes": 9466,
+      "sha256": "b18dbe61a9fa15a1a38e3b5375a058672a4f1071223b82cb414df299e42f6829"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/docs/contracts/model-budget/embedding-response-identity.json",
+      "bytes": 1649,
+      "sha256": "148a782855904ac0fd6349aa1d58a1703de5d0e861bd78fa05ef07c99d9c88e7"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/docs/contracts/semantic-corpus/development-calibration-v1.json",
+      "bytes": 4572,
+      "sha256": "38a8af2921f63ea79c2b468d49c954a17424f18ce817a6e1e82cec0ac94e2b36"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/docs/contracts/semantic-corpus/development-recovery-v1.json",
+      "bytes": 2965,
+      "sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/development_calibration.py",
+      "bytes": 9439,
+      "sha256": "b311812b3b043230f2ceb9fdc0f2ab2dc4faad7d5eed695f3a929809478ba678"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/embeddings.py",
+      "bytes": 14379,
+      "sha256": "372d4329e074b0ece17941b058e0bbad5c296e106c5c11b346981b581177302b"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/model-service/project_ledger_volume.py",
+      "bytes": 3795,
+      "sha256": "f271447662532b2f2663ed1e40f166c1581d08b0e7a8b5f6f522e7eec880bd76"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/scripts/development-calibration-recovery.mjs",
+      "bytes": 10123,
+      "sha256": "deffd1c756888b9e31c3880e2d610e897c0dc5b7ac4fadc43bfdc8d42547e735"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/scripts/model-budget-project.mjs",
+      "bytes": 13962,
+      "sha256": "25f9558a27bae36efa686a756718c945f61e02b4ab53eee3d628efb753a2ed02"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/scripts/prepare-development-calibration.py",
+      "bytes": 2361,
+      "sha256": "d17b4b2aaf0ffeac1f820cbcc3f94cdc65185d5b71bbeedca905fee73ddde292"
+    },
+    {
+      "path": "executed-source/run-fc7a63937e75/scripts/run-development-calibration.mjs",
+      "bytes": 11645,
+      "sha256": "95f2b49329f0bab2039a9670b8ac0c383cd7e92cf761c86cb6dfa56079c78a5d"
+    },
+    {
+      "path": "lifecycle10/nonce-removed-red.txt",
+      "bytes": 1520,
+      "sha256": "97bffaa802a363def4cfee76cafac8cb458a869e9f674c08c44b8d8108299024"
+    },
+    {
+      "path": "lifecycle10/nonce-restored-green.txt",
+      "bytes": 202,
+      "sha256": "4968b150335446c85eb6ff8679491dacb0e00b3c450c84092b83865137e5d0f5"
+    },
+    {
+      "path": "lifecycle10/normal.txt",
+      "bytes": 1113,
+      "sha256": "d9a9839fd8a24244fb4a21fb6ecad27bd048bebca83c779b45b45e9513bcd521"
+    },
+    {
+      "path": "lifecycle10/results.json",
+      "bytes": 1499,
+      "sha256": "89af585722c3853a13b8568339eb95ad24a0b614a4de2bb25b58cba9f15f744b"
+    },
+    {
+      "path": "real-model-name/intent.json",
+      "bytes": 2337,
+      "sha256": "008008d01faa967c2489257a6f1cd4547e83113514416f033bdd0ba960624d81"
+    },
+    {
+      "path": "real-model-name/preparation.json",
+      "bytes": 1982,
+      "sha256": "92c6e4af8d05c3c9048d6dadb72ae9201c420c0978670882ab23850f1221cc61"
+    },
+    {
+      "path": "real-model-name/proof.json",
+      "bytes": 1591,
+      "sha256": "0027e0ebed1604cd75ac6259a3ec058d45eda541300f53ffd13bf388e3cddea8"
+    },
+    {
+      "path": "real-model-name/results.json",
+      "bytes": 4417,
+      "sha256": "e32316eeed170513522b053d46d4a3198e7d16f982281f43e9e4065203517506"
+    },
+    {
+      "path": "selection/hybrid-rankings.json",
+      "bytes": 39072,
+      "sha256": "52f95344426965f25109eadd0cf9b0a1eaf16471197bb5f07ef6d6e5078229c5"
+    },
+    {
+      "path": "selection/keyword-rankings.json",
+      "bytes": 2230,
+      "sha256": "414a946fc36817b5073166abb4a3109625338b93b1703d07de54e430d18b4776"
+    },
+    {
+      "path": "selection/thresholds.json",
+      "bytes": 12059,
+      "sha256": "2c3d4e99b6bb333adb900126fc5a5229abbdd7867852867c9e87a630f640f049"
+    },
+    {
+      "path": "selection/trials.json",
+      "bytes": 288358,
+      "sha256": "8a4a72cc3fa3be6425eab48d1c51d69ee56032e935d9de0a3e8717a2d0b00588"
+    },
+    {
+      "path": "selection/vector-rankings.json",
+      "bytes": 39072,
+      "sha256": "de961b57565576a1f81fcca1f2875947b1395c0d6b045363b47ce9d7c9959f70"
+    },
+    {
+      "path": "vectors.f32",
+      "bytes": 5865472,
+      "sha256": "bf2017abed0eae11299e8db640fe3fcefd39f9f8f7cec080fdce840f007c2d8e"
+    }
+  ],
+  "authoritative_calibration_attempt_counts": {
+    "settled": 90,
+    "unknown": 4,
+    "canceled": 1
+  }
+}

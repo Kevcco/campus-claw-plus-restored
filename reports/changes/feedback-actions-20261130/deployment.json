@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "new_model_calls": 0,
+  "steps": [
+    "pause",
+    "build",
+    "install-db-main",
+    "install-db-parser-",
+    "image-audit",
+    "verify-continuation",
+    "readback-before",
+    "deploy",
+    "readback-after",
+    "restore-environments"
+  ],
+  "changed_services": [
+    "frontend"
+  ],
+  "database_migration": false,
+  "deployment_and_readback_seconds": 20.645,
+  "origin": "https://localhost:32821/app",
+  "original_services_healthy": 8
+}

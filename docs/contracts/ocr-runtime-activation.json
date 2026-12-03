@@ -1,0 +1,103 @@
+{
+  "owner": "小张",
+  "date": "2026-11-19",
+  "status": "active-local-candidate",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-16",
+    "DI-SC-17",
+    "DI-SC-18",
+    "DI-SC-19",
+    "DI-SC-25"
+  ],
+  "authorization": "docs/contracts/local-development-scope.json",
+  "activation": "实现与测试完成后，默认服务/Target8/35 current/17空active/六制品扫描和真实运行验收原子切换；本冻结不自行激活，不能在半接线状态声称B完成。",
+  "database": {
+    "target": 8,
+    "startup": "server/admin精确8，不同时接受6/7/8；服务无DDL、不读迁移凭据；旧SQL1..8逐字保留",
+    "upgrade": "持有人须停写、保存一致6备份、离线6→7→8；dirty/摘要/完整结构漂移拒绝，显式前向repair7/8；保留源8，在隔离库恢复6并用原6制品实测账号、TXT/PDF/Word、作业、原202；不自动升级现有预览或持有人库",
+    "candidates": [
+      "docs/contracts/ocr-draft/source-jobs.json",
+      "docs/contracts/ocr-image-originals/migration-runtime.md"
+    ]
+  },
+  "configuration": {
+    "DOCUMENT_OCR_URL": {
+      "consumers": [
+        "backend"
+      ],
+      "validation": "恰好http://document-ocr:8092，无尾斜线/额外路径/查询/用户信息/代理/重定向",
+      "missing": "使用进程启动非零，不回显值",
+      "timeout": "连接1秒/健康总500ms/识别总190秒；不改变公共业务5秒或MySQL健康3秒"
+    },
+    "DOCUMENT_OCR_TOKEN": {
+      "consumers": [
+        "backend",
+        "document-ocr"
+      ],
+      "validation": "独立32随机字节canonical无填充base64url，恰好43ASCII字符；不复用解析令牌",
+      "missing": "使用进程启动非零，不回显值",
+      "timeout": "仅本地验证和恒定时间比较"
+    },
+    "activation": "实现前frozen，不进.env.example；实施时同步登记active与空样例；不取得模型/数据库秘密"
+  },
+  "service": {
+    "name": "document-ocr",
+    "build_context": "output/ocr-default-runtime/production/context-f322fe18275a",
+    "public_input_archive": "document-parser/runtime/source-runtime-context.zip",
+    "input_contract": "docs/contracts/ocr-v2/runtime-bundle.json",
+    "input_scope": "采用已验109文件公开输入快照，安装不读取本机.env/数据库/模型服务配置；固定构建快照的runtime_activation=false保留其历史组件语义，是否默认装配只由本运行合同及Compose/登记的current状态决定，不修改原已验证输入或借用不同制品结果。",
+    "entrypoint": [
+      "python",
+      "-B",
+      "-I",
+      "/app/ocr_service.py"
+    ],
+    "origin": "http://document-ocr:8092",
+    "operations": [
+      "GET /health",
+      "POST /internal/ocr"
+    ],
+    "network": "仅backend与OCR的独占internal document_ocr网络，无宿主端口、data/proxy/外网或宿主代码挂载；backend启动不依赖OCR健康",
+    "resources": {
+      "user": "65532:65532",
+      "readonly": true,
+      "memory_bytes": 536870912,
+      "cpus": 1,
+      "pids": 32,
+      "tmpfs_bytes": 67108864,
+      "cap_drop": "ALL",
+      "no_new_privileges": true
+    },
+    "probe": "镜像内固定环回8092和OCR令牌，500ms，Compose timeout1秒；不影响公开MySQL健康",
+    "shutdown": "SIGTERM/SIGINT仅设置停止事件，停止新连接、取消并kill/wait自有OCR进程组含后代；包括stdout已关闭但进程未退出；等待非daemon请求线程，原15秒宽限保持",
+    "artifact": "由冻结的109公开输入包/准确源码SDK构建；包本机加入可审查源树，不执行提交/远端分发。来源/SDK复现及所有包/原生/模型/轮子内许可保留。只向准备容器挂四份公开输入和独占公开输出父目录，无整个仓库/凭据/网络；整体/成员/当前代码SHA先验证、拒绝额外文件/链接/覆盖。每轮默认运行只用本轮实际构建并扫描的六制品ID，质量必须绑定准确制品或另实际验证，不拿旧1e或不同ID冒充。"
+  },
+  "worker": "独立RunOCR，并发1、1秒轮询、数据库UTC60秒租约/20秒心跳/owner-epoch/3次上限；根取消等待所有worker后关闭数据库，数据库故障监督重启；显式教师排队，不把上传自动变为识别或开始05批改",
+  "public": "七操作按ocr-public准确合同；原Document六操作扩PNG/JPEG按ocr-image-originals；原件v1与原202不改，教师核对发布新revision并原子重索引；学生只读当前发布版，跨班/旧会话拒绝；共享12次写配额和5秒业务限时保持",
+  "published_original_visibility": "B默认接线统一扫描PDF/PNG/JPEG：同班学生只在存在有效当前发布review时才可列出、读取元数据和下载该原件；始终在同一RR事务回查发布内容，原v1正文/状态/字节不改。未核对或损坏发布指针仍404/不可列出，学生不能读取原始OCR快照或写校对；旧ready资料保持原规则。此扩展先在本合同冻结，再改存储与公开描述，并要求真实发布前/后、跨班、指针损坏及原字节回归。",
+  "recognition": "ocr-v2选定的文字层优先/扫描页识别、方向/语言/原栅格坐标与质量阈值保持；识别只产生needs_review，人工核对才发布；原v1/v2金标准及评分器不改，不再调盲测",
+  "required_evidence": [
+    "配置缺失/非法/秘密不回显",
+    "真实PID1空闲/解析中/闭stdout/慢头/慢体停机与子孙回收",
+    "准确新制品SDK/代码/模型加载和质量回归及零HIGH/CRITICAL扫描",
+    "真实默认HTTPS双班/图片原件/混合页/教师发布/学生检索/刷新/重放/取消与重建",
+    "迁移8中断/repair/漂移拒绝及真实6备份隔离恢复",
+    "原完整gate新增六制品同ID/源码/清理验证，不删除旧场景或放宽限时"
+  ],
+  "remote": "按用户要求本轮不提交/推送/CI/PR/合入/main；相应收口仍未完成",
+  "runtime_activation": true,
+  "validation": "默认源候选已切8/35/17/六服务；完整验收未完成，持有人库与既有实例未升级；原文档28/6/15及组件快照均保留为历史，当前边界以此合同和根登记为准",
+  "machine_contracts": {
+    "docs/contracts/ocr-image-originals/openapi.json": "5c63fa4a944248195427ae2c0321b905e2ea3b0757c9f1ab3ff36d6d48b36435",
+    "docs/contracts/ocr-image-originals/Public.schema.json": "dbfeac42e3754f70498c77a8e5df51dace911a912142e329689019f9a34ace5b",
+    "docs/contracts/ocr-public/openapi.json": "8d45f44581c13f5842c756e8f98404122d8377e6b536b27998f4f73f631201f4",
+    "docs/contracts/ocr-public/OCRPublic.schema.json": "240eaf2fdc295ed30788b63766ce66d4b8adb19ea275b01aebac6373f97b5c70"
+  },
+  "local_installations": {
+    "new_schema_target": 8,
+    "legacy_snapshot": "deploy/identity/compose-schema6.yaml",
+    "legacy_snapshot_sha256": "d46827ecea8d28cee54f85f9e7594f00fc9db5629d99c67b3944e64a6da1084a",
+    "existing": "现有无schema_target或精确6的安装只使用保存的6版Compose打开/状态/停止；启动或重建8前必须另行完成停写、真实6备份与显式升级。禁止用start自动迁移既有6数据库。新安装显式记录schema_target8并准备公开OCR构建上下文，生成独立OCR令牌与第五internal子网。"
+  }
+}

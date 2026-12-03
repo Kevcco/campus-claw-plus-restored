@@ -1,0 +1,130 @@
+{
+  "run_id": "campus-image-migration-c96a7d07f4d2",
+  "exit_code": 1,
+  "scope": "actual prepared8 atomic ALTER/before7-after8 dirty repair/drift/empty down; actual source6/7/8 independent dump restores; production Target6 unchanged",
+  "image_id": "sha256:75d716a02442add0d3d93f489aa2c140652792fd09d36dd7f63880ce39ca9d39",
+  "mysql_version": "8.4.13",
+  "migration_groups": [
+    "TestImageMigration8FreshAndUpgrade",
+    "TestImageMigration8AtomicInterruptionAndRepair",
+    "TestImageMigration8EmptyReverseStaysDirty",
+    "TestOCRMigrationFreshAndUpgrade",
+    "TestOCRMigrationSixInterruptionsAndDrift",
+    "TestOCRMigrationExactStructureAndHistory",
+    "TestOCRMigrationEmptyDownNeverPretendsRollback"
+  ],
+  "backup6": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup6.sql",
+    "bytes": 1542353,
+    "sha256": "30d7fa0b85bdb915583fd06a43e6779b54092f38c89058b105886eed42295508"
+  },
+  "backup7": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup7.sql",
+    "bytes": 1714698,
+    "sha256": "6ea9e342b82ece00e56e661f6841987fe8a06f0b7c27c587adbade828a133562"
+  },
+  "backup8": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup8.sql",
+    "bytes": 2568633,
+    "sha256": "79a98a46ad84ddee6cfbc6b55916031d8d535c6d95dda2138a44c7de024ca735"
+  },
+  "error": "restore actual SQL dump8: ERROR 2013 (HY000) at line 391: Lost connection to MySQL server during query\n\n\n137 !== 0\n",
+  "mysql_final_state": {
+    "status": "exited",
+    "exit_code": 137,
+    "oom_killed": true
+  },
+  "cleanup": [
+    {
+      "resource": "campus-image-migration-c96a7d07f4d2",
+      "ok": true
+    },
+    {
+      "resource": "campus-image-migration-c96a7d07f4d2:probe",
+      "ok": true
+    }
+  ],
+  "private_files_removed": true,
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned temporary MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    },
+    {
+      "label": "embedded7 and8 migration/interruptions/strict drift/empty down",
+      "exit_code": 0
+    },
+    {
+      "label": "create actual populated source6",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source6",
+      "exit_code": 0
+    },
+    {
+      "label": "upgrade source6 to7 and publish real source/review",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source7",
+      "exit_code": 0
+    },
+    {
+      "label": "source7 retained before image ALTER",
+      "exit_code": 0
+    },
+    {
+      "label": "actual7 to8 with real image originals",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source8",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore6",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump6",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored6",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore7",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump7",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored7",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore8",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump8",
+      "exit_code": 137
+    }
+  ]
+}

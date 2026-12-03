@@ -1,0 +1,47 @@
+{
+  "status": "one-exact-public-diagnostic-reviewed-not-general-exemption",
+  "contract": "docs/contracts/semantic-v1/formal-preparation-secret-review-v1.json",
+  "contract_sha256": "2bd39d07c4dd0b7a79009bce23a3afaa81a5c18c119e4a3d97e6dfa45ef9f668",
+  "old_findings_retained": 314,
+  "old_fingerprints_retained": 205,
+  "new_totals": [
+    315,
+    206
+  ],
+  "same_archive_member_line_replacement_binding_rejected": true,
+  "actual_zero_exemption_prefix_red_exit": 1,
+  "own_synthetic_mutation_files_removed": true,
+  "original_default_rules_history_staging_prefix_unchanged": true,
+  "archive": {
+    "path": "exact-diagnostic-review-originals.zip",
+    "sha256": "5cdf269684e14fdf27a2525faae0191d0c88fa9b547863ab7d9eada9f479a053",
+    "members": [
+      {
+        "path": "failed-scan/results.json",
+        "sha256": "c6074fd32a67f841afab76be19576912dd6c0bb31888befcca1506f6b2262716"
+      },
+      {
+        "path": "failed-scan/findings-redacted.json",
+        "sha256": "6f0afda61b1b4163492a3a12a41dc32e3d4d3c7247f741bbd33e3e395790af66"
+      },
+      {
+        "path": "failed-scan/prefix.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "negative/binding-red.txt",
+        "sha256": "5757383cab3da41462e24300d804339535083e446583b160bf7f0ad67f6dd432"
+      },
+      {
+        "path": "negative/prefix-red.txt",
+        "sha256": "ab409bb36c5357b040179c4136a8af3250d818f55b46e7aba82f42ea9bdad876"
+      },
+      {
+        "path": "negative/prefix-red.json",
+        "sha256": "64357f54d37e545cc1b2212f3023a18950df0f881f70ea78f9114975478282f2"
+      }
+    ]
+  },
+  "project_model_calls": 0,
+  "current_progress": "35/40; current new-controller complete secret scan pending, no formal model quality/performance claim"
+}

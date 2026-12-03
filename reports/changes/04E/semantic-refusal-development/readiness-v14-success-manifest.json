@@ -1,0 +1,104 @@
+{
+  "exit_code": 0,
+  "scope": "免费真实HTTPS新policy索引发布1000artifact完整复用+新100题关键词基线+200权限拒绝；非新语义质量/性能。",
+  "policy_republication": {
+    "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+    "old_head_rejected": true,
+    "old_index_version": "8c22b8e089e00b37af5fd408d43b03ab09328e7a057e33ff6ad71f5be1e4ce5c",
+    "new_index_version": "3fe8df305013e5ccf873a4a3ad8d04cc6687fb0e4fb4496fe189c88ac724a03a",
+    "new_job_id": "11",
+    "processed": 1000,
+    "total": 1000,
+    "artifact_fingerprint_before_after": "4beb227c275a08a2a08de1c381a89d1d851e60d8ecca393e32be7725c325b3de",
+    "artifact_and_attempt_ids_unchanged": true,
+    "duration_ms": 3168.159
+  },
+  "keyword": {
+    "scope": "offline metric calculation; runtime provenance must be supplied separately",
+    "cohort": "formal",
+    "mode": "keyword",
+    "question_set_sha256": "746888ae76ac0aa784d6d56e9bd043410c352a4a3f6f518c5fe5f61c0f042678",
+    "answerable_count": 80,
+    "no_answer_count": 20,
+    "correct_empty": 20,
+    "true_answer": 30,
+    "false_answer": 0,
+    "missed_answer": 50,
+    "recall_at_5": 0.375,
+    "mrr_at_10": 0.375,
+    "paraphrase_recall_at_5": 0.0,
+    "exact_recall_at_5": 1.0,
+    "answerability_f1": 0.5454545454545454
+  },
+  "provider_calls": 0,
+  "budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 15322,
+    "held": 102400,
+    "breached": false,
+    "available": 19882278
+  },
+  "source_unchanged": true,
+  "cleanup": [
+    {
+      "project": "campus-wiring-26ac61ca69ea",
+      "resource": "test-project-and-volume",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-26ac61ca69ea",
+      "resource": "proxy",
+      "ok": true
+    }
+  ],
+  "prepared_checkpoint": {
+    "directory": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0",
+    "metadata_sha256": "8615ec00e1a068c856cb6cb81d372d973542b188deed0a57609e97e36f9a15b3",
+    "private_dump_bytes": 37722714,
+    "private_dump_sha256": "7f72adfa893e8dff1b89c54a5faf993cd58b3edd6f6af8afc92ca4a6daf2a868",
+    "no_private_sql_or_credentials_archived": true
+  },
+  "archive": {
+    "path": "reports/changes/04E/semantic-refusal-development/readiness-v14-success-originals.zip",
+    "sha256": "48aa74df0bace4a6a13959285b457e9b5c49736cee1f0246790c136b6b8f34e5"
+  },
+  "members": [
+    {
+      "path": "parent.json",
+      "sha256": "5e05f2269acfe666073b6c390a23a4e01a006bcb534734687d59e1994d0dd2d9"
+    },
+    {
+      "path": "child.json",
+      "sha256": "c84ee16ba99bf73c75f1488540e48d198a4492d3cb020ef409831850531fb925"
+    },
+    {
+      "path": "log.txt",
+      "sha256": "0a548892409d52692e40e39e44083c520fd69a683a6e13c06b8e0820a80445c4"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "30270ae5d175e2d65cfac99f7bedc82d79cc236e39b4dd72387d2ea54fd18dea"
+    },
+    {
+      "path": "backend-preflight.json",
+      "sha256": "23a8d2711b36ef0f7d4eb9298eef45d6d5b286e2c12ab472180a98984ef94a71"
+    },
+    {
+      "path": "backend-preflight.txt",
+      "sha256": "b1e5f2fd1725e8984d244916e29a23e14180ed34a2c0f3188933b97ac981e22d"
+    },
+    {
+      "path": "images-preflight.json",
+      "sha256": "fe3e59f917a6987cc60229a036eb5508601785b96a221f6b9a924bcb57cd77d6"
+    },
+    {
+      "path": "images-preflight.txt",
+      "sha256": "a5a3be91a0292d3d57dade7416518a4837de098b53edd0b4d4b9d38e9879d66b"
+    },
+    {
+      "path": "application-audit.json",
+      "sha256": "88b0608248f93ccedafe983bd5e832334cf80625ff3e37c7c5fc4aca7f4a4a29"
+    }
+  ]
+}

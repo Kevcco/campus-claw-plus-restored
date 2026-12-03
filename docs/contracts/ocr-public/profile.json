@@ -1,7 +1,7 @@
 {
-  "status": "frozen-component",
+  "status": "active-local-candidate",
   "owner": "小张",
-  "runtime_activation": false,
+  "runtime_activation": true,
   "operations": [
     {
       "method": "GET",
@@ -40,8 +40,8 @@
     }
   ],
   "target_required": 7,
-  "production_target": 6,
-  "current_public_operations": 28,
+  "production_target": 8,
+  "current_public_operations": 35,
   "query_codepoints": 2000,
   "chunk_codepoints": 4096,
   "overlap_codepoints": 1999,
@@ -63,9 +63,6 @@
   "retry": "teacher explicit; failed timeout/interrupted/internal only; attempts<3",
   "original_v1_mutation": false,
   "production_activation_pending": [
-    "image original compatibility and list/download",
-    "Target7 activation and configuration consumers",
-    "default OCR image/worker/UI",
-    "native security and formal quality"
+    "本候选默认HTTPS/UI、六制品同ID门禁及真实备份恢复验收；不自动代表B完成"
   ]
 }

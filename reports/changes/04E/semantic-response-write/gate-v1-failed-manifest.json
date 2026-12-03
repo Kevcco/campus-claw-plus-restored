@@ -1,0 +1,30 @@
+{
+  "exit_code": 1,
+  "gate": {
+    "time": "2026-11-22T09:20:42.975Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 73512
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "reason": "Two historical positive-test preflight SHA fixtures used current document20 bytes while the historical reader projected exact old document8 bytes. Only fixture digest reader aligned to its same strict historical view; production source drift validator, old contracts and assertions remain.",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "budget_unchanged": true,
+  "paid_model_calls": 0,
+  "archive": "gate-v1-failed-originals.zip",
+  "archive_sha256": "e144a9031470b3844b54cc24a43c9f242c50923fb8439e468f1888a6d84cf94b",
+  "full_gate_not_passed": true
+}

@@ -19,3 +19,7 @@ MySQL上游来源：https://github.com/mysql/mysql-server/tree/mysql-8.4.13 ，�
 vendor是为保持原Go检查`--network none`及镜像构建可复现而提交。版本更新先改规约/锁文件，正常校验模块后运行go mod vendor；不得直接编辑vendor或关闭sumdb/TLS。govulncheck最终退出0：无受影响调用/导入包，1项未导入的openpgp模块提示详见reports/changes/01/go-vulnerability-audit.md。原官方MySQL镜像实扫失败（2 CRITICAL/33 HIGH），见[完整证据](../reports/changes/01/mysql-image-audit-2026-11-07.md)；最小衍生修复已在2a06bf8的完整CI真实扫描/数据库回归通过，见[修复实证](../reports/changes/01/mysql-image-fixed-2026-11-07.md)。随后2ec6668的完整CI42362608142确认四个实际制品均0 HIGH/CRITICAL；原Nginx基础另有1 CRITICAL/6 HIGH，使用官方同1.30.6安全重建固定摘要，工具链登记同步。独立最终Docker复测、02真实页面和整体验收状态仍见共享表，扫描通过不等于版本已发布。
 
 上游LICENSE/README/Makefile含少量原始行尾空白；保留字节，不为本项目排版修改第三方源。`.gitattributes`仅对vendor关闭Git空白提示并标记第三方文件；Go vet/test、模块校验及秘密扫描仍包含相关内容，本项目代码不获豁免。
+
+## 2026-12-03 助手公式显示
+
+fix-classroom-trial-experience 新增 `remark-math@6.0.0`、`rehype-katex@7.0.1`、`katex@0.16.47`（MIT），精确版本及依赖校验和在 frontend/package-lock.json。rehype-katex 7 使用兼容的 KaTeX 0.16 系列。字体随构建静态托管，不访问 CDN；上游许可位于各 npm 包 LICENSE。禁止 trusted TeX 扩展、原始 HTML 和 JavaScript URL，限制宏展开与尺寸；正常公式、未完整分隔符、代码和注入均纳入回归。当前审计结果以本批实际回执为准。

@@ -13,7 +13,7 @@
       "type": "string",
       "minLength": 1,
       "contentMediaType": "application/octet-stream",
-      "description": "multipart二进制原字节，不是JSON/base64；仅PDF/DOCX。实际流式1..10485760字节与签名、解压安全由运行验证，字符串例子不能证明PDF解析。"
+      "description": "multipart二进制原字节，不是JSON/base64；PDF/.docx/PNG/JPEG共用10MiB上限，扩展与签名、图片准入及解压安全由实际HTTP边界验证。"
     }
   },
   "required": [

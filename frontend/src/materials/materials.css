@@ -41,3 +41,6 @@
 .material-quote{white-space:pre-wrap;margin-top:16px}.material-upload-form{max-width:640px}.material-upload-form .material-actions{margin-top:24px}
 .materials-page h1,.materials-page h2,.materials-page p,.materials-page a,.materials-page code{overflow-wrap:anywhere}
 .materials-page input[type=file]{padding:8px;max-width:100%}.materials-page mark{background:var(--color-brand-soft);color:var(--color-text)}
+.semantic-mode{display:flex;flex-direction:column;gap:8px;min-width:128px}.semantic-mode select{min-height:44px;padding:8px 32px 8px 12px;border:1px solid var(--color-text-muted);border-radius:8px;background:var(--color-surface);color:var(--color-text);font:inherit}
+.semantic-mode select:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}.semantic-index{border-top:1px solid var(--color-divider);margin-top:32px;padding-top:24px}.semantic-index h2{font-size:20px}.semantic-force{display:flex;align-items:flex-start;gap:8px;margin-top:16px;min-height:44px}.semantic-force input{flex-shrink:0;width:24px;height:24px;min-height:24px;min-width:24px;margin:0}
+@media(width < 768px){.semantic-mode{width:100%;min-width:0}.semantic-mode select{max-width:100%;width:100%}}

@@ -1,0 +1,43 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-user-local-scope",
+  "date": "2026-11-19",
+  "user_instruction": "用户明确先不用管GitHub、不用提交；继续当前项目的本机开发与验收。",
+  "scope": "当前五个未完成提案及其真实功能依赖；保留完整功能/质量/安全要求，只后置远端工作。",
+  "remote_actions": "未经用户后续明确指示，不执行提交、推送、远端获取、CI核验、PR或合入；不伪造这些步骤完成。",
+  "local_entry": "小张先明确冻结本机合同及缺失/超时规则，前一阶段本机真实功能验收和原完整gate通过后，按原依赖顺序继续本机实现。远端步骤不是本轮本机推进前置。",
+  "phase_order": [
+    "A文本PDF/DOCX",
+    "B扫描OCR与核对",
+    "C语义和混合检索"
+  ],
+  "unchanged": [
+    "原完整gate及失败阻断",
+    "真实功能/质量/安全测试",
+    "班级和角色授权",
+    "配置登记与空样例",
+    "数据库停写/备份/隔离恢复",
+    "源文件/制品/证据准确绑定",
+    "共用CNY20模型预算",
+    "未测不勾选"
+  ],
+  "remote_closeout": "原远端CI、合入、main复验及相应整体收口项保持待办；本机完成与远端完成分列。恢复远端工作仍遵真实保护。",
+  "data_boundary": "不因此授权自动升级或覆盖持有人数据库，不停止无关实例；本机部署与迁移须按已冻结流程保留恢复证据。",
+  "local_A_evidence": {
+    "gate_manifest": "reports/changes/04E/parser-shutdown/gate-success-manifest.json",
+    "gate_time": "2026-11-19T04:15:43.698Z",
+    "source_fingerprint": "9d88de59652b23db69b64d097a4497a2c3091c2092420f0b39840dd9e2c97709",
+    "exit_code": 0,
+    "meaning": "本机A功能/原完整门禁通过，可按本机模式冻结和实施B；不是A4.3远端或整个04E完成。"
+  },
+  "local_B_evidence": {
+    "owner": "小张",
+    "status": "owner-accepted-local-B-only",
+    "gate_manifest": "reports/changes/04E/ocr-default-activation/gate-success-manifest.json",
+    "gate_time": "2026-11-19T09:45:54.694Z",
+    "tested_source_fingerprint": "489555784342082028c23ac07c057d5962b7b534b612fd4d8233654acb33a006",
+    "exit_code": 0,
+    "browser_manifest": "reports/changes/04E/ocr-default-activation/default-browser-success-manifest.json",
+    "meaning": "本机B完整功能/质量/安全/恢复与原完整gate通过，可依原范围冻结和实施C；后补文档/证据不冒称仍是测试树指纹。不是A4.3/B3.2/C3.3远端main/CI或整个04E/五提案完成；不授权自动升级持有人库，不开放未冻结模型调用。"
+  }
+}

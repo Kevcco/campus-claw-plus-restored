@@ -1,0 +1,515 @@
+{
+  "pricing_basis": "Existing approved project profiles; embedding USD uses frozen conservative ledger valuation, not current FX.",
+  "receipts": [
+    {
+      "label": "live-browser-positive-test-v1",
+      "ledger_id": "bb0f44a2eeed4fb78355029136a4a32e",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2299735,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "0ceae632d2d943a5ae9903f458965fec",
+          "input": 76,
+          "model": "deepseek-flash",
+          "owner": 1,
+          "state": "completed",
+          "output": 11,
+          "purpose": "chat",
+          "version": 21,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 76
+          },
+          "operation": "connection-test"
+        }
+      ],
+      "cost_micro_cny": 360,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2300095,
+        1559040,
+        0
+      ],
+      "seconds": 2.472
+    },
+    {
+      "label": "live-personal-conversation-v1",
+      "ledger_id": "b8ee95782a16489696893b8cc11ebe65",
+      "success": true,
+      "max_calls": 6,
+      "budget_before": [
+        20000000,
+        2285869,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "5730e568f2d05c3f210b59ca1a09dc00",
+          "input": 768,
+          "model": "deepseek-flash",
+          "owner": 2,
+          "state": "completed",
+          "output": 157,
+          "purpose": "chat",
+          "version": 12,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 768
+          },
+          "operation": "personal-tool-choice"
+        },
+        {
+          "id": "50849be91264c69057c0dbdd3b8770d5",
+          "input": 348,
+          "model": "deepseek-flash",
+          "owner": 2,
+          "state": "completed",
+          "output": 86,
+          "purpose": "chat",
+          "version": 12,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 348
+          },
+          "operation": "personal-tutor"
+        }
+      ],
+      "cost_micro_cny": 6264,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2292133,
+        1559040,
+        0
+      ],
+      "seconds": 5.847
+    },
+    {
+      "label": "live-personal-index-build-v1",
+      "ledger_id": "8e9f116d7a5b4f8aa73bbd4ffa4d6ed3",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2299728,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "bcf57ac8d9d0689a7aa892350b420107",
+          "input": 35,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "owner": 1,
+          "state": "completed",
+          "output": 0,
+          "purpose": "embedding",
+          "version": 15,
+          "provider": {
+            "cost_usd": "0.00000035"
+          },
+          "operation": "embedding-document"
+        }
+      ],
+      "cost_micro_cny": 4,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2299732,
+        1559040,
+        0
+      ],
+      "seconds": 8.448
+    },
+    {
+      "label": "live-personal-transcription-v1",
+      "ledger_id": "a43733563bd3418bafac0925723fb45c",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2292133,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "3b1682d4cb29db0e2f2693b03ce88edc",
+          "input": 396,
+          "model": "qwen3-vl-plus",
+          "owner": 2,
+          "state": "completed",
+          "output": 36,
+          "purpose": "vision",
+          "version": 12,
+          "provider": {
+            "cached_tokens": 0
+          },
+          "operation": "transcription"
+        }
+      ],
+      "cost_micro_cny": 756,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2292889,
+        1559040,
+        0
+      ],
+      "seconds": 3.347
+    },
+    {
+      "label": "live-personal-vector-query-v1",
+      "ledger_id": "b22615666e3d4cbca9578947c874694f",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2299732,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "0f7b2b7aeaf810b0785a7d91744265ff",
+          "input": 28,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "owner": 2,
+          "state": "completed",
+          "output": 0,
+          "purpose": "embedding",
+          "version": 12,
+          "provider": {
+            "cost_usd": "0.00000028"
+          },
+          "operation": "embedding-query"
+        }
+      ],
+      "cost_micro_cny": 3,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2299735,
+        1559040,
+        0
+      ],
+      "seconds": 8.72
+    },
+    {
+      "label": "live-teacher-text-grading-v1",
+      "ledger_id": "5fdf083da7e2478e92982c5fb027b957",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2292889,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "e2cd56803ec849d1ced62e1bf7304213",
+          "input": 299,
+          "model": "deepseek-flash",
+          "owner": 1,
+          "state": "completed",
+          "output": 220,
+          "purpose": "chat",
+          "version": 19,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 299
+          },
+          "operation": "grading"
+        }
+      ],
+      "cost_micro_cny": 3537,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2296426,
+        1559040,
+        0
+      ],
+      "seconds": 4.326
+    },
+    {
+      "label": "live-teacher-vision-grading-v1",
+      "ledger_id": "37be988455134b1f9473158e4dc51767",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2296426,
+        1559040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "9e0a67ba4f49f1295e4212301f59f773",
+          "input": 852,
+          "model": "qwen3-vl-plus",
+          "owner": 1,
+          "state": "completed",
+          "output": 245,
+          "purpose": "vision",
+          "version": 15,
+          "provider": {
+            "cached_tokens": 0
+          },
+          "operation": "grading"
+        }
+      ],
+      "cost_micro_cny": 3302,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2299728,
+        1559040,
+        0
+      ],
+      "seconds": 9.011
+    },
+    {
+      "label": "live-test-student-chat-v1",
+      "ledger_id": "0243ba5f940e450b8bfc608f47b189f2",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2283483,
+        659040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "178b9e28011c482e8406ac7ff2476ec9",
+          "input": 76,
+          "model": "deepseek-flash",
+          "owner": 2,
+          "state": "completed",
+          "output": 84,
+          "purpose": "chat",
+          "version": 10,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 76
+          },
+          "operation": "connection-test"
+        }
+      ],
+      "cost_micro_cny": 1236,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2284719,
+        659040,
+        0
+      ],
+      "seconds": 2.314
+    },
+    {
+      "label": "live-test-student-embedding-v1",
+      "ledger_id": "d95a8c9ed966412886df4f14aa6807a8",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2284923,
+        659040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "2fc398dc87974f59bec620661dd5b618",
+          "input": 4,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "owner": 2,
+          "state": "completed",
+          "output": 0,
+          "purpose": "embedding",
+          "version": 10,
+          "provider": null,
+          "operation": "connection-test"
+        }
+      ],
+      "ledger_state": "unknown",
+      "budget_after": [
+        20000000,
+        2284923,
+        1109040,
+        0
+      ],
+      "seconds": 4.663
+    },
+    {
+      "label": "live-test-student-vision-v1",
+      "ledger_id": "9488f45dcb3d4d0f910f27a4b992937b",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2284719,
+        659040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "0505671ee5ba426bb4c1ce7b477e9828",
+          "input": 184,
+          "model": "qwen3-vl-plus",
+          "owner": 2,
+          "state": "completed",
+          "output": 2,
+          "purpose": "vision",
+          "version": 10,
+          "provider": {
+            "cached_tokens": 0
+          },
+          "operation": "connection-test"
+        }
+      ],
+      "cost_micro_cny": 204,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2284923,
+        659040,
+        0
+      ],
+      "seconds": 3.448
+    },
+    {
+      "label": "live-test-teacher-chat-v1",
+      "ledger_id": "f20acfa3869d4f93a8d2a13c2ae0038f",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2284923,
+        1109040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "b0d841b11f624b6db6d7d366902ea9e9",
+          "input": 76,
+          "model": "deepseek-flash",
+          "owner": 1,
+          "state": "completed",
+          "output": 43,
+          "purpose": "chat",
+          "version": 17,
+          "provider": {
+            "cached_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 76
+          },
+          "operation": "connection-test"
+        }
+      ],
+      "cost_micro_cny": 744,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2285667,
+        1109040,
+        0
+      ],
+      "seconds": 2.995
+    },
+    {
+      "label": "live-test-teacher-embedding-v1",
+      "ledger_id": "652e36587a5d4ae89c33d4fcce95b90b",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2285869,
+        1109040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "96454447f2f44bb3add1a83a5da2e3ff",
+          "input": 4,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "owner": 1,
+          "state": "completed",
+          "output": 0,
+          "purpose": "embedding",
+          "version": 13,
+          "provider": null,
+          "operation": "connection-test"
+        }
+      ],
+      "ledger_state": "unknown",
+      "budget_after": [
+        20000000,
+        2285869,
+        1559040,
+        0
+      ],
+      "seconds": 6.635
+    },
+    {
+      "label": "live-test-teacher-vision-v1",
+      "ledger_id": "aee1f0e220724415aaaa804c120e8bf0",
+      "success": true,
+      "max_calls": 1,
+      "budget_before": [
+        20000000,
+        2285667,
+        1109040,
+        0
+      ],
+      "attempts": [
+        {
+          "id": "ffbeb23cefe241c09d976222da723c72",
+          "input": 182,
+          "model": "qwen3-vl-plus",
+          "owner": 1,
+          "state": "completed",
+          "output": 2,
+          "purpose": "vision",
+          "version": 13,
+          "provider": {
+            "cached_tokens": 0
+          },
+          "operation": "connection-test"
+        }
+      ],
+      "cost_micro_cny": 202,
+      "ledger_state": "settled",
+      "budget_after": [
+        20000000,
+        2285869,
+        1109040,
+        0
+      ],
+      "seconds": 2.219
+    }
+  ],
+  "budget_micro_cny": [
+    20000000,
+    2300095,
+    1559040,
+    0
+  ],
+  "new_confirmed_micro_cny": 16612,
+  "new_unknown_hold_micro_cny": 900000,
+  "unknown_is_not_actual_charge": true
+}

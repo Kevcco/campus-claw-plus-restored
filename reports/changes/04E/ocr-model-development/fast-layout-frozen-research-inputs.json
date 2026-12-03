@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-18T10:10:04.307220+00:00",
+  "engine": "tesseract-5.5.4-fast-8741641-cjk1",
+  "base_image": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "model_source_files": {
+    "chi_sim.traineddata": {
+      "bytes": 2469156,
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "source": "existing pinned fast research image /opt/tessdata/chi_sim.traineddata"
+    },
+    "eng.traineddata": {
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "source": "existing pinned fast research image /opt/tessdata/eng.traineddata"
+    }
+  },
+  "engine_files": {
+    "cjk_layout.py": "6e2b101b4ba40992178a6f025e95afc0b9a0bc8f78c471971e78f09ad41916ec",
+    "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "ocr_pdf.py": "de0f333f4d611f1cbe36b7043d0f7cfa5545b4eb0c564da0b200894a7769dbef",
+    "ocr_process.py": "0bb0052a74a29057530211f2405764fb2c2f086614b86906e3f2df1e9183149c",
+    "ocr_result.py": "53142c2567184532028730b748a72ee612073e253521909b0715f5bcb1814715"
+  },
+  "scope": "development-positive4 and development-negative10 only; no v1 blind inputs; no production install",
+  "v1_blind_used": false,
+  "params_unchanged": true,
+  "postprocessing": "cjk-layout-v1: same-line original raster close words <=0.75 glyph; only ASCII spaces between CJK edges; preserve words/punctuation/columns/English/newlines",
+  "scorer_changed": false
+}

@@ -1,0 +1,74 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-zero-model-corpus-continuation-v1",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scope": "Only recreate controlled same100DOCX/1000parsed sources and preserve a usable9 checkpoint after actual tmpfs-copy failure; zero real provider config/calls, zero rerun of completed formal100 keyword queries, no old marker deletion. No formal vector/hybrid or performance result.",
+  "predecessor": [
+    {
+      "path": "docs/contracts/semantic-v1/formal-runtime-v1.json",
+      "sha256": "155e938860a43493027fe16902afd20bf7918709e3c1ed407988c39741f95a94"
+    },
+    {
+      "path": "reports/changes/04E/semantic-formal-preparation/keyword-v1-checkpoint-failed-manifest.json",
+      "sha256": "4bfd743f40948e10e7a4da9495c98c55d32234fd9371695e73f1f6a90ab69c3d"
+    },
+    {
+      "path": "output/semantic-formal-preparation/results-v1.json",
+      "sha256": "0b970a01bffe073cb9d4d75718775a7d7046a3951c5cb4ca0393f8f65ca6f52b"
+    },
+    {
+      "path": "output/semantic-formal-preparation/attempt-v1.json",
+      "sha256": "b333a7c361305a6f448907831a4a874f979c06fc3a36f7174648498b35c0b1f8"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-3ffffa0a4f44/results.json",
+      "sha256": "39614ece2525299377eb72937308de47d173d82f49970aa166580345670900a5"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-3ffffa0a4f44/rankings.json",
+      "sha256": "e80ce86ee1004e3b7b0b4a0321ff53a70f10be17e5bf934ef645da4d6130bf67"
+    },
+    {
+      "path": "output/semantic-keyword/campus-wiring-3ffffa0a4f44/persistent-rows.json",
+      "sha256": "91afdcecd2818a8e0215a0cc6804934031f1643ed3f55b9e26ccb5b194a7b039"
+    }
+  ],
+  "previous_keyword_directory": "output/semantic-keyword/campus-wiring-3ffffa0a4f44",
+  "required_keyword_status": {
+    "exit_code": 0,
+    "documents": 100,
+    "actual_chunks": 1000,
+    "queries": 100,
+    "model_calls": 0
+  },
+  "source_checks": "new real HTTPS uploads/parser/body/version/all codepoint locations/100 original downloads/1000 SQL rows; join both runs by frozen document source key+unit and compare every title/quote/offset/ordinal/version, permitting only own physical IDs/class IDs to differ",
+  "backup_export": "mysqldump consistent9 while own writers stopped; docker exec cat streams only dump bytes into exclusive local private file descriptor, never capture/print body in logs; validate source ownership/existence and final SHA/bytes. No docker cp for tmpfs, no database/table/permission assertion relaxation.",
+  "documentation": "https://docs.docker.com/reference/cli/docker/container/cp/#corner-cases",
+  "single_use": [
+    "output/semantic-formal-preparation/attempt-v2.json",
+    "output/semantic-formal-preparation/claim-v2.json"
+  ],
+  "model_provider_calls": 0,
+  "real_provider_config_loaded": false,
+  "new_keyword_queries": 0,
+  "original_driver_ms": 240000,
+  "original_ingestion_ms": 180000,
+  "runtime_child_ms": 590000,
+  "root_gate_ms": [
+    600000,
+    180000,
+    300000,
+    600000
+  ],
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "breached": false,
+    "available": 19915186
+  },
+  "unknown_attempts_retained": 8,
+  "not_claimed": "C3 quality/permission/performance, current new code full gate or04E archive; progress stays35/40."
+}

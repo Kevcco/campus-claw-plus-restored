@@ -1,0 +1,82 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-numeric-search-observation-v1",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "reason": "真实默认10/11浏览器query200/5503ms结算但items空，预期1失败；旧向量未留，不能声称实际cosine。C3同时要求模型/网络/索引分段，先冻结内部必要数值观测再实施，不以诊断调参。",
+  "profile": {
+    "path": "docs/contracts/semantic-v1/profile-v1.json",
+    "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+    "id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "minimum_cosine": 0.65,
+    "minimum_gap": 0.08,
+    "rrf_k": 60,
+    "candidate_limit": 100
+  },
+  "budgets": "query10/public11/document8/health3和正式p95<=6秒、原600/180/300/600秒、20CNY与七unknown不变；无新配置/网络/公开操作/自动模型请求。",
+  "log": {
+    "module": "semantic",
+    "message": "semantic search evaluated",
+    "request_id": "既有Observe生成且与X-Request-ID相同",
+    "closed_strings": [
+      "mode:vector|hybrid|invalid",
+      "decision:not_ranked|empty_index|below_cosine|below_gap|eligible",
+      "outcome:success|error"
+    ],
+    "integers": [
+      "candidate_count",
+      "literal_count",
+      "selected_count"
+    ],
+    "nullable_finite_numbers": [
+      "top1_cosine",
+      "top10_cosine",
+      "gap"
+    ],
+    "nonnegative_finite_milliseconds": [
+      "admission_ms",
+      "load_ms",
+      "model_ms",
+      "rank_ms",
+      "verify_ms",
+      "index_ms",
+      "search_ms"
+    ],
+    "prohibited": "查询串/正文/标题/URL参数/源key/文档或班级或用户或session ID/向量与向量摘要/原始错误/令牌/模型钥/账本identity及nonce均不进本事件。"
+  },
+  "semantics": "原Rank/Search作为兼容入口调用同一有观测核心；观测不能影响候选排序、拒答/融合/返回索引、配额/费用、错误或出处验证。回调故障不改变业务结果。HTTP JSON仍只有mode/index_version/items，失败原Error。不持久化query向量，不新增缓存。",
+  "timing_limit": "model_ms是整个私有RPC，不冒充供应商纯计算；网关既有DNS/TLS/send/headers/body另留。headers含网络/远端等待，不能据其推断纯计算。index_ms为load+rank+verify；HTTP原duration_ms仍独立覆盖鉴权/边界。",
+  "validation": "观测开关结果逐项相同、原40封存开发排名对照和全部旧断言保持；无候选/低cos/低gap/成功/故障/取消与回调故障、JSON双路径/日志字段白名单和私密文本拒绝均真实验证；受控破坏红→恢复0。新镜像/默认HTTPS/付费对照与正式C3另验。",
+  "before": [
+    {
+      "path": "backend/internal/semantic/rank.go",
+      "sha256": "6175be56cbbac2e99ce1e444b3018abf176df4048e66b8ec32e80d190ec699f8"
+    },
+    {
+      "path": "backend/internal/semantic/search.go",
+      "sha256": "8af43e390aac1087e5d61bb51534db8277e5a38e41000c52afc713d0d6d29a03"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic.go",
+      "sha256": "fd797862065d4eafe86e74d150ed358deeeac749488484c502e8fb5f0d3e4624"
+    },
+    {
+      "path": "backend/internal/semantic/rank_test.go",
+      "sha256": "a1a00fdac2a5909117692dedee9e8414401f652a46ce1bcdbe2d8f4543ac321a"
+    },
+    {
+      "path": "backend/internal/semantic/search_test.go",
+      "sha256": "c2d8bc8c168d62b2f358a228859aa534434803e274e68ba9d3cbccd67e0a07fd"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic_test.go",
+      "sha256": "89aa8919b7115ffeed801dfed00767eb435706e67e503fc45306a6ea7e51e9fc"
+    }
+  ]
+}

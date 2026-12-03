@@ -1,0 +1,53 @@
+{
+  "exit_code": 0,
+  "scope": "explicit real React CatalogPage/IndexPanel in loopback Firefox using synthetic clients; not default UI activation, real login/API/provider or C3",
+  "checks": [
+    {
+      "name": "potentially billed query must not replay after401",
+      "red_exit": 1,
+      "restored_exit": 0
+    }
+  ],
+  "browser": {
+    "exit_code": 0,
+    "scope": "real Firefox/React with synthetic clients only",
+    "cases": [
+      "server rank and parsed/reviewed protected source routes; no keyword fallback",
+      "empty and503 stay distinct; old results removed; explicit keyword selection only",
+      "lost receipt does not auto replay; status read preserves original key/body for manual confirmation",
+      "failed retry uses addressed failed job and a new explicit request",
+      "student has no teacher writes; context remount discards delayed semantic results",
+      "keyboard mode control,360/1440 all states and real browser200% without CSS zoom"
+    ],
+    "screenshots": [
+      "teacher-empty-360.png",
+      "teacher-empty-1440.png",
+      "hybrid-results-360.png",
+      "hybrid-results-1440.png",
+      "no-answer-360.png",
+      "no-answer-1440.png",
+      "dependency-error-360.png",
+      "dependency-error-1440.png",
+      "uncertain-rebuild-360.png",
+      "uncertain-rebuild-1440.png",
+      "failed-rebuild-360.png",
+      "failed-rebuild-1440.png",
+      "running-rebuild-360.png",
+      "running-rebuild-1440.png",
+      "student-360.png",
+      "student-1440.png",
+      "loading-search-360.png",
+      "loading-search-1440.png",
+      "native-200.png"
+    ],
+    "native_zoom": {
+      "setting": "browser.content.full-zoom",
+      "value": 2,
+      "before_css_width": 1440,
+      "after_css_width": 720,
+      "css_zoom": 1,
+      "profile_isolated": true
+    }
+  },
+  "source_unchanged": true
+}

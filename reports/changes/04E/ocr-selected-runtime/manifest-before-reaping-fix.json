@@ -1,0 +1,34 @@
+{
+  "scope": "isolated real selected OCR private HTTP after cgroup OOM classification fix; not default activation or native security closure",
+  "image_id": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "command_exit_code": 0,
+  "tests": 4,
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory": 536870912,
+    "pids": 32,
+    "tmpfs": 67108864,
+    "readonly_root": true,
+    "user": "65532:65532"
+  },
+  "files": {
+    "reports/changes/04E/ocr-selected-runtime/responses/dev-01.png.response.json": "36954c93adf92a113298005fb762bab6fbb25fcdecf1ccbf121f5d11aaaace77",
+    "reports/changes/04E/ocr-selected-runtime/responses/dev-02.jpg.response.json": "2f1d51dca409392f606b0f835a2a954b02b0597095a8cc0f8b0cea8208121472",
+    "reports/changes/04E/ocr-selected-runtime/responses/dev-03.png.response.json": "b41cdc216c982ec970b09799d9f2fcd1ef45b940f6a2ef4c3dc256df38c60e7d",
+    "reports/changes/04E/ocr-selected-runtime/responses/dev-04.png.response.json": "12103a0170eeca14c0fb0fcbe36f68b215a2a699c900e80c64bcccab97bd3c71",
+    "reports/changes/04E/ocr-selected-runtime/responses/development-positive.pdf.response.json": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4",
+    "reports/changes/04E/ocr-selected-runtime/responses/mixed.pdf.response.json": "b7d5059d1858c94e7d568fbe315a2c24feb4ef78c927e390b6d02df3636a8ca1",
+    "reports/changes/04E/ocr-selected-runtime/responses/text-only.pdf.response.json": "4d8291581d53efc17db53b84257c6eca844f6f7cbb9cd623a41bf52029da9218",
+    "document-parser/ocr_v2/ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "document-parser/ocr_v2/ocr_orientation.py": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1",
+    "document-parser/ocr_v2/ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+    "document-parser/ocr_v2/ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+    "document-parser/ocr_v2/ocr_result.py": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da",
+    "document-parser/ocr_mixed_process.py": "2fd8c8e73e8b61759690b5b76612376de942c220c4ad94904d67d2c503448afa",
+    "document-parser/ocr_v2_server.py": "effb9be785f0c02f87636b35186b96f0d7c2546f281dab8fd07505f39d53849b",
+    "document-parser/ocr_server.py": "60e35940cc8519676b3e2d72261689fb5f2966fa3cd6a70995fac3dad82dddac",
+    "document-parser/test_ocr_v2_http.py": "a1e76a90b952dab4ef6f62f2434631a8b1936a680e84b55f93ef2c9b65677960"
+  },
+  "cleanup": "--rm container exited; only explicit local test artifact bind writable"
+}

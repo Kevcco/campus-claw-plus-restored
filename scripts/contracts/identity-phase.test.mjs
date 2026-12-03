@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import {parse} from 'yaml'
 import { validateIdentityPhase } from './identity-phase.mjs'
-const read=n=>JSON.parse(readFileSync(`docs/contracts/${n}`,'utf8'))
-const fixture=()=>[read('openapi.yaml'),read('config-register.json'),read('identity-phase.json')]
+const read=n=>parse(readFileSync(`docs/contracts/${n}`,'utf8'))
+const original = [read('openapi.yaml'), read('config-register.json'), read('identity-phase.json')]
+const fixture = () => structuredClone(original)
 const reject=changes=>{for(const change of changes){const v=fixture();change(...v);assert.throws(()=>validateIdentityPhase(...v),change.toString())}}
 test('ICF-SC-01/02 active identity health is unique and anonymous; no skeleton fallback',()=>{
  validateIdentityPhase(...fixture())

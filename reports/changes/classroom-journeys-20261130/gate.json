@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "seconds": 978.8856364000021,
+  "same_source": true,
+  "gate": {
+    "time": "2026-11-30T11:11:13.048Z",
+    "node": "v25.2.1",
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 425280
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 5299
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 89685
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 457705
+      }
+    ],
+    "notRun": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Historical receipt projection only; runtime tests continue reading live application",
+  "inputs": {
+    "backend/internal/identityapp/app.go": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/backend__internal__identityapp__app.go.txt",
+      "previous_candidate_sha256": "301608e74804b2720fcab42b4f8c846ffda409c5b869039b2f83f903d4ccb829",
+      "current_sha256": "a4e546015264bf98cfd49a778ec78dcf5f893e10413a9b650b0e5d6a3f8172df",
+      "current_error": "Changed assignment candidate: ",
+      "snapshot_error": "Changed pre-assignment snapshot: "
+    },
+    "frontend/src/auth/client.ts": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/frontend__src__auth__client.ts.txt",
+      "previous_candidate_sha256": "0d707a7d2141e99073fbf590510b225e7624d2fc71b8e4b8ace45c67f6fbb86f",
+      "current_sha256": "1cfda83cd803c32e64199a85a3e046260519db5b1e38f139433bf3201abf903f",
+      "current_error": "Changed public audit candidate: ",
+      "snapshot_error": "Changed pre-audit snapshot: "
+    },
+    "frontend/src/pages/App.tsx": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/frontend__src__pages__App.tsx.txt",
+      "previous_candidate_sha256": "07af4cdaebd1d901cfaeb93c3904d18d60af38299cfbc95f60c23fe4d3f13a41",
+      "current_sha256": "86aa409e885e480c2a2b47ef5a4221e829b2d703399d78ccf93e2c94a725ac98",
+      "current_error": "Changed classroom candidate: ",
+      "snapshot_error": "Changed pre-classroom snapshot: "
+    },
+    "package.json": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/package.json.txt",
+      "previous_candidate_sha256": "404d356e5416acdde9e18a9b9c6320ff5fa89bea602a3cde570eb3c0aa48c73d",
+      "current_sha256": "9587ddac5f0be023c013cfe860b917dec91e22bf23f26396f48244f70028a1ae",
+      "current_error": "Changed reliability candidate: ",
+      "snapshot_error": "Changed pre-reliability snapshot: "
+    },
+    "frontend/src/assignments/Pages.tsx": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/frontend__src__assignments__Pages.tsx.txt",
+      "previous_candidate_sha256": "0e08df67ff888fb960aa760d82c67f469bd14b86be1c034b8f3b0a60eb544167",
+      "current_sha256": "18dca26d9aca6c5c1afbcf95cb0b7206fc2d0e5b9c7f0311a8f4c25f4a1ee2f5",
+      "current_error": "Changed classroom candidate: ",
+      "snapshot_error": "Changed pre-classroom snapshot: "
+    },
+    "frontend/src/components/ExperienceAccounts.tsx": {
+      "snapshot": "reports/changes/trial-experience-20261203/before/frontend__src__components__ExperienceAccounts.tsx.txt",
+      "previous_candidate_sha256": "3fa6e9b996449efe6f15daf33efe29afd48370fb6b51adce652a8b465cd82b30",
+      "current_sha256": "ac27cc8eb0f179b9e43aeeb9720ccd2b6b4ced583b195942b80ff328c40c74b8",
+      "current_error": "Changed classroom candidate: ",
+      "snapshot_error": "Changed pre-classroom snapshot: "
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "candidate_only": false,
+  "original_classroom_updated": true,
+  "cohorts": [
+    {
+      "cohort": "teaching-live-v1",
+      "success": true,
+      "unique_layout_checks": 17,
+      "native200_checks": 2,
+      "receipt_sha256": "048c2179bcb09b942b189393b81a1309c4c196554bcbd314a32ab52261e25d07",
+      "stages": [
+        {
+          "name": "personal-model-test",
+          "completed": true,
+          "ledger_state": "unknown",
+          "charged_micro_cny": null,
+          "attempts": 1
+        },
+        {
+          "name": "personal-model-test-v2",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 1761,
+          "attempts": 1
+        },
+        {
+          "name": "personal-teaching-generation",
+          "completed": false,
+          "ledger_state": "unknown",
+          "charged_micro_cny": null,
+          "attempts": 1
+        },
+        {
+          "name": "personal-teaching-generation-v2",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 16580,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "cohort": "rechecks-live-v1",
+      "success": true,
+      "unique_layout_checks": 7,
+      "native200_checks": 1,
+      "receipt_sha256": "cc1f7c2b1f5c7d9aa9d86c22af5f9464bdbcc528522fcce6b6c6555ca2189ee8",
+      "stages": [
+        {
+          "name": "original-submit",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 7785,
+          "attempts": 1
+        },
+        {
+          "name": "student-connection",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 945,
+          "attempts": 1
+        },
+        {
+          "name": "new-question",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 7848,
+          "attempts": 1
+        },
+        {
+          "name": "assess-answer",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 6360,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "cohort": "courses-live-v1",
+      "success": true,
+      "unique_layout_checks": 23,
+      "native200_checks": 2,
+      "receipt_sha256": "e24878f7073be88e095318aea245210cba146e6fd79c7c1f087d0c247b529ed9",
+      "stages": [
+        {
+          "name": "scoped-answer",
+          "completed": false,
+          "ledger_state": "settled",
+          "charged_micro_cny": 15146,
+          "attempts": 2
+        },
+        {
+          "name": "scoped-answer-v2",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 14244,
+          "attempts": 2
+        },
+        {
+          "name": "empty-answer",
+          "completed": true,
+          "ledger_state": "settled",
+          "charged_micro_cny": 8152,
+          "attempts": 2
+        }
+      ]
+    }
+  ],
+  "recheck_concurrent_replay": {
+    "success": true,
+    "simultaneous_exact_retries": 2,
+    "changed_answer_status": 409,
+    "recheck_id": "1",
+    "personal_recheck_attempt_count_unchanged": true,
+    "answer_and_result_unchanged": true
+  },
+  "remaining": [
+    "New formal AI quality admission",
+    "Owner final product experience"
+  ],
+  "course_failed_assertion": {
+    "reason": "Question 分母 has no literal match in selected document; empty result was correct for the documented keyword scope",
+    "model_success": true,
+    "assertion_failed": true,
+    "recorded_conversation": "1",
+    "recorded_turn": "1",
+    "replayed": false,
+    "new_question": "原式"
+  },
+  "course_index_unchanged": true,
+  "whole_source_gate_passed": true,
+  "encrypted_restore_seconds": 24.076,
+  "deployed_layout_checks": 92
+}

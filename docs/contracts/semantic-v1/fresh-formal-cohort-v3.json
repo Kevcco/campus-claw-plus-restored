@@ -1,0 +1,74 @@
+{
+  "status": "owner-frozen-fresh-formal-cohort-v3-not-executed",
+  "authority": "用户明确允许开发集改进后以新未见正式题复验；上一轮失败/全部费用/unknown和标记保留。",
+  "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+  "questions": {
+    "path": "document-parser/testdata/semantic-v3/formal-questions.json",
+    "sha256": "1a9d5152b64b0c8e9f1ecb48efeccf55969aaf4375cb2f61e3de61c74568135e",
+    "semantic_sha256": "746888ae76ac0aa784d6d56e9bd043410c352a4a3f6f518c5fe5f61c0f042678",
+    "counts": {
+      "paraphrase": 50,
+      "exact": 30,
+      "no_answer": 20
+    }
+  },
+  "corpus": {
+    "path": "document-parser/testdata/semantic-v2/candidate-inputs.zip",
+    "sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+    "documents": 100,
+    "chunks": 1000,
+    "new_embedding_inputs": 0
+  },
+  "development_inputs": "原6文档/338段/20题向量，仅开发选择、无新模型发送。",
+  "normalization_boundary_recheck": "最终Go/Python数值规范化与开发40行一致，9/10正确无答案、Recall5仍0.64/MRR10仍0.85；不代表正式通过。",
+  "independence": "同负责人出题和标注，未冒称独立人员盲审；冻结前无新题排序/模型结果。仅查询字符串完全新，语料仍同，新增支持出处可能与历史题重叠。",
+  "no_answer_review": "审查相关课程节选，并对所求方法/条件组合作全文核对；未匹配仅作为辅助，不把字符串缺失本身当语义证明。20条逐题缺失理由保留在gold。",
+  "targets": {
+    "hybrid_recall5": 0.85,
+    "hybrid_mrr10": 0.75,
+    "paraphrase_gain": 0.1,
+    "exact_recall5": 0.9,
+    "correct_empty": 18,
+    "p95_ms": 6000
+  },
+  "execution": {
+    "keyword_baseline_queries": 100,
+    "vector_queries": 100,
+    "hybrid_queries": 100,
+    "warmups": 6,
+    "automatic_retry": false,
+    "supplier_model_unchanged": true,
+    "maximum_new_provider_calls": 206,
+    "budget_total_micro_cny": 20000000
+  },
+  "evidence": [
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-cohort-selection-precommit.json",
+      "sha256": "c35052ddf0a446e41ffc8b28c460a2b57718e12d5044f24aef3778d613a968e0"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-paraphrases.py",
+      "sha256": "202d0e60c65c9e9835d44bf297375ebcada627819fe5dc18a00a54a1c6a8050c"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-no-answer.py",
+      "sha256": "f2506e572b8b8206510f898da72536acf31ec99ace6d7183bd7987ab505258ce"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-paraphrase-candidates.json",
+      "sha256": "539a8f1cc952054949b0f2b69ed373239c552f987f0b110dcc60627fb7055d0d"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-paraphrase-annotation-candidates.json",
+      "sha256": "b25e6fb0df7e21adb672336e0c054c217e920862bc75441a72cc77073c968ad9"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/new-exact-annotation-candidates.json",
+      "sha256": "e4cd463302187200ff29c028b4d3cbffe50f9ea06ce67a69b740a8458cfa7c05"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/freeze-new-cohort.py",
+      "sha256": "d504a3b4c249a5529a7764a5501d6937d217cf9d7b9a9f8520da2d7a935b978a"
+    }
+  ]
+}

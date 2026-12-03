@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"mime"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 )
@@ -18,6 +19,12 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 	return Observe(logger, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		routes := map[string]string{"/health": "GET", "/api/v1/auth/login": "POST", "/api/v1/auth/csrf": "GET", "/api/v1/auth/refresh": "POST", "/api/v1/me": "GET", "/api/v1/auth/logout": "POST", "/api/v1/auth/switch-class": "POST"}
+		if service.SessionPoliciesEnabled() {
+			routes["/api/v1/auth/login-with-options"] = "POST"
+			routes["/api/v1/auth/sessions"] = "GET"
+			routes["/api/v1/auth/session-policy"] = "GET"
+			routes["/api/v1/auth/revoke-other-sessions"] = "POST"
+		}
 		method, ok := routes[r.URL.Path]
 		if !ok {
 			http.NotFound(w, r)
@@ -33,6 +40,10 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
+		if (r.URL.Path == "/api/v1/auth/login-with-options" || r.URL.Path == "/api/v1/auth/session-policy" || r.URL.Path == "/api/v1/auth/revoke-other-sessions") && r.URL.RawQuery != "" {
+			writeIdentityError(w, identity.ErrInvalid)
+			return
+		}
 		body, e := strictjson.Read(r.Body)
 		if e != nil {
 			writeIdentityError(w, e)
@@ -67,12 +78,31 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 			return nil
 		}
 		switch r.URL.Path {
-		case "/api/v1/auth/login":
+		case "/api/v1/auth/login", "/api/v1/auth/login-with-options":
 			var input struct {
 				Username string `json:"username"`
 				Password string `json:"password"`
 			}
-			if e = decode(&input); e != nil {
+			remember := true
+			if r.URL.Path == "/api/v1/auth/login-with-options" {
+				var options struct {
+					Username string `json:"username"`
+					Password string `json:"password"`
+					Remember *bool  `json:"remember_device"`
+				}
+				e = decode(&options)
+				if e == nil && options.Remember == nil {
+					e = identity.ErrInvalid
+				}
+				if e == nil {
+					input.Username = options.Username
+					input.Password = options.Password
+					remember = *options.Remember
+				}
+			} else {
+				e = decode(&input)
+			}
+			if e != nil {
 				break
 			}
 			if !identity.TextLength(input.Username, 1, 64) || !identity.TextLength(input.Password, 1, 128) {
@@ -85,10 +115,51 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 				return
 			}
 			var out identity.Issued
-			out, e = service.Login(r.Context(), input.Username, input.Password, rid)
+			if service.SessionPoliciesEnabled() {
+				out, e = service.LoginWithOptions(r.Context(), input.Username, input.Password, rid, remember, r.UserAgent())
+			} else {
+				out, e = service.Login(r.Context(), input.Username, input.Password, rid)
+			}
 			if e == nil {
-				setRefresh(w, out.Refresh, false)
+				setIssuedRefresh(w, out)
 				json.NewEncoder(w).Encode(out.Body)
+			}
+		case "/api/v1/auth/sessions", "/api/v1/auth/session-policy":
+			var list identity.SessionList
+			page := 1
+			if r.URL.RawQuery != "" {
+				q, err := url.ParseQuery(r.URL.RawQuery)
+				if err != nil || len(q) != 1 || len(q["page"]) != 1 {
+					e = identity.ErrInvalid
+					break
+				}
+				page, err = strconv.Atoi(q.Get("page"))
+				if err != nil || page < 1 || page > 10000 || strconv.Itoa(page) != q.Get("page") {
+					e = identity.ErrInvalid
+					break
+				}
+			}
+			list, e = service.Sessions(r.Context(), access, page)
+			if e == nil {
+				if len(body) != 0 {
+					e = identity.ErrInvalid
+					break
+				}
+				if r.URL.Path == "/api/v1/auth/sessions" {
+					json.NewEncoder(w).Encode(list)
+				} else {
+					found := false
+					for _, session := range list.Items {
+						if session.Current {
+							json.NewEncoder(w).Encode(session)
+							found = true
+							break
+						}
+					}
+					if !found {
+						e = identity.ErrUnauthenticated
+					}
+				}
 			}
 		case "/api/v1/me":
 			var p identity.Principal
@@ -113,6 +184,25 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 		default:
 			action := strings.TrimPrefix(r.URL.Path, "/api/v1/auth/")
 			in := identity.Mutation{Action: action, Access: access, Refresh: refresh, Origin: single("Origin"), CSRF: single("X-CSRF-Token"), RequestID: rid}
+			if action == "revoke-other-sessions" {
+				var name string
+				name, e = service.PasswordSubject(r.Context(), access)
+				if e != nil {
+					break
+				}
+				if allowed, retry := limiter.Allow(cfg.Source(r.RemoteAddr, r.Header.Values("X-Real-IP")), name); !allowed {
+					w.Header().Set("Retry-After", strconv.Itoa(retry))
+					writeIdentityCode(w, 429, "RATE_LIMITED", "请稍后重试")
+					return
+				}
+				in.Password = func() (string, error) {
+					var input struct {
+						Password string `json:"password"`
+					}
+					err := decode(&input)
+					return input.Password, err
+				}
+			}
 			in.ClassID = func() (string, error) {
 				var input struct {
 					ClassID string `json:"class_id"`
@@ -122,7 +212,7 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 			}
 			// Empty body checks execute after auth within the mutation transaction.
 			in.ValidateBody = func() error {
-				if action != "switch-class" && len(body) != 0 {
+				if action != "switch-class" && action != "revoke-other-sessions" && len(body) != 0 {
 					return identity.ErrInvalid
 				}
 				return nil
@@ -130,11 +220,13 @@ func IdentityHandler(logger *slog.Logger, service *identity.Service, repo identi
 			var out identity.Issued
 			out, e = service.Mutate(r.Context(), in)
 			if e == nil {
-				if action == "logout" {
+				if action == "revoke-other-sessions" {
+					w.WriteHeader(204)
+				} else if action == "logout" {
 					setRefresh(w, "", true)
 					w.WriteHeader(204)
 				} else {
-					setRefresh(w, out.Refresh, false)
+					setIssuedRefresh(w, out)
 					json.NewEncoder(w).Encode(out.Body)
 				}
 			}
@@ -151,6 +243,13 @@ func setRefresh(w http.ResponseWriter, value string, clear bool) {
 	}
 	http.SetCookie(w, &http.Cookie{Name: "campus_refresh", Value: value, Path: "/api/v1/auth", HttpOnly: true, Secure: true, SameSite: http.SameSiteStrictMode, MaxAge: age})
 }
+func setIssuedRefresh(w http.ResponseWriter, out identity.Issued) {
+	if out.CookieMaxAge == nil {
+		setRefresh(w, out.Refresh, false)
+		return
+	}
+	http.SetCookie(w, &http.Cookie{Name: "campus_refresh", Value: out.Refresh, Path: "/api/v1/auth", HttpOnly: true, Secure: true, SameSite: http.SameSiteStrictMode, MaxAge: *out.CookieMaxAge})
+}
 func writeIdentityCode(w http.ResponseWriter, status int, code, message string) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(map[string]any{"error": map[string]any{"code": code, "message": message, "fields": []any{}, "details": nil}, "request_id": w.Header().Get("X-Request-ID")})
@@ -158,6 +257,8 @@ func writeIdentityCode(w http.ResponseWriter, status int, code, message string) 
 func writeIdentityError(w http.ResponseWriter, e error) {
 	status, code, message := 503, "DEPENDENCY_UNAVAILABLE", "服务暂不可用"
 	switch {
+	case errors.Is(e, identity.ErrPersonalModel):
+		status, code, message = 503, "DEPENDENCY_UNAVAILABLE", identity.ErrPersonalModel.Error()
 	case errors.Is(e, identity.ErrInvalid), errors.Is(e, strictjson.ErrInvalid):
 		status, code, message = 400, "VALIDATION_ERROR", "请求格式错误"
 	case errors.Is(e, strictjson.ErrTooLarge):

@@ -1,0 +1,513 @@
+[
+  {
+    "id": "fresh-p01",
+    "kind": "paraphrase",
+    "query": "When a chapter topic remains unclear, what help can a learner request from a virtual assistant?",
+    "answer_summary": "Ask for an explanation of the unclear topic.",
+    "selected": "python-c01-b:p6",
+    "candidate_relevant": [
+      "python-c01-b:p6"
+    ]
+  },
+  {
+    "id": "fresh-p02",
+    "kind": "paraphrase",
+    "query": "In a Fibonacci call graph, what do the frames and the lines between them represent?",
+    "answer_summary": "Frames represent function calls and connecting lines identify the functions they call.",
+    "selected": "python-c10-b:p1",
+    "candidate_relevant": [
+      "python-c10-b:p1"
+    ]
+  },
+  {
+    "id": "fresh-p03",
+    "kind": "paraphrase",
+    "query": "What replaces an embedded expression when Python evaluates an f-string?",
+    "answer_summary": "Its evaluated result is substituted into the resulting string.",
+    "selected": "python-c13-a:p7",
+    "candidate_relevant": [
+      "python-c13-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p04",
+    "kind": "paraphrase",
+    "query": "Which exception terminates a function that keeps recursively calling itself without reaching a stopping case?",
+    "answer_summary": "RecursionError, reporting that the maximum recursion depth has been exceeded.",
+    "selected": "python-c05-a:p10",
+    "candidate_relevant": [
+      "python-c05-a:p10"
+    ]
+  },
+  {
+    "id": "fresh-p05",
+    "kind": "paraphrase",
+    "query": "How does the guarded factorial implementation handle a non-integer argument or an argument below zero?",
+    "answer_summary": "It prints the corresponding error message and returns None.",
+    "selected": "python-c06-b:p5",
+    "candidate_relevant": [
+      "python-c06-b:p5"
+    ]
+  },
+  {
+    "id": "fresh-p06",
+    "kind": "paraphrase",
+    "query": "How is finding book vocabulary missing from a reference word list framed as a set operation?",
+    "answer_summary": "Subtract the reference word-list set from the set of words in the book.",
+    "selected": "python-c12-a:p7",
+    "candidate_relevant": [
+      "python-c12-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p07",
+    "kind": "paraphrase",
+    "query": "Why can the generator-based uses_none check avoid scanning every letter of a word?",
+    "answer_summary": "any stops when it first encounters a True value.",
+    "selected": "python-c18-b:p1",
+    "candidate_relevant": [
+      "python-c18-b:p1"
+    ]
+  },
+  {
+    "id": "fresh-p08",
+    "kind": "paraphrase",
+    "query": "What information does a Counter associate with each key, and what restriction applies to its keys?",
+    "answer_summary": "It maps hashable keys to occurrence counts.",
+    "selected": "python-c18-a:p4",
+    "candidate_relevant": [
+      "python-c18-a:p4"
+    ]
+  },
+  {
+    "id": "fresh-p09",
+    "kind": "paraphrase",
+    "query": "Why can Python display a division result with a decimal point even when its value is a whole number?",
+    "answer_summary": "The division produces a floating-point result rather than an integer.",
+    "selected": "python-c01-a:p2",
+    "candidate_relevant": [
+      "python-c01-a:p2",
+      "python-c01-b:p4"
+    ]
+  },
+  {
+    "id": "fresh-p10",
+    "kind": "paraphrase",
+    "query": "Why use a dictionary instead of a list when looking up a number from a word rather than a word from a numeric position?",
+    "answer_summary": "A dictionary supports mapping a word key to its associated integer value.",
+    "selected": "python-c10-a:p1",
+    "candidate_relevant": [
+      "python-c10-a:p1",
+      "python-c10-a:p2"
+    ]
+  },
+  {
+    "id": "fresh-p11",
+    "kind": "paraphrase",
+    "query": "Which property prevents tuple elements from being changed in place, unlike list elements?",
+    "answer_summary": "Tuples are immutable.",
+    "selected": "python-c11-a:p1",
+    "candidate_relevant": [
+      "python-c11-a:p1",
+      "python-c11-a:p3"
+    ]
+  },
+  {
+    "id": "fresh-p12",
+    "kind": "paraphrase",
+    "query": "How can repeated turtle commands be made available without writing their module prefix each time?",
+    "answer_summary": "Import the functions from jupyturtle into the current namespace.",
+    "selected": "python-c04-a:p2",
+    "candidate_relevant": [
+      "python-c04-a:p1",
+      "python-c04-a:p2",
+      "python-c04-b:p10"
+    ]
+  },
+  {
+    "id": "fresh-p13",
+    "kind": "paraphrase",
+    "query": "What happens before execution when Python detects a program structure that violates its syntax rules?",
+    "answer_summary": "It immediately reports a syntax error and does not run the program.",
+    "selected": "python-c02-b:p3",
+    "candidate_relevant": [
+      "python-c02-b:p3"
+    ]
+  },
+  {
+    "id": "fresh-p14",
+    "kind": "paraphrase",
+    "query": "Where does a function docstring appear, and what is it meant to explain?",
+    "answer_summary": "At the beginning of the function; it documents the function interface.",
+    "selected": "python-c04-b:p3",
+    "candidate_relevant": [
+      "python-c04-b:p3"
+    ]
+  },
+  {
+    "id": "fresh-p15",
+    "kind": "paraphrase",
+    "query": "What defect in the first add_time attempt motivates handling minute overflow with divmod?",
+    "answer_summary": "The prototype can produce an invalid time because minute totals are not carried into hours.",
+    "selected": "python-c14-a:p9",
+    "candidate_relevant": [
+      "python-c14-a:p8",
+      "python-c14-a:p9"
+    ]
+  },
+  {
+    "id": "fresh-p16",
+    "kind": "paraphrase",
+    "query": "What persistent mapping facility does the photo-caption example use to create and update its key-value store?",
+    "answer_summary": "The shelve module provides a shelf.",
+    "selected": "python-c13-b:p1",
+    "candidate_relevant": [
+      "python-c13-b:p1",
+      "python-c13-c:p7"
+    ]
+  },
+  {
+    "id": "fresh-p17",
+    "kind": "paraphrase",
+    "query": "How can the most_frequent_letters exercise arrange sorted letter frequencies in descending order?",
+    "answer_summary": "Use reversed with sorted, or pass reverse=True to sorted.",
+    "selected": "python-c11-b:p9",
+    "candidate_relevant": [
+      "python-c11-b:p9"
+    ]
+  },
+  {
+    "id": "fresh-p18",
+    "kind": "paraphrase",
+    "query": "Which special stack frame owns a variable created outside every function?",
+    "answer_summary": "The topmost __main__ frame.",
+    "selected": "python-c03-a:p10",
+    "candidate_relevant": [
+      "python-c03-a:p10"
+    ]
+  },
+  {
+    "id": "fresh-p19",
+    "kind": "paraphrase",
+    "query": "In the pregnancy-length CDF comparison using the CLT, how are the observed mean difference and its opposite marked?",
+    "answer_summary": "Vertical dotted lines are drawn at the observed difference and its negative.",
+    "selected": "stats-c14-b:p2",
+    "candidate_relevant": [
+      "stats-c14-b:p2"
+    ]
+  },
+  {
+    "id": "fresh-p20",
+    "kind": "paraphrase",
+    "query": "How is the exponential rate chosen so that the model for event-time differences has the same mean as the data?",
+    "answer_summary": "Use the reciprocal of the data mean as lam.",
+    "selected": "stats-c06-b:p6",
+    "candidate_relevant": [
+      "stats-c05-a:p9",
+      "stats-c06-b:p6"
+    ]
+  },
+  {
+    "id": "fresh-p21",
+    "kind": "paraphrase",
+    "query": "What preparation makes repeated coin-flip simulation runs produce reproducible random samples?",
+    "answer_summary": "Seed the random number generator before simulating the flips.",
+    "selected": "stats-c05-a:p2",
+    "candidate_relevant": [
+      "stats-c05-a:p2"
+    ]
+  },
+  {
+    "id": "fresh-p22",
+    "kind": "paraphrase",
+    "query": "Why does the NSFG PMF comparison zoom toward the modal part of the pregnancy-length distribution?",
+    "answer_summary": "The largest distributional differences lie near the mode.",
+    "selected": "stats-c03-b:p3",
+    "candidate_relevant": [
+      "stats-c03-b:p3"
+    ]
+  },
+  {
+    "id": "fresh-p23",
+    "kind": "paraphrase",
+    "query": "How are sampled female sums converted into means and then combined with sampled male means to form differences?",
+    "answer_summary": "Divide the female sums by sample size, then subtract female means from male means.",
+    "selected": "stats-c14-a:p7",
+    "candidate_relevant": [
+      "stats-c14-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p24",
+    "kind": "paraphrase",
+    "query": "What average and standard deviation summarize the birth-weight sample before the discussion of erroneous outliers?",
+    "answer_summary": "About 7.27 pounds on average with a standard deviation of 1.4 pounds.",
+    "selected": "stats-c05-b:p3",
+    "candidate_relevant": [
+      "stats-c05-b:p3"
+    ]
+  },
+  {
+    "id": "fresh-p25",
+    "kind": "paraphrase",
+    "query": "Which statistic compares the variability of pregnancy lengths for first babies and other babies?",
+    "answer_summary": "The absolute difference between the groups' standard deviations.",
+    "selected": "stats-c09-a:p9",
+    "candidate_relevant": [
+      "stats-c09-a:p9"
+    ]
+  },
+  {
+    "id": "fresh-p26",
+    "kind": "paraphrase",
+    "query": "At which end of the birth-weight distribution does the normal model fail to fit well?",
+    "answer_summary": "The lightest babies, at the low-weight end.",
+    "selected": "stats-c06-a:p4",
+    "candidate_relevant": [
+      "stats-c06-a:p4"
+    ]
+  },
+  {
+    "id": "fresh-p27",
+    "kind": "paraphrase",
+    "query": "How does the percentile helper turn a requested percentile rank into a lookup in an ordered sequence?",
+    "answer_summary": "It computes an index from the rank and sequence length, rounds it, and returns that indexed value.",
+    "selected": "stats-c04-a:p4",
+    "candidate_relevant": [
+      "stats-c04-a:p4"
+    ]
+  },
+  {
+    "id": "fresh-p28",
+    "kind": "paraphrase",
+    "query": "How does the electricity column listing distinguish solar generation according to installation scale?",
+    "answer_summary": "It includes all solar, utility-scale solar, and small-scale solar photovoltaic categories.",
+    "selected": "stats-c12-a:p2",
+    "candidate_relevant": [
+      "stats-c12-a:p2"
+    ]
+  },
+  {
+    "id": "fresh-p29",
+    "kind": "paraphrase",
+    "query": "How do overlapping windows in a moving average reduce fluctuations in a time series?",
+    "answer_summary": "They average consecutive values across overlapping windows to smooth the series.",
+    "selected": "stats-c12-b:p8",
+    "candidate_relevant": [
+      "stats-c12-b:p8"
+    ]
+  },
+  {
+    "id": "fresh-p30",
+    "kind": "paraphrase",
+    "query": "How are cleaned pound and ounce fields combined into a single birth weight measured in pounds?",
+    "answer_summary": "Add cleaned pounds to cleaned ounces divided by sixteen.",
+    "selected": "stats-c04-b:p2",
+    "candidate_relevant": [
+      "stats-c04-b:p2"
+    ]
+  },
+  {
+    "id": "fresh-p31",
+    "kind": "paraphrase",
+    "query": "Before jointly analyzing NSFG variables, what initial exploration is recommended for each variable?",
+    "answer_summary": "Explore variables one at a time, beginning with frequency tables.",
+    "selected": "stats-c02-a:p4",
+    "candidate_relevant": [
+      "stats-c02-a:p4"
+    ]
+  },
+  {
+    "id": "fresh-p32",
+    "kind": "paraphrase",
+    "query": "What does summing a frequency table's counts tell us about the original data sequence?",
+    "answer_summary": "It gives the original sequence's total size.",
+    "selected": "stats-c03-a:p2",
+    "candidate_relevant": [
+      "stats-c03-a:p2"
+    ]
+  },
+  {
+    "id": "fresh-p33",
+    "kind": "paraphrase",
+    "query": "How should a persuasive statistical report treat uncertainty and its own limitations?",
+    "answer_summary": "It should remain honest and explicitly acknowledge uncertainty and limitations.",
+    "selected": "stats-c02-b:p7",
+    "candidate_relevant": [
+      "stats-c02-b:p7"
+    ]
+  },
+  {
+    "id": "fresh-p34",
+    "kind": "paraphrase",
+    "query": "Which paired NSFG file types are downloaded for the dictionary and compressed pregnancy records?",
+    "answer_summary": "The .dct dictionary and .dat.gz data files.",
+    "selected": "stats-c01-a:p6",
+    "candidate_relevant": [
+      "stats-c01-a:p6",
+      "stats-c03-b:p1",
+      "stats-c04-b:p1"
+    ]
+  },
+  {
+    "id": "fresh-p35",
+    "kind": "paraphrase",
+    "query": "What simplifying choice does the first adaptive-test chooser make about successive question difficulties?",
+    "answer_summary": "It assigns the same difficulty to every question, returning 500.",
+    "selected": "bayes-c10-b:p6",
+    "candidate_relevant": [
+      "bayes-c10-b:p6"
+    ]
+  },
+  {
+    "id": "fresh-p36",
+    "kind": "paraphrase",
+    "query": "How should a Cdf be queried at a quantity that is absent from its stored index to avoid a KeyError?",
+    "answer_summary": "Call it with parentheses so it interpolates between quantities.",
+    "selected": "bayes-c07-a:p3",
+    "candidate_relevant": [
+      "bayes-c07-a:p3"
+    ]
+  },
+  {
+    "id": "fresh-p37",
+    "kind": "paraphrase",
+    "query": "In the chess-rating exercise, does winning probability depend on absolute ratings or their separation?",
+    "answer_summary": "Only on the difference between the ratings.",
+    "selected": "bayes-c11-b:p8",
+    "candidate_relevant": [
+      "bayes-c11-b:p8"
+    ]
+  },
+  {
+    "id": "fresh-p38",
+    "kind": "paraphrase",
+    "query": "Which party-identification responses are grouped together by the democrat indicator in the GSS example?",
+    "answer_summary": "Strong democrat and Not strong democrat.",
+    "selected": "bayes-c01-a:p6",
+    "candidate_relevant": [
+      "bayes-c01-a:p6"
+    ]
+  },
+  {
+    "id": "fresh-p39",
+    "kind": "paraphrase",
+    "query": "What caveat accompanies splitting the GSS banker example into male and female respondents?",
+    "answer_summary": "The dataset uses that binary designation, while future GSS surveys are to add more inclusive gender questions.",
+    "selected": "bayes-c01-b:p5",
+    "candidate_relevant": [
+      "bayes-c01-b:p5"
+    ]
+  },
+  {
+    "id": "fresh-p40",
+    "kind": "paraphrase",
+    "query": "For what epidemiological estimation problem does the Anne Chao exercise suggest using several incomplete case lists?",
+    "answer_summary": "Estimating the prevalence of a disease in a human population.",
+    "selected": "bayes-c15-b:p6",
+    "candidate_relevant": [
+      "bayes-c15-b:p6"
+    ]
+  },
+  {
+    "id": "fresh-p41",
+    "kind": "paraphrase",
+    "query": "How are species-specific flipper and culmen PMFs combined in the penguin joint-distribution example?",
+    "answer_summary": "Apply make_joint to the two PMFs for each species and store the resulting joint distribution.",
+    "selected": "bayes-c12-a:p10",
+    "candidate_relevant": [
+      "bayes-c12-a:p10"
+    ]
+  },
+  {
+    "id": "fresh-p42",
+    "kind": "paraphrase",
+    "query": "In the overlapping bug-discovery lists, what does k00 denote and which cells make up the number already observed?",
+    "answer_summary": "k00 is the undiscovered count; observed bugs are k01+k10+k11.",
+    "selected": "bayes-c19-b:p10",
+    "candidate_relevant": [
+      "bayes-c19-b:p10"
+    ]
+  },
+  {
+    "id": "fresh-p43",
+    "kind": "paraphrase",
+    "query": "How is the collection of candidate goal-count PMFs prepared for the rematch prediction?",
+    "answer_summary": "Create a Poisson PMF for each rate lam in the prior's quantities.",
+    "selected": "bayes-c08-a:p9",
+    "candidate_relevant": [
+      "bayes-c08-a:p9",
+      "bayes-c08-b:p6"
+    ]
+  },
+  {
+    "id": "fresh-p44",
+    "kind": "paraphrase",
+    "query": "For complete Weibull observations, which distribution function supplies the likelihood used by update_weibull?",
+    "answer_summary": "The Weibull PDF.",
+    "selected": "bayes-c14-a:p7",
+    "candidate_relevant": [
+      "bayes-c14-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p45",
+    "kind": "paraphrase",
+    "query": "For each logistic slope and intercept pair, how are the observation-level binomial likelihoods combined?",
+    "answer_summary": "Compute probabilities with expit, evaluate binomial PMFs, and multiply them with likes.prod().",
+    "selected": "bayes-c16-a:p7",
+    "candidate_relevant": [
+      "bayes-c16-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p46",
+    "kind": "paraphrase",
+    "query": "What size and visualization issues can arise when subtracting two discrete PMFs to form a distribution of differences?",
+    "answer_summary": "The result can approach the product of their sizes, and its plotted PMF can be noisy.",
+    "selected": "bayes-c13-a:p6",
+    "candidate_relevant": [
+      "bayes-c13-a:p6"
+    ]
+  },
+  {
+    "id": "fresh-p47",
+    "kind": "paraphrase",
+    "query": "How can expected game-show gain be calculated when the actual price is unknown but a posterior over prices is available?",
+    "answer_summary": "Average gains over posterior prices and their probabilities for the proposed bid.",
+    "selected": "bayes-c09-b:p1",
+    "candidate_relevant": [
+      "bayes-c09-b:p1"
+    ]
+  },
+  {
+    "id": "fresh-p48",
+    "kind": "paraphrase",
+    "query": "How can a Pmf return probabilities for several outcomes at once, and what kinds of quantities may its index hold?",
+    "answer_summary": "Call it with a sequence; quantities can be strings, numbers, or other Pandas Series index values.",
+    "selected": "bayes-c03-a:p4",
+    "candidate_relevant": [
+      "bayes-c03-a:p4"
+    ]
+  },
+  {
+    "id": "fresh-p49",
+    "kind": "paraphrase",
+    "query": "How are the uniform and power-law train-count priors given matching evidence before their posteriors are compared?",
+    "answer_summary": "Call update_train on each prior using the same dataset containing the observed train number.",
+    "selected": "bayes-c05-a:p7",
+    "candidate_relevant": [
+      "bayes-c05-a:p7"
+    ]
+  },
+  {
+    "id": "fresh-p50",
+    "kind": "paraphrase",
+    "query": "How does make_multinorm_map derive a multivariate normal model for each penguin species?",
+    "answer_summary": "Group the features by species, compute each group's mean and covariance, and construct a multivariate_normal object.",
+    "selected": "bayes-c12-b:p2",
+    "candidate_relevant": [
+      "bayes-c12-b:p2"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "origin": "https://localhost:32821",
+  "budget_before": [
+    20000000,
+    2300095,
+    1559040,
+    0
+  ],
+  "rollback_needed": false,
+  "mysql_security_update_preserved_data": true,
+  "preexisting_logical_snapshot_unchanged": true,
+  "idempotent_install": true,
+  "encrypted_backup_bytes": 43642380,
+  "snapshot_sha256": "ab8f3be00fc3e22142f88c2649a147dc3e09c2afbb2ca2de5e094ea5ed673d58",
+  "new_tables": [
+    "personal_model_configs",
+    "personal_model_job_bindings",
+    "personal_model_attempts"
+  ],
+  "healthy_services": 8,
+  "old_credentials_and_port_preserved": true,
+  "existing_encryption_key_backed_up": true,
+  "unrelated_configuration_unchanged": true,
+  "budget_after": [
+    20000000,
+    2300095,
+    1559040,
+    0
+  ]
+}

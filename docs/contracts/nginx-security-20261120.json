@@ -1,0 +1,21 @@
+{
+  "status": "owner-frozen-local-security-maintenance",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": ["DO-SC-11", "DO-SC-12", "DO-SC-13", "IDF-SC-17", "IDF-SC-18"],
+  "reason": "原数据库阻断解除后继续真实应用镜像扫描，旧Nginx1.30.6-r1实际检出4CRITICAL/2HIGH；保持原严重性阻断。",
+  "version": "1.30.7",
+  "image": "nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598",
+  "linux_amd64_manifest": "sha256:4d1d4ce08432dc7dfe4af762cb224ce6b5273ae878f41e020ea2425d02ea91a4",
+  "source": "Docker Official Image nginx:1.30.7-alpine，实际registry index和linux/amd64 manifest已核对，按digest构建。",
+  "advisory": "https://nginx.org/en/security_advisories.html",
+  "release": "https://nginx.org/2026.html",
+  "observed_cves": ["CVE-2026-113425", "CVE-2026-121810", "CVE-2026-123007", "CVE-2026-123633", "CVE-2026-118899", "CVE-2026-123634"],
+  "invariants": [
+    "只更换同一stable系列官方修复镜像，保持原nginx.conf、TLS/同源/路径/请求体/大查询缓冲和前端业务源码。",
+    "原libxslt1.1.43-r4补丁/许可证和所有包元数据保持；新制品必须实际0HIGH/CRITICAL并识别准确Nginx版本，不使用忽略或删除元数据。",
+    "统一toolchain与Dockerfile/扫描断言，旧1.30.6或缺真实包识别仍拒绝。",
+    "真实HTTPS/长Unicode查询/配置/师生路径、完整原gate及清理另验；构建成功不等于运行通过。",
+    "默认Target8/35 current/17空active/六制品保持；不升级持有人库或既有预览，无模型调用、额度变化、提交或远端仓库操作。"
+  ]
+}

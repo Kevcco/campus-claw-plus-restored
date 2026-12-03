@@ -1,5 +1,13 @@
 # 00 公共合同 business-contracts/v1
 
+2026-11-20 C2新增available prepared9：准确SQL/manifest/phase与严格11步前缀迁移已实现，默认Target8/current35/active17/六制品保持。准确安全版schema8留存已由小张选定，真实12中断/repair/8与9备份独立恢复、旧8源码拒绝9及受控红绿通过，见[本机组件证据](../../reports/changes/04E/semantic-migration9/README.md)；不代默认9、已审制品HTTPS回退、网关/公开模式/页面或C3。新完整gate仍待。
+
+2026-11-20当前本机补记：[语义检索候选合同](semantic-v1/README.md)完成C1.2冻结，公开/私有单源OpenAPI、准确SQL9/实际结构、配置/数据去向/共享20CNY及出站均有明确机器边界。默认仍Target8/35 current/17空active/六制品，尚未启用语义公开模式或model-gateway；C2/C3和远端整体收口待办。真实开发校准已有费用，以下早期“0调用/未冻结”仅对应其当时快照。
+
+2026-11-19本机OCR默认接线候选：按用户仅本机授权与[冻结运行合同](ocr-runtime-activation.json)，本工作树源代码已切精确Target8、35 current、17空active及六服务；正在同步页面/校验器并执行真实恢复与默认HTTPS验收，尚不能记B完成或本候选完整gate通过。持有人数据库和既有预览未升级，旧SQL1..8不改，公开健康仍仅3秒真实MySQL Ping；无付费项目模型调用、CNY20保持，不提交/推送/访问远端。以下较早的默认6/28/15/五服务均为历史阶段；05:03 gate只证明此前6的兼容基线，不代本候选验收。
+
+2026-11-19按用户最新指示仅本机推进、不提交、不处理GitHub，执行[本机范围合同](local-development-scope.json)。小张本机先冻结、前阶段真实本机验收及原完整gate通过后依次实施；远端CI/合入/main后置待办，不因此伪记完成或降低功能/安全/恢复门槛。此条优先于下文早期远端先合入的本机实施前置；恢复远端工作仍遵实际保护。
+
 2026-11-16组长最新授权：后续整个项目由小张/zwh9616统一负责规约、合同、实现、自检、集成和收口，解除03/07A/07B/07C/08/09/11/12/13原暂停；不再将其他成员批准或独立成员复测作为项目流程前置。历史负责人、真实批准和验收证据保留。新合同由小张明确冻结后实施，保留依赖顺序、真实功能/质量/安全测试、CI、数据库备份恢复与主干复验；不得虚构他人批准或已完成结果。远端若仍强制批准，先尝试正常合并并记录实际拒绝，不伪造review，不擅自修改仓库保护。 本条优先于本文较早的人员审批和暂停约定。
 
 2026-11-16当前状态：#59/#60/#61已获实际批准正常合入，最新main909eefd；本地PNG/JPEG为后续新候选，不在#61批准范围内。本候选已完成PDF/PNG/JPEG私有OCR、原始词框、租约事务/校对检索和prepared7迁移/恢复实测，14开发图片正例CER1.55%、10负例诊断全中；准确私有OpenAPI已补齐。生产仍Target6/28 current/15空active，持有人未部署；本地后续已冻结并实现OCR版本/校对七操作组件，真实身份/HTTPS/MySQL四组及49响应合同验证通过；未装默认server/未增加current，公开图片原件兼容和页面仍待。 GitHub403/404使远端CI状态仍待核对。
@@ -9,6 +17,10 @@
 OCR后续组件合同：[ocr-public/README.md](ocr-public/README.md)；显式冻结七操作，默认生产未激活。
 
 ## 从这里开始
+
+显式开发工具的私有文件输入和出站另见[首次语义开发探针登记](model-budget/development-probe-v1.json)、[已证明未发送后的单次接续](model-budget/development-probe-v2.json)、[准确加密解析及文档连接配置](model-budget/dns-v2.json)与[唯一项目账本](model-budget/lifecycle-v1.json)。本登记只供该单次命令，准确5个文件字段/固定开发资料/固定HTTPS目标及预算；不属于根进程环境active键，也不向backend/parser/OCR或公开HTTP开放出站。原active17空样例与三个服务出站登记保持；以后默认模型服务仍须原子更新根配置/运行登记和实际验收。不得用此工具合同开放通用模型请求。
+
+2026-11-20新增显式开发登记：[准确模型名称兼容验证](model-budget/development-probe-v3.json)、[仅开发集的90批计划](semantic-corpus/development-calibration-v1.json)、[保留收费/占用的有序接续](semantic-corpus/development-recovery-v2.json)、[开发选择的模型/排名profile](semantic-v1/profile-v1.json)。只有离线开发批量入口使用最多4输入/32秒；普通单段8秒、在线query1.5秒和C3端到端p95≤2秒不改，默认服务不读取这些工具的私有配置或启用新模式。正式题未用于阈值选择，完整C1.2/接口/SQL9和后续仍待。
 
 | 入口 | 用途 |
 | --- | --- |
@@ -73,15 +85,15 @@ SSE fixture的`{event,data}`只是测试表达：真实wire仍为`event:`与JSON
 
 ## 交接证据
 
-实现证据见[00 apply记录](../../reports/changes/00/apply-verification.md)及[main集成复验](../../reports/changes/00/main-integration-2026-11-05.md)。所有凭据样例都是不可用测试文本，禁止替换为真实值。小葛终审与main集成复验已完成，G2已成立；[BC-SC-01真实独立阅读](../../reports/changes/00/independent-reading-2026-11-05.md)首次未通过，错题订正主路径需补充复验，00尚不归档。G3已另经[10 A主干验收](../../reports/changes/10/A/main-integration-2026-11-07.md)成立，不等于00归档、业务实现或10整体完成。
+实现证据见[00 apply记录](../../reports/changes/00/apply-verification.md)及[main集成复验](../../reports/changes/00/main-integration-2026-11-05.md)。所有凭据样例都是不可用测试文本，禁止替换为真实值。小葛终审与main集成复验已完成，G2已成立；[BC-SC-01首次失败](../../reports/changes/00/independent-reading-2026-11-05.md)保留，补缺#13历史批准/正常合入已核对，2026-11-19小张本机负责人核对后的真实none上下文[独立复验通过](../../reports/changes/00/cold-read-local-2026-11-19/README.md)。00已于2026-11-20同步主规约并完成本机归档，3.2据实关闭，不宣称08/09业务完成或本轮新远端通过。G3已另经[10 A主干验收](../../reports/changes/10/A/main-integration-2026-11-07.md)成立，不等于00归档、业务实现或10整体完成。
 
 ## 01公共依赖冻结（2026-11-06）
 
-[公共变更](../../openspec/changes/2026-11-06-identity-public-contracts/proposal.md) 收口 PCR-IDF-01..03；[identity-phase.json](identity-phase.json) 是阶段及迁移保留号的机器登记，配置登记的 frozen 与 active 严格分开。新健康Schema已成为当前 `/health` 唯一responses；旧空依赖成功已停用。01 同一实施提交原子激活所有受影响实现/探针/规则/配置/用例，无环境回退或双成功合同。版本、HTTPS、迁移恢复与初始化见公共设计及01 runtime-plan；当前默认入口已激活MySQL和身份路由，真实页面、终审和集成验收尚未通过的仍待办。
+[公共变更](../../openspec/changes/archive/2026-11-06-identity-public-contracts/proposal.md) 收口 PCR-IDF-01..03；[identity-phase.json](identity-phase.json) 是阶段及迁移保留号的机器登记，配置登记的 frozen 与 active 严格分开。新健康Schema已成为当前 `/health` 唯一responses；旧空依赖成功已停用。01 同一实施提交原子激活所有受影响实现/探针/规则/配置/用例，无环境回退或双成功合同。版本、HTTPS、迁移恢复与初始化见公共设计及01 runtime-plan；当前默认入口已激活MySQL和身份路由，真实页面、终审和集成验收尚未通过的仍待办。
 
 ## 三条用户路径的文档入口
 
-见[00设计D0](../../openspec/changes/2026-11-04-business-contracts/design.md)：资料答疑、作业批改复核和错题订正。错题订正为待审流程说明，具体08/09接口仍planned；不以补文档冒充独立阅读或业务实现通过。
+见[00设计D0](../../openspec/changes/archive/2026-11-04-business-contracts/design.md)：资料答疑、作业批改复核和错题订正。错题订正路径已通过本机文档独立复验，具体08/09接口仍planned；不以规约归档冒充业务实现通过。
 
 ## 05作业与持久任务机器合同冻结
 
@@ -99,3 +111,10 @@ SSE fixture的`{event,data}`只是测试表达：真实wire仍为`event:`与JSON
 
 
 2026-11-16：[图片原件兼容组件](ocr-image-originals/README.md)与准确候选000008单DDL已冻结；真实隔离MySQL保留旧数据/13拒绝/受控红绿通过。未进入backend embed/manifest，默认Target6及28 current保持，图片上传/授权读取/Target8恢复与生产装配继续实施。
+
+
+## 04E模型预算账本候选（未激活）
+
+用户明确授权chat与embedding合计人民币20元；小张冻结[独立预算账本](model-budget/profile.json)，仅提供构造参数驱动的SQLite组件，不读取模型环境键、不增加当前公开操作或active配置。两服务和重试共享一份持久账本，发起前预留、仅一次发送、未知费用不自动释放；不能用更换密钥/进程重置额度。价格/出站/真实请求接线及C1.2其余合同仍待，不把模拟费用并发测试当真实账单或模型已启用。实现与红绿原件见[04E预算候选](../../reports/changes/04E/model-budget/README.md)。
+
+- [课堂路径与个人复习 v1](classroom-journeys-v1/README.md)：课堂可选的显示上下文、失分项和成绩记录；默认 current 接口数保持。

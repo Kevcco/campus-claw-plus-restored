@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "reason": "Current gate-v6 Trivy database reports nine HIGH sqlite-libs findings; signed Oracle security package only.",
+  "package": {
+    "name": "sqlite-libs",
+    "version": "3.34.1-12.el9_9",
+    "architecture": "x86_64",
+    "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/sqlite-libs-3.34.1-12.el9_9.x86_64.rpm",
+    "bytes": 659660,
+    "sha256": "8ba774bbc930c441df492a80c894b37ed69729dcc6751ed096bfb5e434faddc9"
+  },
+  "source_transition": {
+    "path": "deploy/identity/mysql/Dockerfile",
+    "before_sha256": "3ebe9b10e61e3f409ed3daedf1ea64f5b5ed4e454c381f79b33a7d1097a5f1bf",
+    "after_sha256": "8345e2b4fb62d40e4f1022d9459265459e3a422ce1972f9c10de4c775a5f1768",
+    "replacements": [
+      {
+        "before": "FROM mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 AS runtime",
+        "after": "ADD --checksum=sha256:8ba774bbc930c441df492a80c894b37ed69729dcc6751ed096bfb5e434faddc9 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/sqlite-libs-3.34.1-12.el9_9.x86_64.rpm /security-rpms/sqlite-libs.rpm\n\nFROM mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 AS runtime"
+      },
+      {
+        "before": "campus-rpm-signatures)\" = 10",
+        "after": "campus-rpm-signatures)\" = 11"
+      },
+      {
+        "before": "    && rm /tmp/campus-rpm-signatures",
+        "after": "    && test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' sqlite-libs)\" = 3.34.1-12.el9_9.x86_64 \\\n    && rm /tmp/campus-rpm-signatures"
+      }
+    ]
+  },
+  "expected_inventory": {
+    "identities": 120,
+    "before_sha256": "1b4189e24f6115f814491db086a29f707594314bd85cd47731ddd8fcd1411a72",
+    "after_sha256": "7f8bb4494aaa09a5b1d6f680c1429635b901c998ee25fbc53bfc34945172c7ba",
+    "allowed_changes": [
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "sqlite-libs",
+          "3.34.1",
+          "11.el9_8",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "sqlite-libs",
+          "3.34.1",
+          "12.el9_9",
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  }
+}

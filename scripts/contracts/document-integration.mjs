@@ -1,3 +1,5 @@
+import {readBeforePersonalModels} from '../public-audit-history.mjs'
+import {semanticOperations,semanticKeys} from './semantic-runtime.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -5,7 +7,9 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import SwaggerParser from '@apidevtools/swagger-parser'
+import {parseDocument} from 'yaml'
 import { validateDocumentDetailExample, validateDocumentOperationProfiles, documentChange, documentOperations } from './documents.mjs'
+import {ocrOperations} from './ocr-runtime.mjs'
 
 const directory = 'docs/contracts/document-parser'
 const json = path => JSON.parse(readFileSync(path, 'utf8'))
@@ -56,26 +60,39 @@ export function validateIntegrationProfile(contract, register, read = p => readF
   assert.deepEqual(Object.keys(activation.files).sort(), ['.env.example','compose.yaml','deploy/service-batches.json','docs/contracts/config-register.json'].sort())
   for (const [path,digest] of Object.entries(activation.files)) {
     const bytes=read(path); assert.ok(!bytes.includes(13), 'Activation inputs must use portable LF bytes')
-    assert.equal(sha(bytes),digest,'Atomic activation drift: '+path)
+    // Keep the original activation receipt; the exact current build-context transition is separately pinned and checked by service-batches.
+    assert.equal(sha(readBeforePersonalModels(path,read)),digest,'Atomic activation drift: '+path)
   }
-  assert.equal(sha(JSON.stringify(register.active.slice(0,13))), contract.baseline.active_config_digest, 'Original thirteen active inputs changed')
+  // ICF is archived after its historical acceptance. Its seven provenance
+  // links now point at that archive; compare the unchanged runtime metadata
+  // against the original thirteen-input digest using its historical spelling.
+  const originalActive = structuredClone(register.active.slice(0,13))
+  for (const entry of originalActive) {
+    if (entry.introduced_by === 'openspec/changes/archive/2026-11-06-identity-public-contracts') {
+      entry.introduced_by = 'openspec/changes/2026-11-06-identity-public-contracts'
+    }
+  }
+  assert.equal(sha(JSON.stringify(originalActive)), contract.baseline.active_config_digest, 'Original thirteen active inputs changed')
   const publicHTTP=contract.public_http
   assert.deepEqual(Object.keys(publicHTTP).sort(),['status','operations','current_operations','approved_contract_commits','files'].sort())
-  assert.equal(publicHTTP.status,'current');assert.equal(publicHTTP.current_operations,28)
+  assert.equal(publicHTTP.status,'current');assert.equal(publicHTTP.current_operations,37)
   assert.deepEqual(publicHTTP.operations,documentOperations.map(([method,path])=>[method,path]))
   assert.deepEqual(publicHTTP.approved_contract_commits,['25484d542278bd5bf65d2ae02688c0de833e8ccc','39018c1b8d2555cfebe8fd75fb4a761558edad68'])
   assert.ok(Array.isArray(publicHTTP.files))
   assert.deepEqual(publicHTTP.files.map(f=>f.path).sort(),['docs/contracts/endpoint-register.json','docs/contracts/openapi.yaml'].sort())
   for(const file of publicHTTP.files){assert.deepEqual(Object.keys(file).sort(),['path','sha256']);const bytes=read(file.path);assert.ok(!bytes.includes(13),'Public activation inputs require repository LF');assert.equal(sha(bytes),file.sha256,'Public activation drift: '+file.path)}
-  validateDocumentOperationProfiles(JSON.parse(read('docs/contracts/openapi.yaml')))
+  const publicDocument=parseDocument(read('docs/contracts/openapi.yaml').toString('utf8'),{uniqueKeys:true})
+  assert.equal(publicDocument.errors.length,0,'Invalid public OpenAPI YAML')
+  validateDocumentOperationProfiles(publicDocument.toJS())
   const publicRegistry=JSON.parse(read('docs/contracts/endpoint-register.json'))
-  assert.equal(publicRegistry.operations.filter(o=>o.status==='current').length,28)
-  assert.deepEqual(publicRegistry.operations.filter(o=>o.owner==='04E').map(o=>[o.method,o.path,o.status]),documentOperations.map(([m,p])=>[m,p,'current']))
+  assert.equal(publicRegistry.operations.filter(o=>o.status==='current').length,37)
+  assert.deepEqual(publicRegistry.operations.filter(o=>o.owner==='04E').map(o=>[o.method,o.path,o.status]),[...documentOperations,...ocrOperations,...semanticOperations].map(([m,p])=>[m,p,'current']))
   const originalRegistry=structuredClone(publicRegistry)
+  originalRegistry.operations=originalRegistry.operations.filter(op=>![...ocrOperations,...semanticOperations].some(([method,path])=>op.method===method&&op.path===path))
   for(const op of originalRegistry.operations.filter(o=>o.owner==='04E'))op.status='frozen'
   assert.equal(sha(JSON.stringify(originalRegistry,null,2)+'\n'),contract.baseline.protected_files['docs/contracts/endpoint-register.json'],'Original22 operations and all planned declarations must remain byte-equivalent')
   assert.deepEqual(register.frozen, [])
-  assert.equal(register.active.length, 15)
+  assert.equal(register.active.length, 25)
   const configs = register.active.filter(c=>keys.includes(c.name))
   assert.deepEqual(configs.map(c=>c.name),keys)
   for (const config of configs) {
@@ -94,7 +111,7 @@ export function validateIntegrationProfile(contract, register, read = p => readF
     if (!runtimeFiles.includes(path) && !(path in activation.files) && !publicHTTP.files.some(f=>f.path===path)) assert.equal(sha(read(path)), digest, 'Protected baseline changed: ' + path)
   }
   const migration = contract.migration
-  assert.equal(migration.number, 6); assert.equal(migration.current_target, 6)
+  assert.equal(migration.number, 6); assert.equal(migration.current_target, 9)
   assert.equal(migration.status, 'available_embedded'); assert.equal(migration.ddl_steps, 5)
   assert.deepEqual(Object.keys(migration.runtime_files).sort(), runtimeFiles.sort(), 'Exact migration-only runtime allowlist')
   for (const [path, digest] of Object.entries(migration.runtime_files)) {
@@ -102,7 +119,7 @@ export function validateIntegrationProfile(contract, register, read = p => readF
     assert.ok(!bytes.includes(13), 'Migration runtime inputs must use repository LF bytes: ' + path)
     assert.equal(sha(bytes), digest, 'Migration runtime drift: ' + path)
   }
-  assert.match(read('backend/internal/migrations/target.go').toString('utf8'), /\bconst Target = 6\b/)
+  assert.match(read('backend/internal/migrations/target.go').toString('utf8'), /\bconst Target = 9\b/)
   assert.equal(migration.restore_target, 5); assert.equal(migration.down, 'empty_disposable_test_database_only')
   assert.deepEqual(migration.tables, ['documents', 'document_locations', 'document_chunks', 'document_parse_jobs', 'document_idempotency'])
   assert.deepEqual(Object.keys(migration.files).sort(), ['000006_documents.down.sql', '000006_documents.up.sql'])
@@ -115,11 +132,30 @@ export function validateIntegrationProfile(contract, register, read = p => readF
   assert.deepEqual(Object.keys(migration.prepared_files).sort(),['000007_ocr_revisions.down.sql','000007_ocr_revisions.up.sql'])
   assert.deepEqual(Object.keys(migration.prepared_structure).sort(),['path','sha256']);assert.equal(migration.prepared_structure.path,'backend/internal/migrations/ocr-structure.json');assert.equal(sha(read(migration.prepared_structure.path)),migration.prepared_structure.sha256,'Prepared OCR snapshot drift')
   for(const [name,digest]of Object.entries(migration.prepared_files)){assert.equal(sha(read('docs/contracts/ocr-draft/'+name)),digest,'Prepared OCR SQL drift');assert.equal(sha(read('backend/internal/migrations/sql/'+name)),digest,'Prepared OCR embedded mismatch')}
-  const expectedManifest = { ...Object.fromEntries(migration.published_files.map(e => [e.name, e.sha256])), ...migration.files, ...migration.prepared_files }
+  assert.deepEqual(Object.keys(migration.image_prepared_files).sort(), ['000008_image_originals.down.sql', '000008_image_originals.up.sql'])
+  assert.deepEqual(Object.keys(migration.image_prepared_structure).sort(), ['path', 'sha256'])
+  assert.equal(migration.image_prepared_structure.path, 'backend/internal/migrations/image-original-structure.json')
+  assert.equal(sha(read(migration.image_prepared_structure.path)), migration.image_prepared_structure.sha256, 'Prepared image snapshot drift')
+  assert.equal(sha(read('docs/contracts/ocr-image-originals/document-structure-v8.json')), migration.image_prepared_structure.sha256, 'Prepared image embedded snapshot mismatch')
+  for (const [name, digest] of Object.entries(migration.image_prepared_files)) {
+    assert.equal(sha(read('docs/contracts/ocr-image-originals/' + name)), digest, 'Prepared image SQL drift')
+    assert.equal(sha(read('backend/internal/migrations/sql/' + name)), digest, 'Prepared image embedded mismatch')
+  }
+  assert.deepEqual(Object.keys(migration.semantic_prepared_files).sort(), ['000009_semantic_index.down.sql', '000009_semantic_index.up.sql'])
+  assert.deepEqual(Object.keys(migration.semantic_prepared_structure).sort(), ['path', 'sha256'])
+  assert.equal(migration.semantic_prepared_structure.path, 'backend/internal/migrations/semantic-structure.json')
+  assert.equal(sha(read(migration.semantic_prepared_structure.path)), migration.semantic_prepared_structure.sha256, 'Prepared semantic snapshot drift')
+  assert.equal(sha(read('docs/contracts/semantic-v1/structure-v1.json')), migration.semantic_prepared_structure.sha256, 'Prepared semantic snapshot mismatch')
+  for (const [name, digest] of Object.entries(migration.semantic_prepared_files)) {
+    assert.equal(sha(read('docs/contracts/semantic-v1/' + name)), digest, 'Prepared semantic SQL drift')
+    assert.equal(sha(read('backend/internal/migrations/sql/' + name)), digest, 'Prepared semantic embedded mismatch')
+  }
+  const expectedManifest = { ...Object.fromEntries(migration.published_files.map(e => [e.name, e.sha256])), ...migration.files, ...migration.prepared_files, ...migration.image_prepared_files, ...migration.semantic_prepared_files }
   assert.deepEqual(JSON.parse(read('backend/internal/migrations/manifest.json')), expectedManifest)
-  assert.deepEqual([...names].sort(), Object.keys(expectedManifest).sort(), 'Exact twelve active and two prepared embedded SQL files')
+  assert.deepEqual([...names].sort(), Object.keys(expectedManifest).sort(), 'Exact sixteen default and two prepared embedded SQL files')
   const phase = JSON.parse(read('docs/contracts/identity-phase.json'))
-  assert.equal(phase.migrations.length, 6)
+  assert.equal(phase.migrations.length, 9)
+  assert.deepEqual(phase.migrations[8], {number:'000009',name:'semantic_index',owner:'04E',status:'available',depends_on:['000001','000002','000003','000004','000005','000006','000007','000008'],checksum:migration.semantic_prepared_files['000009_semantic_index.up.sql'],down_checksum:migration.semantic_prepared_files['000009_semantic_index.down.sql']})
   assert.deepEqual(phase.migrations[5], { number: '000006', name: 'documents', owner: '04E', status: 'available',
     depends_on: ['000001','000002','000003','000004','000005'], checksum: migration.files['000006_documents.up.sql'], down_checksum: migration.files['000006_documents.down.sql'] })
   for (const { name, sha256: digest } of migration.published_files) assert.equal(sha(read(`backend/internal/migrations/sql/${name}`)), digest, 'Published SQL changed')

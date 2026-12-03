@@ -1,0 +1,142 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Optional classroom P0 workspace",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/v1/learning-workspace/profile": {
+      "put": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Profile"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated scoped result"
+          },
+          "400": {
+            "description": "Strict input rejected"
+          },
+          "403": {
+            "description": "Role or scope rejected"
+          },
+          "409": {
+            "description": "Version or replay conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/skills/trial": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/SkillTrial"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated scoped result"
+          },
+          "400": {
+            "description": "Strict input rejected"
+          },
+          "403": {
+            "description": "Role or scope rejected"
+          },
+          "409": {
+            "description": "Version or replay conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/feedback/read": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/FeedbackRead"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated scoped result"
+          },
+          "400": {
+            "description": "Strict input rejected"
+          },
+          "403": {
+            "description": "Role or scope rejected"
+          },
+          "409": {
+            "description": "Version or replay conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/assignment-files/{id}/preview": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One authorized PNG derivative, no model call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/FilePreview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or membership inactive"
+          },
+          "404": {
+            "description": "Original outside caller scope"
+          },
+          "400": {
+            "description": "Page or file invalid"
+          },
+          "503": {
+            "description": "Renderer unavailable; original remains downloadable"
+          }
+        }
+      }
+    }
+  }
+}

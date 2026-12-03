@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/07a/assistant.schema.json",
+  "$defs": {
+    "id": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+    },
+    "message": {
+      "type": "object",
+      "required": [
+        "client_message_id",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "client_message_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,64}$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "^(?![\\s\\S]*\\p{Cc})[\\s\\S]*[^\\p{White_Space}][\\s\\S]*$"
+        }
+      }
+    },
+    "created": {
+      "type": "object",
+      "required": [
+        "conversation_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "cancelled": {
+      "type": "object",
+      "required": [
+        "turn_id",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "turn_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "const": "cancelled"
+        }
+      }
+    },
+    "cancel_requested": {
+      "type": "object",
+      "required": [
+        "turn_id",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "turn_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "const": "cancel_requested"
+        }
+      }
+    },
+    "turn": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/Turn.schema.json"
+    },
+    "error": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/Error.schema.json"
+    },
+    "meta": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/SSEMeta.schema.json"
+    },
+    "token": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/SSEToken.schema.json"
+    },
+    "done": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/SSEDone.schema.json"
+    },
+    "stream_error": {
+      "$ref": "https://campusclaw.invalid/contracts/v1/SSEError.schema.json"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+test_actual_child_has_no_service_proxy_or_python_path_environment (__main__.SelectedOCRHTTP.test_actual_child_has_no_service_proxy_or_python_path_environment) ... ok
+test_real_text_layer_never_calls_native_ocr (__main__.SelectedOCRHTTP.test_real_text_layer_never_calls_native_ocr) ... ok
+{"request_id": "0ae7f92e6bec455887924a28844d15d7", "path": "/health", "status": 401, "duration_ms": 0}
+{"request_id": "dbe5f749a1d847a4b738abc189c00a02", "path": "/health", "status": 200, "duration_ms": 1}
+{"request_id": "dc12f52f40e642efbe78050bdceaf924", "path": "unknown", "status": 404, "duration_ms": 0}
+{"request_id": "02b68028ea3640e3a36d4751316feac2", "path": "/internal/ocr", "status": 200, "duration_ms": 2837}
+{"request_id": "b6ab5d34d1ef413da9eeb8e7e52fd503", "path": "/internal/ocr", "status": 200, "duration_ms": 2892}
+{"request_id": "05f89628340a4d36b2eb0f6b2fc005a1", "path": "/internal/ocr", "status": 200, "duration_ms": 2766}
+{"request_id": "d4ba0662a8854796a71df08f5d4279ff", "path": "/internal/ocr", "status": 200, "duration_ms": 2840}
+{"request_id": "4a268aab39fb41fb815a5492b5bea35b", "path": "/internal/ocr", "status": 200, "duration_ms": 11661}
+{"request_id": "27556c872ce14e01b7ce19d73e3ff3fa", "path": "unknown", "status": 400, "duration_ms": 0}
+{"request_id": "35004753d2364deba7f461077f936040", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "9aa27160dfc54f58854694ec17b22d71", "path": "/internal/ocr", "status": 400, "duration_ms": 1}
+{"request_id": "9357658cc78e4e64a3bedd07e4adedb8", "path": "/internal/ocr", "status": 503, "duration_ms": 1}
+{"request_id": "0776b21bdf6f413895c2a35811de484b", "path": "/health", "status": 200, "duration_ms": 0}
+{"request_id": "36034d081d1145028e3818a6852a29ac", "path": "/internal/ocr", "status": 422, "duration_ms": 3125}
+{"request_id": "92ee23c78fdf4172be262df89a6ef65e", "path": "/internal/ocr", "status": 422, "duration_ms": 759}
+{"request_id": "186fac0ae9ea44379f1608a5e68c6188", "path": "/internal/ocr", "status": 422, "duration_ms": 774}
+{"request_id": "cb063698eb324d32a21c85531463392c", "path": "/internal/ocr", "status": 422, "duration_ms": 768}
+{"request_id": "793841649a5d4876924c540211a97838", "path": "/internal/ocr", "status": 422, "duration_ms": 818}
+{"request_id": "a4b4c19cf64d479da3713040dc060919", "path": "/internal/ocr", "status": 200, "duration_ms": 1499}
+{"request_id": "61bbdfc89449465ea75a32977464eef3", "path": "/internal/ocr", "status": 200, "duration_ms": 4891}
+{"scope": "real selected OCR HTTP; development-only; not production activation", "actual_sources": [{"file": "dev-01.png", "input_sha256": "3293b3495ecf415c5d27df53ca1bf7f0b740ddde884b14230aaf2b847f22ecae", "response_sha256": "36954c93adf92a113298005fb762bab6fbb25fcdecf1ccbf121f5d11aaaace77", "pages": 1}, {"file": "dev-02.jpg", "input_sha256": "8317527f512daa93c0cf1fc93f2bd3d3238b2694e1e26fe011ad28fd1c0a8e14", "response_sha256": "2f1d51dca409392f606b0f835a2a954b02b0597095a8cc0f8b0cea8208121472", "pages": 1}, {"file": "dev-03.png", "input_sha256": "134d0284239aafc50e9b0999f4a02d911b76d870768c5a412a9f2ece0c8806f5", "response_sha256": "b41cdc216c982ec970b09799d9f2fcd1ef45b940f6a2ef4c3dc256df38c60e7d", "pages": 1}, {"file": "dev-04.png", "input_sha256": "8d2b1cc9ecc5d71b97af7af6243997b993ae5d1f7db3abf379763de658041fa4", "response_sha256": "12103a0170eeca14c0fb0fcbe36f68b215a2a699c900e80c64bcccab97bd3c71", "pages": 1}, {"file": "development-positive.pdf", "input_sha256": "bfb8a3728453b52a80a254e872b6d417fe0ee4314310e28045b5f81a079e2135", "response_sha256": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4", "pages": 4}]}
+test_selected_core_real_http_frames_auth_and_original_word_quotes (__main__.SelectedOCRHTTP.test_selected_core_real_http_frames_auth_and_original_word_quotes) ... ok
+test_selected_startup_rejects_real_missing_model_and_core_digest_mismatch (__main__.SelectedOCRHTTP.test_selected_startup_rejects_real_missing_model_and_core_digest_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 36.610s
+
+OK

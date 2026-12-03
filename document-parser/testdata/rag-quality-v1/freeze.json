@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "dataset.json": "79c77cb7aa72062322cfc398059b7a363ab6838df82221c29fdeaac8025ea14c",
+    "development.json": "030c07cfd631044ffe97b064efd0ea4e0c47fcda17efca215a110e3cbf812e82",
+    "documents.json": "3649e3b202647c6228060752f850fc1557ae7b3c8740eb3b183cd4160e60556a",
+    "formal.json": "e95cb327a7075d0e7f476d8859847874a33ee055637522990eebda62d4bc6986"
+  },
+  "authoring_sha256": "160842aebd1822b77eb65b4de3fd68def30d2cd50db08df8588d45165b750b58",
+  "corpus_author": "Codex",
+  "corpus_reviewer": "Codex",
+  "counts": {
+    "development": 40,
+    "formal": 100,
+    "source_families": 28,
+    "source_units": 112
+  },
+  "dataset_sha256": "7faab2efc0f008b92246761d5b12cb9d069f7faad489861be5a4a8e157749804",
+  "formal_strata": {
+    "exact": 20,
+    "multi": 10,
+    "paraphrase": 40,
+    "table": 10,
+    "unanswerable": 20
+  },
+  "historical_dedup": [
+    {
+      "path": "document-parser/testdata/semantic-v2/development-questions.json",
+      "queries": 20,
+      "sha256": "09ce7f1d43e3403d2c575f855e8afdf8fe3bf16303cec237f84f580e8c7f094a"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/formal-questions.json",
+      "queries": 100,
+      "sha256": "7adf7dd1c238d0c80422f0f58539f35323ae8316e2e4f864db61f22eef51470d"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v3/formal-questions.json",
+      "queries": 100,
+      "sha256": "1a9d5152b64b0c8e9f1ecb48efeccf55969aaf4375cb2f61e3de61c74568135e"
+    }
+  ],
+  "independent_blind_review": false,
+  "model_calls": 0,
+  "schema": "rag-gold-freeze-v1",
+  "scope": "仅金标冻结，尚未运行检索；正式集不用于调参，失败不覆盖"
+}

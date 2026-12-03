@@ -1,0 +1,515 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Optional personal agent P1 workspace",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/api/v1/learning-workspace/connections": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Connections"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "put": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/ConnectionSave"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/connections/{id}/test": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/ConnectionAction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/connections/{id}/select": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/ConnectionAction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/connections/{id}/delete": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Scoped result"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/ConnectionAction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/{conversation}/consents": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Consents"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Scoped result"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Consent"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/{conversation}/{turn}/steps": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Steps"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "turn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/notes/correct": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Scoped result"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/NoteCorrection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{id}/grading-route": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Route"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/submissions/{id}/grading-route-record": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/RouteHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session inactive"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Outside current user/class"
+          },
+          "409": {
+            "description": "Version changed"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    }
+  }
+}

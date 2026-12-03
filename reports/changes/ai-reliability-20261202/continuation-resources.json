@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "removed_own_containers": 8,
+  "removed_own_networks": 9,
+  "retained_paid_development_volume": "campus-visual-1d666a2a02_mysql-data",
+  "shared_budget_and_binding_volumes_preserved": true,
+  "unrelated_containers_unchanged": 123,
+  "running_original_services": 8,
+  "capacity": {
+    "allowed": true,
+    "running_containers": 8,
+    "non_classroom_running": [],
+    "available_mib": 5935,
+    "rule": "one candidate maximum; heavy verification serialized; never restore all historical demos"
+  },
+  "budget": [
+    20000000,
+    2666084,
+    2455504,
+    0
+  ],
+  "removed_owned_image_tags": [
+    "campus-visual-1d666a2a02:backend",
+    "campus-visual-1d666a2a02:frontend",
+    "campus-visual-1d666a2a02:admin",
+    "campus-visual-1d666a2a02:model-gateway"
+  ],
+  "deployed_image_digests_preserved": true
+}

@@ -189,6 +189,69 @@
       "status": "current",
       "owner": "04E",
       "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/{id}/ocr",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/{id}/ocr-source",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/{id}/ocr-revisions/{revision}",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/{id}/ocr-reviews",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/{id}/ocr-jobs",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/{id}/ocr-retry",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ocr-search",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/document-index",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/document-index/rebuilds",
+      "status": "current",
+      "owner": "04E",
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence"
     }
   ],
   "planned": [

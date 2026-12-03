@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "scope": "New TLS preparation component/current gateway; actual default HTTPS and formal model/gate still pending",
+  "component_windows_linux": {
+    "original": 62,
+    "gateway": 26,
+    "dns": 6,
+    "tls": 6
+  },
+  "critical_spare_red_restored": true,
+  "new_gateway_HIGH": 0,
+  "new_gateway_CRITICAL": 0,
+  "live": {
+    "exit_code": 0,
+    "scope": "Actual credential-free TLS-only preparation, not formal model/performance or zero-gap guarantee",
+    "samples": 240,
+    "zero_usable_samples_after_initial_ready": 5,
+    "observed_zero_span_seconds": 1.001,
+    "sample_period_seconds": 0.25,
+    "bracketed_max_gap_seconds": 1.501,
+    "maximum_connections_observed": 3,
+    "configured": {
+      "max": 3,
+      "desired_idle": 2,
+      "idle_seconds": 20,
+      "lifetime_seconds": 300
+    },
+    "provider_calls": 0,
+    "native_dns_policy_unchanged": true,
+    "remaining_gap_honestly_retained": true
+  },
+  "budget_unchanged": {
+    "charged": 7234,
+    "held": 86016,
+    "available": 19906750,
+    "unknown": 9
+  },
+  "archive": "tls-v1-component-success-originals.zip",
+  "archive_sha256": "7e86e039ae690a283f4580a12de1e7569479225bc6251e55fbf894e263799706",
+  "private_values_excluded": true
+}

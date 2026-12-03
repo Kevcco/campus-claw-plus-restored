@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {randomBytes,createHash} from 'node:crypto'
+import {spawnSync} from 'node:child_process'
+const id='campus-dns-preparation-'+randomBytes(6).toString('hex'),directory=resolve('output/semantic-dns-preparation',id),hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
+mkdirSync(directory,{recursive:true});const names=['google_embeddings.py','transport_pool.py','embeddings.py','budget.py','test_dns_preparation.py'],sources=names.map(n=>({path:'model-service/'+n,sha256:hash('model-service/'+n)}));for(const n of names)copyFileSync('model-service/'+n,directory+'/'+n)
+const image=JSON.parse(readFileSync('scripts/toolchain.json')).documentPythonImage,results=[]
+function run(label,want=0){const linux=label!=='windows',v=spawnSync(linux?'docker':'python',linux?['run','--rm','--name',id+'-'+label,'--label','campus.dns.preparation='+id,'--network','none','--read-only','--user','65532:65532','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--memory-swap','128m','--cpus','1','--pids-limit','32','--mount',`type=bind,source=${directory},target=/input,readonly`,'--workdir','/input','--entrypoint','python',image,'-B','-m','unittest','test_dns_preparation','-v']:['-B','-m','unittest','test_dns_preparation','-v'],{cwd:directory,encoding:'utf8',timeout:10000,maxBuffer:1<<20});const log=(v.stdout??'')+(v.stderr??'');writeFileSync(directory+'/'+label+'.txt',log);results.push({label,exit_code:v.status,expected:want});assert.equal(v.status,want,label);assert.match(log,/Ran 6 tests/);assert.doesNotMatch(log,/skipped/);if(want===0)assert.match(log,/\nOK\s*$/);else assert.match(log,/EmbeddingError not raised/)}
+let code=1
+try{run('windows');run('linux');const p=directory+'/google_embeddings.py',old=readFileSync(p,'utf8'),guard='cached[0]>time.monotonic()';assert.equal(old.split(guard).length,2);writeFileSync(p,old.replace(guard,'cached[0]>0'));try{run('expiry-red',1)}finally{writeFileSync(p,old)}run('expiry-restored');code=0}finally{assert.ok(sources.every(s=>hash(s.path)===s.sha256));writeFileSync(directory+'/results.json',JSON.stringify({exit_code:code,scope:'6 Windows/Linux zero-network, zero-provider, no project wallet DNS preparation tests; expired-address guard actually red1/restored0; original62/26 suites unchanged',sources,results},null,2)+'\n')}
+console.log('DNS preparation6 Windows/Linux and expiry red1/restored0: '+directory)

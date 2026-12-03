@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "batch": "identity-materials-assignment-tasks-private-document-worker",
-  "review_status": "pending_ge_review",
+  "batch": "identity-materials-assignment-document-ocr-semantic",
+  "review_status": "pending_local_validation",
   "probe_timeout_ms": 3000,
   "deployment_wait_ms": 120000,
   "changes": [
@@ -39,7 +39,14 @@
       "id": "04E",
       "spec": "openspec/changes/2026-11-13-materials-document-intelligence/specs/materials-document-intelligence/spec.md",
       "integrated_commit": "39018c1b8d2555cfebe8fd75fb4a761558edad68",
-      "pull_request": 48
+      "pull_request": 48,
+      "local_extension": {
+        "change": "openspec/changes/2026-11-13-materials-document-intelligence",
+        "owner": "小张",
+        "contract": "docs/contracts/semantic-runtime-activation.json",
+        "authorization": "docs/contracts/local-development-scope.json",
+        "status": "local-unsubmitted-candidate"
+      }
     }
   ],
   "services": [
@@ -120,7 +127,9 @@
       "networks": [
         "data",
         "proxy",
-        "document_parse"
+        "document_parse",
+        "document_ocr",
+        "semantic_model"
       ],
       "profile": null,
       "config_keys": [
@@ -133,13 +142,19 @@
         "IDENTITY_PROXY_NETWORK",
         "IDENTITY_PROXY_IP",
         "DOCUMENT_PARSER_URL",
-        "DOCUMENT_PARSER_TOKEN"
+        "DOCUMENT_PARSER_TOKEN",
+        "DOCUMENT_OCR_URL",
+        "DOCUMENT_OCR_TOKEN",
+        "MODEL_GATEWAY_URL",
+        "MODEL_GATEWAY_TOKEN"
       ],
       "required_dependencies": [
         "mysql"
       ],
       "optional_dependencies": [
-        "document-parser"
+        "document-parser",
+        "document-ocr",
+        "model-gateway"
       ],
       "probe": [
         "CMD",
@@ -153,7 +168,8 @@
       "changes": [
         "01",
         "02",
-        "06"
+        "06",
+        "04E"
       ],
       "build": {
         "context": "frontend",
@@ -212,6 +228,70 @@
         "/app/health.py"
       ],
       "unavailable": "Private parser outage fails document jobs safely; identity, old TXT/ready reads and public MySQL health remain independent"
+    },
+    {
+      "name": "document-ocr",
+      "changes": [
+        "04E"
+      ],
+      "build": {
+        "context": "output/ocr-default-runtime/production/context-f322fe18275a-system-20261202",
+        "dockerfile": "output/ocr-default-runtime/production/context-f322fe18275a-system-20261202/Dockerfile",
+        "target": null
+      },
+      "networks": [
+        "document_ocr"
+      ],
+      "profile": null,
+      "config_keys": [
+        "DOCUMENT_OCR_TOKEN"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "probe": [
+        "CMD",
+        "python",
+        "-B",
+        "-I",
+        "/app/ocr_health.py"
+      ],
+      "unavailable": "OCR unavailable: existing identity/TXT/ready/published reads and MySQL health remain independent; explicit OCR work fails under its frozen budgets"
+    },
+    {
+      "name": "model-gateway",
+      "changes": [
+        "04E"
+      ],
+      "build": {
+        "context": "output/model-gateway-default-runtime/context-6664c3148353",
+        "dockerfile": "output/model-gateway-default-runtime/context-6664c3148353/Dockerfile",
+        "target": null
+      },
+      "networks": [
+        "semantic_model",
+        "semantic_egress"
+      ],
+      "profile": null,
+      "config_keys": [
+        "MODEL_GATEWAY_TOKEN",
+        "MODEL_SERVICE_EMBEDDING_BASE_URL",
+        "MODEL_SERVICE_EMBEDDING_API_KEY",
+        "MODEL_SERVICE_EMBEDDING_MODEL",
+        "MODEL_SERVICE_BUDGET_CURRENCY",
+        "MODEL_SERVICE_BUDGET_TOTAL_LIMIT",
+        "MODEL_BUDGET_EXPECTED_IDENTITY"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "probe": [
+        "CMD",
+        "python",
+        "-I",
+        "-B",
+        "/app/gateway_main.py",
+        "--probe"
+      ],
+      "unavailable": "模型不可用时vector/hybrid明确503/504；keyword、旧读取与MySQL健康独立。私有探针不发模型，预算缺失/错配启动失败，不自动初始化/付费重试。"
     }
   ],
   "pending": [
@@ -237,8 +317,8 @@
     },
     {
       "change": "04E",
-      "capability": "Public Document HTTP/UI and whole A/B/C acceptance",
-      "reason": "Private worker activation is a dependent candidate; actual52/53/54 approvals, public upload/read/search authorization, UI and remaining A tests are separate gates"
+      "capability": "Semantic C2 runtime/C3 final acceptance",
+      "reason": "Local source9/current37/active25/seven artifacts candidate; real model/default HTTPS/network/kill/restore/full gate and formal C3 remain pending, no holder upgrade or remote completion."
     }
   ]
 }

@@ -1,0 +1,338 @@
+{
+  "owner": "小张",
+  "time": "2026-11-20T09:01:21.297319+00:00",
+  "exit_code": 0,
+  "scope": "显式prepared9语义HTTP组件；可信环回TLS/真实MySQL与真实身份服务；不是默认HTTPS或实际模型运行验收",
+  "groups": {
+    "http_units": 7,
+    "fixed_consumer_config": 1,
+    "assembly_config_preflight": 1,
+    "real_sql_tls_identity": 3
+  },
+  "validated_normal_responses": 214,
+  "guards": "教师HTTP动作和共享12次写准入：隔离副本实际红1→恢复0，5阶段数据库实际存活/非OOM",
+  "project_model_calls": 0,
+  "model": "合成4096维向量，只验证业务/存储/HTTP，不记为真实embedding或C3",
+  "retained_failures": {
+    "citation-shape": "测试错误地把解析文档与OCR引用当作同一位置结构；已按冻结联合类型分别回查原文",
+    "refresh-expectation": "测试错误地要求普通refresh撤销旧访问凭证；IDF-SC-04明确撤销旧刷新凭证，已改为验证旧Cookie401和新访问凭证回看200；退出即时失效仍独立覆盖",
+    "schema-loader": "错误Schema依赖ID未注册，实际运行拒绝；已加载原全部单源Schema后核对"
+  },
+  "checks": {
+    "backend_vet_shuffle_tests_build": 0,
+    "foundation": 0,
+    "gate_rules": 0,
+    "gofmt_list_empty": true
+  },
+  "budget": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "default": {
+    "schema": 8,
+    "current_operations": 35,
+    "blank_active_config_keys": 17,
+    "audited_artifacts": 6
+  },
+  "remaining": [
+    "真实NewSemantic构造器/受限DML与可信MySQL TLS启动/停止",
+    "真实网关和模型索引与查询、活动取消/心跳/进程中断",
+    "页面/默认9及37current/25active/七制品原子激活与真实HTTPS/已审制品恢复",
+    "本批新完整check/audit/secret/verify与最终扫描、C3质量/200越权/性能",
+    "远端及五提案整体收口继续未完成；不提交或访问远端"
+  ],
+  "source_files": [
+    {
+      "path": "backend/internal/httpserver/semantic.go",
+      "sha256": "eaf2f9104d76844d32810eda2c4a45b3e8b3503af44a1cad6b5d72458b83771a"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic_test.go",
+      "sha256": "73c8ca4d6dad99dd9a1000682bf24c7c9451b339235c4469459ce67981e32edd"
+    },
+    {
+      "path": "backend/internal/config/semantic.go",
+      "sha256": "1c7d61365cc11bbbcaff696948c6f4897a3f7b860ee29a23e37a2f35b6bdc250"
+    },
+    {
+      "path": "backend/internal/config/semantic_test.go",
+      "sha256": "e154090770b822cb8f8a6628422b42a969fc52fc39fe571a2aff37d005133b8a"
+    },
+    {
+      "path": "backend/internal/identityapp/app.go",
+      "sha256": "776fa21bd911f463111f33a504b12fb7e60b243aae33ff6031ed80c5cbcf1140"
+    },
+    {
+      "path": "backend/internal/runtimeapp/app.go",
+      "sha256": "4cff34031359589d620c7a1c1beca01f5fde88649bb5fb7177ca966571d2ae91"
+    },
+    {
+      "path": "backend/internal/runtimeapp/app_test.go",
+      "sha256": "d7d9e6f24f0523dfb536c238d0c59d570136a6c8b24af9380a73aed40af8f597"
+    },
+    {
+      "path": "backend/internal/integration/ocrmigration/semantic_http_test.go",
+      "sha256": "54ba2338170b74583a94c257e84a1072cfbf73c5cd14da81c4d01273b4fb1c84"
+    },
+    {
+      "path": "scripts/check-semantic-http.mjs",
+      "sha256": "a3b8e031dfecd1af6a204aea296d53ca3ca2fe056197364bb82c90d0e4da73c6"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1982ab1929cf9af564ae2b4af6b91fbeaf81ebd5b2d3b5b0d5d907b13357f368"
+    }
+  ],
+  "members": [
+    {
+      "member": "current/results.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/results.json",
+      "bytes": 61565,
+      "sha256": "6af282ce4b3f82f0d1d261a7f102f6dc566a701ebb07b8bb86a28b84ed29fc8d"
+    },
+    {
+      "member": "current/normal.txt",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/normal.txt",
+      "bytes": 2103,
+      "sha256": "ee5a3294496b357ddb76842c68d36f4986c007c6f6e6c994cc74dd03f531c750"
+    },
+    {
+      "member": "current/normal-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "166a152ad4770f0ae98ff99b2eab7628ea4c060718dda5ec1401d400bad435b4"
+    },
+    {
+      "member": "current/responses/normal/semantic-http-isolation.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/normal/semantic-http-isolation.json",
+      "bytes": 119494,
+      "sha256": "618afbabbbc7ac541490c833694dd25c72950d0a41ca191480e06d8088f43ff5"
+    },
+    {
+      "member": "current/responses/normal/semantic-http-quota.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/normal/semantic-http-quota.json",
+      "bytes": 878392,
+      "sha256": "08ef2bd007cd84c0b6d40bfa1ca9a3b373a86a1463f0e6f4ae07d8f001cede0e"
+    },
+    {
+      "member": "current/responses/normal/semantic-http-race.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/normal/semantic-http-race.json",
+      "bytes": 32296,
+      "sha256": "0442d58e566232a51ee704253d69635e7b1ee9997f7f38e70cc4223ca56848ce"
+    },
+    {
+      "member": "current/role-red.txt",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/role-red.txt",
+      "bytes": 2157,
+      "sha256": "664ac32c9fb1dc9050a8469961dc302a70aeec5727db17c6cb74164ee4d63461"
+    },
+    {
+      "member": "current/role-red-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/role-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "466a0f12d853e51de8542836e5873ac51a503a39a158741fc2a080784597fc43"
+    },
+    {
+      "member": "current/responses/role-red/semantic-http-isolation.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-red/semantic-http-isolation.json",
+      "bytes": 120216,
+      "sha256": "f7cc1c3581a6ddd4783163277dec62581502ec8351fbf6d99fde9ff28b888b37"
+    },
+    {
+      "member": "current/responses/role-red/semantic-http-quota.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-red/semantic-http-quota.json",
+      "bytes": 878029,
+      "sha256": "c0bbf3f8062edd7484a04dcca9a0524d902177ebf57115805964a3e94b51424b"
+    },
+    {
+      "member": "current/responses/role-red/semantic-http-race.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-red/semantic-http-race.json",
+      "bytes": 31935,
+      "sha256": "bc4e82686529276f983753a3d83e8cc2f2636c0e3130f587f39db30e41f4c302"
+    },
+    {
+      "member": "current/role-restored.txt",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/role-restored.txt",
+      "bytes": 2103,
+      "sha256": "aaf06538844e63fdd36cfbd21663fbf7098e109c754fd10cbd6e802df1087ee2"
+    },
+    {
+      "member": "current/role-restored-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/role-restored-mysql-state.json",
+      "bytes": 263,
+      "sha256": "d1544bf2ef3dfacf6a6f8c6570174b2d1c3e9839a709de227ca216a2ca1db283"
+    },
+    {
+      "member": "current/responses/role-restored/semantic-http-isolation.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-restored/semantic-http-isolation.json",
+      "bytes": 119496,
+      "sha256": "ff3aedb3a380247789324cf2843886ce6640d9d6fbe6f0b1456709a7be70eecb"
+    },
+    {
+      "member": "current/responses/role-restored/semantic-http-quota.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-restored/semantic-http-quota.json",
+      "bytes": 878033,
+      "sha256": "11531ea0daea5f24dbd94154c35e513f4d4704be2c19b6cd66700e9ff018804d"
+    },
+    {
+      "member": "current/responses/role-restored/semantic-http-race.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/role-restored/semantic-http-race.json",
+      "bytes": 31933,
+      "sha256": "f10dbb1a0f6ba353f55b30db5f06c3da5abadc633bc3cb7e149600a2ba21bce9"
+    },
+    {
+      "member": "current/write-quota-red.txt",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/write-quota-red.txt",
+      "bytes": 2153,
+      "sha256": "bd28135fe4bfb4631e938ada2016dc289155f0972f257c398fe7c1c2216f6c64"
+    },
+    {
+      "member": "current/write-quota-red-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/write-quota-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "1aae4870ce78b67365adccaf1001b833785c87a40268b27c174bcc523a292e96"
+    },
+    {
+      "member": "current/responses/write-quota-red/semantic-http-isolation.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-red/semantic-http-isolation.json",
+      "bytes": 119492,
+      "sha256": "42e3c3129a5db8548a3867cb0e6ff8e6dc367f7f486d173228704f735a577b02"
+    },
+    {
+      "member": "current/responses/write-quota-red/semantic-http-quota.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-red/semantic-http-quota.json",
+      "bytes": 878753,
+      "sha256": "0751908cdd8e02d88f560ee017c2de9a93532a3ffc74e0577becc852c64ab8bc"
+    },
+    {
+      "member": "current/responses/write-quota-red/semantic-http-race.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-red/semantic-http-race.json",
+      "bytes": 32296,
+      "sha256": "03a2efeb66d2ccdeb3cbef29411b5ee121acaeb0e8464958936c190a7ca5a01e"
+    },
+    {
+      "member": "current/write-quota-restored.txt",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/write-quota-restored.txt",
+      "bytes": 2103,
+      "sha256": "cdffaa89b6011f414a144b46954e07b034bcfad8581f76ecdb0f94ff33918a4e"
+    },
+    {
+      "member": "current/write-quota-restored-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/write-quota-restored-mysql-state.json",
+      "bytes": 263,
+      "sha256": "97a1ed3c09efaa8ea777468d0bc43c228b872d6f27abd26408ff8a1c913b76e7"
+    },
+    {
+      "member": "current/responses/write-quota-restored/semantic-http-isolation.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-restored/semantic-http-isolation.json",
+      "bytes": 119855,
+      "sha256": "dc6e550f0b6f0c9a28f0641d16c8f6377a1893925955e22d21730ce95ad9a6fc"
+    },
+    {
+      "member": "current/responses/write-quota-restored/semantic-http-quota.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-restored/semantic-http-quota.json",
+      "bytes": 878394,
+      "sha256": "42c55d15597128b17ed292754a24124fcf2727eb49aecbf53f9ca6c246842ca3"
+    },
+    {
+      "member": "current/responses/write-quota-restored/semantic-http-race.json",
+      "origin": "output/semantic-http/campus-semantic-http-848977bdf1b5/evidence/write-quota-restored/semantic-http-race.json",
+      "bytes": 32296,
+      "sha256": "e905b3bd86606a5b7b950c421f3b6c47b6327f7cf2e8021a3b3ce2d766a600a8"
+    },
+    {
+      "member": "retained-failures/citation-shape/normal.txt",
+      "origin": "output/semantic-http/campus-semantic-http-a2c6b4006364/normal.txt",
+      "bytes": 2552,
+      "sha256": "b08d400eb0aa617288b2ef01b95bc42a15fe065289a0d5832a4df5572d34a42a"
+    },
+    {
+      "member": "retained-failures/citation-shape/normal-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-a2c6b4006364/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "12062b1d8cb5762da3d8c7ba89f275707a9c42d27282f8510d0d1b41839fb337"
+    },
+    {
+      "member": "retained-failures/citation-shape/results.json",
+      "origin": "output/semantic-http/campus-semantic-http-a2c6b4006364/results.json",
+      "bytes": 60069,
+      "sha256": "cb7a5cfbe15f43cfd861bccbfa83ad963a3615c8637d90355741d50ecf0aa235"
+    },
+    {
+      "member": "retained-failures/refresh-expectation/normal.txt",
+      "origin": "output/semantic-http/campus-semantic-http-94bc9e914db5/normal.txt",
+      "bytes": 2168,
+      "sha256": "805fcc27f9012642fc2a74144048451f8af217ceb761ae1393fed0d360825282"
+    },
+    {
+      "member": "retained-failures/refresh-expectation/normal-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-94bc9e914db5/normal-mysql-state.json",
+      "bytes": 262,
+      "sha256": "f20e1cfd3cac691fdf8b0d0c9f822eaae8f1148f5341708868616be0c98c4e49"
+    },
+    {
+      "member": "retained-failures/refresh-expectation/results.json",
+      "origin": "output/semantic-http/campus-semantic-http-94bc9e914db5/results.json",
+      "bytes": 60069,
+      "sha256": "975be800e71c77cf1da7de2a6f67d994822886826c563b9359499a6a933bd076"
+    },
+    {
+      "member": "retained-failures/schema-loader/normal.txt",
+      "origin": "output/semantic-http/campus-semantic-http-050eeb07a85b/normal.txt",
+      "bytes": 2103,
+      "sha256": "d35d914b029ba3e1a7cdf539c703a10e62471a67db203e43697fb8d2f5ef4e1c"
+    },
+    {
+      "member": "retained-failures/schema-loader/normal-mysql-state.json",
+      "origin": "output/semantic-http/campus-semantic-http-050eeb07a85b/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "0e9afbf443576488613daf2adefd069fe363ad0e0bd41943a35ed40e222615d1"
+    },
+    {
+      "member": "retained-failures/schema-loader/results.json",
+      "origin": "output/semantic-http/campus-semantic-http-050eeb07a85b/results.json",
+      "bytes": 60069,
+      "sha256": "0bc75078a1d12c159ece72e134b3b6cac8f11fc9c568e15ae8ff29ca44ba45bc"
+    },
+    {
+      "member": "regressions/unit-tests.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-http-unit-tests.txt",
+      "bytes": 7679,
+      "sha256": "472d41381618ce0d236a81223a30be5e94ba790ac55f9d2b56ab703ba8c6606d"
+    },
+    {
+      "member": "regressions/backend-regression.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-http-backend-regression.txt",
+      "bytes": 10846,
+      "sha256": "432b7969b9e96a285bbfd6068ef728b999729dfdef16ad18a8375fd813a9d429"
+    },
+    {
+      "member": "regressions/foundation.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-http-foundation.txt",
+      "bytes": 300,
+      "sha256": "144aee2f09b9f05f933b7dd5e6326fdd559ee37c7d512c4289725f4b64fe01eb"
+    },
+    {
+      "member": "regressions/gate-rules.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-http-gate-rules.txt",
+      "bytes": 1769,
+      "sha256": "a3b89f11cfea4173df0499ae21e6976c0fec33626fec5c15cefc50b7d24f3bed"
+    },
+    {
+      "member": "regressions/budget-status.json",
+      "origin": "output/runtime-wallet-preparation/semantic-http-budget-status.json",
+      "bytes": 127,
+      "sha256": "543adfa02290d474f28d2852b003c5060c6f2584fd0f4efe6b66fef323c981a2"
+    }
+  ],
+  "archive": {
+    "path": "reports/changes/04E/semantic-http/originals.zip",
+    "bytes": 123150,
+    "sha256": "a108508c01de8fb9cedf85f1ad6cbe4ee8ebcb12f685b39bce283af302aed75a"
+  }
+}

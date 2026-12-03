@@ -13,7 +13,8 @@
         "CANCELLED",
         "UPSTREAM_TIMEOUT",
         "STREAM_INTERRUPTED",
-        "GENERATION_FAILED"
+        "GENERATION_FAILED",
+        "PERSONAL_MODEL_FAILED"
       ]
     },
     "message": {
@@ -54,9 +55,28 @@
         }
       },
       "else": {
-        "properties": {
-          "retryable": {
-            "const": true
+        "if": {
+          "properties": {
+            "code": {
+              "const": "PERSONAL_MODEL_FAILED"
+            }
+          },
+          "required": [
+            "code"
+          ]
+        },
+        "then": {
+          "properties": {
+            "retryable": {
+              "const": false
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "retryable": {
+              "const": true
+            }
           }
         }
       }

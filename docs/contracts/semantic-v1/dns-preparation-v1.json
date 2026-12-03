@@ -1,0 +1,42 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-dns-preparation-v1",
+  "trigger": "source-v1第13RPC实际stage=dns/2003ms/attempt absent，免费同一固定DoH3次冷取2失败1成功、有效缓存2次<1ms；不武断归因具体网络握手或DNS上游内部。",
+  "source_before": [
+    {
+      "path": "model-service/google_embeddings.py",
+      "sha256": "4a3ac58599c8f1fb2682ebbdb07618fb7be4948cc34379b827a6b45acce68c44"
+    },
+    {
+      "path": "model-service/transport_pool.py",
+      "sha256": "8106d3758b76a40d98c5d938e35c3fa53b5d22f79f77bfddb6437c1b54a029ce"
+    }
+  ],
+  "before_archive": "reports/changes/04E/semantic-dns-preparation/dns-v1-before-originals.zip",
+  "before_archive_sha256": "845726af05212adf77748c34bcafe16f050509d0f467a73e89a3a6b900835284",
+  "behavior": [
+    "Background authenticated refresh at half native clamped TTL, on existing unpaid TLS-preparation thread; no model input/credential/wallet access.",
+    "Still fixed8.8.8.8 TLS dns.google /openrouter.ai A DoH, complete authenticated response/public-address validation, cache maximum60 and nativeTTL obeyed.",
+    "Return only an unexpired validated snapshot without waiting for an in-progress refresh; expired cache still bounded2s single-flight fetch and fails closed.",
+    "Failed refresh cannot extend expiry or serve stale addresses; no alternate resolver/proxy/system DNS/IP fallback or automatic model replay.",
+    "Background refresh bounded2s, failure backoff>=.5s, startup/shutdown ownership and4.5s joining unchanged.",
+    "Same model/provider/profile/ranking/gold/quality/document8/query10/public11/health3, formal p95<=6, gate600/180/300/600 and budget20CNY/eight unknown."
+  ],
+  "verification": [
+    "Original62 model/26 gateway and old trusted-DNS assertions kept.",
+    "New independent Windows/Linux tests: valid snapshot during refresh, renewal/expiry, malformed or failed refresh, deadline, background integration and shutdown.",
+    "Real zero-provider fixed-DoH preparation across multiple TTLs, with actual elapsed/expiry and no stale fallback.",
+    "New gateway exact public context/image scan and default9 bounded HTTPS readiness; six unchanged accepted images reused by exact SHA."
+  ],
+  "current_budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 3041,
+    "held": 81920,
+    "breached": false,
+    "available": 19915039
+  },
+  "paid_v2_not_started": true,
+  "continuation_checkpoint": "12 settled artifacts/13 intents/1000 exact sources have now been restored and verified free; existing checkpoint/old markers remain."
+}

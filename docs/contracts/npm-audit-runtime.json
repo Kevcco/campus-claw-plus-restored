@@ -1,0 +1,50 @@
+{
+  "owner": "小张/zwh9616",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "scenario": "DO-SC-03/04/13; preserve original npm advisory gates",
+  "node_image": "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+  "node_major": 22,
+  "commands": [
+    "npm audit --audit-level=high",
+    "npm audit --prefix frontend --audit-level=high"
+  ],
+  "metadata_inputs": [
+    "package.json",
+    "package-lock.json",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "tooling/openspec-glob/package.json"
+  ],
+  "empty_configs": [
+    ".audit-config/user.npmrc",
+    ".audit-config/global.npmrc"
+  ],
+  "generated_launcher_files": ["audit-launcher.mjs", "expected-inputs.json"],
+  "registry": "https://registry.npmjs.org/",
+  "strict_ssl": true,
+  "resources": {
+    "uid": "65532:65532",
+    "memory_bytes": 536870912,
+    "cpus": 1,
+    "pids": 32,
+    "tmpfs_bytes": 67108864,
+    "readonly": true,
+    "network": "bridge"
+  },
+  "bounds": {
+    "create_ms": 60000,
+    "inspect_ms": 10000,
+    "scan_ms": 90000,
+    "cleanup_ms": 10000,
+    "outer_gate_audit_ms": 180000
+  },
+  "invariants": [
+    "Fixed approved Node22 image; exact five metadata files, no application source, .env, host npmrc or Docker socket mounted.",
+    "Readonly root and metadata; temporary cache only. Explicit empty credential/proxy configuration, official registry and strict certificate validation.",
+    "Both unchanged npm commands run in sequence with &&; any nonzero, timeout, cancellation or input drift fails. No audit fix, package/threshold changes, ignored vulnerabilities or success fallback.",
+    "Actual container config/resource/readonly/owner label checked. Only owned container removed; public snapshot and sanitized evidence retained.",
+    "Existing 180-second audit gate unchanged; bounded inner operations leave cleanup time. Docker unavailable is a failure.",
+    "Real current metadata passes, valid isolated lodash4.17.20 fixture reports HIGH and fails1, restored original passes0. Earlier invalid fixture/config failures retained."
+  ]
+}

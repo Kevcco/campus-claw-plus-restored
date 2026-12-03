@@ -4,7 +4,7 @@
 
 已读 main 的 AGENTS、安全/部署规范、package.json、check.yml、compose.yaml、toolchain.json、verify/check-backend 脚本及 project-bootstrap 全部场景；另读 PR #5 的共享表、协作规则、00 四份产物与迁移表。现有入口已涵盖安装、foundation、前端类型/构建、固定 Go vet/test/build、严格规约、audit、全历史/暂存秘密扫描和真实容器 verify。00 加入 contracts；本规约不能退回到 main 尚无 contracts 的旧组合。当前 Compose 只有 frontend/backend，health 空依赖。main 暂无共享表/协作文件，本 PR 携带的共享表保留 PR #5 各行事实并标记未合入来源，不复制00实现或另建个人总表。
 
-批准的00依据：[固定版本 design](https://github.com/zwh9616/campus-claw-plus/blob/221be733194830daa9b35f810c37f035679e51bb/openspec/changes/2026-11-04-business-contracts/design.md)。当前已整合main b7c3f36，改用仓库内权威合同；G2已成立，G3未成立。出现冲突先修规约，按新协作规则由审查者直接修复并对最终head收口，不能凭草案覆盖公共契约或伪造他人批准。
+批准的00依据：[固定版本 design](https://github.com/zwh9616/campus-claw-plus/blob/221be733194830daa9b35f810c37f035679e51bb/openspec/changes/archive/2026-11-04-business-contracts/design.md)。当前已整合main b7c3f36，改用仓库内权威合同；G2已成立，G3未成立。出现冲突先修规约，按新协作规则由审查者直接修复并对最终head收口，不能凭草案覆盖公共契约或伪造他人批准。
 
 ## Goals / Non-Goals
 
@@ -52,6 +52,8 @@ main必须要求PR、至少1位非PR作者批准、关键更新撤销旧批准�
 当前health原样回归。新增依赖前由所属change修订00机器合同及probe/test/规则并两人确认；未冻结不新增业务operation。必需依赖down的受影响业务/readiness返回约定503，恢复后再放流；存活与就绪语义明确，不能因可选LLM不可达阻断无需LLM的浏览。不要在10自行猜新的健康URL。探针须限时（单次至多3秒、一次部署等待至多120秒），超时非零，容器running不等于ready；现有更严格条件仍保留。MCP精确候选仍须03/07C批准和实际网络核验，不能开放通用私网段。
 
 ### D5 观测、审计和告警（C）
+
+5.4 的本机启用方式、事务边界和告警补偿见[公共审计本机合同](public-audit-local.md)。
 
 不在A安装监控栈。C实现采用结构化日志及内部受控指标采集；指标端点/采集权限如需新增HTTP须先冻结合同，不对外公开原始运维或学生数据。保留ts/level/module/message/request_id及HTTP的method/path/status/duration_ms，跨HTTP/任务/工具复用关联标识，禁止正文、查询串、凭据或学生原值。标签只用规范路由/方法/结果/依赖服务等有界枚举，禁止user_id/class_id/request_id作指标标签，未知路由聚合，Nginx秒与Go毫秒不混算。
 

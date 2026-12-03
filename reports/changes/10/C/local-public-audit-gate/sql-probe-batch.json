@@ -1,0 +1,169 @@
+{
+  "date_local": "2026-11-23",
+  "runtime_diagnostic": {
+    "before": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "69df7edbd247ce20f8f35c3983000eab2ead0945a84c943b150ed8353d845984"
+    },
+    "after": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "69df7edbd247ce20f8f35c3983000eab2ead0945a84c943b150ed8353d845984"
+    },
+    "result": {
+      "name": "verify",
+      "exitCode": 124,
+      "reason": "timeout",
+      "signal": null,
+      "durationMs": 601100
+    },
+    "artifact_preparation_completed_after_ms": 300466,
+    "scanned_current_images": 7,
+    "scanned_rollback_specific_images": 3,
+    "default_https_started": true,
+    "identity_integration_started": true,
+    "cleanup": {
+      "exit_code": 0,
+      "identity_databases_removed": 1,
+      "compose_projects_removed": 1,
+      "private_directories_removed": 2,
+      "synthetic_volumes_removed": 2,
+      "current_tags": 7,
+      "compose_tags": 7,
+      "rollback8_references": 5
+    }
+  },
+  "storage_targeted": {
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "check-document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 50714
+      },
+      {
+        "name": "check-ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 38649
+      }
+    ],
+    "notRun": [],
+    "document_rejections": 16,
+    "image_rejections": 13,
+    "document_queue_cases": 10,
+    "mutated_image_admission_exit": 1,
+    "published_sql_hashes_passed": 18
+  },
+  "gate": {
+    "before": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "c40a4baab26d61570eff9d0327b33ed40edc4edbe785651dca00a2e7fd9c8680"
+    },
+    "source_stable": true,
+    "time": "2026-11-23T05:21:59.123Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 601003
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ],
+    "storage": [
+      {
+        "name": "check:document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 49530
+      },
+      {
+        "name": "check:ocr-revisions",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 46702
+      },
+      {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 82368
+      },
+      {
+        "name": "check:ocr-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 50031
+      },
+      {
+        "name": "check:ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 47975
+      },
+      {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 84853
+      },
+      {
+        "name": "check:ocr-image-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 47976
+      }
+    ],
+    "budget_normal_groups": [
+      {
+        "name": "normal-0",
+        "exitCode": 124,
+        "reason": "timeout",
+        "durationMs": 151655
+      },
+      {
+        "name": "normal-1",
+        "exitCode": 124,
+        "reason": "timeout",
+        "durationMs": 151519
+      }
+    ],
+    "interrupted_synthetic_cleanup": {
+      "containers_removed": 1,
+      "volumes_removed": 1
+    }
+  },
+  "receipts": {
+    "scripts/mysql-probe-writes.mjs": "066ffd5a94e30647473cbdae3a0394915e32bb2efa3d6c4e4fb29f7c4a374350",
+    "scripts/check-document-storage-contract.mjs": "aa108646c917bc880766db3dfd648b3500cb4afc081fb5c40bb89c03907a0cf6",
+    "scripts/check-ocr-image-storage.mjs": "3144edc604bc4c72ead2d676814c94ca6949a79a8c9912513efa2179b69c6c3f",
+    "output/delivery-gate/current-runtime-20261123-125734/stage.json": "8ee9e1d312b61f0ebc7579536b2d853cbf976592869400a0d29d88ac528e19ef",
+    "output/delivery-gate/current-runtime-20261123-125734/cleanup.json": "c64133c111e854e782cd1b2c4ff25e9f7c4d39ce43fc44ae85d7f41bfdca0275",
+    "output/delivery-gate/current-runtime-20261123-125734/batch-sql.json": "8735be0bed177dfccb44ca00749780d1f5b4aabb2de7afea076bd328b2747828",
+    "output/delivery-gate/current-runtime-20261123-125734/sql-0.json": "821ebcded9a3911b701da6dfb1c395afe93f16a9d6d9b4464231560d38898eb9",
+    "output/delivery-gate/current-runtime-20261123-125734/sql-1.json": "58f67870414ddae95bec6981c45f529774400cbc2e5d16b7b8ff8792646adc5a",
+    "output/delivery-gate/current-runtime-20261123-125734/sql-2.json": "344b6ef71d7fa59d15b8209c29bb895cb41fb5cfbc8277aba81827a7579875dc",
+    "output/delivery-gate/audit54-20261123-131143/gate-results.json": "66ec3c7933d9d0a822819d3429b882e80be0b1f42a82a1b61df8e92117f83def"
+  },
+  "actual_provider_calls": 0
+}

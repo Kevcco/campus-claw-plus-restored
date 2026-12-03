@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "checks": [
+    "teacher:chat",
+    "teacher:vision",
+    "teacher:embedding",
+    "student:chat",
+    "student:vision",
+    "student:embedding",
+    "peer:chat",
+    "peer:vision",
+    "peer:embedding"
+  ],
+  "budget_unchanged": true,
+  "budget": [
+    20000000,
+    2283483,
+    659040,
+    0
+  ],
+  "save_zero_model_calls": true,
+  "impersonation_rejected": true,
+  "unsupported_urls_rejected": true,
+  "failed_test_never_enabled": true,
+  "duplicate_markers_not_resent": true
+}

@@ -1,0 +1,84 @@
+{
+  "owner": "小张",
+  "date": "2026-11-22",
+  "status": "owner-frozen-formal-execution-v15",
+  "execution_stage": "query-only",
+  "prepared_directory": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0",
+  "retention_directory": "output/semantic-formal-preparation/accepted7-refusal-0b5db007e98e",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 15322,
+    "held": 102400,
+    "breached": false,
+    "available": 19882278
+  },
+  "maximum_provider_calls": 206,
+  "remaining_document_inputs": 0,
+  "fixed_queries": 206,
+  "paid_query_authorization": "user-authorized-development-refusal-new-unseen-cohort",
+  "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+  "old_marker_kept": true,
+  "original_unknown_retained": 13,
+  "automatic_rebuild_or_query_retry": false,
+  "cumulative_provider_send_upper_bound": 1466,
+  "scope": "用户已明确授权开发集拒答改进后以新未见正式题复验。一次100新题×vector/hybrid+6固定预热，主hybrid100同时作为正式性能100。仅复用已发布1000向量，source_job_posts0/document0，不重复旧正式题、不据任何新正式题反调参数。旧v10/v12失败、费用、13unknown及全部marker保持。模型/供应商/所有质量/p95<=6/20CNY和全部等待/原门禁时限不变。",
+  "references": [
+    {
+      "path": "docs/contracts/semantic-v1/formal-runtime-v9.json",
+      "sha256": "1990157655ec129fce308a2154242c569fc7ed3e9d45c4071f7701335ac503c3"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/refusal-policy-v1.json",
+      "sha256": "0f5ab717c626df964c268a6b09808d498181b72131edc71b8d16d70c0b6a1f77"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/fresh-formal-cohort-v3.json",
+      "sha256": "06c646ded37545968d6dc7f33d90041063d9f7f07fdac939631d6d87c1e0f773"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/readiness-v14-success-manifest.json",
+      "sha256": "dd2e40248b945a0f8dbb484f8e5c5f9f9a337f7caec8bcc4ca078a10c63e82df"
+    },
+    {
+      "path": "reports/changes/04E/semantic-formal-evaluation/query-v12-quality-failed-manifest.json",
+      "sha256": "f6f1697f520db930c3a6f5d5a47c5d246eb08e040c77f6f8b6ac86454fafd5b2"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0/prepared.json",
+      "sha256": "8615ec00e1a068c856cb6cb81d372d973542b188deed0a57609e97e36f9a15b3"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0/keyword-rankings.json",
+      "sha256": "fe5978180178b9733f8ba520a0937da47024543468b9031536764b6f8dbbbb96"
+    },
+    {
+      "path": "output/semantic-formal-preparation/accepted7-refusal-0b5db007e98e/retention.json",
+      "sha256": "f361dd557c2fcb16c4960f13bc67154980a34e056c5f220bf1051fffeb74ff4b"
+    },
+    {
+      "path": "scripts/verify-semantic-formal.mjs",
+      "sha256": "ae20ea30d19b6039ae4f2578ae5625cb588f328bd3d0bc73f277bc6e50540a37"
+    },
+    {
+      "path": "scripts/verify_semantic_formal.py",
+      "sha256": "5795801888b05018409fcc444941cdb3d6909737b10f71c013a88772e6f7de7a"
+    },
+    {
+      "path": "scripts/semantic_formal_runtime.py",
+      "sha256": "0088458cb283ac43d71f380ba3fe884618ff356f3c152ffdd3d614ec1ca6b57e"
+    },
+    {
+      "path": "scripts/semantic_formal_protocol.py",
+      "sha256": "2a4f5442cb5a4079468f7c57e9d337354110326371e7f21d9a8afbcdbd4ebdb0"
+    },
+    {
+      "path": "scripts/semantic_refusal_preparation.py",
+      "sha256": "bf35349606efbf50f05ad128e46ad474b739282b8997ea4bbd54a4631b9a9651"
+    },
+    {
+      "path": "scripts/semantic-formal.test.mjs",
+      "sha256": "8bf3c39a60810574aff8467a1e9c051bf713310263c9f4ad2910c35c5700cd15"
+    }
+  ]
+}

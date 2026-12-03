@@ -30,7 +30,7 @@ test('IDF-SC-17/18 isolated wiring keeps secrets, ports and current phase separa
   assert.deepEqual(c.services.gateway.command, ['nginx', '-g', 'daemon off;'])
   assert.equal(JSON.parse(readFileSync('docs/contracts/identity-phase.json')).current_phase, 'identity')
   const root=parse(readFileSync('compose.yaml','utf8'))
-  assert.deepEqual(Object.keys(root.services).sort(),['admin','backend','document-parser','frontend','mysql'])
+  assert.deepEqual(Object.keys(root.services).sort(),['admin','backend','document-ocr','document-parser','frontend','model-gateway','mysql'])
   assert.deepEqual(root.services['document-parser'].networks,['document_parse'])
   assert.equal(root.networks.document_parse.internal,true)
   assert.deepEqual(Object.keys(root.services['document-parser'].environment),['DOCUMENT_PARSER_TOKEN'])

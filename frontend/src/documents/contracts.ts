@@ -1,7 +1,7 @@
 import { bounded, shape, timestamp, validId } from '../shared/values.ts'
 import { trimSpace, validateTitle, UploadValidationError } from '../materials/contracts.ts'
 export { trimSpace, validateTitle, UploadValidationError }
-export type Document = { id: string; title: string; format: 'pdf' | 'docx'; version: 1; status: 'queued' | 'processing' | 'ready' | 'needs_ocr' | 'failed'; size_bytes: number; attempts: number; page_count: number | null; failure_reason: string | null; created_at: string; updated_at: string }
+export type Document = { id: string; title: string; format: 'pdf' | 'docx' | 'png' | 'jpeg'; version: 1; status: 'queued' | 'processing' | 'ready' | 'needs_ocr' | 'failed'; size_bytes: number; attempts: number; page_count: number | null; failure_reason: string | null; created_at: string; updated_at: string }
 export type Location = { kind: 'pdf_page' | 'docx_paragraph' | 'docx_table_cell'; unit: number; char_start: number; char_end: number }
 export type Detail = { document: Document; body: string | null; locations: Location[] }
 export type Page = { items: Document[]; page: number; page_size: number; total: number }
@@ -22,12 +22,12 @@ export function documentRoute(path: string): { kind: 'list' | 'upload' | 'detail
 }
 export function parseDocument(v: unknown): Document {
   if (!shape(v, ['id', 'title', 'format', 'version', 'status', 'size_bytes', 'attempts', 'page_count', 'failure_reason', 'created_at', 'updated_at']) ||
-    !validId(v.id) || !text(v.title, 1, 200) || trimSpace(v.title) !== v.title || !['pdf', 'docx'].includes(v.format as string) || v.version !== 1 ||
+    !validId(v.id) || !text(v.title, 1, 200) || trimSpace(v.title) !== v.title || !['pdf', 'docx', 'png', 'jpeg'].includes(v.format as string) || v.version !== 1 ||
     !['queued', 'processing', 'ready', 'needs_ocr', 'failed'].includes(v.status as string) || !integer(v.size_bytes, 1, 10485760) || !integer(v.attempts, 0, 3) ||
     !timestamp(v.created_at) || !timestamp(v.updated_at) || v.updated_at < v.created_at ||
-    (v.status === 'queued' ? v.attempts > 2 : v.attempts < 1) ||
+    (['png', 'jpeg'].includes(v.format as string) ? v.status !== 'needs_ocr' || v.attempts !== 0 || v.page_count !== 1 : (v.status === 'queued' ? v.attempts > 2 : v.attempts < 1)) ||
     (v.status === 'failed' ? !reasons.includes(v.failure_reason as string) : v.failure_reason !== null) ||
-    (v.format === 'pdf' && (v.status === 'ready' || v.status === 'needs_ocr') ? !integer(v.page_count, 1, 200) : v.page_count !== null) ||
+    (!['png', 'jpeg'].includes(v.format as string) && (v.format === 'pdf' && (v.status === 'ready' || v.status === 'needs_ocr') ? !integer(v.page_count, 1, 200) : v.page_count !== null)) ||
     (v.format === 'docx' && v.status === 'needs_ocr')) return bad()
   return v as Document
 }
@@ -73,8 +73,10 @@ export function checkCitation(d: Detail, c: Citation) {
 }
 export async function validateUpload(p: UploadPayload): Promise<UploadPayload> {
   const title = validateTitle(p.title)
-  if (!(p.file instanceof File) || p.file.size < 1 || p.file.size > 10485760 || !/\.(pdf|docx)$/i.test(p.file.name)) throw new UploadValidationError('file', '请选择 1 字节至 10 MiB 的 PDF 或 .docx 文件，不支持 .doc、宏文件或图片。')
-  const signature = new Uint8Array(await p.file.slice(0, 5).arrayBuffer())
-  if (/\.pdf$/i.test(p.file.name) ? new TextDecoder().decode(signature) !== '%PDF-' : signature.length < 4 || signature.slice(0, 4).join(',') !== '80,75,3,4') throw new UploadValidationError('file', '文件扩展名与内容不符，请选择有效 PDF 或 .docx 文件。')
+  if (!(p.file instanceof File) || p.file.size < 1 || p.file.size > 10485760 || !/\.(pdf|docx|png|jpe?g)$/i.test(p.file.name)) throw new UploadValidationError('file', '请选择 1 字节至 10 MiB 的 PDF、.docx、PNG 或 JPEG 文件。')
+  const signature = new Uint8Array(await p.file.slice(0, 8).arrayBuffer())
+  const starts = (bytes: number[]) => bytes.every((byte, i) => signature[i] === byte)
+  const valid = /\.pdf$/i.test(p.file.name) ? starts([37,80,68,70,45]) : /\.docx$/i.test(p.file.name) ? starts([80,75,3,4]) : /\.png$/i.test(p.file.name) ? starts([137,80,78,71,13,10,26,10]) : starts([255,216,255])
+  if (!valid) throw new UploadValidationError('file', '文件扩展名与内容不符，请核对原文件。')
   return { title, file: p.file }
 }

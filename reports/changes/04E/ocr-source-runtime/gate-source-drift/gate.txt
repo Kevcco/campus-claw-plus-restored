@@ -1,0 +1,75 @@
+
+> campus-claw-plus@0.0.1 gate
+> node scripts/gate.mjs
+
+
+Gate: check
+
+> campus-claw-plus@0.0.1 check
+> npm run check:foundation && npm run check:ocr-corpus && npm run check:ocr-draft && npm run check:gate && npm run check:contracts && npm run check:service-batches && npm run check:identity-wiring && npm run check:frontend-auth && npm run typecheck && npm run build && npm run check:sample-isolation && npm run check:backend && npm run check:spec && npm run check:document-parser && npm run check:storage-integration && npm run check:model-budget
+
+
+> campus-claw-plus@0.0.1 check:foundation
+> node scripts/check-foundation.mjs
+
+Foundation: rule/skill entry points exist, sample keys are empty, .env is ignored, Nginx runtime digest matches its register.
+This check is separate from real authorization review and full-history secret scanning.
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs scripts/ocr-quality.test.mjs && node scripts/check-ocr-quality-profile.mjs && node scripts/check-ocr-v2.mjs && node --test scripts/ocr-v2-corpus.test.mjs && node scripts/check-ocr-selected-contract.mjs && npm run check:ocr-sdk-build
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (157.7537ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (152.8365ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (12.9598ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (0.7396ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.4869ms)
+✔ DI-SC-16 separate scorer counts substitutions/deletions/insertions and deterministic alignment (2.3949ms)
+✔ DI-SC-17 repeated words use global character position, not best geometry or first text match (1.4057ms)
+✔ DI-SC-17 split words union boxes without using gold geometry during matching (1.6183ms)
+✔ DI-SC-16/17 missing pages, empty/duplicated denominators and omitted boxes cannot pass (1.4728ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.7002
+DI-SC-16/17: recognition and scoring configuration frozen before first blind run; no production activation
+DI-SC-16/17 frozen v2 candidate and holdout: { blind: 50, negative: 10, boxes: 100, pdfs: 2 }
+✔ DI-SC-16/17 fresh50 blind, original10 negatives, source100 boxes and separate25-page scanned PDFs (165.9713ms)
+✔ DI-SC-16/17 omissions, duplicated IDs, leaked splits, altered quotes/frames and file bytes fail closed (227.2371ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 665.9961
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Real selected HTTP evidence/source drift: document-parser/ocr_v2_server.py
++ actual - expected
+
++ '3f1f3276cc96e9a5f55654b9ab755b369e00cb2339376a9159fbd1fc2951db99'
+- 'effb9be785f0c02f87636b35186b96f0d7c2546f281dab8fd07505f39d53849b'
+
+    at file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/scripts/check-ocr-selected-contract.mjs:18:98
+    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:654:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '3f1f3276cc96e9a5f55654b9ab755b369e00cb2339376a9159fbd1fc2951db99',
+  expected: 'effb9be785f0c02f87636b35186b96f0d7c2546f281dab8fd07505f39d53849b',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.2.1
+Gate check: failed, exit=1
+Not run: audit, secret-scan, verify

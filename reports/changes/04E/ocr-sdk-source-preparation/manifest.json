@@ -1,0 +1,131 @@
+{
+  "owner": "小张",
+  "status": "source-build-inputs-verified-not-sdk-built",
+  "runtime_activation": false,
+  "scope": "DI-SC-16/19 preparation only; fixed candidate source includes four reviewed fixes, binary provenance and SDK runtime safety not yet established",
+  "base_image": "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+  "candidate_version": "159.0.8149.0",
+  "candidate_pdfium_commit": "6688c576fd851f4159c6fae39396da50939de110",
+  "sources": [
+    {
+      "name": "pdfium",
+      "repository": "https://pdfium.googlesource.com/pdfium",
+      "revision": "6688c576fd851f4159c6fae39396da50939de110",
+      "url": "https://pdfium.googlesource.com/pdfium/+archive/6688c576fd851f4159c6fae39396da50939de110.tar.gz",
+      "archive": "pdfium.tar.gz",
+      "bytes": 10799483,
+      "sha256": "2c80ff56eebd7d7a846a5ad8e57e41192e407f135bbb439ab8903dd74d40c120",
+      "errors_before_success": []
+    },
+    {
+      "name": "build",
+      "repository": "https://chromium.googlesource.com/chromium/src/build",
+      "revision": "0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6",
+      "url": "https://chromium.googlesource.com/chromium/src/build/+archive/0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6.tar.gz",
+      "archive": "build.tar.gz",
+      "bytes": 2023055,
+      "sha256": "5b237d7136fb672b0ea8e0caf627495a6b23edb1fecd0e395d8cb2efe5853c70",
+      "errors_before_success": []
+    },
+    {
+      "name": "abseil",
+      "repository": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp",
+      "revision": "56722f9eb6f40fb1a140caffd36e8f1f61b57aaf",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp/+archive/56722f9eb6f40fb1a140caffd36e8f1f61b57aaf.tar.gz",
+      "archive": "abseil.tar.gz",
+      "bytes": 3286660,
+      "sha256": "91e88418d5654862f117c477ba95e6a6a6930ceade619c2ea09bb43018926c27",
+      "errors_before_success": []
+    },
+    {
+      "name": "fast_float",
+      "repository": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float",
+      "revision": "42f254836ee416ffcf2f4e6576260003ac33d48c",
+      "url": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float/+archive/42f254836ee416ffcf2f4e6576260003ac33d48c.tar.gz",
+      "bytes": 158158,
+      "sha256": "541f96c2ad62555e6fee0c8c04cb1d41c2bf0b35b0fddce340470befad4e4432",
+      "errors_before_success": [
+        "URLError:<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "URLError:<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>"
+      ]
+    },
+    {
+      "name": "simdutf",
+      "repository": "https://chromium.googlesource.com/chromium/src/third_party/simdutf",
+      "revision": "f7356eed293f8208c40b3c1b344a50bd70971983",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/simdutf/+archive/f7356eed293f8208c40b3c1b344a50bd70971983.tar.gz",
+      "archive": "simdutf.tar.gz",
+      "bytes": 425709,
+      "sha256": "693625502a7b72e99cd0aa8e1cb48dcbd8cf079d93e46a2db6edd992f4b02cc2",
+      "errors_before_success": []
+    },
+    {
+      "name": "dragonbox",
+      "repository": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox",
+      "revision": "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44",
+      "url": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox/+archive/beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44.tar.gz",
+      "archive": "dragonbox.tar.gz",
+      "bytes": 4235111,
+      "sha256": "1490f9134a692139aa6891e9c07b509b58b9f6c7a375781c44e45a6e11602421",
+      "errors_before_success": []
+    },
+    {
+      "name": "highway",
+      "repository": "https://chromium.googlesource.com/external/github.com/google/highway",
+      "revision": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
+      "url": "https://chromium.googlesource.com/external/github.com/google/highway/+archive/2607d3b5b0113992fe84d3848859eae13b3b52c1.tar.gz",
+      "archive": "highway.tar.gz",
+      "bytes": 3704622,
+      "sha256": "3030b675afff2c515870c7a003dfcd1340d921b816d63f2a951c090e9c0344ac",
+      "errors_before_success": []
+    }
+  ],
+  "gn": {
+    "file": "gn_dist-2612-py3-none-musllinux_1_2_x86_64.whl",
+    "sha256": "bcd54cf41387c4b7875ab8aad8423c05edae32efe4baf3a65d7fcdf264c86817",
+    "bytes": 2886790,
+    "url": "https://files.pythonhosted.org/packages/57/7f/4b0877cccdeeb752512c5e402e5ea33d9a44c4a8721af864d39e4552830f/gn_dist-2612-py3-none-musllinux_1_2_x86_64.whl"
+  },
+  "archives_signed_install": {
+    "exit_code": 0,
+    "archives": 158,
+    "signed_index_sizes_sha256_gzip_verified": true,
+    "network": "none",
+    "allow_untrusted": false,
+    "image": "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+    "capabilities": [
+      "CHOWN",
+      "FOWNER"
+    ],
+    "scope": "isolated source-build input install only; original official keys, no SDK compile or default runtime activation",
+    "all158_exact_versions_installed": true,
+    "installed_packages": 187
+  },
+  "next": "freeze complete source build procedure, build isolated SDK against signed system libraries; then actual binary/embedded audit, quality/fault/browser and full gate; no default activation",
+  "evidence": [
+    {
+      "file": "candidate-fix-ancestry.json",
+      "sha256": "36a1a9b208a46bb7a9abf5c1af14ed0b8e457f3218444b2de8385cf1dc28e68c"
+    },
+    {
+      "file": "existing-sdk-features.txt",
+      "sha256": "08644378331b437325f3ae7f449954706d9ebd7f8e156993f68e9cc42ec4b341"
+    },
+    {
+      "file": "installed-packages.json",
+      "sha256": "147cad5c3bab842fe9c0bd2631ce948b41a03f328eb621ada7c4b8f2f94c744f"
+    },
+    {
+      "file": "packages.json",
+      "sha256": "1fac58bd591a8f29c5915fe36d38c0a00868fb94e48d2827501b8e79db727d34"
+    },
+    {
+      "file": "public-originals.zip",
+      "sha256": "af5b1c089cd5f41a59f32e2bc1d8308513077e137a23c46a3b32b75f660ece3c"
+    },
+    {
+      "file": "signature-verification.json",
+      "sha256": "d762755f0a4f4862aed82ec212d4e59c71b7adda83a40f6d37e3952a05f869ed"
+    }
+  ]
+}

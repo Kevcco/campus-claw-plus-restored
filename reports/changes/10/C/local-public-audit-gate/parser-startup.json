@@ -1,0 +1,233 @@
+{
+  "source_before_and_after": "172551aa9eaf1f8ca2078775425fab1cb7d3ca65264d17f5c5c47db4e0ad2ab1",
+  "gate": {
+    "time": "2026-11-22T19:09:15.929Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 601367
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "build_change": "Precompile only imports in the pinned document parser image; fresh isolated interpreter and child per document.",
+  "paired_cold_workers": {
+    "base": {
+      "pdf": {
+        "samples": 8,
+        "median_ms": 1186.5
+      },
+      "docx": {
+        "samples": 8,
+        "median_ms": 946
+      }
+    },
+    "compiled": {
+      "pdf": {
+        "samples": 8,
+        "median_ms": 286.5
+      },
+      "docx": {
+        "samples": 8,
+        "median_ms": 178.5
+      }
+    }
+  },
+  "identical_sample_response_sha256": {
+    "pdf": "b40aad8e6f8f91e32b439833724125ba679fa66fce3b9b252aaf937aa835d530",
+    "docx": "bc7a62812520afa95ad9f3a46f227199ad5c123b19b22db7bf14f9acc2a29a41"
+  },
+  "parser": {
+    "standalone": {
+      "bounded_core_ms": 49450,
+      "clear": 40,
+      "negative_classes": 25,
+      "max_cer": 0,
+      "private_http_documents": 40,
+      "source": "9e3459ea2862aa1d4623fc7bbd882b9c41de598a94382d3f236dec8ef2bbbb4a"
+    },
+    "inside_check": {
+      "bounded_core_ms": 51862,
+      "clear": 40,
+      "negative_classes": 25,
+      "max_cer": 0,
+      "private_http_documents": 40,
+      "source": "9e3459ea2862aa1d4623fc7bbd882b9c41de598a94382d3f236dec8ef2bbbb4a"
+    },
+    "beside_image_audits": {
+      "bounded_core_ms": 55787,
+      "clear": 40,
+      "negative_classes": 25,
+      "max_cer": 0,
+      "private_http_documents": 40,
+      "source": "9e3459ea2862aa1d4623fc7bbd882b9c41de598a94382d3f236dec8ef2bbbb4a"
+    },
+    "candidate_scan": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  },
+  "storage": {
+    "exit_code": 0,
+    "started": "2026-11-22T19:02:35.947Z",
+    "finished": "2026-11-22T19:06:42.511Z",
+    "suites": [
+      {
+        "name": "check:document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 62178
+      },
+      {
+        "name": "check:ocr-revisions",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 46736
+      },
+      {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 100398
+      },
+      {
+        "name": "check:ocr-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 50630
+      },
+      {
+        "name": "check:ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 55297
+      },
+      {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 99344
+      },
+      {
+        "name": "check:ocr-image-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 56558
+      }
+    ]
+  },
+  "diagnostic_verify": {
+    "durationMs": 888533,
+    "command": "npm run verify",
+    "exitCode": 1,
+    "original_parent_limit_ms": 600000,
+    "scope": "Independent diagnostic, child limits unchanged",
+    "stages": [
+      {
+        "name": "scripts/verify-image-audits.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "durationMs": 273752
+      },
+      {
+        "name": "scripts/verify-skeleton.mjs",
+        "exitCode": 124,
+        "reason": "timeout",
+        "durationMs": 590941
+      },
+      {
+        "name": "scripts/verify-identity.mjs",
+        "exitCode": 1,
+        "reason": "failed",
+        "durationMs": 316298
+      },
+      {
+        "name": "standalone parser component and scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "durationMs": 102667
+      }
+    ],
+    "default_https_exit": 0,
+    "default_https_receipts": 192,
+    "real_mysql_exit": 1,
+    "real_mysql_failure": "Go integration package exhausted 240 seconds at TestDIMigration6FreshUpgradeAndHistory/0",
+    "rollback8_completed": false,
+    "cleanup": {
+      "retained_tags": 7,
+      "rollback_resources": 5,
+      "compose_tags": 7,
+      "removed_recovery_projects": 2,
+      "private_directories_removed": 2,
+      "interrupted_synthetic_budget_volumes_removed": 2,
+      "exit_code": 0
+    }
+  },
+  "paid_provider_requests": 0,
+  "receipts": [
+    {
+      "path": "output/delivery-gate/audit54-20261123-025908/gate-results.json",
+      "sha256": "999ad3a877fc015d888bb61fd6002bcd121dc2939954bdee149731076ec6f73f"
+    },
+    {
+      "path": "output/delivery-gate/audit54-20261123-025908/storage.json",
+      "sha256": "aaae0d59b90175c238e123a8facea3fe7d85227e07f9667cb0db423987e28c32"
+    },
+    {
+      "path": "output/delivery-gate/audit54-20261123-025908/diagnostic-elapsed.json",
+      "sha256": "43894c204d143e693c2ac299fbffcef2718a2523159e836494d95a806b331f62"
+    },
+    {
+      "path": "output/delivery-gate/audit54-20261123-025908/cleanup.json",
+      "sha256": "ad7b3e33e1fa326733337a9fd60194d669c17ef44ac36c4908db2cce1c6e3588"
+    },
+    {
+      "path": "output/delivery-gate/campus-parser-profile-a8a591bade11/component.json",
+      "sha256": "03b99cb6d3863e1b59d40baf08271550a5c9331acd885cf178d066a691dcceff"
+    },
+    {
+      "path": "output/delivery-gate/campus-parser-profile-a8a591bade11/base.jsonl",
+      "sha256": "6d3147d281559368ed9c788f22e2bdbbc9417a166c32e0f04d432934307893fa"
+    },
+    {
+      "path": "output/delivery-gate/campus-parser-profile-a8a591bade11/compiled.jsonl",
+      "sha256": "2ad8edd42711c02ea1e688cd99829289df00f2c5f1ed1a8377a7c56950d867c3"
+    },
+    {
+      "path": "document-parser/Dockerfile",
+      "sha256": "3692a79e04b985a63ed620e370339e466199775d189bea6bec2c0a433e43ff7f"
+    },
+    {
+      "path": "output/service-batches/results.json",
+      "sha256": "86816a1bb0e59929ad782798a4459241385f5dcc72ac61ae2b4ac3a91ea620c7"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "sha256": "8565ff6da1c1511d2fbe44bdfe8c1b71556d7af300383fa284db053f73b65826"
+    },
+    {
+      "path": "output/identity/results.json",
+      "sha256": "095ac9aa3edf6eb79cf10e8da2c13b5e015d36123857a52febfad6502caa949a"
+    },
+    {
+      "path": "output/document-parser/scan/results.json",
+      "sha256": "091d1836f95efb5835bceb9457d7d8648501b99a6cca93d03fb63e9e8cae7a38"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "scope": {
+    "versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "default_drift_checks": 9,
+    "business_drift_checks": [
+      [
+        "material_default",
+        4
+      ],
+      [
+        "assignment_default",
+        5
+      ],
+      [
+        "assignment_index",
+        5
+      ]
+    ],
+    "sql_hashes": 18,
+    "current_sources": {
+      "structure": "c65f725212d75fd466dbbdcb8b71029b8d0d1235fea48b657f695892a1c5b66d",
+      "assignments": "59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2"
+    },
+    "assignment_probe_ms": 5790,
+    "assignment_migrations_ms": 4815
+  },
+  "original": {
+    "stage": {
+      "name": "identity and all historical restores",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 355476
+    },
+    "integration_cases": 39,
+    "integration_seconds": 108.754,
+    "ddl_boundaries": 12,
+    "independent_restores": [
+      8,
+      9
+    ],
+    "restore_ms": 15378,
+    "cleanup": [
+      0,
+      0,
+      0
+    ]
+  },
+  "receipts": {
+    "output/delivery-gate/grouped-schema-1795411763786/probe.mjs": "9a79cd2705dfb423ffc2d74cd947bb01ee4fa15090279bb377505bd4794c61a6",
+    "output/delivery-gate/grouped-schema-1795411763786/probe.txt": "c81cc81c884851059be239f651e9aedfd2ac53700e517b3b810b8e2650971e0d",
+    "output/delivery-gate/grouped-schema-1795411763786/sql-timing.json": "269d39cd6eec63de2b868a5f238aa60d7261f1e107fba9548ce599bed5945b61",
+    "output/delivery-gate/grouped-schema-1795411763786/identity-stage.json": "89eb2c3782f4a8d2dac36f2f99bd3def7156d3ff5e88378bb2f144f941966dee",
+    "output/delivery-gate/grouped-schema-1795411763786/identity-results.json": "affda13f7f34752c75188eb28231ee661e9045fc3cff9960bd8938ea4796bbff"
+  },
+  "actual_provider_calls": 0,
+  "gate": {
+    "time": "2026-11-23T05:47:05.487Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 528209
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ],
+    "source": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "6cfc379041e27777d34c75335665e77976cbbea9ac4e4a3f6c86d56aef617996"
+    },
+    "source_stable": true,
+    "storage": [
+      {
+        "name": "check:document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 36633
+      },
+      {
+        "name": "check:ocr-revisions",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 36176
+      },
+      {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 62253
+      },
+      {
+        "name": "check:ocr-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 40443
+      },
+      {
+        "name": "check:ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 40867
+      },
+      {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 72634
+      },
+      {
+        "name": "check:ocr-image-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 41695
+      }
+    ],
+    "budget_normal": [
+      {
+        "name": "normal-0",
+        "exitCode": 0,
+        "reason": "passed",
+        "durationMs": 144410
+      },
+      {
+        "name": "normal-1",
+        "exitCode": 124,
+        "reason": "timeout",
+        "durationMs": 151268
+      }
+    ],
+    "synthetic_cleanup": {
+      "containers_removed": 1,
+      "volumes_removed": 1
+    }
+  }
+}

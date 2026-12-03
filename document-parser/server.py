@@ -4,6 +4,7 @@ import hmac
 import json
 import os
 import re
+import signal
 import socket
 import socketserver
 import sys
@@ -44,6 +45,7 @@ class ParserServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     def __init__(self, address, token):
         self.token = validate_token(token)
         self.parsing = threading.Lock()
+        self.stopping = threading.Event()
         self.connections = threading.BoundedSemaphore(16)
         super().__init__(address, Handler)
 
@@ -80,6 +82,8 @@ class Handler(socketserver.BaseRequestHandler):
             pass
 
     def recv(self, count, deadline):
+        if self.server.stopping.is_set():
+            raise InvalidRequest()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise InvalidRequest()
@@ -153,7 +157,8 @@ class Handler(socketserver.BaseRequestHandler):
                 source = Path(directory) / 'source.bin'
                 source.write_bytes(data)
                 result = run_child([sys.executable, '-B', '-I', str(Path(__file__).with_name('worker.py')),
-                                    format_, str(source)], timeout=min(30, max(.001, started + 35 - time.monotonic())))
+                                    format_, str(source)], timeout=min(30, max(.001, started + 35 - time.monotonic())),
+                                   cancelled=self.server.stopping.is_set)
             status = result.get('status')
             if status in ('ready', 'needs_ocr'):
                 return 200, result
@@ -194,8 +199,19 @@ def main():
             raise ValueError('unsupported parser argument')
         token = os.environ.get('DOCUMENT_PARSER_TOKEN')
         validate_token(token)
-        with ParserServer(('0.0.0.0', 8091), token) as server:
-            server.serve_forever(poll_interval=.2)
+        previous = {kind: signal.getsignal(kind) for kind in (signal.SIGTERM, signal.SIGINT)}
+        try:
+            with ParserServer(('0.0.0.0', 8091), token) as server:
+                for kind in previous:
+                    signal.signal(kind, lambda _kind, _frame: server.stopping.set())
+                server.timeout = .2
+                while not server.stopping.is_set():
+                    server.handle_request()
+                # ThreadingMixIn.server_close waits for existing handlers. Their
+                # child supervision observes the same event and reaps its work.
+        finally:
+            for kind, handler in previous.items():
+                signal.signal(kind, handler)
     except (ValueError, OSError):
         print(json.dumps({'ts': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                           'level': 'ERROR', 'module': 'document_parser',

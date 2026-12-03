@@ -1,0 +1,41 @@
+{
+  "exit_code": 1,
+  "duration_seconds": 117.072,
+  "all_stages_passed": false,
+  "source_unchanged": true,
+  "source_files": 1828,
+  "budget_before": [
+    20000000,
+    2686052,
+    2459600,
+    0
+  ],
+  "budget_after": [
+    20000000,
+    2686052,
+    2459600,
+    0
+  ],
+  "budget_after_verified": true,
+  "budget_read_error": null,
+  "original_gate": {
+    "time": "2026-12-03T08:22:57.643Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 111543
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "log_sha256": "2e9d1f69823548372891545fa96350030fd7e1f11c3ec727bcb914312a12de1c"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-26",
+  "change": "improve-assignment-submission-workspace",
+  "scope": "local targeted acceptance, not full gate",
+  "tasks": "13/13",
+  "real_grading": {
+    "success": true,
+    "model_submission_attempts": 1,
+    "budget_before": [
+      20000000,
+      97251,
+      581632,
+      0
+    ],
+    "recognized_files": [
+      {
+        "type": "image/jpeg",
+        "characters": 12
+      },
+      {
+        "type": "text/plain",
+        "characters": 22
+      }
+    ],
+    "task_status": "succeeded",
+    "duration_ms": 4633,
+    "suggested_score": 10000,
+    "max_score": 10000,
+    "teacher_publish_student_auto_refresh_and_reload": true,
+    "published_score": 10000,
+    "own_test_resources_removed": true,
+    "existing_answers_and_publications_preserved": true,
+    "budget_after": [
+      20000000,
+      98964,
+      581632,
+      0
+    ]
+  },
+  "failed_pre_send_run_preserved": "output/classroom-local/assignment-chain/result.json",
+  "tests": {
+    "frontend_and_assignment_contracts": 22,
+    "linux_ocr": 12,
+    "generation": 13,
+    "classroom_generation_wiring": 1,
+    "mysql_grade_review_and_restore": true,
+    "teacher_student_real_browser": true,
+    "five_format_originals_and_blank_image": true
+  },
+  "handwriting_limit": "376 = 3.76 m recognized; cm omitted; original and candidate must be checked",
+  "healthy_services": 8,
+  "source_sha256": {
+    "backend/internal/httpserver/assignment_files.go": "c1ec168774259bfa113acf1a4e67e8e16a8799901b1ffbdcb0575df1b3d95771",
+    "backend/internal/httpserver/assignment_raster.go": "e06806519305f1e2972e8985a5ba8916be5e95c4b90db6a87ce446de26687149",
+    "backend/internal/mysqlstore/assignment_files.go": "6efe89e7759127f0255357a1db1268de70b243437fe15e2fe42023294952a376",
+    "backend/internal/privateocr/client.go": "fc7430534be08b64223ebcd320851fc36280ecaee535d88bbf2332bb66b43ea5",
+    "document-parser/ocr_server.py": "82ef1cf0d53f09a766fdc5482fe3767ae416f272bc3b9cffaed8d6935a819504",
+    "document-parser/ocr_v2_server.py": "fd135e67b730ed4733601ba1208e07666866f01e9c9f361e0ea99b2db24697c5",
+    "document-parser/assignment_line_process.py": "0d49c7bfd843210860627db53d3a6ce38d7e592d55c32827ba9627a59adb9ad4",
+    "frontend/src/assignments/Pages.tsx": "25126a741f9e9ba223918762a255555ed7f538494298ec1d308576e4dd2f835d",
+    "frontend/src/assignments/Files.tsx": "f3e80b4428a218f39531e381e40b61ae26ce154da264f6825d866a9acfa3c5bb",
+    "frontend/src/learning/Feedback.tsx": "cf8ec64c9c51cd277522c4e53557584bcdab33272dd33e3cf003108b008b0dbc",
+    "scripts/local_delivery_generation.py": "9f24d62050ee93fb0a465e01abea310491173dac199113d86806cc34d5241e70"
+  },
+  "post_real_call_free_ocr_check": {
+    "languages": "eng+chi_sim",
+    "chinese_heading_and_numeric_value_present": true,
+    "handwritten_candidate_unchanged": true,
+    "paid_calls": 0,
+    "limitation": "Chinese and handwritten candidates still require verification; not perfect transcription"
+  }
+}

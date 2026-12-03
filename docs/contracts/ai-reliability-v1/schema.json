@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campus.example/contracts/ai-reliability-v1/schema.json",
+  "$defs": {
+    "EvidenceReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answer_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cited_labels": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^资料[1-9][0-9]{0,8}$"
+          }
+        },
+        "unknown_labels": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^资料[1-9][0-9]{0,8}$"
+          }
+        },
+        "unavailable_labels": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^资料[1-9][0-9]{0,8}$"
+          }
+        },
+        "uncited": {
+          "type": "boolean"
+        },
+        "semantic_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "answer_sha256",
+        "source_sha256",
+        "cited_labels",
+        "unknown_labels",
+        "unavailable_labels",
+        "uncited",
+        "semantic_verified"
+      ]
+    },
+    "GradingReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "submission_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "publication_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ai_available": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "zero_score",
+                  "full_score",
+                  "unreadable",
+                  "missing_evidence",
+                  "uncertain_symbols"
+                ]
+              },
+              "criterion_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,18}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "code",
+              "criterion_id",
+              "message"
+            ]
+          }
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              },
+              "ai_score": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "published_score": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_score": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "criterion_id",
+              "ai_score",
+              "published_score",
+              "max_score"
+            ]
+          }
+        }
+      },
+      "required": [
+        "submission_id",
+        "submission_version",
+        "publication_version",
+        "ai_available",
+        "warnings",
+        "items"
+      ]
+    }
+  }
+}

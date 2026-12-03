@@ -1,0 +1,14 @@
+{
+  "status": "owner-frozen-local-C2-implementation",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "runtime_activation": false,
+  "scenarios": ["DI-SC-20", "DI-SC-23", "DI-SC-24"],
+  "transport": "固定8093/两个私有操作/Bearer；8个同时连接，超额TCP关闭不建线程。query最多2、document最多1，不排队，满额429/busy。单连接只处理一个请求后关闭；请求行和全部header共8192字节，header/body读取绝对2秒；body≤1MiB/必需唯一十进制Content-Length，禁止Transfer-Encoding/Expect/重复认证与长度，JSON未知/重复键和无效UTF8拒绝。认证在正文和账本前。",
+  "deadline": "从请求处理开始query1.5秒/document8秒，传递可信绝对deadline给客户端，只可缩短既有预算。读入过慢query在发模型前504。探针总500ms（450ms绝对socket abort），不读取embedding钥或调用模型；滴入header不能续期。SIGTERM停止准入、取消所有客户端socket、等待非daemon请求线程，原15秒宽限保持。",
+  "receipt": "逐RPC独立GoogleClient，返回前重核16384字节4096维finite单位f32向量/原生tokens与费用上限/真实账本settled同额。失败或坏向量不抹除已结算费用。任何已存在attempt均409，不自动调用或重放。发送后取消保持unknown全部预留，不能因断开HTTP释放；内部错误不透出上游正文/配置。",
+  "configuration": "只读runtime既有七个gateway消费者键，backend独占MODEL_GATEWAY_URL不传网关；任何chat或未知MODEL前缀键拒绝，错误仅固定文案。固定profile-v1.json整文件SHA及profile/instruction必须相同。production无测试provider/凭据/目标/账本路径覆盖选项。",
+  "projection_volume": "campusclaw-model-runtime-binding-v1，仅保存binding.json最小闭合投影，不存密钥、正文或SQLite；挂只读/run/model-budget。准确专属标签/nonce与既有系统私有ready绑定由宿主准备器每次核对，已有不同或多余文件拒绝；非root0600/目录0700/O_EXCL/fsync，容器仍严格检查普通非链接/nlink1/无group或world写。元数据卷丢失可从真实既有绑定显式重建投影，不能创建或重置预算卷。",
+  "windows_evidence": "原Windows单文件只读bind实际报告0777/nlink2，严格校验不能接受；准确自有合成metadata卷只读挂载实际0600/nlink1/仅binding.json，未放宽规则。此试验未挂真实项目预算卷。",
+  "remaining": ["宿主准备器/真实绑定投影与marker准备", "真实PID1停机和完整HTTP/Schema/日志及资源测试", "固定第七制品与实际全依赖审计", "索引/公开HTTP/页面/正式C3", "默认C2原子激活及原完整门禁"]
+}

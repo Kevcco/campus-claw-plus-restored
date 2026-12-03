@@ -1,0 +1,41 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-tls-preparation-v1",
+  "trigger": "source-v4复用386后连接准备2秒/canceled且零新增费用；免费60秒探针已观察到先有2可用连接后出现14个零idle样本，已观察的unusable关闭在idle约15~17秒，具体远端关闭原因未认定。",
+  "before": [
+    {
+      "path": "model-service/transport_pool.py",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-transport_pool.py",
+      "sha256": "adc83cc5e3f3ac8ecc767020f2e559fe75bfed0ac3eca82051d3cec9845ba19b"
+    },
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-compose.yaml",
+      "sha256": "d40b854539be1a54173fcbe31d270535a13f23cceb368a4e7e47ae9d1ada810a"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-service-batches.json",
+      "sha256": "8f474f89ba3fd328e2e126acbacb6ed1245bebaca3b14f14fdc71b5166fa0641"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-document-integration.json",
+      "sha256": "78fd970ad3dbc1e83f28b6058819e404367850517254425d89035f5081f6aa71"
+    }
+  ],
+  "baseline": {
+    "path": "reports/changes/04E/semantic-tls-preparation/idle-baseline.json",
+    "sha256": "25e267ee8032c5d9b5d5f3f4d19d51fdb676a13e54ccb09257f78fe24cbdb91e"
+  },
+  "changes": "Use the existing spare within maximum3 to prepare a replacement after5s idle or270s lifetime; retire only eligible idle connections after a replacement exists, retain at least2 ready before retirement. Do not change original20s idle/300s lifetime expiry,2s document connection,query no-handshake behavior or active lease ownership.",
+  "unchanged": [
+    "max3/desired_idle2/idle20/lifetime300",
+    "same fixed Google authenticated DNS and native TTL<=60; existing background DNS code unchanged",
+    "model/provider/profile/rank/gold/quality,doc8/query10/public11/health3,formal p95<=6,root gate caps",
+    "no model/key/ledger/input in preparation, no automatic model/query/rebuild retry",
+    "all9 unknown holds and original386 vectors/checkpoints retained"
+  ],
+  "verification": "Keep original62/26/DNS6; independent6 TLS rotation/capacity/expiry/ownership tests on Windows/Linux and actual before/after60s credential-free idle preparation; new exact gateway audit/default9 readiness then explicit remaining614 continuation."
+}

@@ -1,0 +1,52 @@
+{
+  "status": "user-authorized-document-wait-default-context-v1",
+  "authorization": "docs/contracts/semantic-v1/document-wait-v1.json",
+  "before": [
+    {
+      "path": "compose.yaml",
+      "sha256": "1bd77f7a4e7f30745ffdf42c3e7bf4996be1f45df9fad3436efc862f04f7a589"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "5c98d333bbfbab9d39720c920c626181042578c4dc8754cf1facef6e50d07d41"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "b07c3eba214bffe6ada240eb81fc51ec82970c05f1e10df753f7082262f85658"
+    }
+  ],
+  "previous_inputs": [
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/document-wait/before-compose.yaml",
+      "sha256": "1bd77f7a4e7f30745ffdf42c3e7bf4996be1f45df9fad3436efc862f04f7a589"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/document-wait/before-service-batches.json",
+      "sha256": "5c98d333bbfbab9d39720c920c626181042578c4dc8754cf1facef6e50d07d41"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/document-wait/before-document-integration.json",
+      "sha256": "b07c3eba214bffe6ada240eb81fc51ec82970c05f1e10df753f7082262f85658"
+    }
+  ],
+  "after": [
+    {
+      "path": "compose.yaml",
+      "sha256": "ffd1f9ea5b68c746bf5de3fac311fe403b9e3c8a32abc108f156e941dcb8d904"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "7c0e1d9fa1a0617455fdad6e58fc11a8f4b710efeef13cba0d8ce9397b11a9f8"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "47c797f23982852ac66f8cc6d43ef376d34c837c8d5acb7db05bbe9b9b13d939"
+    }
+  ],
+  "new_context": "output/model-gateway-default-runtime/context-1a364002d1b8",
+  "digest": "1a364002d1b839917e7ca087757caef711b43179284536193af4e9ba2b812aaa",
+  "public_files": 10
+}

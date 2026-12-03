@@ -1,0 +1,96 @@
+{
+  "run_id": "campus-native-source-0e4544480a1e",
+  "exit_code": 0,
+  "scope": "Explicit source-built native payload only; no default OCR, paid model or complete B acceptance",
+  "sources": [
+    {
+      "path": "docs/contracts/ocr-v2/source-runtime.json",
+      "sha256": "53a296f48097a4d47b7f325bdbb8e53a75e2a36575949854da36f9157f840a05"
+    },
+    {
+      "path": "scripts/build-ocr-source-runtime.mjs",
+      "sha256": "441ce244187b53366a444fd5cb9c4fb1216e65a3aa8accab730f5357447500f1"
+    },
+    {
+      "path": "scripts/ocr-sdk-build/prepare_runtime.py",
+      "sha256": "373a58047249ab2314ab92fe09d916f8505f539c4fbb959ce245574194c09a17"
+    },
+    {
+      "path": "scripts/ocr-sdk-build/runtime_inside.py",
+      "sha256": "45e09c907c47e5be63e7708fd5668f6bb4204b19913f6f3132ba303dab1e6764"
+    },
+    {
+      "path": "scripts/ocr-sdk-build/SourceRuntime.Dockerfile",
+      "sha256": "e4fa43c65afe3afa06d1645e84a5d8834b442780f87c10ebbf20d9338b329363"
+    }
+  ],
+  "steps": [
+    {
+      "label": "prepare",
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "exit_code": 0
+    },
+    {
+      "label": "image-id",
+      "exit_code": 0
+    },
+    {
+      "label": "image-config",
+      "exit_code": 0
+    },
+    {
+      "label": "create",
+      "exit_code": 0
+    },
+    {
+      "label": "limits",
+      "exit_code": 0
+    },
+    {
+      "label": "probe",
+      "exit_code": 0
+    },
+    {
+      "label": "state",
+      "exit_code": 0
+    }
+  ],
+  "image_id": "sha256:4786343e09db6017761cefbed47adec59807ea927e3a15e72cdb75a876263572",
+  "actual_limits": {
+    "network": "none",
+    "memory": 536870912,
+    "cpus": 1000000000,
+    "pids": 32,
+    "readonly": true
+  },
+  "probe": {
+    "scope": "仅准确源码SDK原生载荷实际装载/空页栅格，不是OCR质量或安全整体验收",
+    "exit_code": 0,
+    "uid": 65532,
+    "sdk_version": "159.0.8149.0",
+    "sdk_display": "159.0.8149.0@sourcebuild-native",
+    "wrapper_version": "5.15.2",
+    "sdk_sha256": "f81c646c8bf41e0fda2f85ec16b1c52a48b9ca1eb54af20008659ffdda50ab6a",
+    "freetype_version": "2.15.0",
+    "ldd": "\t/lib/ld-musl-x86_64.so.1 (0x7229fb8e2000)\n\tlibicuuc.so.78 => /usr/lib/libicuuc.so.78 (0x7229fb2eb000)\n\tliblcms2.so.2 => /usr/lib/liblcms2.so.2 (0x7229fb296000)\n\tlibfreetype.so.6 => /usr/lib/libfreetype.so.6 (0x7229fb1a9000)\n\tlibz.so.1 => /usr/lib/libz.so.1 (0x7229fb18e000)\n\tlibjpeg.so.8 => /usr/lib/libjpeg.so.8 (0x7229fb0ed000)\n\tlibharfbuzz.so.0 => /usr/lib/libharfbuzz.so.0 (0x7229fafbe000)\n\tlibharfbuzz-subset.so.0 => /usr/lib/libharfbuzz-subset.so.0 (0x7229fae9b000)\n\tlibstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x7229fabe9000)\n\tlibgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x7229fabbd000)\n\tlibc.musl-x86_64.so.1 => /lib/ld-musl-x86_64.so.1 (0x7229fb8e2000)\n\tlibicudata.so.78 => /usr/lib/libicudata.so.78 (0x7229fabba000)\n\tlibbz2.so.1 => /usr/lib/libbz2.so.1 (0x7229faba6000)\n\tlibpng16.so.16 => /usr/lib/libpng16.so.16 (0x7229fab77000)\n\tlibbrotlidec.so.1 => /usr/lib/libbrotlidec.so.1 (0x7229fab68000)\n\tlibglib-2.0.so.0 => /usr/lib/libglib-2.0.so.0 (0x7229faa0b000)\n\tlibgraphite2.so.3 => /usr/lib/libgraphite2.so.3 (0x7229fa9ec000)\n\tlibbrotlicommon.so.1 => /usr/lib/libbrotlicommon.so.1 (0x7229fa9c9000)\n\tlibintl.so.8 => /usr/lib/libintl.so.8 (0x7229fa9a5000)\n\tlibpcre2-8.so.0 => /usr/lib/libpcre2-8.so.0 (0x7229fa8e4000)\n",
+    "code_files": 12,
+    "native_payload_files": 33
+  },
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-19T04:38:32.507123834Z",
+    "FinishedAt": "2026-11-19T04:38:33.361135127Z"
+  },
+  "container_cleanup": true
+}

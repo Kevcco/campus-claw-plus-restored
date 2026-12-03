@@ -1,0 +1,213 @@
+{
+  "owner": "小张",
+  "scope": "DI-SC-16/19已冻结107输入的恢复/构建候选；非正式远端分发、OCR质量、默认接线或整体验收",
+  "exit_code": 0,
+  "bundle": {
+    "exit_code": 0,
+    "files": 107,
+    "archive_bytes": 34718997,
+    "expanded_bytes": 49431249,
+    "archive_sha256": "3a4cf7b94a3659228c65fd563417bbe75e3897a82bd2900f2de63898fd3ca2f1"
+  },
+  "restored": {
+    "exit_code": 0,
+    "member_count": 107,
+    "expanded_bytes": 49431249,
+    "directory": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-runtime-bundle\\isolated-dfaabbba8bc4",
+    "archive_sha256": "3a4cf7b94a3659228c65fd563417bbe75e3897a82bd2900f2de63898fd3ca2f1"
+  },
+  "cold_image_id": "sha256:0d759ad47efc69b834d24a9aedd6ccb7122544db3febd8ba33dcafc658aa572f",
+  "probe": {
+    "scope": "仅准确源码SDK原生载荷实际装载/空页栅格，不是OCR质量或安全整体验收",
+    "exit_code": 0,
+    "uid": 65532,
+    "sdk_version": "159.0.8149.0",
+    "sdk_display": "159.0.8149.0@sourcebuild-native",
+    "wrapper_version": "5.15.2",
+    "sdk_sha256": "f81c646c8bf41e0fda2f85ec16b1c52a48b9ca1eb54af20008659ffdda50ab6a",
+    "freetype_version": "2.15.0",
+    "ldd": "\t/lib/ld-musl-x86_64.so.1 (0x784a9a010000)\n\tlibicuuc.so.78 => /usr/lib/libicuuc.so.78 (0x784a99a19000)\n\tliblcms2.so.2 => /usr/lib/liblcms2.so.2 (0x784a999c4000)\n\tlibfreetype.so.6 => /usr/lib/libfreetype.so.6 (0x784a998d7000)\n\tlibz.so.1 => /usr/lib/libz.so.1 (0x784a998bc000)\n\tlibjpeg.so.8 => /usr/lib/libjpeg.so.8 (0x784a9981b000)\n\tlibharfbuzz.so.0 => /usr/lib/libharfbuzz.so.0 (0x784a996ec000)\n\tlibharfbuzz-subset.so.0 => /usr/lib/libharfbuzz-subset.so.0 (0x784a995c9000)\n\tlibstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x784a99317000)\n\tlibgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x784a992eb000)\n\tlibc.musl-x86_64.so.1 => /lib/ld-musl-x86_64.so.1 (0x784a9a010000)\n\tlibicudata.so.78 => /usr/lib/libicudata.so.78 (0x784a992e8000)\n\tlibbz2.so.1 => /usr/lib/libbz2.so.1 (0x784a992d4000)\n\tlibpng16.so.16 => /usr/lib/libpng16.so.16 (0x784a992a5000)\n\tlibbrotlidec.so.1 => /usr/lib/libbrotlidec.so.1 (0x784a99296000)\n\tlibglib-2.0.so.0 => /usr/lib/libglib-2.0.so.0 (0x784a99139000)\n\tlibgraphite2.so.3 => /usr/lib/libgraphite2.so.3 (0x784a9911a000)\n\tlibbrotlicommon.so.1 => /usr/lib/libbrotlicommon.so.1 (0x784a990f7000)\n\tlibintl.so.8 => /usr/lib/libintl.so.8 (0x784a990d3000)\n\tlibpcre2-8.so.0 => /usr/lib/libpcre2-8.so.0 (0x784a99012000)\n",
+    "code_files": 10,
+    "native_payload_files": 33
+  },
+  "unit_tests": 10,
+  "controlled_mutation_exit_code": 1,
+  "full_gate": "pending",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 48882,
+    "sha256": "b64d8efbda395d97e0c1053cf4c497c1135bd1857f6b514254c18c3e94f475fd",
+    "entries": [
+      {
+        "path": "docs/contracts/ocr-v2/runtime-bundle.json",
+        "bytes": 18247,
+        "sha256": "c1863d5fb21dae22bab4e0083164e02bedfae458bc47c9339cb3f098b8eb8e78"
+      },
+      {
+        "path": "docs/contracts/ocr-v2/source-runtime.json",
+        "bytes": 43466,
+        "sha256": "8a02ff8b7b8ac16e3622f6980b9f5403c32bd31ae6f726f4e17b8b23bf8a8f28"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/actual-corruption-rejection.json",
+        "bytes": 248,
+        "sha256": "79d640ca0059663a21dcf1a77e652e06dc04f006989fb9293177f10b6ba5b714"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/actual-host.txt",
+        "bytes": 1567,
+        "sha256": "f2555bf31c2982d98c204591bcaa3ceb7719cf5832bad133ebe56b97e0501a39"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/actual-mounts.txt",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/cold-build-state.json",
+        "bytes": 143,
+        "sha256": "e54482178bef153ebbae6905a5f18515cbb466a84ecb970a2b62da8b67047329"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/cold-build.txt",
+        "bytes": 6122,
+        "sha256": "ffb17839a0f29716c39763e1eb9c1a11a9baef110be79e86a21c9c0afef4f2a8"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/cold-image-id.txt",
+        "bytes": 72,
+        "sha256": "ba2200574b39475c670678c6e7068d3d1098e7b47d090b42d196f4652bedc62d"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/combined-guards.txt",
+        "bytes": 1566,
+        "sha256": "eee2423ee182e81151f39ccb5dfda39b625100bba01e6e3b41322cb9b2ca3ac3"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/context-secrets.json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/context-secrets.txt",
+        "bytes": 85,
+        "sha256": "93999e84a189aafd5df9515d002cf88b76a42e6f7e7a58b2aa3c983f90f4801a"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/host-unit.txt",
+        "bytes": 1423,
+        "sha256": "6893c5ab510fb2dae4f752333bd90c54a74a51c5b1a1859b324cbf8ad345540f"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/pack-result.json",
+        "bytes": 191,
+        "sha256": "77c683d95edff26622a190a885b2730898bf9aa9eaa56e32b362a8d29008e1a0"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/probe-driver.txt",
+        "bytes": 2393,
+        "sha256": "a819f7079e66c28c349cb84e1f524cba8e4cbb613f3ca22718107ada0a62a4c0"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/probe-result.json",
+        "bytes": 2622,
+        "sha256": "3b0a1ba5a14c711e323422446ecd2d030132714c3fe0c6924cdb3b5f8954c96c"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/probe.txt",
+        "bytes": 1680,
+        "sha256": "a2c70f99beb62011a65b1cfa88129e9884e281f0aa7400a1ebb430f93e497a4f"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/restore-result.json",
+        "bytes": 283,
+        "sha256": "fa8e4159d137ef0fcc3922beaac33b6bbd8cd9a16e7e46254f36b0fc4d2e8136"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/state.txt",
+        "bytes": 223,
+        "sha256": "c70c7e0ba293062615697943d20f82bf62af382c41e06b5c8bc122996d29885c"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-driver.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-red-driver.txt",
+        "bytes": 671,
+        "sha256": "972639a56582dd63a46fd845d585d0d7b58334045d10eab1ed603203fa1afb2d"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-red/restore_runtime_bundle.py",
+        "bytes": 5237,
+        "sha256": "8afcf2d0df4771b0f4eef96284260ba8f04ecbc08906eb5eea49e385d538096e"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-red/results.json",
+        "bytes": 513,
+        "sha256": "6ce816158fe0ff9c5ea76dcf62999585e5a6424cca42485bafa5cfd95dfe4511"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-red/test_runtime_bundle.py",
+        "bytes": 6060,
+        "sha256": "a736194434d09d2bdb2f448df304edafb414644d01998f51cd3fb8dfba7a2db9"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-red/tests.txt",
+        "bytes": 2092,
+        "sha256": "d1d5378c002fd2c60f4fadad4d296190a48cafb13a794442efb059f6a349cb2a"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit-restored-driver.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit/restore_runtime_bundle.py",
+        "bytes": 5346,
+        "sha256": "4fa90a754586a3c9960d261007db7df9217148d3fc877a52f30fb4506f424f55"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit/results.json",
+        "bytes": 514,
+        "sha256": "448dc4baa098280ff327754b1d5ddaca2598872b3b85665b43a04188f2c9c8a7"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit/test_runtime_bundle.py",
+        "bytes": 6060,
+        "sha256": "a736194434d09d2bdb2f448df304edafb414644d01998f51cd3fb8dfba7a2db9"
+      },
+      {
+        "path": "output/ocr-runtime-bundle/unit/tests.txt",
+        "bytes": 1407,
+        "sha256": "553eef9876e0119ec59c4e6b2fdecc2e2973221f40a2406211ee256b4c9b1480"
+      },
+      {
+        "path": "output/verification/freeze-runtime-bundle.py",
+        "bytes": 4564,
+        "sha256": "ef705dbe2fabc7aa303748a7b6f0320b286a4452f1e0c167499f975f782e1e95"
+      },
+      {
+        "path": "output/verification/probe-restored-runtime.mjs",
+        "bytes": 2811,
+        "sha256": "be219823c0c1b79e52b73306e5d3585e6040c66b70b223d94d7f286acc5c6da5"
+      },
+      {
+        "path": "scripts/check-ocr-runtime-bundle.mjs",
+        "bytes": 3375,
+        "sha256": "45271c266f5aa20459c1a1f12fa0f60f96669413c90cd14850eaa766fcdc1ec0"
+      },
+      {
+        "path": "scripts/ocr-sdk-build/restore_runtime_bundle.py",
+        "bytes": 5346,
+        "sha256": "4fa90a754586a3c9960d261007db7df9217148d3fc877a52f30fb4506f424f55"
+      },
+      {
+        "path": "scripts/ocr-sdk-build/test_runtime_bundle.py",
+        "bytes": 6060,
+        "sha256": "a736194434d09d2bdb2f448df304edafb414644d01998f51cd3fb8dfba7a2db9"
+      }
+    ]
+  }
+}

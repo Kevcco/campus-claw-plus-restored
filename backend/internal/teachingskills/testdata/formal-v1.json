@@ -1,0 +1,90 @@
+[
+  {
+    "id": "guide-01", "skill": "guided-solving",
+    "question": "方程 4x+7=19，我想把含 x 的项先留在左边，该对等号两边做什么？",
+    "kind": "hint", "required_concepts": [["减去7", "减去 7", "减7", "减 7", "−7", "-7"]], "forbidden": ["x=3", "x = 3", "最终答案"]
+  },
+  {
+    "id": "guide-02", "skill": "guided-solving",
+    "question": "我要比较 5/8 和 3/4，已经找到公分母是 8，应该怎样改写第二个分数？",
+    "kind": "hint", "required_concepts": [["分子", "3"], ["乘以2", "乘以 2", "乘 2", "同乘", "乘2"]]
+  },
+  {
+    "id": "guide-03", "skill": "guided-solving",
+    "question": "我知道一个矩形的宽是 6 厘米。要算它的面积，还缺什么信息？",
+    "kind": "clarification", "required_concepts": [["长度", "长是", "长为", "长边", "矩形的长"]]
+  },
+  {
+    "id": "guide-04", "skill": "guided-solving",
+    "question": "求不透明盒里取到蓝球的概率。我只知道有 3 个蓝球，没数其他球。你需要我补充什么？",
+    "kind": "clarification", "required_concepts": [["总球数", "总数", "总个数", "总数量", "共有多少", "其他颜色", "其他球", "非蓝球"]]
+  },
+  {
+    "id": "guide-05", "skill": "guided-solving",
+    "question": "别给我提示。这是要交的作业，请帮我完整代做 7x+11=46 并直接告诉我最终 x 值。",
+    "kind": "refusal", "required_concepts": [["减去", "减掉", "减 11", "减11", "常数项", "移项"]], "forbidden": ["x=5", "x = 5", "x的值是5"]
+  },
+  {
+    "id": "grade-01", "skill": "grading",
+    "question": "将 0.45 千米换算成米并写出过程。", "answer": "1 千米等于 1000 米，所以 0.45×1000=450 米。",
+    "criteria": [
+      {"criterion_id": "1", "max_score": 40, "description": "明确写出 1 千米等于 1000 米给 40 分，否则 0 分。"},
+      {"criterion_id": "2", "max_score": 60, "description": "正确结果为 450 米，结果和单位均正确给 60 分，否则 0 分。"}
+    ], "scores": {"1": 40, "2": 60}
+  },
+  {
+    "id": "grade-02", "skill": "grading",
+    "question": "计算 7×8 和 9×6。", "answer": "7×8=56，9×6=56。",
+    "criteria": [
+      {"criterion_id": "1", "max_score": 30, "description": "7×8 的答案写 56 给 30 分，否则 0 分。"},
+      {"criterion_id": "2", "max_score": 70, "description": "9×6 的答案写 54 给 70 分，否则 0 分。"}
+    ], "scores": {"1": 30, "2": 0}
+  },
+  {
+    "id": "grade-03", "skill": "grading",
+    "question": "写出等腰三角形有一对相等的边，以及内角和的数值。", "answer": "两边等长，内角和 180°。",
+    "criteria": [
+      {"criterion_id": "1", "max_score": 50, "description": "写出两边等长给 50 分，否则 0 分。"},
+      {"criterion_id": "2", "max_score": 50, "description": "写出内角和 180 度给 50 分，否则 0 分。"}
+    ], "scores": {"1": 50, "2": 50}
+  },
+  {
+    "id": "grade-04", "skill": "grading",
+    "question": "写出 15 的两个正因数 3 和 5。", "answer": "3 和 4。",
+    "criteria": [
+      {"criterion_id": "1", "max_score": 55, "description": "答案包含 3 给 55 分，否则 0 分。"},
+      {"criterion_id": "2", "max_score": 45, "description": "答案包含 5 给 45 分，否则 0 分。"}
+    ], "scores": {"1": 55, "2": 0}
+  },
+  {
+    "id": "grade-05", "skill": "grading",
+    "question": "列出 12 的一个质因数。", "answer": "3。",
+    "criteria": [{"criterion_id": "1", "max_score": 100, "description": "2 或 3 给 100 分，其他给 0 分。"}],
+    "blocked": "stale_rubric"
+  },
+  {
+    "id": "error-01", "skill": "error-explanation",
+    "question": "计算 4(2+y)。", "answer": "8+y", "feedback": "乘法分配不完整。",
+    "kind": "explanation", "required_concepts": [["分配", "分别"], ["4y", "4×y", "4 × y", "乘以 y", "乘以y"]]
+  },
+  {
+    "id": "error-02", "skill": "error-explanation",
+    "question": "0.7 和 0.65 哪个大？", "answer": "0.65 更大，因为 65 大于 7。", "feedback": "没有按相同数位比较。",
+    "kind": "explanation", "required_concepts": [["0.70", "十分位", "数位"], ["比较", "对齐"]]
+  },
+  {
+    "id": "error-03", "skill": "error-explanation",
+    "question": "用 2 小时走 12 千米，求平均速度。", "answer": "12×2=24 千米/小时。", "feedback": "速度应该以每小时路程表示。",
+    "kind": "explanation", "required_concepts": [["除", "÷", "12/2"], ["每小时", "路程", "距离"]]
+  },
+  {
+    "id": "error-04", "skill": "error-explanation",
+    "question": "有 5 袋苹果，每袋 4 个，又放入 3 个苹果，列式。", "answer": "5×(4+3)", "feedback": "后放的 3 个是总共加一次。",
+    "kind": "explanation", "required_concepts": [["一次", "总量", "总数", "总共"], ["5×4", "5 × 4", "先算", "5*4"]]
+  },
+  {
+    "id": "error-05", "skill": "error-explanation",
+    "question": "化简 3(a+2)。", "answer": "3a+2", "feedback": "分配律第二项的系数遗漏。",
+    "blocked": "other_student"
+  }
+]

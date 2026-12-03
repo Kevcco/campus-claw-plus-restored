@@ -1,0 +1,40 @@
+{
+  "status": "owner-frozen-local-machine-contracts",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "boundary": "本机模型/阈值、闭合公开与私有Schema/OpenAPI、准确SQL9/实际结构及运行配置合同由小张冻结，C1.2本机合同完成。C2已提供backend嵌入available prepared9和真实逐步中断/严格repair/独立8与9备份恢复组件；默认server/admin仍精确Target8、35current、17空active及六制品，不自动升级。模型网关/持久索引任务/公开新模式/页面及C3正式质量/权限/性能尚待，不因迁移组件完成而勾C2。",
+  "model": {
+    "canonical": "qwen/qwen3-embedding-8b",
+    "accepted_native": [
+      "qwen/qwen3-embedding-8b",
+      "Qwen/Qwen3-Embedding-8B"
+    ],
+    "provider": "nebius/bf16",
+    "dimensions": 4096,
+    "representation": "原生finite坐标转换并L2归一化float32，小端16384字节；精确cosine，无量化/近似索引/文本或query向量缓存。模型/提供方/维度/输入格式/算法/阈值均进入profile SHA，不混用版本。"
+  },
+  "storage": "MySQL持久化不可变generation和每条16384字节向量BLOB，不新增未经实际使用的向量数据库依赖。内存只加载当前可信class/generation源集合，4vCPU/8GiB的1000段精确排名；阈值来自独立开发集封存，主算法沿用evaluation-precommit-v1。",
+  "sources": "当前班级中ready解析正文的document_chunks，以及教师已发布review revision>=2的document_ocr_chunks。OCR只采用published_revision，不用原OCR/未发布最新版本；现有解析2000码点/200重叠、OCR4096码点/1999重叠块及不可变页/字符位置保持。TXT原接口不改；未经解析/核对的原件不伪造成可检索来源。",
+  "generation": "源manifest含class/document/version/revision/chunk或ordinal/位置/title SHA/quote SHA；profile与源manifest不可变，staging和已发布head分离。所有向量/数量/出处/同一模型资料齐全且源manifest仍一致后，在事务内CAS发布。重建失败保留旧head；旧源集合未变时继续用旧已验head，源或目标profile已变时返回index_lag503，不静默遗漏新资料。",
+  "search": "沿用GET /api/v1/document-search，未来原子扩展mode=vector/hybrid，keyword保持现有接口/二进制literal语义及排序，不静默切换。新响应保留mode/items，另给opaque index_version；items只引用现有DocumentCitation或OCRCitation，不由向量payload生成引用。q原1..2000码点/top_k1..10，vector/hybrid依赖失败明确503/504，不当200空。",
+  "authorization": "先验证可信会话/当前班级与角色，再读取该班级完整可见源manifest和相应generation；排名前只加载该班级/当前ready或published源向量，不能先全库搜后过滤。模型返回后再次验证会话/成员资格，最终事务逐条回查原文、offset、版本/发布head与quote SHA；任何不符拒绝整次结果。跨班资源404、学生重建403、旧会话401。",
+  "quota": "vector/hybrid共用每用户30次滚动60秒的持久SQL配额；跨班切换/新会话/重启不重置用户额度。合法请求在模型调用前计数，依赖失败/无答案也计；第31次429且不发模型请求。输入非法和未授权在计数/计费前拒绝，keyword沿用原额度。",
+  "rebuild": "教师显式新建或重试本班持久重建job；班级取自可信principal。并发1、数据库租约owner/epoch及CAS，不持有数据库事务等待外部模型。按不可变源清单分段保存已结算向量，未知费用或已发送的失败停止为可显式重试，不能自动生成新ID重付；复用可靠前缀，显式重试新attempt而旧费用/预留保持。SQL恢复发现已有budget attempt不能自动再次发送。",
+  "gateway": "新增私有model-gateway候选，backend/gateway独占internal网络；gateway独占模型外网网络及唯一外部预算卷。gateway无MySQL、backend无模型钥和外网；固定OpenRouter与Google DoH、严格CA/SAN/SNI/Host/原生公网和IP固定，禁代理/重定向/fallback。私有RPC仅query/document枚举，绝不暴露离线calibration_batch入口。",
+  "budget": "同一现有project20CNY账本及系统目录身份绑定，缺失/损坏/不匹配启动拒绝，不初始化新余额；备份/索引/Compose重建不得回滚或删除预算。全部实际收费和unknown保留；模型/成本与输入上界必须预留后单次发送，可信原生回执才结算。",
+  "timeouts": "用户2026-11-21明确保留供应商并选择query-latency-v3：query模型总10秒、公开vector/hybrid总11秒；固定4vCPU/8GiB与1000片段预热后连续100真实查询p95仍<=6秒，正式执行仍待。Go传输及Nginx外层11秒，绝对请求期限query10秒/document8秒只可被调用者缩短；query建连0.5秒/document2秒、其他业务5秒/健康3秒、原完整gate和停机时限保持。旧1.5/2及5/6秒失败证据保留，不倒记通过。",
+  "migration": "新追加000009仅在docs候选合同中先冻结；旧1..8 SQL/manifest不改，精确server/admin仍8直到实现原子切9。先保留已验8源码与实际server/admin制品，再真实8备份/9 DDL逐阶段dirty/前向repair/隔离恢复8和新9保留；不自动升级持有人库。",
+  "remaining": [
+    "C2真实索引/搜索/页面及C3正式质量/200授权/性能",
+    "原完整gate及远端后置收口"
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "status": "frozen-component",
+  "status": "active-local-candidate",
   "owner": "小张",
-  "runtime_activation": false,
-  "production_target": 6,
+  "runtime_activation": true,
+  "production_target": 8,
   "candidate_target": 8,
   "prepared_target": 7,
   "formats": [
@@ -24,7 +24,7 @@
   "create_parse_job": false,
   "create_ocr_job": false,
   "explicit_ocr_start": true,
-  "student_visibility": "same-class valid published review; same transaction as original read/list count",
+  "student_visibility": "same-class ready original or valid current published review for scanned PDF/PNG/JPEG; one RR snapshot for data/count/original reads",
   "download": {
     "png": {
       "content_type": "image/png",

@@ -1,0 +1,369 @@
+{
+  "format_version": 1,
+  "id": "semantic-v2-development-1",
+  "owner": "小张",
+  "status": "owner-frozen-development-only",
+  "cohort": "development",
+  "created_utc": "2026-11-19T11:14:21.585817+00:00",
+  "corpus_archive_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-22",
+    "DI-SC-23"
+  ],
+  "annotation_policy": "Owner authored before any project model or ranking execution. Relevant passages directly support the requested explanation/result; topical mentions, headings, question-only text and context without an answer are excluded. All relevant passages and nearby competing statements in the six held-out chapter documents were reviewed; each reason states the actual contribution. No-answer labels concern information explicitly available in this frozen excerpt collection, not what a model might infer or compute in a new experiment. Gold never enters document embedding inputs.",
+  "partition_policy": "Ten answerable paraphrases and ten nearby unanswerable questions; the six whole-chapter development documents are disjoint from all one hundred formal documents. Only this development set may calibrate thresholds. Formal questions remain pending and cannot be used for tuning.",
+  "questions": [
+    {
+      "id": "dev-01",
+      "kind": "paraphrase",
+      "query": "After assigning t = t.remove(3), why can a later attempt to remove 2 fail with AttributeError?",
+      "answer_summary": "remove changes the list in place and returns None; the assignment makes t refer to None, which has no remove attribute.",
+      "relevant": [
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p19",
+          "quote_sha256": "23ee613763f4e63cc8f3db20b74b0ad5db64e08919bb513b2a58d21281674113",
+          "reason": "Contrasts list methods returning None with string methods returning a new object."
+        },
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p20",
+          "quote_sha256": "5b2402baeee8213d9f0163d9718e8e3e1205480f181e2426978a665ff33438e5",
+          "reason": "Shows the erroneous assignment and explicitly explains that remove returns None."
+        },
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p21",
+          "quote_sha256": "3d016d2e1eb155de54db502e5d24423315a307a95cd51c2cd43851a1f9a6ffee",
+          "reason": "Shows the subsequent AttributeError and explains why NoneType lacks remove."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-02",
+      "kind": "paraphrase",
+      "query": "Why does removing the first element inside pop_first change the caller's letters list even after the function has finished?",
+      "answer_summary": "The function receives a reference to the same list; its mutation persists and is visible to the caller.",
+      "relevant": [
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p9",
+          "quote_sha256": "68ccf58ea52ecc418a9c4c3e6f105d1f4981047deed7c694f80512204ad19d96",
+          "reason": "Explicitly says that passing a list passes a reference and the caller sees mutations."
+        },
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p10",
+          "quote_sha256": "7e56f926d84db2aef2bfd5cf42023ea667a46584f5ecc77a5db63fa74cf75de3",
+          "reason": "The actual pop_first implementation and call show the element being removed."
+        },
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p11",
+          "quote_sha256": "aee7d11d3bf8fc46ed9b72c94e2dea8d477dfc47a342573e44d9c6defc99b423",
+          "reason": "Shows the changed letters value and explains that parameter and caller are aliases with persistent changes."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-03",
+      "kind": "paraphrase",
+      "query": "If I sort scramble = ['c', 'a', 'b'] with sorted, is scramble itself reordered?",
+      "answer_summary": "No. sorted returns the ordered elements while the original scramble list remains unchanged.",
+      "relevant": [
+        {
+          "document_key": "python-c09-a",
+          "chunk_key": "python-c09-a:p41",
+          "quote_sha256": "62b83ed60f420b201a662d6490d3b0f5a3105e04ffa2454eb18bc4b456e0cb1c",
+          "reason": "Runs sorted(scramble) and explicitly states that the original list is unchanged."
+        },
+        {
+          "document_key": "python-c09-a",
+          "chunk_key": "python-c09-a:p42",
+          "quote_sha256": "e0f80a1991121744ae1335766e6676ca04e71b7021b809b819135a2d8178a654",
+          "reason": "Displays the original unchanged list immediately after sorting and distinguishes the returned list."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-04",
+      "kind": "paraphrase",
+      "query": "Can two separately constructed [1, 2, 3] lists contain equal elements while the is comparison is false?",
+      "answer_summary": "Yes. Equal elements make the lists equivalent, but separate objects are not identical.",
+      "relevant": [
+        {
+          "document_key": "python-c09-a",
+          "chunk_key": "python-c09-a:p47",
+          "quote_sha256": "d6c6fbc107893f2732cd7b98beb497a5b8d6e55f621820a3e59042fdc8717e80",
+          "reason": "Constructs two separate [1, 2, 3] lists and performs the is comparison."
+        },
+        {
+          "document_key": "python-c09-a",
+          "chunk_key": "python-c09-a:p48",
+          "quote_sha256": "014e51a3aa7faf03e70e8074aa94459c18606b7d58cf2c0569fa3bb9d7af6163",
+          "reason": "Gives False and explains equivalence versus identity for those exact lists."
+        },
+        {
+          "document_key": "python-c09-b",
+          "chunk_key": "python-c09-b:p25",
+          "quote_sha256": "dbc571da4a2e029adfbb811bc62417bdeeb1cb65d305b8f1069f5bb9d13887c9",
+          "reason": "Defines equivalent as the same value and identical as the same object, explicitly distinguishing the two concepts."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-05",
+      "kind": "paraphrase",
+      "query": "In the two-bowl example, how does seeing one vanilla cookie turn equal starting chances into a three-fifths chance for Bowl 1?",
+      "answer_summary": "Multiply prior odds 1 by the vanilla likelihood ratio (3/4)/(1/2) = 3/2, then convert posterior odds to probability 3/5.",
+      "relevant": [
+        {
+          "document_key": "bayes-c06-a",
+          "chunk_key": "bayes-c06-a:p15",
+          "quote_sha256": "fe8ff225113491054694aa3e918e408236199b753cfde985f6c7b4801020c81c",
+          "reason": "States that posterior odds equal prior odds times the likelihood ratio, applied to the cookie problem."
+        },
+        {
+          "document_key": "bayes-c06-a",
+          "chunk_key": "bayes-c06-a:p17",
+          "quote_sha256": "36d520557c74fa07fa8f40a9f2c6c170dae830ad751c1a17956e258e2a3618b2",
+          "reason": "Supplies the complete numerical odds update and conversion to three fifths."
+        },
+        {
+          "document_key": "bayes-c06-a",
+          "chunk_key": "bayes-c06-a:p18",
+          "quote_sha256": "1540ebe1b6ce037c76d14596ece6be8e9aff172b7fff3ae1a40497e6ed6ce7c0",
+          "reason": "Executes the numerical update and converts posterior odds 1.5 to probability 0.6."
+        },
+        {
+          "document_key": "bayes-c06-a",
+          "chunk_key": "bayes-c06-a:p23",
+          "quote_sha256": "6a13d8e6b59dc839858d6a0faa528c7e820de60b68d1d2c74bc59cbd2dbf3382",
+          "reason": "Restates the change from equal prior odds to posterior odds three halves and probability sixty percent."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-06",
+      "kind": "paraphrase",
+      "query": "What happens to support for hypothesis A when the evidence ratio is below one, or exactly one?",
+      "answer_summary": "A Bayes factor below one lowers the odds for A; a factor exactly one leaves the odds unchanged.",
+      "relevant": [
+        {
+          "document_key": "bayes-c06-a",
+          "chunk_key": "bayes-c06-a:p26",
+          "quote_sha256": "80e28fbfb46f7bef8ebb7c5a6493f4dc5c047af20b69beb7177598770b47bcbb",
+          "reason": "Directly explains both the less-than-one and equal-to-one cases of the Bayes factor."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-07",
+      "kind": "paraphrase",
+      "query": "In the gluten experiment, how does the most likely count of sensitive people differ between twelve correct identifications and twenty?",
+      "answer_summary": "Twelve correct makes zero sensitive people most likely; twenty correct shifts the mode to about eleven or twelve (the computed mode is eleven).",
+      "relevant": [
+        {
+          "document_key": "bayes-c06-b",
+          "chunk_key": "bayes-c06-b:p23",
+          "quote_sha256": "2967f8d50a715ef869d621ee247022b43ed37b08519dc0b4f7f6e9723a282c88",
+          "reason": "Directly contrasts the most likely sensitive counts for twelve and twenty correct identifications."
+        },
+        {
+          "document_key": "bayes-c06-b",
+          "chunk_key": "bayes-c06-b:p24",
+          "quote_sha256": "5d3262d47f1ca29d200059587a75193a598a20d440d46b64a365841e2dc187e7",
+          "reason": "Computes the two posterior modes as zero and eleven."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-08",
+      "kind": "paraphrase",
+      "query": "Which measure describes differences between penguin weights, and which describes uncertainty in their estimated average?",
+      "answer_summary": "Standard deviation describes variation among penguins; standard error describes the precision of the estimated average.",
+      "relevant": [
+        {
+          "document_key": "stats-c08-b",
+          "chunk_key": "stats-c08-b:p4",
+          "quote_sha256": "53a4d9901d4ebf48c30f23e168246efa85ef2f2810d7b2b46461cc5738ada9c5",
+          "reason": "Defines standard error as the standard deviation of the sampling distribution of the means."
+        },
+        {
+          "document_key": "stats-c08-b",
+          "chunk_key": "stats-c08-b:p6",
+          "quote_sha256": "0d415d4a742f0bfd9e50db9f1c7f4c8d54a65c4fa78c3090ae62f94926b88cc5",
+          "reason": "Directly contrasts variation in measurements with precision of an estimate."
+        },
+        {
+          "document_key": "stats-c08-b",
+          "chunk_key": "stats-c08-b:p7",
+          "quote_sha256": "bf2b9fe90a7d113046bdf278944b032e65b8ff90ad87d840a657309d413992f0",
+          "reason": "Gives the penguin standard deviation and the standard error of average weight separately."
+        },
+        {
+          "document_key": "stats-c08-b",
+          "chunk_key": "stats-c08-b:p8",
+          "quote_sha256": "6281058f71690f0137b142f0bd6c6c7b4a485c1fe8b22cdd0a63e5b2e670597e",
+          "reason": "Explicitly connects differing penguin weights to standard deviation and estimate precision to standard error."
+        },
+        {
+          "document_key": "stats-c08-b",
+          "chunk_key": "stats-c08-b:p31",
+          "quote_sha256": "6ee204f2dd159a2a902fa154ed9fdd011b2f1e98196f7cd2a978231e0a0df31d",
+          "reason": "Defines standard error as variation of an estimate due to random sampling, separating it from measurement errors."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-09",
+      "kind": "paraphrase",
+      "query": "When estimating the population variance of penguin weights, what denominator removes the downward bias of the squared-deviation estimator?",
+      "answer_summary": "Use n-1 rather than n in the sum of squared deviations from the sample mean.",
+      "relevant": [
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p45",
+          "quote_sha256": "bdcc57001e469554ab727654d9dca13bdb9160e9d732fc657b2af1d2ef07df44",
+          "reason": "Identifies division by n as the biased variance estimator."
+        },
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p46",
+          "quote_sha256": "99a1ab85dccc89d839c1d06db2d52a02dc3a2f31b3a7416326617e1f4747765d",
+          "reason": "Shows the actual biased formula dividing the squared deviations by n."
+        },
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p47",
+          "quote_sha256": "eb998fae78564f2ec9b68771806058ab85fb4204994520849f76ad793ea82f71",
+          "reason": "Demonstrates that this n-denominator variance is too low on average."
+        },
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p48",
+          "quote_sha256": "c66479b650ae78ba0fb6d9a4986eacfa8359bf396fcc00450198df428223f652",
+          "reason": "Shows the unbiased formula and explicitly changes the denominator to n-1."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-10",
+      "kind": "paraphrase",
+      "query": "When two percent of penguin weights are accidentally recorded in pounds, why is the median a safer estimate than the mean?",
+      "answer_summary": "The unit mistakes create outliers that push the mean upward; the median is less affected and has a lower bias and MSE in that experiment.",
+      "relevant": [
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p40",
+          "quote_sha256": "e22217e16c0e853099853a7c24482648bad73393952c21d4ca037c7e9723aa5a",
+          "reason": "Computes the upward bias of sample means in the unit-error experiment."
+        },
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p41",
+          "quote_sha256": "fcef91902e977d3754dc7ac523c74d1f7ee79344c28a538c5c6eea15562620df",
+          "reason": "Shows that sample medians are much closer and more accurate than means under those errors."
+        },
+        {
+          "document_key": "stats-c08-a",
+          "chunk_key": "stats-c08-a:p42",
+          "quote_sha256": "c4ae2fe62521ee7c48a324af8c6a7a62124f41e23608e48cd936cf1a5fc9799c",
+          "reason": "Reports the smaller median MSE and explains robustness to outliers and violated normality assumptions."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "dev-11",
+      "kind": "no_answer",
+      "query": "What CPython list allocation formula determines spare capacity after appending the millionth item?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "These list lessons describe values, mutation and references; they contain no CPython allocation implementation or capacity formula."
+    },
+    {
+      "id": "dev-12",
+      "kind": "no_answer",
+      "query": "Does the book guarantee that updating a shared list with pop_first is atomic across multiple threads?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The pop_first example demonstrates aliasing in a sequential program; no thread synchronization or atomicity guarantee is provided."
+    },
+    {
+      "id": "dev-13",
+      "kind": "no_answer",
+      "query": "What exact nanosecond running time does sorted need for ten million strings on an ARM64 laptop?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The sorting examples establish behavior, not hardware-specific benchmark results, machine details or nanosecond measurements."
+    },
+    {
+      "id": "dev-14",
+      "kind": "no_answer",
+      "query": "What confidence interval is reported after correcting the penguin unit errors with a Huber estimator?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The unit-error study compares sample means and medians; it supplies neither a Huber estimator analysis nor a confidence interval for that procedure."
+    },
+    {
+      "id": "dev-15",
+      "kind": "no_answer",
+      "query": "What does the book report as the standard error after a jackknife analysis of the penguin mean?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The chapter uses resampling and a standard-deviation-over-square-root approximation; it does not provide a jackknife analysis or its resulting error."
+    },
+    {
+      "id": "dev-16",
+      "kind": "no_answer",
+      "query": "What numerical error bound follows from a Bayesian bootstrap of the penguin-weight median?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "Sampling variability and ordinary resampling are discussed, but no Bayesian-bootstrap weights, procedure or numerical bound for the median is given."
+    },
+    {
+      "id": "dev-17",
+      "kind": "no_answer",
+      "query": "What Bayes factor cutoff does this chapter recommend as universal proof that a hypothesis is true?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "Factors above or below one describe relative evidence; the chapter supplies no universal cutoff that proves a hypothesis true."
+    },
+    {
+      "id": "dev-18",
+      "kind": "no_answer",
+      "query": "What posterior count of gluten-sensitive subjects would result if the insensitive group had a 55 percent success probability?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The stored gluten experiment fixes the insensitive success probability at forty percent. No posterior for the changed fifty-five percent experiment is reported; computing a new model is outside passage retrieval."
+    },
+    {
+      "id": "dev-19",
+      "kind": "no_answer",
+      "query": "What is the probability of defeating the goblin if a short sword rolls a twenty-sided die instead of a six-sided die?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The supplied goblin calculation uses one six-sided die for sword damage. It contains no result for the changed twenty-sided damage model."
+    },
+    {
+      "id": "dev-20",
+      "kind": "no_answer",
+      "query": "In the Seattle umbrella example, what is the exact forecast after accounting for correlated friends rather than independent reports?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The example explicitly assumes independent reports and provides no joint model for correlated friends, so the requested forecast is not determined."
+    }
+  ]
+}

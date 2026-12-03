@@ -1,0 +1,155 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-semantic-https-rollback8-v1",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-15",
+    "DI-SC-19",
+    "DI-SC-25",
+    "DO-SC-11",
+    "DO-SC-12",
+    "DO-SC-13"
+  ],
+  "scope": "local disposable HTTPS recovery only; no holder/preview/remote/stage/commit; project model calls zero",
+  "retained8": {
+    "path": "reports/changes/10/security-maintenance-20261120/schema8-retention.json",
+    "sha256": "442521ad708a24fe4f361060250a259d7799134f3b7321a90ef6bd9252a94c52",
+    "schema_target": 8,
+    "go_version": "1.27.4",
+    "directory": "output/semantic-runtime-baseline/schema8-security-b48d179c36dd",
+    "source": {
+      "archive": "public-source.zip",
+      "sha256": "5a19ac321c3b058fa391eb9709556340036cfd77df1b3d76993b7866824f6d8b",
+      "bytes": 262518217,
+      "public_inputs": 4040
+    },
+    "source_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+    "images": [
+      {
+        "service": "backend",
+        "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "archive": "backend-image.tar",
+        "bytes": 3827200,
+        "sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+        "inspect": "backend-image-inspect.json",
+        "inspect_sha256": "46743d1ec5a35b2cc3420cfef65f4697341c4e863930aaf7346962bff67d14ae",
+        "raw_scan_sha256": "d9d38974aa91ce89bbbe001708fd25a6b0d7fc1f5c2dd34f6511eb75d466b215"
+      },
+      {
+        "service": "admin",
+        "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "archive": "admin-image.tar",
+        "bytes": 2964992,
+        "sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+        "inspect": "admin-image-inspect.json",
+        "inspect_sha256": "cfedefa4a003c53b10f3e75772eba56c510cbd4512e359a09db529f79e237958",
+        "raw_scan_sha256": "1e6a237b78c843fdaccc33d15612bee76bb8bdb95f939454455a475c9af10733"
+      },
+      {
+        "service": "frontend",
+        "image_id": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+        "archive": "frontend-image.tar",
+        "bytes": 26284032,
+        "sha256": "5acebb2422c0bed90cfd9d54f55cba2be4a5128addc0cfbea6859ac10fe03972",
+        "inspect": "frontend-image-inspect.json",
+        "inspect_sha256": "308231106a6c25541d56c042707bcdc21581098f74a76a31b96afaacec9b0418",
+        "raw_scan_sha256": "2bb3e3f5d5c6de2057349253293ebeb79d9d517b06e1820b02e2c713acc043e1"
+      }
+    ],
+    "source_manifest": {
+      "file": "public-source-inputs.json",
+      "sha256": "9f2584a8706315cd27b8c22d164e9c59ccac5640b6c60d2fab5bde101b97b369",
+      "logical_entries": 4040,
+      "archive_files": 4039,
+      "missing": [
+        {
+          "path": "frontend/vite.config.ts",
+          "bytes": null,
+          "sha256": "missing"
+        }
+      ],
+      "archive_payload_fingerprint": "dfe06219f6320f9ec38935afb241bc5d310291b3ce506529978741ce4e8e5f41",
+      "recorded_gate_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+      "scope_note": "Verify every actual archive member against this byte-bound manifest and exact ZIP5a19. Its independently computed payload fingerprint differs from the retained historical gate identifier; do not claim full ZIP equality to that gate fingerprint. Actual8 executable/image and selected Compose/template identities remain separately exact."
+    }
+  },
+  "source8_files": {
+    "compose.yaml": {
+      "sha256": "a332c44b6e5baf77108c2ae6ee79c9572f16de9ef4c56e3bfb5728cae8e61308",
+      "bytes": 5981
+    },
+    "deploy/identity/production-proxy.conf.template": {
+      "sha256": "165bbb3542b16b8c8554aa9d1794ebaa09bf211b1ed9a3b611ab456b7e98b55b",
+      "bytes": 325
+    }
+  },
+  "safe8_baseline": {
+    "backend_admin": "exact retained immutable8 image IDs and ELF bytes; never Target rewrite/recompile/HEAD6",
+    "frontend": "derive from exact retained8 frontend image; only apply already frozen libxml2 r3 security APK, verify all static HTML/assets and nginx.conf bytes/modes identical; fresh strict HIGH/CRITICAL audit0 before serving",
+    "frontend_patch": {
+      "contract": "docs/contracts/frontend-libxml-security-20261121.json",
+      "sha256": "8b37229c4761cf0eef5089045283526ef43bf335073050515010d34a313186ed",
+      "package": "libxml2=2.13.9-r3",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-2.13.9-r3.apk",
+      "bytes": 495394,
+      "inventory_identities": 71,
+      "inventory_sha256": "d2e31e4c08ae5a83fe356ea21e6ea2a3bdb495fdda655cebab3997e56aacda0e",
+      "contract_sha256": "c31a3b22bfaf95a92aa343eb2ca251335fcc4646acb0c82ec9ee1a1b1d61f197"
+    },
+    "mysql": "current exact audited schema-neutral MySQL8.4.13 with already frozen six security RPMs; never serve vulnerable old MySQL archive",
+    "parser_ocr": "current exact audited compatible private parser/OCR IDs, original tokens/network/resource policy",
+    "audit": "same-round current7 original audits retained; reuse mysql/parser/OCR only by exact immutable image ID and same DB; additionally scan actual retained8 backend/admin and patched8 frontend with original pinned Trivy/strict zero HIGH+CRITICAL, no waivers",
+    "old_archives": "all original8 archives/source ZIP/retention remain unmodified, known older vulnerable inputs are not passed off as currently safe deployment"
+  },
+  "prepared8_seed": {
+    "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/backup8.sql",
+    "bytes": 2568633,
+    "sha256": "444c6c9e3a89a0be0c8d927a819dd5329d907d633f07c1fcef11025dd378f082",
+    "proof": "reports/changes/04E/semantic-browser-citation/gate-success-manifest.json",
+    "classification": "controlled synthetic prepared8 seed with real published-format original bytes/OCR revisions; not live holder or formal quality data; new true HTTPS sessions/Word/pending submission created before new checkpoint"
+  },
+  "stages": [
+    "load exact retained8 images with full archive/OCI/inspect/binary/sourceZIP SHA verification; derive and audit safe8 frontend before runtime, retain raw failures",
+    "new source project fresh TLS MySQL imports fixed prepared8 seed; exact8 admin check; initialize new teacher/student into existing class1 without changing old users",
+    "actual8 HTTPS saves real teacher/student access+refresh sessions, TXT/PDF/PNG/JPEG/OCR revision2 bytes; new Word parsed via real private parser and saved original; new assignment/submission genuinely202 pending/attempt0; source8 real Firefox login/cookie/Word download saved",
+    "stop source writers; actual consistent backup8 with SHA,8 metadata/immutable SQL checksums; keep all private config/data outside images and public evidence",
+    "current exact9 admin upgrades same owned source DB and checks9; create post9-only actor marker through initialize; same exact8 server/admin rejects9 with unchanged valid config; source9 stays9 throughout separate recovery",
+    "second independent project/volume/network imports checkpoint8; exact retained8 backend/admin and safe8 frontend serve actual trusted HTTPS; saved tokens and old browser refresh cookie remain valid; TXT/PDF/Word/PNG/JPEG/OCR and both genuine original202 replay remain exact; task pending attempt0",
+    "validate current9 source/marker unchanged and absent from restored8; no data-down/force; cleanup only explicitly owned projects/test volumes/networks/tags, preserve preexisting images/holder/previews/real budget"
+  ],
+  "budgets_ms": {
+    "public_health": 3000,
+    "other_business": 5000,
+    "compose_stop": 15000,
+    "rollback_runtime": 300000,
+    "original_verify_child": 590000,
+    "root_check": 600000,
+    "root_audit": 180000,
+    "root_secret": 300000,
+    "root_verify": 600000,
+    "rto_original": 3600000
+  },
+  "runtime_gate": "add to original HTTPS child after all original cases; keep original independent SQL9 four groups/12 boundaries/8+9 restores and all old tests/time limits; no third runtime child or weakened original seven-image assertions",
+  "privacy": "never archive private cert keys, passwords, access/refresh values, real budget identity/nonce; source/proof/dumps private in owned output only; public evidence contains hashes/counts/redacted original responses",
+  "maximum_project_model_attempts": 0,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "available": 19915186,
+    "breached": false
+  },
+  "unknown_attempts_retained": 8,
+  "not_claimed": "not already executed; no C2/C3 completion, formal quality/performance, remote/main/holder rollout or04E archive",
+  "metadata_revision": {
+    "reason": "Initial unexecuted metadata used duplicate sha256 keys for contract and APK. Exact guard actually failed1 before any recovery; split contract_sha256 and APK sha256, no cap/role/SQL/security requirement changes.",
+    "previous_sha256": "9a658690bd71f8061acfae5d18cfd03dd38a5d84682fb7df5d14ac5f8a8f5df1",
+    "models_called": 0
+  },
+  "source_manifest_revision": {
+    "previous_contract_sha256": "ec760b71f6e5beef2aaaa766bd3d882ced809a69d2bc402df70f2819d610fedd",
+    "reason": "Actual first prepare failed1 at treating4040 logical inputs as ZIP members. Preserve that failure. Precisely bind4040 manifest entries,4039 archive members and one exact missing marker; independently verify every member, record both distinct fingerprints and assert actual archived runtime Target8. No old artifact/SQL/assertion/time cap is weakened."
+  }
+}

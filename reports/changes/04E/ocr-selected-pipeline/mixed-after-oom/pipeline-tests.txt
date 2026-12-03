@@ -1,0 +1,11 @@
+=== RUN   TestRealMixedPDFWorkerPreservesTextLayerAndOriginalSource
+    mixed_test.go:122: MIXED {"citations":1,"cross_class_results":0,"pages":3,"review_revision":2,"source_unchanged":true,"sources":["text_layer","ocr","text_layer"]}
+--- PASS: TestRealMixedPDFWorkerPreservesTextLayerAndOriginalSource (6.31s)
+=== RUN   TestRealPDFOCRWorkerAndReviewedSearch
+    pipeline_test.go:144: PIPELINE {"citations":2,"cross_class_results":0,"original_sha256":[191,184,163,114,132,83,181,42,128,162,84,232,114,182,212,23,254,14,228,49,67,16,226,128,69,181,248,26,7,158,33,53],"pages":4,"review_revision":2,"source_sha256":[19,218,62,111,198,118,228,62,147,160,241,179,193,197,17,52,146,62,138,210,45,39,58,78,141,135,153,95,60,64,135,244],"source_unchanged":true,"words":443,"worker_state":"succeeded"}
+--- PASS: TestRealPDFOCRWorkerAndReviewedSearch (12.50s)
+=== RUN   TestRealOCRCancellationReleasesService
+    pipeline_test.go:202: CANCEL observed_busy=true request_canceled=true subprocess_reaped=true service_reusable=true
+--- PASS: TestRealOCRCancellationReleasesService (0.88s)
+PASS
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/integration/ocrpipeline	19.731s

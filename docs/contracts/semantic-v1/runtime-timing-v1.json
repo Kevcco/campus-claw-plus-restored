@@ -1,0 +1,14 @@
+{
+  "owner": "小张",
+  "date": "2026-11-20",
+  "status": "owner-frozen-C2-bounded-timing-observation",
+  "scenarios": ["DI-SC-20", "DI-SC-23", "DI-SC-24"],
+  "reason": "pool-v3真实document2743ms/31tokens/4微CNY成功并持久化1个artifact；query1508ms/504/unknown，原query1.5秒、项目费用与新4096微元unknown占用保持。原日志缺少上游阶段，不能将超时武断归为TLS、供应商计算或响应传输。",
+  "scope": "增加每RPC内部request_complete日志中的纯数值阶段耗时与固定stage；成功/失败都可观察。同时成功响应保留已经严格校验的total_tokens及provider_cost_usd，补足v3只保留31tokens/4微元、未单独导出原生USD的证据缺口；不倒填旧结果。私有/公开HTTP Schema和响应、模型/维度/profile/计费状态/预算/时限/重试行为均不改。没有自动付费诊断或新模型授权。",
+  "allowed": {
+    "stage": ["input", "dns", "connect_tls", "send", "headers", "body", "decode_and_settle", "complete"],
+    "numbers": ["operation_budget_seconds", "dns_ms", "connect_tls_ms", "send_ms", "headers_ms", "body_ms", "response_bytes", "elapsed_ms"]
+  },
+  "closed": "只接受固定stage及有限非负int/float，未知字段与字符串全部丢弃；不记录输入/查询/正文/URL/模型key/账本nonce或身份、供应商异常文本。观察器故障不能改变原业务/费用结果或抛出内部错误。",
+  "evidence": "固定fake transport验证成功/超时阶段、敏感字段/NaN/负数拒绝、观察器失败不影响结算；原22网关与60组件保留。网关源变化后须新准确制品扫描/启动/停机证据，旧f5ded制品/原件不覆盖，不凭本补丁或失败样本宣布C3通过。"
+}

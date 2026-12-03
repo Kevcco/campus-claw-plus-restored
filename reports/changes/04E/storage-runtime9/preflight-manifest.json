@@ -1,0 +1,106 @@
+{
+  "scope": "DI-SC-15/17/24/25 exact default9 preflight and unchanged historical SQL6/8; current complete check/audit/secret-scan rerun pending; not full gate/browser/recovery/formal quality",
+  "exit_code": null,
+  "files": [
+    {
+      "path": "output/storage-runtime9/current-prefix/results.json",
+      "sha256": "1bf4cfa4aea7b457b9527576511f33af4ba63d19c746de807e815d264211ab4e"
+    },
+    {
+      "path": "output/storage-runtime9/current-prefix/check.txt",
+      "sha256": "07bd07072b5f8f05643a2e9b6aebd907456faf423a0a11855c529cecf37cbf80"
+    },
+    {
+      "path": "output/storage-runtime9/target-red.txt",
+      "sha256": "68b3267bc93b46940c50ee3dae4077bb54e5a2e2464b0401a7c6f4bfc0191d43"
+    },
+    {
+      "path": "output/storage-runtime9/target-restored.txt",
+      "sha256": "48f27eaf5e9ab8bd567e7a5b495dcff04d8dd661f65095463fd1ac8f8e098621"
+    },
+    {
+      "path": "output/storage-runtime9/timeout-cleanup.json",
+      "sha256": "fc3237a866bec36e24d4c0a735a75907e0f8133723334c7ea8714acc520fea75"
+    },
+    {
+      "path": "output/storage-runtime9/service-inputs-red.txt",
+      "sha256": "c8a22ebda3fcd88859e415c7b203bc361361e1f4ea9e9389a891b969676e5b0d"
+    },
+    {
+      "path": "output/storage-runtime9/service-inputs-restored-after-red.txt",
+      "sha256": "4471c8393941562157d33d55378d770863a69233d5a3a4ca091a9f9ed78d9e90"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "sha256": "e3fa45c41adba950b5fca9924de97468640c3fad237eea3bd4cc8a6bc4ea0665"
+    },
+    {
+      "path": "output/document-storage-contract/results.json",
+      "sha256": "11a1075482befe786e060a236a77cea172cf7a677796e02e736585d164c9e518"
+    },
+    {
+      "path": "output/ocr-image-storage/results.json",
+      "sha256": "78b5f22e841903338957a2b901f5ee381571256f8c14d4215911d242af48ec8c"
+    },
+    {
+      "path": "output/ocr-image-migration/results.json",
+      "sha256": "48732dac43b1dd2e6295dad3aa3c11346ed6216dbb03defe01fa5a2b7cd908da"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-660baab3c30f/normal.txt",
+      "sha256": "78a4e95bee3a77d3f9fed2f25c3a89f86578e513cca41e6aa7640d442859ff79"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/results.json",
+      "sha256": "db736865a7c3aabeaef4a25352bf93a930413a149c247b8c09f82a3cbdb3fb81"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/normal-results.json",
+      "sha256": "086dd1903cdfd51c3fd4ca8e55a49560cd810ab9d02e1b0714ff749f70ba1e52"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/normal-0.txt",
+      "sha256": "15452ed4aff33153ed6be2ef449e2228597170303a2f67aa261c60e257629b32"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/normal-1.txt",
+      "sha256": "77556dd4026b411a32bad60b591ea723e484b54d717ec6d768a06035a2012748"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/nonce-removed-red.txt",
+      "sha256": "a40efdf524f1b8265ca9c87428d9135601c350d12f5f8d6f5a01f67be86079dd"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-c3bb4ca2bb42/nonce-restored-green.txt",
+      "sha256": "2d9bd559a7fae309d869ded65292a11eb64efd0644795f663355d85dea90b6ca"
+    }
+  ],
+  "zip_sha256": "c2b9d6e9bdd8b824811b5231e5de7a7aaff93e1e4a0506f70f15a4ce23fcac40",
+  "normal_budget_cases": 10,
+  "normal_budget_wall_ms": 66443,
+  "red_restored": {
+    "runtime_target": [
+      1,
+      0
+    ],
+    "service_fixture": [
+      1,
+      0
+    ],
+    "budget_nonce": [
+      1,
+      0
+    ]
+  },
+  "failed_check_ms": 552696,
+  "failed_stage": "budget lifecycle original 150s normal subprocess",
+  "source_unchanged_in_failed_check": true,
+  "budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "available": 19923456
+  },
+  "remaining": "原完整check/audit/secret前缀重跑，verify/默认真实模型浏览器/OS kill/已审8制品HTTPS恢复/C3均待；仍33/40"
+}

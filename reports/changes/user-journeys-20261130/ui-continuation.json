@@ -1,0 +1,25 @@
+{
+  "same_source": true,
+  "results": [
+    {
+      "name": "audit",
+      "exit_code": 0,
+      "seconds": 7.242122400000881,
+      "timeout_seconds": 180
+    },
+    {
+      "name": "secret-scan",
+      "exit_code": 0,
+      "seconds": 111.87116529999912,
+      "timeout_seconds": 300
+    },
+    {
+      "name": "verify",
+      "exit_code": 0,
+      "seconds": 490.8231522999995,
+      "timeout_seconds": 900
+    }
+  ],
+  "success": true,
+  "scope": "Original check passed; original audit/secret-scan/verify continued unchanged. Split same source, not same run."
+}

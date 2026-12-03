@@ -1,0 +1,424 @@
+test_actual_multiprocess_reservations_never_exceed_shared_ceiling (__main__.SharedBudgetTests.test_actual_multiprocess_reservations_never_exceed_shared_ceiling) ... <frozen importlib._bootstrap>:232: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001D3E4902A70>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_aggregate_corruption_fails_closed (__main__.SharedBudgetTests.test_aggregate_corruption_fails_closed) ... ERROR
+test_both_services_share_twenty_yuan_and_rounding_unit (__main__.SharedBudgetTests.test_both_services_share_twenty_yuan_and_rounding_unit) ... ERROR
+test_exactly_one_dispatch_and_no_replayed_attempt (__main__.SharedBudgetTests.test_exactly_one_dispatch_and_no_replayed_attempt) ... ERROR
+test_existing_ledger_never_reinitializes_or_changes_limit (__main__.SharedBudgetTests.test_existing_ledger_never_reinitializes_or_changes_limit) ... ERROR
+test_invalid_inputs_cannot_create_credit (__main__.SharedBudgetTests.test_invalid_inputs_cannot_create_credit) ... ERROR
+test_missing_or_corrupt_ledger_never_creates_new_credit (__main__.SharedBudgetTests.test_missing_or_corrupt_ledger_never_creates_new_credit) ... ERROR
+test_only_known_unsent_reservation_can_be_released (__main__.SharedBudgetTests.test_only_known_unsent_reservation_can_be_released) ... ERROR
+test_price_ceiling_breach_records_actual_cost_then_blocks (__main__.SharedBudgetTests.test_price_ceiling_breach_records_actual_cost_then_blocks) ... ERROR
+test_real_child_crash_cannot_release_a_dispatched_reservation (__main__.SharedBudgetTests.test_real_child_crash_cannot_release_a_dispatched_reservation) ... ERROR
+test_real_sql_failure_rolls_back_balance_and_attempt_together (__main__.SharedBudgetTests.test_real_sql_failure_rolls_back_balance_and_attempt_together) ... ERROR
+test_uncertain_charge_stays_reserved_across_restart (__main__.SharedBudgetTests.test_uncertain_charge_stays_reserved_across_restart) ... ERROR
+test_unproven_or_repeated_receipt_never_releases_reservation (__main__.SharedBudgetTests.test_unproven_or_repeated_receipt_never_releases_reservation) ... ERROR
+test_zero_budget_blocks_before_dispatch (__main__.SharedBudgetTests.test_zero_budget_blocks_before_dispatch) ... ERROR
+
+======================================================================
+ERROR: test_aggregate_corruption_fails_closed (__main__.SharedBudgetTests.test_aggregate_corruption_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpql1gtk3x\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpql1gtk3x\\private.sqlite'
+
+======================================================================
+ERROR: test_both_services_share_twenty_yuan_and_rounding_unit (__main__.SharedBudgetTests.test_both_services_share_twenty_yuan_and_rounding_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpg61mcwlr\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpg61mcwlr\\private.sqlite'
+
+======================================================================
+ERROR: test_exactly_one_dispatch_and_no_replayed_attempt (__main__.SharedBudgetTests.test_exactly_one_dispatch_and_no_replayed_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpgo3axojv\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpgo3axojv\\private.sqlite'
+
+======================================================================
+ERROR: test_existing_ledger_never_reinitializes_or_changes_limit (__main__.SharedBudgetTests.test_existing_ledger_never_reinitializes_or_changes_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp49e2u6wk\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp49e2u6wk\\private.sqlite'
+
+======================================================================
+ERROR: test_invalid_inputs_cannot_create_credit (__main__.SharedBudgetTests.test_invalid_inputs_cannot_create_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpss7jh5v8\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpss7jh5v8\\private.sqlite'
+
+======================================================================
+ERROR: test_missing_or_corrupt_ledger_never_creates_new_credit (__main__.SharedBudgetTests.test_missing_or_corrupt_ledger_never_creates_new_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp9pvwrpo5\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp9pvwrpo5\\private.sqlite'
+
+======================================================================
+ERROR: test_only_known_unsent_reservation_can_be_released (__main__.SharedBudgetTests.test_only_known_unsent_reservation_can_be_released)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp49pc_t3w\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp49pc_t3w\\private.sqlite'
+
+======================================================================
+ERROR: test_price_ceiling_breach_records_actual_cost_then_blocks (__main__.SharedBudgetTests.test_price_ceiling_breach_records_actual_cost_then_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpa2o_wxja\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpa2o_wxja\\private.sqlite'
+
+======================================================================
+ERROR: test_real_child_crash_cannot_release_a_dispatched_reservation (__main__.SharedBudgetTests.test_real_child_crash_cannot_release_a_dispatched_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpnqi3uuaq\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpnqi3uuaq\\private.sqlite'
+
+======================================================================
+ERROR: test_real_sql_failure_rolls_back_balance_and_attempt_together (__main__.SharedBudgetTests.test_real_sql_failure_rolls_back_balance_and_attempt_together)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpd_b8j_cv\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpd_b8j_cv\\private.sqlite'
+
+======================================================================
+ERROR: test_uncertain_charge_stays_reserved_across_restart (__main__.SharedBudgetTests.test_uncertain_charge_stays_reserved_across_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpxi_6ax69\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmpxi_6ax69\\private.sqlite'
+
+======================================================================
+ERROR: test_unproven_or_repeated_receipt_never_releases_reservation (__main__.SharedBudgetTests.test_unproven_or_repeated_receipt_never_releases_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp_mr0zqi5\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp_mr0zqi5\\private.sqlite'
+
+======================================================================
+ERROR: test_zero_budget_blocks_before_dispatch (__main__.SharedBudgetTests.test_zero_budget_blocks_before_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp0rfleab4\\private.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\SoftwareDevelopment\group_project\output\model-service\budget-candidate\test_budget.py", line 31, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\zwh\conda\conda\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\zwh\conda\conda\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\lenovo\\AppData\\Local\\Temp\\tmp0rfleab4\\private.sqlite'
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.262s
+
+FAILED (errors=13)

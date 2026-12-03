@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "model_calls": 0,
+  "checks": [
+    "host HTTPS with CA and hostname verification",
+    "frontend application served",
+    "both roles login, session policy and settings",
+    "personal configuration stored without key echo; other account cannot read it",
+    "teacher publishes assignment, student submits, teacher reads answer",
+    "platform model request explicitly refused without credentials",
+    "restart preserves credentials, database, settings and pre-restart sessions"
+  ],
+  "repeat_up_preserves_private_files": true,
+  "stop_preserves_volume": true
+}

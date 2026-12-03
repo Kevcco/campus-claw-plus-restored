@@ -37,7 +37,7 @@ const client = (phase, label) => {
 try {
   run('generate disposable wiring credentials/certificates', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'go', 'run', './internal/integration/fixture', '/fixtures'])
   const app = parseEnv(readFileSync(resolve(directory, 'test.env'), 'utf8'))
-  secrets = [...Object.values(app).flatMap(s => [...s.matchAll(/idf_(?:app|migration):([^@]+)@/g)].map(m => m[1])), readFileSync(resolve(directory, 'root-password'), 'utf8')]
+  secrets = [...Object.values(app).flatMap(s => [...s.matchAll(/idf_(?:app|migration):([^@]+)@/g)].map(m => m[1])), readFileSync(resolve(directory, 'root-password'), 'utf8'), app.DOCUMENT_PARSER_TOKEN]
   const password = randomBytes(24).toString('hex')
   const secondPassword = randomBytes(24).toString('hex')
   secrets.push(password, secondPassword)
@@ -57,22 +57,24 @@ try {
   const address = ((start | (2 ** (32 - Number(prefix)) - 1)) - 1) >>> 0
   const ip = [address>>>24, address>>>16&255, address>>>8&255, address&255].join('.')
   env = { HTTP_PORT: '18080', IDENTITY_STATE_DIR: directory, IDENTITY_PROXY_NETWORK: id, IDENTITY_PROXY_IP: ip, IDENTITY_HTTPS_HOST: 'campus.test', IDENTITY_HTTPS_PORT: '0', HTTPS_CERT_FILE: resolve(directory, 'https.pem'), HTTPS_KEY_FILE: resolve(directory, 'https.key') }
-  // A host may have exhausted Docker's automatic pools. Override only this
-  // disposable project's internal data subnet; preserve services and policy.
+  env.DOCUMENT_PARSER_URL = app.DOCUMENT_PARSER_URL
+  env.DOCUMENT_PARSER_TOKEN = app.DOCUMENT_PARSER_TOKEN
+  // Give the disposable project's networks their own free subnets.
   const ids=spawnSync('docker',['network','ls','-q'],{encoding:'utf8',timeout:30000})
   if(ids.status!==0)throw new Error('Network inventory unavailable')
   const inventory=spawnSync('docker',['network','inspect','--format','{{range .IPAM.Config}}{{.Subnet}} {{end}}',...ids.stdout.trim().split(/\s+/)],{encoding:'utf8',timeout:30000})
   if(inventory.status!==0)throw new Error('Network prefix inventory unavailable')
   const occupied = [...inventory.stdout.matchAll(/(\d+\.\d+\.\d+\.\d+)\/(\d+)/g)].map(m => m[0])
-  const [dataSubnet, ingressSubnet] = verificationSubnets(occupied)
+  const [dataSubnet, ingressSubnet, parserSubnet] = verificationSubnets(occupied, 3)
   writeFileSync(resolve(directory,'network-override.json'),JSON.stringify({networks:{
     data:{ipam:{config:[{subnet:dataSubnet}]}},
     ingress:{ipam:{config:[{subnet:ingressSubnet}]}},
+    document_parse:{ipam:{config:[{subnet:parserSubnet}]}},
   }}))
   validateWiringInputs(env, { ephemeral: true })
   const envText = object => Object.entries(object).map(([k,v]) => `${k}=${JSON.stringify(v)}`).join('\n') + '\n'
   writeFileSync(resolve(directory, 'compose.env'), envText(env), { mode: 0o600 })
-  writeFileSync(resolve(directory, 'admin.env'), envText(app), { mode: 0o600 })
+  writeFileSync(resolve(directory, 'admin.env'), envText({ MYSQL_DSN: app.MYSQL_DSN, MYSQL_MIGRATION_DSN: app.MYSQL_MIGRATION_DSN, MYSQL_CA_FILE: app.MYSQL_CA_FILE }), { mode: 0o600 })
   const backend = { MYSQL_DSN: app.MYSQL_DSN, MYSQL_CA_FILE: app.MYSQL_CA_FILE, AUTH_TRUSTED_ORIGIN: 'https://campus.test' }
   writeFileSync(resolve(directory, 'backend.env'), envText(backend), { mode: 0o600 })
   configured = true
@@ -86,14 +88,14 @@ try {
 // MF-SC-12: a separate real browser run, after the unchanged npm gate.
 try {
   if (failed) throw new Error('Browser fixture preparation failed')
-  compose('build actual default production artifacts', ['--profile','tools','build','mysql','admin','backend','frontend'])
+  compose('build actual default production artifacts', ['--profile','tools','build','mysql','admin','backend','frontend','document-parser'])
   compose('start isolated persistent MySQL', ['up','-d','--wait','--wait-timeout','120','mysql'])
   compose('migrate real isolated schema', ['run','--rm','-T','admin','migrate'])
   compose('check real schema and SQL manifest', ['run','--rm','-T','admin','check'])
   const seed = JSON.parse(readFileSync(resolve(directory,'seed.json'),'utf8'))
   compose('initialize real two-class five-user accounts', ['run','--rm','-T','admin','initialize'], {input:JSON.stringify(seed)})
   client('lookup','lookup real second class ID')
-  compose('start default HTTPS frontend and API', ['up','-d','--wait','--wait-timeout','90','backend','frontend'])
+  compose('start default HTTPS frontend and API', ['up','-d','--wait','--wait-timeout','90','document-parser','backend','frontend'])
   const frontend=compose('resolve own frontend', ['ps','-q','frontend']).trim()
   const ports=JSON.parse(run('inspect actual published HTTPS port',['inspect','--format','{{json .NetworkSettings.Ports}}',frontend]))
   assert.equal(ports['443/tcp'][0].HostIp,'127.0.0.1')

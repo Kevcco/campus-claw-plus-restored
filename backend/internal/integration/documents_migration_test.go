@@ -32,7 +32,7 @@ func TestDIMigration6FreshUpgradeAndHistory(t *testing.T) {
 			} else if e.Up(ctx, 6) != nil {
 				t.Fatal("fresh6")
 			}
-			if migrations.Target != 6 || e.Check(ctx, 6) != nil || e.Up(ctx, 6) != nil || e.Check(ctx, 5) == nil {
+			if migrations.Target != 9 || e.Check(ctx, 6) != nil || e.Up(ctx, 6) != nil || e.Check(ctx, 5) == nil {
 				t.Fatal("exact6 or repeat")
 			}
 			for _, table := range diTables {

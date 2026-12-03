@@ -1,0 +1,323 @@
+{
+  "run_id": "129fad9a2b80",
+  "completed_at_utc": "2026-11-24T06:44:22.6965857Z",
+  "command": "node scripts/run-local-delivery-drill.mjs --classroom-acceptance",
+  "exit_code": 0,
+  "candidate_image_ids": {
+    "backend": "sha256:ccba62264a4676ebccd345c04984500e0f6e5ddd7877ee9ef3eedd562d71759c",
+    "document-ocr": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+    "document-parser": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+    "frontend": "sha256:ce71e614dbd60c36354e6594888980aecf2877c2fe536f4ec07c3c59c13dd156",
+    "mcp": "sha256:8771781060a171b87d952d8325caaee2769e7058bd41348b46564a2210bfae4f",
+    "model-gateway": "sha256:89abd8ff43fee4623ec1a823321a464849ccdac576159909fe35a394239b978d",
+    "mysql": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+    "admin": "sha256:9a1e5528b61f722a19f90f8cfa19dfbf2799a05d4b216b40e0e1ab40ea0d4fbe"
+  },
+  "scanned_this_run": {
+    "backend": {
+      "image_id": "sha256:ccba62264a4676ebccd345c04984500e0f6e5ddd7877ee9ef3eedd562d71759c",
+      "linux_config": "sha256:1e51052481366f5c24053a1210b71d6c9c62f13ecfddafb1fd0e88350bf0f585",
+      "high_critical": 0,
+      "report_sha256": "3f149efd682ec8975dc6fb4d36c917722f70752cce15c1957d4d15751e07f957"
+    },
+    "admin": {
+      "image_id": "sha256:9a1e5528b61f722a19f90f8cfa19dfbf2799a05d4b216b40e0e1ab40ea0d4fbe",
+      "linux_config": "sha256:a57034b12f93ea905e8acf9d90fed95843b445e0ed36e273105bef63e4e9dae8",
+      "high_critical": 0,
+      "report_sha256": "91536bd58f8bf19c31c40c05340c4c7c64d3bd432ae67dc7f2d8c4c255827b4d"
+    },
+    "frontend": {
+      "image_id": "sha256:ce71e614dbd60c36354e6594888980aecf2877c2fe536f4ec07c3c59c13dd156",
+      "linux_config": "sha256:f547c7955dad1ab4f732b95697d8aa490fedf20bd9ac04b751f4b1fbc2e68aa3",
+      "high_critical": 0,
+      "report_sha256": "efbaf551c6610a2227ef1746902089dd45e8338fdc0d8e33286a63eed779f006"
+    },
+    "mcp": {
+      "image_id": "sha256:8771781060a171b87d952d8325caaee2769e7058bd41348b46564a2210bfae4f",
+      "linux_config": "sha256:475237091ce077c5c8a9bc9c6f337c151fbbf98004ded2f27c65d6e6d013c3d0",
+      "high_critical": 0,
+      "report_sha256": "9abbe587fb66c3a8f719edd8ac2d1f1f01ecc45c4e93aaaf37245208b04aaedf"
+    },
+    "model-gateway": {
+      "image_id": "sha256:89abd8ff43fee4623ec1a823321a464849ccdac576159909fe35a394239b978d",
+      "linux_config": "sha256:2524464eea6ba287734224d05a690f04856113ca2109aaa29a3b54f4cb0722be",
+      "high_critical": 0,
+      "report_sha256": "610223c78266eecf21c55c1636e2f2353780d23b883a302d80da75f774fa30a6"
+    }
+  },
+  "unchanged_retained_artifacts": [
+    {
+      "role": "mysql",
+      "image_id": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+      "report_sha256": "407ccae805efc165b68e3da1a1f3ee0002bad9afcd3f0c4fea779fa19438995f"
+    },
+    {
+      "role": "document-parser",
+      "image_id": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+      "report_sha256": "d60d71a95f86b74d5682e78bc2e0306a60de16ee5923c9d5272f64f7734cc78c"
+    },
+    {
+      "role": "document-ocr",
+      "image_id": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+      "report_sha256": "e391bf8cf0fc005baf5363e654754d27707ac526ea4e3fd3ffe3db52a8940181"
+    }
+  ],
+  "restore": {
+    "rto_seconds": 83.984,
+    "old_sessions": 4,
+    "inactive_sessions_denied": 2,
+    "source_business_unchanged": true,
+    "teaching_tables": [
+      "assignments",
+      "conversations",
+      "correction_receipts",
+      "corrections",
+      "grading_jobs",
+      "publications",
+      "reviews",
+      "rubrics",
+      "submission_receipts",
+      "submissions",
+      "tasks",
+      "turns"
+    ],
+    "backup_sha256": "1304c49cb1972d9fd1d204612e1ba1b251d20aba3959f8a726dbfb40a5fdbe6b",
+    "primary_audit_rows_after_redelivery": 1
+  },
+  "read_load": {
+    "transport": "loopback-https",
+    "concurrent_lanes": 6,
+    "warmups": 6,
+    "expected_responses": 120,
+    "wall_ms": 911.119,
+    "cases": [
+      {
+        "case": "health",
+        "expected_http": 200,
+        "responses": 20,
+        "deadline_ms": 3000,
+        "durations_ms": [
+          7.912,
+          11.832,
+          9.718,
+          18.041,
+          22.548,
+          9.196,
+          14.48,
+          24.272,
+          13.033,
+          27.752,
+          57.558,
+          15.552,
+          28.866,
+          12.724,
+          8.011,
+          36.539,
+          15.218,
+          11.018,
+          23.669,
+          47.08
+        ],
+        "p50_ms": 15.218,
+        "p95_ms": 47.08,
+        "max_ms": 57.558
+      },
+      {
+        "case": "identity",
+        "expected_http": 200,
+        "responses": 20,
+        "deadline_ms": 5000,
+        "durations_ms": [
+          23.045,
+          19.255,
+          25.336,
+          29.569,
+          52.616,
+          25.821,
+          53.2,
+          21.138,
+          37.169,
+          44.028,
+          41.319,
+          54.326,
+          34.059,
+          22.328,
+          50.876,
+          32.723,
+          49.495,
+          70.893,
+          49.995,
+          53.676
+        ],
+        "p50_ms": 37.169,
+        "p95_ms": 54.326,
+        "max_ms": 70.893
+      },
+      {
+        "case": "published-grade",
+        "expected_http": 200,
+        "responses": 20,
+        "deadline_ms": 5000,
+        "durations_ms": [
+          29.828,
+          33.386,
+          53.429,
+          51.128,
+          71.627,
+          28.134,
+          48.635,
+          36.892,
+          62.271,
+          42.006,
+          32.198,
+          37.994,
+          42.674,
+          42.283,
+          39.882,
+          51.508,
+          63.851,
+          48.847,
+          54.036,
+          30.544
+        ],
+        "p50_ms": 42.283,
+        "p95_ms": 63.851,
+        "max_ms": 71.627
+      },
+      {
+        "case": "correction",
+        "expected_http": 200,
+        "responses": 20,
+        "deadline_ms": 5000,
+        "durations_ms": [
+          36.395,
+          32.093,
+          28.552,
+          73.302,
+          71.767,
+          29.476,
+          69.303,
+          74.121,
+          34.137,
+          33.149,
+          31.505,
+          37.579,
+          46.285,
+          40.691,
+          55.115,
+          55.867,
+          50.615,
+          30.342,
+          43.641,
+          28.601
+        ],
+        "p50_ms": 37.579,
+        "p95_ms": 73.302,
+        "max_ms": 74.121
+      },
+      {
+        "case": "keyword-source",
+        "expected_http": 200,
+        "responses": 20,
+        "deadline_ms": 5000,
+        "durations_ms": [
+          28.064,
+          31.951,
+          33.863,
+          58.585,
+          27.69,
+          56.282,
+          48.782,
+          53.771,
+          31.41,
+          62.252,
+          31.701,
+          29.13,
+          31.768,
+          33.06,
+          35.178,
+          40.414,
+          34.31,
+          43.057,
+          33.154,
+          50.924
+        ],
+        "p50_ms": 33.863,
+        "p95_ms": 58.585,
+        "max_ms": 62.252
+      },
+      {
+        "case": "cross-class-denial",
+        "expected_http": 404,
+        "responses": 20,
+        "deadline_ms": 5000,
+        "durations_ms": [
+          49.427,
+          26.21,
+          40.616,
+          47.374,
+          50.72,
+          50.061,
+          52.474,
+          40.316,
+          57.665,
+          30.819,
+          66.737,
+          35.925,
+          36.75,
+          47.474,
+          62.952,
+          24.789,
+          31.512,
+          43.88,
+          57.393,
+          20.451
+        ],
+        "p50_ms": 43.88,
+        "p95_ms": 62.952,
+        "max_ms": 66.737
+      }
+    ]
+  },
+  "firefox_captures": [
+    {
+      "file": "01-login-desktop.png",
+      "width": 1440,
+      "height": 960,
+      "sha256": "4f1736fd0b81b3e917c136cfdfa1cd4833146b55fb8ed92ef6cfe73112335bbf"
+    },
+    {
+      "file": "02-workspace-desktop.png",
+      "width": 1440,
+      "height": 960,
+      "sha256": "02262af7adc738e0d138d07a6abd1e1d055d5ade79ca20dce0015f6e243f9a74"
+    },
+    {
+      "file": "03-feedback-narrow.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "d380f4a39bf8a8e40c31e0c0c7bcf0af805206f1e9c6ff26537d376cf0322e76"
+    },
+    {
+      "file": "04-assistant-desktop.png",
+      "width": 1440,
+      "height": 960,
+      "sha256": "3d02a009860449658108fcd8fb093705d6cee080d7528fe3d1bd9ff56646e645"
+    }
+  ],
+  "cleanup": [
+    {
+      "project": "campus-wiring-fea0d788b0fc",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-3c14effd02f2",
+      "ok": true
+    }
+  ],
+  "model_activity": {
+    "generation": "isolated-provider-fixture",
+    "settled_fixture_calls": 4,
+    "real_provider_calls": 0
+  }
+}

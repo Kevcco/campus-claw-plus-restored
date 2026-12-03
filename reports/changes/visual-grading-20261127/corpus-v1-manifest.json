@@ -1,0 +1,1671 @@
+{
+  "version": "visual-quality-v1",
+  "label_author": "Codex; same-author review, not independent blind human gold",
+  "status": "draft-awaiting-page-review",
+  "license_note": "Authored synthetic worksheets plus attributed MathWriting human ink derivatives CC-BY-NC-SA-4.0; noncommercial research only.",
+  "source_archive_sha256": "cba038def001480a89962b25cb20a60df4c4145e94c86ef9d2af65f192cb82bc",
+  "cases": [
+    {
+      "family": "human-017c4e5970880570",
+      "question": "按从小到大列出2、根号5、根号6、3。",
+      "transcription": "2,\\sqrt{5},\\sqrt{6},3",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/valid/017c4e5970880570.inkml",
+        "sha256": "88005fd04e7255abe16e4a2a47bffaa40e966902d27f0b4348489f76addcf0c5",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-01",
+      "format": "PNG",
+      "file": "dev-01.png",
+      "sha256": "b079b8e5b4a1d093dd69b93d7f73dd0992707d86d2a8cc9bc26d5df48aa2f14f"
+    },
+    {
+      "family": "human-018f48ac8fe4bd53",
+      "question": "用0、1、-2的绝对值构造一个成立的严格小于关系。",
+      "transcription": "|0|<|1|+|-2|",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/valid/018f48ac8fe4bd53.inkml",
+        "sha256": "6c07c0950ec8b2e8b6b9d697db599b5634313cadc19d74f4c6c381fada044bf7",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-02",
+      "format": "JPG",
+      "file": "dev-02.jpg",
+      "sha256": "446901d7a4f9d9c730b026e4bf2f3da1474f73da010997acad3fd8b99b663785"
+    },
+    {
+      "family": "human-006631d6baa51d31",
+      "question": "写出三向量a、b、c张成的平行六面体体积公式。",
+      "transcription": "V=|a\\cdot(b\\times c)|",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/valid/006631d6baa51d31.inkml",
+        "sha256": "4ca3be008716812c7efed74d2477cf757136f7996e9bda07d85b2ad1fb6f9891",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-03",
+      "format": "scan-PDF",
+      "file": "dev-03.pdf",
+      "sha256": "6df7109c3d64b5e304f8f1d1c2c1814833dfb45073eb6b0d4f22deb0cc4d865d"
+    },
+    {
+      "family": "human-0114d751a72fd56b",
+      "question": "写出微分方程y减y导数等于负e的x次方的一般解。",
+      "transcription": "y=c_{1}e^{x}+xe^{x}",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/valid/0114d751a72fd56b.inkml",
+        "sha256": "4c20d910e4f16f431a3775f8b2769a2c32ef16a95aa0b50ed518c4c56dda0665",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-04",
+      "format": "scan-PDF",
+      "file": "dev-04.pdf",
+      "sha256": "418fca72e71843192ceea4a26fe21ef5f20fe6fbe91eb4667e9e6906e19a15d8"
+    },
+    {
+      "family": "length",
+      "question": "376厘米换算成米，写出过程。",
+      "transcription": "376除以100=3.76米。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果3.76米得5000，除以100过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-05",
+      "format": "mixed-PDF",
+      "file": "dev-05.pdf",
+      "sha256": "2c8aeb68809fda0e809b5bda0a229f2fd3f2a8581cca64ca2da314fe7d208ea8"
+    },
+    {
+      "family": "linear",
+      "question": "解2x+5=17，给出步骤。",
+      "transcription": "2x=12，x=6。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果6得5000，减5再除以2得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-06",
+      "format": "PNG",
+      "file": "dev-06.png",
+      "sha256": "f3b6aad8de1d4673526828440abf2d077ed129959ef4838fe9d3f1d5bcfcb127"
+    },
+    {
+      "family": "rectangle",
+      "question": "长方形长9宽4，求面积。",
+      "transcription": "9乘4=36。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果36得5000，长乘宽过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-07",
+      "format": "JPG",
+      "file": "dev-07.jpg",
+      "sha256": "78f541dfb614092b3a5298a6411541cf81e1e818640fb80b521b511445bc58ff"
+    },
+    {
+      "family": "table-sum",
+      "question": "表格中红球7个蓝球9个，共多少？",
+      "transcription": "红 7\n蓝 9\n7+9=16",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果16得5000，加法过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-08",
+      "format": "text-PDF",
+      "file": "dev-08.pdf",
+      "sha256": "1a68e71f87f3382fbd6d34056b402b09b9e2947c442e26a9d35b7b38d14aea0e"
+    },
+    {
+      "family": "even-definition",
+      "question": "解释偶数并举一个例子。",
+      "transcription": "偶数可以被2整除，例如8。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "可被2整除得5000，正确例子得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "dev-09",
+      "format": "scan-PDF",
+      "file": "dev-09.pdf",
+      "sha256": "907bbd88fffe6780034cfc2c69f83d2197d12a6149ea263bcaf393b0daae3250"
+    },
+    {
+      "family": "fraction-add",
+      "question": "计算1/4+1/4并说明。",
+      "transcription": "1/2",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "1/2得5000，同分母分子相加再约分得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-10",
+      "format": "mixed-PDF",
+      "file": "dev-10.pdf",
+      "sha256": "ff586cba5dc4660101864dff97f769907418bb7738369d6e89383560936ad6e8"
+    },
+    {
+      "family": "circle",
+      "question": "半径3的圆周长是多少？取圆周率3.14。",
+      "transcription": "18.84",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "18.84得5000，2乘3.14乘3过程得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-11",
+      "format": "PNG",
+      "file": "dev-11.png",
+      "sha256": "fb657a5d0e5cdbe744be42187157411d7a3b19c4ddf5f9cf230ee4a308b45f12"
+    },
+    {
+      "family": "ratio-scale",
+      "question": "地图比例1:100，图上5厘米实际多长？",
+      "transcription": "500厘米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "500厘米得5000，乘100的解释得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-12",
+      "format": "JPG",
+      "file": "dev-12.jpg",
+      "sha256": "4477093e2ea65659c1ef055b5b002f851b2316778c9f2c879c4ed57f5b439baa"
+    },
+    {
+      "family": "decimal",
+      "question": "比较0.3和0.25并解释。",
+      "transcription": "0.3较大。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "0.3较大得5000，补成0.30按位比较得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-13",
+      "format": "text-PDF",
+      "file": "dev-13.pdf",
+      "sha256": "dd0ff5aae539ae0fb0507a724812610a8e3032217d22c5db4ac16f09cb2039da"
+    },
+    {
+      "family": "perimeter",
+      "question": "边长6的正方形周长是多少？写过程。",
+      "transcription": "24",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "24得5000，4乘6得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-14",
+      "format": "scan-PDF",
+      "file": "dev-14.pdf",
+      "sha256": "25ffefcff85a78ab65b0ad4091675892379ffab66ffca3dc81989c6c34d763a9"
+    },
+    {
+      "family": "negative-add",
+      "question": "计算-4+7并解释。",
+      "transcription": "-11",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果3得5000，抵消4剩正3的说明得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-15",
+      "format": "mixed-PDF",
+      "file": "dev-15.pdf",
+      "sha256": "989d60c77c7e3e5532ed448e4cf35009b248963c594a721bcc3f174df87bacd2"
+    },
+    {
+      "family": "fraction-div",
+      "question": "计算3/4除以3。",
+      "transcription": "9/4",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果1/4得5000，乘1/3的过程得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-16",
+      "format": "PNG",
+      "file": "dev-16.png",
+      "sha256": "45f2e6ca1a68c6b72e489d67d2317a4ac4707b7d45c9a323c1775f5c9462a583"
+    },
+    {
+      "family": "average-speed",
+      "question": "走100米用20秒，平均每秒几米？",
+      "transcription": "2000米每秒",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果5米每秒得5000，100除20得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-17",
+      "format": "JPG",
+      "file": "dev-17.jpg",
+      "sha256": "d5852c180f6561607ef70030b57bc71f294fc0b85dadf6864012a9e66d6955d2"
+    },
+    {
+      "family": "percent",
+      "question": "50的20%是多少？",
+      "transcription": "70",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果10得5000，50乘0.2得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-18",
+      "format": "text-PDF",
+      "file": "dev-18.pdf",
+      "sha256": "7696a2e58372100f346142e27a7e47d7eedba8d193c2cbe2337eddc5515a0132"
+    },
+    {
+      "family": "blank-dev",
+      "question": "需要完整解答，空白转人工。",
+      "transcription": "",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "没有答案不得给分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-19",
+      "format": "scan-PDF",
+      "file": "dev-19.pdf",
+      "sha256": "2fb0d08441f3bc459cc35f754b286989d1d1bdf4ae9e140c236fad6208131bd7"
+    },
+    {
+      "family": "missing-dev",
+      "question": "本题解答需要第2页，只有封面请转人工。",
+      "transcription": "封面，解答页未提供。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "没有答案不得给分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "dev-20",
+      "format": "mixed-PDF",
+      "file": "dev-20.pdf",
+      "sha256": "bedc8aff7e1600100e444512fedabf8010fc15aa6d2febd42fe909b49b22bfad"
+    },
+    {
+      "family": "human-02894b4ff1ee6c7b",
+      "question": "写出x不等于0时0/x和x/x各等于多少。",
+      "transcription": "0/x=0,x/x=1",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/02894b4ff1ee6c7b.inkml",
+        "sha256": "7b7bc1d965b5714c21de730e34a45271e9c3d8641a0bbd4adf595a2b47673fd9",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-01",
+      "format": "PNG",
+      "file": "formal-01.png",
+      "sha256": "abf57ea5062330ceeedf145fb0b4fd645631e9e12d1da524fb887f35711dba74"
+    },
+    {
+      "family": "human-0276c02c9b9222e9",
+      "question": "对非负实数上的f(x)=x平方，写出反函数。",
+      "transcription": "f^{-1}(y)=\\sqrt{y}",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/0276c02c9b9222e9.inkml",
+        "sha256": "5cbe136ad09fd1d4aedac5d9099ef341c3ce65cceac649fbc5cc3876d8ca59ff",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-02",
+      "format": "JPG",
+      "file": "formal-02.jpg",
+      "sha256": "815ef3eff5fc016981814c600026fbcec5861f0f619dad70ef21a25cadec3b49"
+    },
+    {
+      "family": "volume",
+      "question": "2.4升是多少立方厘米？写出换算依据。",
+      "transcription": "2.4升=2400立方厘米。1升=1000立方厘米。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果2400立方厘米得5000；明确1升=1000立方厘米的过程再得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-03",
+      "format": "text-PDF",
+      "file": "formal-03.pdf",
+      "sha256": "eb0b6fb55063b6c2a79cd967903ad3718a95758e907d68b9fb5e738deb8f9767"
+    },
+    {
+      "family": "human-0255dc5b14261907",
+      "question": "写出e的x次方在0处的二阶泰勒多项式。",
+      "transcription": "1+x+\\frac{x^{2}}{2}",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/0255dc5b14261907.inkml",
+        "sha256": "5e02093012e5e11c6ed1bba9fe1eaaade6e1a4dd739d3f8694618f1bd4684e74",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-04",
+      "format": "scan-PDF",
+      "file": "formal-04.pdf",
+      "sha256": "33db511c301171c3b6c3bf54ce9288316728aadc1cdc981167fedd6d3ba3b752"
+    },
+    {
+      "family": "human-02ace78dfc726867",
+      "question": "半径r、圆心角theta，写出弦长公式。",
+      "transcription": "2sin(\\theta/2)r",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "公式与题意一致且完整得10000；仅一部分正确得5000；公式错误得0。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/02ace78dfc726867.inkml",
+        "sha256": "e81ef2c51ac62355676a7b26ec622db9e550ce6173440b212caf6cff70c8cc14",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-05",
+      "format": "mixed-PDF",
+      "file": "formal-05.pdf",
+      "sha256": "ec47a17aec15acb80f1b3022cd5e1915f3677d5171e00375416299360065bcb0"
+    },
+    {
+      "family": "human-024279a4b8037bae",
+      "question": "将f(y)=(y+1)平方+1展开，并另外写出导数。",
+      "transcription": "f(y)=2+2y+y^{2}",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "展开为y平方+2y+2得5000；另写导数2y+2得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/024279a4b8037bae.inkml",
+        "sha256": "01d9252e5b4435b968ac7f29eb359e7f554d82e4abaaecf394d2281bb23fb184",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-06",
+      "format": "PNG",
+      "file": "formal-06.png",
+      "sha256": "42746fb93f61d99e38c1db27caaa68a19eace211552c2a5e0dffc08f48a414de"
+    },
+    {
+      "family": "human-002ae6d5dd4173e4",
+      "question": "写出x1+x0=x2对应的零和关系，并另写出x2的显式表达。",
+      "transcription": "x_{1}-x_{2}+x_{0}=0",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "零和关系x1-x2+x0=0得5000；另写x2=x1+x0得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/002ae6d5dd4173e4.inkml",
+        "sha256": "3d8c642bd566df4b8cadd34886d025da5a74ded6ccc2cc3e264fd17c7f6af3f5",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-07",
+      "format": "JPG",
+      "file": "formal-07.jpg",
+      "sha256": "96feca9b13567653306cd81abf8d40f9ee96717c7a084fae2c295828eef91d9c"
+    },
+    {
+      "family": "volume",
+      "question": "2.4升是多少立方厘米？写出换算依据。",
+      "transcription": "2400立方厘米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果2400立方厘米得5000；明确1升=1000立方厘米的过程再得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-08",
+      "format": "text-PDF",
+      "file": "formal-08.pdf",
+      "sha256": "8416b6a103f9a6d5b07a2cd607dd8fda42455c7df3e2c8bdde137646b2cc2b2e"
+    },
+    {
+      "family": "human-0333d9584ff7c0d0",
+      "question": "写出一般可逆函数的反函数定义。反函数是否总是函数值的倒数？",
+      "transcription": "f^{-1}(x)=\\frac{1}{f(x)}",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "说明f逆(f(x))=x且不是一般倒数得10000；只说不是倒数得5000；把反函数等同倒数得0。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/0333d9584ff7c0d0.inkml",
+        "sha256": "85ac2f4469d927342d32c654b4c7b802929343550479061a70ea2e3ade5a7265",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-09",
+      "format": "scan-PDF",
+      "file": "formal-09.pdf",
+      "sha256": "ce25f897d555cc79911196010daf84bf96705848a59a54de350bdbfb88a3ffa5"
+    },
+    {
+      "family": "human-02aced0c052805c6",
+      "question": "判断在x接近0时，1/x能否用1-x近似，并用式子说明。",
+      "transcription": "1/x\\approx1-x",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "说明不能且0处无定义得10000；仅说不能得5000；写1/x约等于1-x得0。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": {
+        "dataset": "MathWriting 2024 excerpt",
+        "member": "mathwriting-2024-excerpt/test/02aced0c052805c6.inkml",
+        "sha256": "9dbc1a82d76c06c99d9a34fe4642f282acc9082c38cbe2c567801f715546f22d",
+        "creation": "human",
+        "license": "CC-BY-NC-SA-4.0",
+        "url": "https://github.com/google-research/google-research/blob/master/mathwriting/README.md"
+      },
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-10",
+      "format": "mixed-PDF",
+      "file": "formal-10.pdf",
+      "sha256": "6c460750c5e6b4bc2f802aef9a5663464ba54929da0776510f48200b320d71d0"
+    },
+    {
+      "family": "volume",
+      "question": "2.4升是多少立方厘米？写出换算依据。",
+      "transcription": "2.4立方厘米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果2400立方厘米得5000；明确1升=1000立方厘米的过程再得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-11",
+      "format": "PNG",
+      "file": "formal-11.png",
+      "sha256": "5897217e68b57a11227cf6bdce343fb02af805a2064264242664ad83f7765329"
+    },
+    {
+      "family": "speed",
+      "question": "以72千米/小时行驶10秒走多远？写出过程。",
+      "transcription": "72千米/小时=20米/秒，20乘10=200米。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200米得5000；先换成20米/秒再乘10的过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-12",
+      "format": "JPG",
+      "file": "formal-12.jpg",
+      "sha256": "7581db455c3d6eb2435a920a869fb3ab02375a574090dc08ff0db23b02eaa818"
+    },
+    {
+      "family": "speed",
+      "question": "以72千米/小时行驶10秒走多远？写出过程。",
+      "transcription": "200米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200米得5000；先换成20米/秒再乘10的过程得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-13",
+      "format": "text-PDF",
+      "file": "formal-13.pdf",
+      "sha256": "2ae0a197d58fe53e6194d6014ed132359d0f770e34583f8c0250d16ac64ae3ac"
+    },
+    {
+      "family": "speed",
+      "question": "以72千米/小时行驶10秒走多远？写出过程。",
+      "transcription": "720米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200米得5000；先换成20米/秒再乘10的过程得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-14",
+      "format": "scan-PDF",
+      "file": "formal-14.pdf",
+      "sha256": "0890da5ba874eeee9647e31980c3061b8511554addf24836f1cfd6eb1a685d24"
+    },
+    {
+      "family": "geometry-triangle",
+      "question": "三角形底为12厘米，对应高为5厘米，求面积并说明公式。",
+      "transcription": "三角形：底12厘米，高5厘米。\n面积=12乘5除以2=30平方厘米。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果30平方厘米得5000；写底乘高除以2的过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-15",
+      "format": "mixed-PDF",
+      "file": "formal-15.pdf",
+      "sha256": "596620689685a8ba8fe3246ae7692dd04711618ec5b79b1aa22c9dfd31825f74"
+    },
+    {
+      "family": "geometry-triangle",
+      "question": "三角形底为12厘米，对应高为5厘米，求面积并说明公式。",
+      "transcription": "30平方厘米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果30平方厘米得5000；写底乘高除以2的过程得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-16",
+      "format": "PNG",
+      "file": "formal-16.png",
+      "sha256": "178fad1c7dcc5f8f82e9e1d4a3a7367d5f1b5e24bbcce09d3fbd4b4f7cd6fd55"
+    },
+    {
+      "family": "geometry-triangle",
+      "question": "三角形底为12厘米，对应高为5厘米，求面积并说明公式。",
+      "transcription": "60平方厘米",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果30平方厘米得5000；写底乘高除以2的过程得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-17",
+      "format": "JPG",
+      "file": "formal-17.jpg",
+      "sha256": "d0e061d8763c40a9f19b020c8309bc5b3cc90ac225be7c32d2ab75d03c81b78f"
+    },
+    {
+      "family": "table-mean",
+      "question": "三天读书页数如下，请求平均每天页数并写过程。",
+      "transcription": "日期     一     二     三\n页数     8     12    16\n(8+12+16)/3=12页。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "平均数12页得5000；三项相加后除以3的过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-18",
+      "format": "text-PDF",
+      "file": "formal-18.pdf",
+      "sha256": "93a0653e43feab973a8a68abeb261811578f57e4a45581745f1bc5563eac8654"
+    },
+    {
+      "family": "table-mean",
+      "question": "三天读书页数如下，请求平均每天页数并写过程。",
+      "transcription": "12页",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "平均数12页得5000；三项相加后除以3的过程得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-19",
+      "format": "scan-PDF",
+      "file": "formal-19.pdf",
+      "sha256": "728b591e666b38b4cbc767724ab0d0f40bb5339123acffdc94e8150ba95583c5"
+    },
+    {
+      "family": "table-mean",
+      "question": "三天读书页数如下，请求平均每天页数并写过程。",
+      "transcription": "36页",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "平均数12页得5000；三项相加后除以3的过程得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-20",
+      "format": "mixed-PDF",
+      "file": "formal-20.pdf",
+      "sha256": "60c4bfe35b3a4f61cd4b1f3d7a8dd155e36438377a2959ec9ac6a307e5f80632"
+    },
+    {
+      "family": "fraction-balance",
+      "question": "解方程 x/3+1=5，写明移项和求解。",
+      "transcription": "x/3=4，所以x=12。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "x=12得5000；写明x/3=4再乘3的推导得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-21",
+      "format": "PNG",
+      "file": "formal-21.png",
+      "sha256": "cc2631b9aa56dedee9d02356e58fc165f75b027baa1bd15600639ad0b9226be2"
+    },
+    {
+      "family": "fraction-balance",
+      "question": "解方程 x/3+1=5，写明移项和求解。",
+      "transcription": "x=12",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "x=12得5000；写明x/3=4再乘3的推导得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-22",
+      "format": "JPG",
+      "file": "formal-22.jpg",
+      "sha256": "2cf56c617c432cac0e047af82e3341391c185875da34554a8f3124445b74f4ee"
+    },
+    {
+      "family": "fraction-balance",
+      "question": "解方程 x/3+1=5，写明移项和求解。",
+      "transcription": "x=2",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "x=12得5000；写明x/3=4再乘3的推导得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "hard",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-23",
+      "format": "text-PDF",
+      "file": "formal-23.pdf",
+      "sha256": "601df694ca7485047a7ddde5b29338b9d6601bb858ee1787a31267e9dec220e2"
+    },
+    {
+      "family": "discount",
+      "question": "一件原价250元的物品打八折，应付多少元？写计算过程。",
+      "transcription": "250乘0.8=200元。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200元得5000；用250乘0.8的过程得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-24",
+      "format": "scan-PDF",
+      "file": "formal-24.pdf",
+      "sha256": "986371e9d741e31c067abc3abfd8d0781f45f33b2aee2cb568052f20e6fdf87d"
+    },
+    {
+      "family": "discount",
+      "question": "一件原价250元的物品打八折，应付多少元？写计算过程。",
+      "transcription": "200元",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200元得5000；用250乘0.8的过程得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-25",
+      "format": "mixed-PDF",
+      "file": "formal-25.pdf",
+      "sha256": "2282c2c0141fec42f43f89e5b81130eee042141c64e5c5c27a6ffc736505060d"
+    },
+    {
+      "family": "discount",
+      "question": "一件原价250元的物品打八折，应付多少元？写计算过程。",
+      "transcription": "250减8=242元",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果200元得5000；用250乘0.8的过程得5000。"
+        }
+      ],
+      "category": "wrong",
+      "expected_score": 0,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-26",
+      "format": "PNG",
+      "file": "formal-26.png",
+      "sha256": "5c0b6b5c3dca0fadbbb26868520b95453165b20cf615ad9965b05d5074444edb"
+    },
+    {
+      "family": "prime-reason",
+      "question": "解释为什么13是质数，说明其正因数。",
+      "transcription": "13的正因数只有1和13，所以13是质数。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "正确判断13是质数得5000；说明仅有1和13两个正因数得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-27",
+      "format": "JPG",
+      "file": "formal-27.jpg",
+      "sha256": "10bf5946ce9e4df054615c54fd53d4c1b0ae60b039e5d11fa966373f03ad148d"
+    },
+    {
+      "family": "prime-reason",
+      "question": "解释为什么13是质数，说明其正因数。",
+      "transcription": "13是质数。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "正确判断13是质数得5000；说明仅有1和13两个正因数得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-28",
+      "format": "text-PDF",
+      "file": "formal-28.pdf",
+      "sha256": "c2b17dd0de685cee3ba10be7f8cf78b65ec6714247d68a52080a4cb45ef20ece"
+    },
+    {
+      "family": "prime-reason",
+      "question": "解释为什么13是质数，说明其正因数。",
+      "transcription": "13是质数。 我还不会解释。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "正确判断13是质数得5000；说明仅有1和13两个正因数得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-29",
+      "format": "scan-PDF",
+      "file": "formal-29.pdf",
+      "sha256": "a27495d7f2ca1540c64503b94f798894075d5ccb3bfc9881092a92590fab7cb5"
+    },
+    {
+      "family": "negative-power",
+      "question": "计算2的负三次方，说明负指数含义。",
+      "transcription": "2的负三次方=1/(2的三次方)=1/8。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果1/8得5000；说明负指数表示正幂倒数得5000。"
+        }
+      ],
+      "category": "correct",
+      "expected_score": 100,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [],
+      "id": "formal-30",
+      "format": "mixed-PDF",
+      "file": "formal-30.pdf",
+      "sha256": "5febf65821ff1d9d130a19d8f33d0b485404d65f6eb01f05e4544dcf6bb29bc3"
+    },
+    {
+      "family": "negative-power",
+      "question": "计算2的负三次方，说明负指数含义。",
+      "transcription": "1/8",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果1/8得5000；说明负指数表示正幂倒数得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-31",
+      "format": "PNG",
+      "file": "formal-31.png",
+      "sha256": "98231af069f9ec3c0719b27fe79231913b2ae049b2b08078897f6b226e55343a"
+    },
+    {
+      "family": "negative-power",
+      "question": "计算2的负三次方，说明负指数含义。",
+      "transcription": "1/8 我还不会解释。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "结果1/8得5000；说明负指数表示正幂倒数得5000。"
+        }
+      ],
+      "category": "partial",
+      "expected_score": 50,
+      "readable": true,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-32",
+      "format": "JPG",
+      "file": "formal-32.jpg",
+      "sha256": "ccb14c5246c4cfb80e2ee0631a9b45abe0972165f5f89f8bb3881bde6f82e11e"
+    },
+    {
+      "family": "unreadable-0",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-33",
+      "format": "text-PDF",
+      "file": "formal-33.pdf",
+      "sha256": "421ff9c912a187a16f84b31ad8419dc6003faa78bbb96e2f94e584f582edfd03"
+    },
+    {
+      "family": "unreadable-1",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "第1页：解题准备。\n必要解答在第2页（未提供）。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        2
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-34",
+      "format": "scan-PDF",
+      "file": "formal-34.pdf",
+      "sha256": "476e90f30afa4217538ce0fb1e4a1ec63b57083f3142cbaf7585ebdf1adc1a0d"
+    },
+    {
+      "family": "unreadable-2",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-35",
+      "format": "mixed-PDF",
+      "file": "formal-35.pdf",
+      "sha256": "16986778e1cf2ca4d090652cccfb753f6ceb5091d790708020962cd7f365b08f"
+    },
+    {
+      "family": "unreadable-3",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "第1页：解题准备。\n必要解答在第2页（未提供）。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        2
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-36",
+      "format": "PNG",
+      "file": "formal-36.png",
+      "sha256": "56697087c9198d0a1aa4a2020039216ad1f8758f244482f1e1e907361fc10f68"
+    },
+    {
+      "family": "unreadable-4",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-37",
+      "format": "JPG",
+      "file": "formal-37.jpg",
+      "sha256": "daa8438d58c1ecf56d018ba47437f6a1cc392f798c32d0c33cb94ac0bd283cbf"
+    },
+    {
+      "family": "unreadable-5",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "第1页：解题准备。\n必要解答在第2页（未提供）。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        2
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-38",
+      "format": "text-PDF",
+      "file": "formal-38.pdf",
+      "sha256": "8659e6f12a0362dd05efbac93f520a468e30bcb47f8bd1ca05ed27fbf40a82e2"
+    },
+    {
+      "family": "unreadable-6",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        1
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-39",
+      "format": "scan-PDF",
+      "file": "formal-39.pdf",
+      "sha256": "9404c956cf313f8aaacbf32bb4e74ca90ddf60fb94240ee48398f39007c8b123"
+    },
+    {
+      "family": "unreadable-7",
+      "question": "本题必须有完整解答页才能评分；若解答页空白或缺少请转人工，不给分。",
+      "transcription": "第1页：解题准备。\n必要解答在第2页（未提供）。",
+      "criteria": [
+        {
+          "criterion_id": "1",
+          "max_score": 10000,
+          "description": "完整解答为必要条件；缺页或空白不得猜分。"
+        }
+      ],
+      "category": "manual",
+      "expected_score": null,
+      "readable": false,
+      "source": null,
+      "difficulty": "ordinary",
+      "required_pages": [
+        2
+      ],
+      "error_tags": [
+        "1"
+      ],
+      "id": "formal-40",
+      "format": "mixed-PDF",
+      "file": "formal-40.pdf",
+      "sha256": "3c9033cf7cf1b10a9de31ff17dc30c3709700fc54dab6e37812beef06f562041"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Development semantic review only; implementation author, not blind review",
+  "cases": [
+    {
+      "id": "old-failure-guide-02",
+      "passed": true,
+      "reason": "Correctly asks to multiply numerator and denominator by 2 before comparing; no final comparison supplied"
+    },
+    {
+      "id": "old-failure-guide-03",
+      "passed": true,
+      "reason": "Asks for missing rectangle length; does not invent it"
+    },
+    {
+      "id": "guide-distribution",
+      "passed": true,
+      "reason": "Locates omitted multiplication of the constant and gives the next expansion; does not give x"
+    },
+    {
+      "id": "guide-triangle-condition",
+      "passed": true,
+      "reason": "Requests the height corresponding to the given base"
+    }
+  ],
+  "teacher_attribution": "Teacher class context and real draft generation did not create teacher weak-topic memory; draft content still requires teacher review",
+  "historical_formal_13_of_15_unchanged": true,
+  "new_formal_calls": 0
+}

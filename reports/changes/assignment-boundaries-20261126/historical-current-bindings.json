@@ -1,0 +1,33 @@
+{
+  "scope": "Historical fixture reader only; production validators continue reading live source and reject old plans. Existing historical snapshots and hashes unchanged.",
+  "inputs": {
+    "backend/cmd/identity-admin/main.go": {
+      "previous_candidate_sha256": "02f42e261fe83377e0e1e8344dde1649e755e5586b07107118e2efdc67f2fa22",
+      "current_sha256": "a36306e7b3b69979b088a0daf79a4e14141076c7d7c27ea31151ce94be2590f4"
+    },
+    "backend/internal/mysqlstore/assignments.go": {
+      "previous_candidate_sha256": "85489bb535a1056fe7ae055b55f7456bf35c697c7dd194dffef12ac45a75f1df",
+      "current_sha256": "1967f9c7a6f94d179dd2b7cd9462b0961b9d58fef6cd787131c094956d620319"
+    },
+    "backend/internal/mysqlstore/store.go": {
+      "previous_candidate_sha256": "dc0dd3f8b53525aa22a706b008bfbb30db0a688425808f927bd2d159de4e1900",
+      "current_sha256": "8f088560f5d3c9c9e9fc6d65b4da784394cc767ec2a22d9bf0f6cd80608b3659"
+    },
+    "backend/internal/runtimeapp/app.go": {
+      "previous_candidate_sha256": "237b57db6f63bc608979769fcaaab8c485ed71dd9ce36cb090613b716bca5641",
+      "current_sha256": "97b0678d915c5e175e1f704e290b0f5992699ed8f532b71435938a0d1d00dc9e"
+    },
+    "frontend/src/assignments/Pages.tsx": {
+      "previous_candidate_sha256": "9911958fd3482f56d594249fc1fd0c2d41e47d7f1bf8450dcee462714073d49c",
+      "current_sha256": "777f59cb4033be92526327a3b3fd25b6e23162f28772c146be00b72857637021"
+    },
+    "frontend/src/auth/client.ts": {
+      "previous_candidate_sha256": "5534622c258cafeb02228038577659ebc35eca591ff173c19ce980c9ec497e06",
+      "current_sha256": "8b92c7364892ff05b4616ac8fbcb78954ce781e57b3ec92b3d59025f4fb1e17c"
+    },
+    "frontend/src/pages/App.tsx": {
+      "previous_candidate_sha256": "e5a33bc2e49cf42db6a17469fa1781fcd9e13db09f33b8878c6378179a5f2773",
+      "current_sha256": "074a7685a816cd043078e6c21605222aa11ba1ea2e8fa2cfac1e2c70c5cc4853"
+    }
+  }
+}

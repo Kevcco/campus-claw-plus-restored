@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "upload": {
+    "id": "1",
+    "title": "个人模型时刻资料",
+    "format": "docx",
+    "version": 1,
+    "status": "queued",
+    "size_bytes": 36713,
+    "attempts": 0,
+    "page_count": null,
+    "failure_reason": null,
+    "created_at": "2026-12-01T12:37:15.141Z",
+    "updated_at": "2026-12-01T12:37:15.141Z"
+  },
+  "build": {
+    "job_id": "1",
+    "status": "accepted",
+    "status_url": "/api/v1/document-index?job_id=1"
+  },
+  "index": {
+    "state": "ready",
+    "index_version": "a7604ebd62de1533ed4ca8557f50e88f93ff89010c0c96e8353d1e03b8e67dcd",
+    "profile_id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "job": {
+      "job_id": "1",
+      "state": "succeeded",
+      "processed": 1,
+      "total": 1,
+      "failure_reason": null,
+      "can_retry": false
+    }
+  },
+  "query": {
+    "mode": "hybrid",
+    "index_version": "a7604ebd62de1533ed4ca8557f50e88f93ff89010c0c96e8353d1e03b8e67dcd",
+    "items": [
+      {
+        "document_id": "1",
+        "chunk_id": "1",
+        "document_version": 1,
+        "title": "个人模型时刻资料",
+        "location": {
+          "kind": "docx_paragraph",
+          "unit": 1,
+          "char_start": 0,
+          "char_end": 39
+        },
+        "quote": "个人模型验收资料：青山实验车每天07:22从林桥站出发，07:40到达科技馆。",
+        "url": "/api/v1/documents/1"
+      }
+    ]
+  },
+  "mismatch_rejected": true,
+  "index_unchanged": true,
+  "student_build_denied": true
+}

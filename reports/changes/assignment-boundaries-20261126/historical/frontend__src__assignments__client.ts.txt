@@ -1,0 +1,34 @@
+import { parseAssignment, parseSubmission, parseAccepted, parseTask, parsePage, validateCreate, validateSubmit } from './contracts.ts'
+import type { CreateInput, SubmitInput } from './contracts.ts'
+import { validId } from '../shared/values.ts'
+
+export type AssignmentRequest = (path: string, success: number, signal?: AbortSignal, body?: object, key?: string, role?: 'teacher' | 'student') => Promise<unknown>
+export function createAssignmentClient(request: AssignmentRequest, invalid: (message: string) => Error) {
+  const id = (value: string) => { if (!validId(value)) throw invalid('资源ID无效。') }
+  const page = (n: number) => { if (!Number.isInteger(n) || n < 1 || n > 2147483647) throw invalid('页码无效。') }
+  const checked = <T>(run: () => T): T => { try { return run() } catch (e) { throw invalid(e instanceof Error ? e.message : '输入无效。') } }
+  return {
+    async list(n = 1, signal?: AbortSignal) { page(n); return parsePage(await request(`/api/v1/assignments?page=${n}&page_size=20`, 200, signal), n, parseAssignment) },
+    async detail(value: string, signal?: AbortSignal) { id(value); return parseAssignment(await request(`/api/v1/assignments/${value}`, 200, signal), value) },
+    async create(body: CreateInput, signal?: AbortSignal) { checked(() => validateCreate(body)); return parseAssignment(await request('/api/v1/assignments', 201, signal, body, undefined, 'teacher')) },
+    async submit(value: string, body: SubmitInput, key: string, signal?: AbortSignal) {
+      id(value); checked(() => validateSubmit(body))
+      if (!/^[\x20-\x7e]{16,64}$/.test(key)) throw invalid('提交标识无效。')
+      return parseAccepted(await request(`/api/v1/assignments/${value}/submissions`, 202, signal, body, key, 'student'))
+    },
+    async submissions(value: string, n = 1, signal?: AbortSignal) {
+      id(value); page(n)
+      const result = parsePage(await request(`/api/v1/assignments/${value}/submissions?page=${n}&page_size=20`, 200, signal), n, parseSubmission)
+      if (result.items.some(s => s.assignment_id !== value)) throw invalid('提交与作业不匹配。')
+      return result
+    },
+    async submission(value: string, signal?: AbortSignal) { id(value); return parseSubmission(await request(`/api/v1/submissions/${value}`, 200, signal), value) },
+    async task(value: string, signal?: AbortSignal) { id(value); return parseTask(await request(`/api/v1/tasks/${value}`, 200, signal), value) },
+    async action(value: string, action: 'retry' | 'cancel', version: number, signal?: AbortSignal) {
+      id(value)
+      if (!['retry', 'cancel'].includes(action) || !Number.isSafeInteger(version) || version < 1) throw invalid('任务操作或版本无效，请刷新状态。')
+      return parseTask(await request(`/api/v1/tasks/${value}/${action}`, 200, signal, { version }, undefined, 'student'), value)
+    },
+  }
+}
+export type AssignmentClient = ReturnType<typeof createAssignmentClient>

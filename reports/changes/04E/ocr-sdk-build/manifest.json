@@ -1,0 +1,1418 @@
+{
+  "scope": "DI-SC-16/19源码SDK组件与真实失败记录；非B整体/生产OCR/完整gate/新CI或main验收",
+  "base_head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "dirty_worktree": true,
+  "current_profile_sha256": "5c591990bd7659e07bf37ed20d2cae58efe7961945f656490be4174a2d53be5a",
+  "runs": [
+    {
+      "run_id": "campus-sdk-15bfcd600c4f",
+      "exit_code": 0,
+      "font_only": false,
+      "duration_ms": 758773,
+      "library_sha256": "f81c646c8bf41e0fda2f85ec16b1c52a48b9ca1eb54af20008659ffdda50ab6a",
+      "cleanup": [
+        {
+          "resource": "campus-sdk-15bfcd600c4f",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-15bfcd600c4f:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": true
+    },
+    {
+      "run_id": "campus-sdk-2b7c539934a4",
+      "exit_code": 1,
+      "font_only": false,
+      "duration_ms": 8193,
+      "library_sha256": null,
+      "cleanup": [
+        {
+          "resource": "campus-sdk-2b7c539934a4",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-2b7c539934a4:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": true
+    },
+    {
+      "run_id": "campus-sdk-2c222c40fef0",
+      "exit_code": 0,
+      "font_only": true,
+      "duration_ms": 42281,
+      "library_sha256": "012aaaf1a2d22e3a1d316db5ef80e93c14ca663e587faf1503001ee1e3e51c11",
+      "cleanup": [
+        {
+          "resource": "campus-sdk-2c222c40fef0",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-2c222c40fef0:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": true
+    },
+    {
+      "run_id": "campus-sdk-b724e1fb89e3",
+      "exit_code": 0,
+      "font_only": false,
+      "duration_ms": 697851,
+      "library_sha256": "b1dd678564e411d1c2bc8d8a008b59ca55ba4957ca7eeafdafa83e65b0303fe7",
+      "cleanup": [
+        {
+          "resource": "campus-sdk-b724e1fb89e3",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-b724e1fb89e3:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": true
+    },
+    {
+      "run_id": "campus-sdk-ce0ec1de7a87",
+      "exit_code": 1,
+      "font_only": false,
+      "duration_ms": 8663,
+      "library_sha256": null,
+      "cleanup": [
+        {
+          "resource": "campus-sdk-ce0ec1de7a87",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-ce0ec1de7a87:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": false
+    },
+    {
+      "run_id": "campus-sdk-e49028cbd2ab",
+      "exit_code": 1,
+      "font_only": false,
+      "duration_ms": 9539,
+      "library_sha256": null,
+      "cleanup": [
+        {
+          "resource": "campus-sdk-e49028cbd2ab",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-e49028cbd2ab:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": false
+    },
+    {
+      "run_id": "campus-sdk-f1afb4d8592b",
+      "exit_code": 0,
+      "font_only": false,
+      "duration_ms": 803398,
+      "library_sha256": "37eeea6b3fac9ab8afdeb21ccabefe956f1b57e0a981b0d18ad9a39af253a202",
+      "cleanup": [
+        {
+          "resource": "campus-sdk-f1afb4d8592b",
+          "ok": true
+        },
+        {
+          "resource": "campus-sdk-f1afb4d8592b:compiler",
+          "ok": true
+        }
+      ],
+      "source_snapshot_present": true
+    }
+  ],
+  "pending_runs": [],
+  "evidence": [
+    {
+      "file": "build-originals.zip",
+      "bytes": 1967706,
+      "sha256": "86d7c2a9b31105dc62a01df0568ce5cc28f9eed8b0562e5f30270595fb93020d",
+      "entries": [
+        {
+          "path": "consoles/font-console.txt",
+          "bytes": 9285,
+          "sha256": "24bf0da3a3635d9f7a40ef347d56fe6377ed7a10db7ae56102c7c70de93e90b7"
+        },
+        {
+          "path": "consoles/full-current-console.txt",
+          "bytes": 806389,
+          "sha256": "6ef32ea400135830a8d7006d470094574449b32d3fcc7c5ccd92e522cc42d4b1"
+        },
+        {
+          "path": "consoles/patched-openjpeg-console.txt",
+          "bytes": 829425,
+          "sha256": "b9f2d59e21dbaf2f5f626af434690666f35d2484679dcc505bb391a021830c87"
+        },
+        {
+          "path": "guards/red/results.json",
+          "bytes": 1377,
+          "sha256": "ec2f39cba3aaaa67b447320642f9d405d9b52f7d4e39ce037b9cd2df2f75d7e0"
+        },
+        {
+          "path": "guards/red/tests.txt",
+          "bytes": 773,
+          "sha256": "d903bcbb7c4c4b06f77cbcdb7c9058b8ab040a92db311edc6f0f6e9bc8fc0a9b"
+        },
+        {
+          "path": "guards/tests/results.json",
+          "bytes": 1379,
+          "sha256": "aad123bbb2ca5c45cd4302512a5d2a616eea0a94c24bd3cf0e29a0011def8868"
+        },
+        {
+          "path": "guards/tests/tests.txt",
+          "bytes": 1990,
+          "sha256": "d9e29fb2bd5d5e134d382c1d7edd0db10dfa835eda231b346419df203cecbd27"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/build.txt",
+          "bytes": 2587,
+          "sha256": "6bf665ce589912e574aabb85a2f3ab5e1b75428db2c2bcbd9547bc597f4c7a7e"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/brotli-libs-1.2.1-r0.apk",
+          "bytes": 429435,
+          "sha256": "62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/campus-ocr-font-20261119.rsa.pub",
+          "bytes": 636,
+          "sha256": "526bf108524cd1da0ab45781ab1ec31a9aba6c2a8f397455862d61b6080869b6"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/freetype-2.15.0-r0.apk",
+          "bytes": 513087,
+          "sha256": "badb805973b553e0ed94e6a0d0409df0cef794db523ce7a38da180e9aee45385"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/libbz2-1.0.8-r6.apk",
+          "bytes": 35467,
+          "sha256": "2737e2b23ed08d4911ee62cd0163b5f4bf0379cacf4dc35b23a00209584c98fd"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/libpng-1.6.59-r0.apk",
+          "bytes": 95872,
+          "sha256": "d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/packages/zlib-1.4-r0.apk",
+          "bytes": 56761,
+          "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/probe.py",
+          "bytes": 2759,
+          "sha256": "d478cce7a74c388864a558c15b102e840381bfb368b095ca799d5e4854511b36"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/context/profile.json",
+          "bytes": 5462,
+          "sha256": "79c21c7b01e0c0db677801f1d50d63c45c20fdceb8da04b493ec7b0651e797f4"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/image-id.txt",
+          "bytes": 72,
+          "sha256": "9b5b3252bacf43e75f76f3171cebefd74ec92267945f6fb817198a73fc8f66ff"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/probe.txt",
+          "bytes": 307,
+          "sha256": "a3924dca430e1dd883fda12dbdf1b20a2c36e26e109aaaf1f80b08499630a523"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/remove-image.txt",
+          "bytes": 132,
+          "sha256": "d564b402ad93833916e601a1411528ffd2d7ef5f7f2b0d367eaa25c8bc2ef027"
+        },
+        {
+          "path": "ocr-font-install/campus-font-probe-0acd1d20ba35/results.json",
+          "bytes": 1336,
+          "sha256": "933dc753f9a752233f4692b4236b6e00fc806678737209db1ad6f5806c3f4067"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/derive-public-key.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/generate-key.txt",
+          "bytes": 2257,
+          "sha256": "87d29a79389d04820b1a7b7d29503fa52a653e3dd4a2f9f6f12380af753aa04f"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/openssl-version.txt",
+          "bytes": 64,
+          "sha256": "d4054f76a17e79bca830c97502e30fa2a45c7de9da6c87c359b8ffb1b3a0c8c5"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/package.txt",
+          "bytes": 85,
+          "sha256": "8a68d18f632c898b378518651646ef425945e3a7cf75ec4e616ac3fb52205825"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/package_font.py",
+          "bytes": 3359,
+          "sha256": "9ae282809dfb19c8ff080fa07e32e79591d9e040799b389a18398826bff849bd"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/profile.json",
+          "bytes": 2373,
+          "sha256": "78fd228dc011f5aa1b6fbc7d52b1023b685e347bd1fdb590aae3dc5634df09ad"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/public/campus-ocr-font-20261119.rsa.pub",
+          "bytes": 636,
+          "sha256": "526bf108524cd1da0ab45781ab1ec31a9aba6c2a8f397455862d61b6080869b6"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/result/freetype-2.15.0-r0.apk",
+          "bytes": 513087,
+          "sha256": "badb805973b553e0ed94e6a0d0409df0cef794db523ce7a38da180e9aee45385"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/result/package-result.json",
+          "bytes": 1099,
+          "sha256": "810d0cb5fc4245c37e0268dd351fbe5c836f804291406714332c51b71cef519f"
+        },
+        {
+          "path": "ocr-font-package/campus-font-bce4362fc111/results.json",
+          "bytes": 2177,
+          "sha256": "d6dd0634cc7d1a85d2f9901dcefebcf1af618d42241c937061b0f4d55f2c1c0d"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "ca722e0a1bc99b0bf12a6919b4a148a0ad36246588b966b4c3909278b7b164d1"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/compiler-image.txt",
+          "bytes": 11793,
+          "sha256": "4e5a42d5f745a8a4320dc3e7a1eecfce9f114fece64cc795cf4d0adc92837c6f"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/copy-result.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/create.txt",
+          "bytes": 65,
+          "sha256": "bcbdb7278ce21907a5ef5a50354b676efeea0f6e89c1b90daad7323b386f6718"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/inspect-result.txt",
+          "bytes": 224,
+          "sha256": "7c9d4f61b83378759f050a6963f0e469198ea907005970fc0b5cd32f51318278"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/prepare.txt",
+          "bytes": 81,
+          "sha256": "925ae5026cb8d327b0937581917a129ec6469ec18499765f66bbd77651085280"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/args.gn",
+          "bytes": 805,
+          "sha256": "e7aa7a1c1c9a59bcd93d73ed00c3b8642161e413e7c013c948c6d02490122775"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/build-result.json",
+          "bytes": 6068,
+          "sha256": "fac2f2c62075d5db80f8a4b518e5dde858836e760cc656457acc41b434aaa211"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/deps.txt",
+          "bytes": 10517,
+          "sha256": "6c90c95595e8536e2eaffd67cc2d6f8c392344086f3ab5c4f51b21cf2e303679"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/dynamic.txt",
+          "bytes": 2171,
+          "sha256": "48cd1ff53724dc5a0e9e44818891b5dc1f293bb58a5f46015dfbe7b1a7d3e05c"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/font-LICENSE.txt",
+          "bytes": 6743,
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/font-cmake-cache.txt",
+          "bytes": 23745,
+          "sha256": "b9b16f4c7319083e75c49ed761bc43877ed18ea7869f4e88a7600ae5be20253c"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/font-dynamic.txt",
+          "bytes": 1786,
+          "sha256": "de6358ddbf9f4201b288bb85d73600e03a3b7e6a8f7ec020efe8387b9bd057d9"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/result/font-result.json",
+          "bytes": 644,
+          "sha256": "6f9c46947155285d27e862a85763f524914f3bf73d482f2341cae665d893a6b1"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/results.json",
+          "bytes": 10467,
+          "sha256": "d853771788e5d062a5f5bac5141a096301f2787126d2b656c35fdcabc0a9fc58"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/docs/contracts/ocr-v2/sdk-source-build.json",
+          "bytes": 102881,
+          "sha256": "5c591990bd7659e07bf37ed20d2cae58efe7961945f656490be4174a2d53be5a"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/scripts/ocr-sdk-build/Builder.Dockerfile",
+          "bytes": 1020,
+          "sha256": "d4ea7d1638c47735f4de53f500872244a0025941154584673a75c880dbfa9d88"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/scripts/ocr-sdk-build/build.py",
+          "bytes": 7436,
+          "sha256": "dc46656e24be844d1a96467c7e64e115e6e73825b4fe5a5cbeb17bf906b40059"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/scripts/ocr-sdk-build/common.py",
+          "bytes": 5831,
+          "sha256": "0ea3db591a64095cb22c8a6d14c2c4c1d5a316d6b1334d68f59dab1519ac9b3d"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/scripts/ocr-sdk-build/font.py",
+          "bytes": 3033,
+          "sha256": "66536a48622afd10967df3ecd6e887347136094e49ca7feb9ccd9d6c68116ef5"
+        },
+        {
+          "path": "runs/campus-sdk-15bfcd600c4f/source/scripts/ocr-sdk-build/prepare.py",
+          "bytes": 2883,
+          "sha256": "b0806ccca71890a21d537cc9a0904594d51101efdd6c97f48c7b858232b53f25"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/build-console.txt",
+          "bytes": 3570,
+          "sha256": "721d2e67048232da610cd897e79593447dd952cda9d1644903f1d388947eb55d"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "e7ce7f5c6121de940692ef5558e3e0cacdd6f472e73d0065363bfe4adf67f5ad"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/compiler-image.txt",
+          "bytes": 11781,
+          "sha256": "4bc26b61d3eac0dc8e845a56c1fe0bffe2fc5a1795d669ec0b8959a30d5d7bd0"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/create.txt",
+          "bytes": 65,
+          "sha256": "7ac977993d05d5f69706976509ff61090ee66ca0dd74447cf02b1613de84d8a5"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/inspect-result.txt",
+          "bytes": 224,
+          "sha256": "1c2d60ab3c96491b8d2511c8471b9b6a63c0bd3d1e0ab4ac6fb6637dfebe21fd"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/prepare.txt",
+          "bytes": 81,
+          "sha256": "9310621fccf49a9f9bb2c591ad8016838cf2fc87ca4a492b6ba2a716ff122ea7"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/results.json",
+          "bytes": 2634,
+          "sha256": "c3108743e15797dd26a72583f9526279d73eff0e34a543d88743a36f695eb653"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/source/docs/contracts/ocr-v2/sdk-source-build.json",
+          "bytes": 98387,
+          "sha256": "dbc47f4b1c3c59b8e74fb9c791b39770eb4a9083790322b4efd18830e5525b41"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/source/scripts/ocr-sdk-build/Builder.Dockerfile",
+          "bytes": 986,
+          "sha256": "57060f103e4653a67aea47c5da53cf232aa550772d880571db771cbb1ae4087e"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/source/scripts/ocr-sdk-build/build.py",
+          "bytes": 5836,
+          "sha256": "3b2a5ffa9b856de0d3b1b0818345d5194a130cac9e0f6cc621e906b08dbdf4d6"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/source/scripts/ocr-sdk-build/common.py",
+          "bytes": 4297,
+          "sha256": "15bd0f7fa43e9dd6938faf957077f7d83a06a74b6cf924848205df5af7099f60"
+        },
+        {
+          "path": "runs/campus-sdk-2b7c539934a4/source/scripts/ocr-sdk-build/prepare.py",
+          "bytes": 2872,
+          "sha256": "01bd2ca3dc00cb963d3f3389ee2abc96f5eb6a27ede06a9fe6cb36baa812795b"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "ce49a5043bf5e8387438bdeb474925c5754a37ef8694d2b1213bcffb8086e9a8"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/compiler-image.txt",
+          "bytes": 11772,
+          "sha256": "d6936b8f865a76dff587ac42c25aa9ef9b12d2d883eb7204bc9e5aa03117a1e9"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/copy-result.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/create.txt",
+          "bytes": 65,
+          "sha256": "3a1eabafffed3978c803802e24f6fbab9c7d08617d294917a9e1840776ae6c02"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/inspect-result.txt",
+          "bytes": 224,
+          "sha256": "3bacf519ec18c6cdafc6753a9663ed988edda6bca3f69bfe8d431ce47d871fe4"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/prepare.txt",
+          "bytes": 81,
+          "sha256": "925ae5026cb8d327b0937581917a129ec6469ec18499765f66bbd77651085280"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/result/font-LICENSE.txt",
+          "bytes": 6743,
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/result/font-cmake-cache.txt",
+          "bytes": 23745,
+          "sha256": "b9b16f4c7319083e75c49ed761bc43877ed18ea7869f4e88a7600ae5be20253c"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/result/font-dynamic.txt",
+          "bytes": 1786,
+          "sha256": "de6358ddbf9f4201b288bb85d73600e03a3b7e6a8f7ec020efe8387b9bd057d9"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/result/font-result.json",
+          "bytes": 644,
+          "sha256": "6f9c46947155285d27e862a85763f524914f3bf73d482f2341cae665d893a6b1"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/results.json",
+          "bytes": 4156,
+          "sha256": "52f606cf05290d617019c5d59fd9a7e3b9cf747d8dec2c92134adb39276ca321"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/docs/contracts/ocr-v2/sdk-source-build.json",
+          "bytes": 101067,
+          "sha256": "0ce8b6b87fbea62f3b716bf51b34639ccb58b815b307e814934406f15c1f53a4"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/scripts/ocr-sdk-build/Builder.Dockerfile",
+          "bytes": 1020,
+          "sha256": "d4ea7d1638c47735f4de53f500872244a0025941154584673a75c880dbfa9d88"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/scripts/ocr-sdk-build/build.py",
+          "bytes": 6616,
+          "sha256": "42a31322d19db8ba0b79a23db9aa18782665732b95f9122628951f87af793337"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/scripts/ocr-sdk-build/common.py",
+          "bytes": 5487,
+          "sha256": "b2f4f48d8fbf68ad08155497c931f6ddc17b833deac5e8de9b62bfb067e23c59"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/scripts/ocr-sdk-build/font.py",
+          "bytes": 3033,
+          "sha256": "66536a48622afd10967df3ecd6e887347136094e49ca7feb9ccd9d6c68116ef5"
+        },
+        {
+          "path": "runs/campus-sdk-2c222c40fef0/source/scripts/ocr-sdk-build/prepare.py",
+          "bytes": 2883,
+          "sha256": "b0806ccca71890a21d537cc9a0904594d51101efdd6c97f48c7b858232b53f25"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/actual-isolation.json",
+          "bytes": 428,
+          "sha256": "b0d73c42eb978d582d5e53c05acb4bf2dc6199e9e2fe4cfa562210308839c8df"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/build-console.txt",
+          "bytes": 816652,
+          "sha256": "376fa8c5b5f730018b639ec0aff3f70037000e365c6fe24828d2f50c31d1338f"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "cb190dc20bf5c40be1ab9d92ce707e41ae0ae2eefcbf17e6ae5e9142c3ffec8c"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/compiler-image.txt",
+          "bytes": 11889,
+          "sha256": "fc04e0029599e60a43b711f26cd01ea4f89a9704d62d991dd5b7649d81e2c424"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/copy-result.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/create.txt",
+          "bytes": 65,
+          "sha256": "cc151ab45ee9405e90d484b9ac1b6408bd7d9881821be3215897bb417fdfbb1b"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/inspect-result.txt",
+          "bytes": 224,
+          "sha256": "b60caec84c762b609603080cafc50d634286f630906807e2004014ec2b5b9f47"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/prepare.txt",
+          "bytes": 81,
+          "sha256": "9310621fccf49a9f9bb2c591ad8016838cf2fc87ca4a492b6ba2a716ff122ea7"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/result/args.gn",
+          "bytes": 804,
+          "sha256": "02c77e99abcd31b5f504d1866b924f60593ad22429c9adc6d7d0a081cafc4441"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/result/build-result.json",
+          "bytes": 3122,
+          "sha256": "57dcf430c758562e6295770b6a3c50548c9c0b5c400f96cebcbbfd59f86aa51b"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/result/deps.txt",
+          "bytes": 10511,
+          "sha256": "0f297261735f42d6713696be0b6cedc1bcf734554a7ef4e2059efd7af119554b"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/result/dynamic.txt",
+          "bytes": 2173,
+          "sha256": "92ff8009c44bf9973abd869dd54137878cac2947eeeae0c3d9c57c18771b35dd"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/results.json",
+          "bytes": 6586,
+          "sha256": "06194c4e9493b2d95851bd5c3493f74d3183eb99f64d94cd9b95525917d52c9b"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/source/docs/contracts/ocr-v2/sdk-source-build.json",
+          "bytes": 98145,
+          "sha256": "e28da616f7d59fcc46469bab45573610acc9261662e1a0adb2e239bfe862c8b6"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/source/scripts/ocr-sdk-build/Builder.Dockerfile",
+          "bytes": 986,
+          "sha256": "57060f103e4653a67aea47c5da53cf232aa550772d880571db771cbb1ae4087e"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/source/scripts/ocr-sdk-build/build.py",
+          "bytes": 5910,
+          "sha256": "3642a7be6325cb4a4d8af064f486174ba2db43c5eafa2a4a3734a49ed6404692"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/source/scripts/ocr-sdk-build/common.py",
+          "bytes": 4808,
+          "sha256": "a06810e4d088f898143b700c9d1c0e3a86db8780e9c8db76172356179fb234bc"
+        },
+        {
+          "path": "runs/campus-sdk-b724e1fb89e3/source/scripts/ocr-sdk-build/prepare.py",
+          "bytes": 2872,
+          "sha256": "01bd2ca3dc00cb963d3f3389ee2abc96f5eb6a27ede06a9fe6cb36baa812795b"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/build-console.txt",
+          "bytes": 10649,
+          "sha256": "485590aff555e7c9648e520754b34fa6b56596ef829db102e00f807695c254ec"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "07d1b81069f182ecca654f67256dab0361c0875447b04473702a8aaf6383d6ab"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/compiler-image.txt",
+          "bytes": 11603,
+          "sha256": "e68080c03cb5e0e605627fe4fae77ca4ecec8b709a8f331c476cac1e947d2b27"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/create.txt",
+          "bytes": 65,
+          "sha256": "b183f096354f9187f71c7370550587580be8ef4bdd0b82f82b67fbd7ad509ae8"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/inspect-result.txt",
+          "bytes": 224,
+          "sha256": "cc178cfe361977a720aa175040f88decaee53b80a7686dc274601ce3d74f92a0"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/prepare.txt",
+          "bytes": 81,
+          "sha256": "9310621fccf49a9f9bb2c591ad8016838cf2fc87ca4a492b6ba2a716ff122ea7"
+        },
+        {
+          "path": "runs/campus-sdk-ce0ec1de7a87/results.json",
+          "bytes": 2634,
+          "sha256": "663e487b747d62f1d8d9e850b7549ac78401369d18727634882794b295b04097"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/build-console.txt",
+          "bytes": 3630,
+          "sha256": "ed00688cf7ef0383d656edb5cd87295957aca34d5306c24a634d15da01fdc273"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "74e18554e9ad7f386c9709ca6ea396d1ceb7193aea02dd46128cb9958dd503b9"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/compiler-image.txt",
+          "bytes": 11819,
+          "sha256": "c86b2a11230a82f90075db5448980141d7897fd8e354ef81de428df5e6659ebe"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/create.txt",
+          "bytes": 65,
+          "sha256": "e676546bf388b2f6ae6a8c41a3926890be6fb4fcba4d66fda60e0994ae23e594"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/inspect-result.txt",
+          "bytes": 223,
+          "sha256": "569b27a8fca16315535734dcecd74a1999b706eb647c83e8394f012354a778b0"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/prepare.txt",
+          "bytes": 81,
+          "sha256": "9310621fccf49a9f9bb2c591ad8016838cf2fc87ca4a492b6ba2a716ff122ea7"
+        },
+        {
+          "path": "runs/campus-sdk-e49028cbd2ab/results.json",
+          "bytes": 2633,
+          "sha256": "b9139d4e47d889859ecde0b9b01bba63761e0de529cfc0a33c20ccc8680e4dbb"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/compiler-image-id.txt",
+          "bytes": 72,
+          "sha256": "a2db16c27631625e0f45404dea5aab5b0cfea689f16e3e330695034ab14b16a6"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/compiler-image.txt",
+          "bytes": 2715,
+          "sha256": "f21c9ad5fa1a508798b1143bb1fa8dae7111c227edcff210656d72b4a0947672"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/copy-result.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/create.txt",
+          "bytes": 65,
+          "sha256": "7c1a018cc4b73f7006e3973aa61a67c08a18a4e25792aedccb95d558a9beb5f2"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/inspect-created.txt",
+          "bytes": 1525,
+          "sha256": "f0c69016ddc54f97e8d58cbe8fd12b8f346b80e3202ea6c3887de8d1db35d4d0"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/inspect-result.txt",
+          "bytes": 222,
+          "sha256": "261000a3bc7f7619608f5d989b196298fe66fd9e39e39a437a603ae3f842274d"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/prepare.txt",
+          "bytes": 81,
+          "sha256": "925ae5026cb8d327b0937581917a129ec6469ec18499765f66bbd77651085280"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/args.gn",
+          "bytes": 804,
+          "sha256": "02c77e99abcd31b5f504d1866b924f60593ad22429c9adc6d7d0a081cafc4441"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/build-result.json",
+          "bytes": 4714,
+          "sha256": "c93c55810dfe7658e412ba1b02dc3b99a7fda650a7b921dbbbcb669a22adbb0e"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/deps.txt",
+          "bytes": 10488,
+          "sha256": "d5fd048166fc5404fb68659da16fa9bdb7600831dd94df82cb8a6ff8cbed526e"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/dynamic.txt",
+          "bytes": 2246,
+          "sha256": "66e9cca26843c0bd874080e6f86e66e46bf66d9248f7f8ef13c7a1f29cda72ec"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/font-LICENSE.txt",
+          "bytes": 6743,
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/font-cmake-cache.txt",
+          "bytes": 23745,
+          "sha256": "b9b16f4c7319083e75c49ed761bc43877ed18ea7869f4e88a7600ae5be20253c"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/font-dynamic.txt",
+          "bytes": 1786,
+          "sha256": "de6358ddbf9f4201b288bb85d73600e03a3b7e6a8f7ec020efe8387b9bd057d9"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/result/font-result.json",
+          "bytes": 644,
+          "sha256": "6f9c46947155285d27e862a85763f524914f3bf73d482f2341cae665d893a6b1"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/results.json",
+          "bytes": 9051,
+          "sha256": "ba712ce202cdabe3cb6aeb4b4d3f5406f9ed4b170a44939968a70abc957962eb"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/docs/contracts/ocr-v2/sdk-source-build.json",
+          "bytes": 101067,
+          "sha256": "0ce8b6b87fbea62f3b716bf51b34639ccb58b815b307e814934406f15c1f53a4"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/scripts/ocr-sdk-build/Builder.Dockerfile",
+          "bytes": 1020,
+          "sha256": "d4ea7d1638c47735f4de53f500872244a0025941154584673a75c880dbfa9d88"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/scripts/ocr-sdk-build/build.py",
+          "bytes": 6616,
+          "sha256": "42a31322d19db8ba0b79a23db9aa18782665732b95f9122628951f87af793337"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/scripts/ocr-sdk-build/common.py",
+          "bytes": 5487,
+          "sha256": "b2f4f48d8fbf68ad08155497c931f6ddc17b833deac5e8de9b62bfb067e23c59"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/scripts/ocr-sdk-build/font.py",
+          "bytes": 3033,
+          "sha256": "66536a48622afd10967df3ecd6e887347136094e49ca7feb9ccd9d6c68116ef5"
+        },
+        {
+          "path": "runs/campus-sdk-f1afb4d8592b/source/scripts/ocr-sdk-build/prepare.py",
+          "bytes": 2883,
+          "sha256": "b0806ccca71890a21d537cc9a0904594d51101efdd6c97f48c7b858232b53f25"
+        },
+        {
+          "path": "static/sdk-foundation.txt",
+          "bytes": 216,
+          "sha256": "00b2d7e434e06d1c96a5dabdcb98cff55579254a86c00a665da855c13fe8e5f5"
+        },
+        {
+          "path": "static/sdk-history-secrets.txt",
+          "bytes": 315,
+          "sha256": "4025c7cc344abf196570fc9af8379f7ae01240264785b57cab58531ab45bd80b"
+        },
+        {
+          "path": "static/sdk-new-green.txt",
+          "bytes": 92,
+          "sha256": "1d05b8d6508d543be77c471a5bce1e1b33cdbe01e9b3a6d8b43ac6481bb55883"
+        },
+        {
+          "path": "static/sdk-new-red.txt",
+          "bytes": 683,
+          "sha256": "ede6707a2b6ff385abd4cf2cf937b23bf642cee29afc6dfc897ac8aac46994cc"
+        },
+        {
+          "path": "static/sdk-spec.txt",
+          "bytes": 903,
+          "sha256": "66fec1587e6d62e26ce2f7d58b8e171f6f60ca27a9ab3efd7c6e00678741c930"
+        },
+        {
+          "path": "static/sdk-v2-frozen.txt",
+          "bytes": 95,
+          "sha256": "d80cee92592e55daaa5fe6df1a0ef477019e5f8d0f339e6ce7785332d886fedb"
+        }
+      ]
+    },
+    {
+      "file": "source-review-originals.zip",
+      "bytes": 1655518,
+      "sha256": "8cae498a8be418b0a9f4f573486951f802a2357b9f561965f514cac849220086",
+      "entries": [
+        {
+          "path": "freetype-2.15.0-announcement.html",
+          "bytes": 8944,
+          "sha256": "cabf53ee5da76b87cb2cf5f665d08909131a3b9d4d6feb12337c6349f1e21fb5"
+        },
+        {
+          "path": "freetype-2.15.0-input.json",
+          "bytes": 660,
+          "sha256": "0cca75dd6b000d2d9954119e65bc6c4b1f42353c974c36f83004b938a7bba80c"
+        },
+        {
+          "path": "known-cve-ancestry/9960-chromium-roll.json",
+          "bytes": 5188,
+          "sha256": "13cfcb24e905d4fe9b3d850c2002f42678faeed129b400dbf8dc86ef645bd8d7"
+        },
+        {
+          "path": "known-cve-ancestry/9960-chromium-roll.patch",
+          "bytes": 1382,
+          "sha256": "093e6f8a51ac9a657d4336e4285b670062ba1b7ad854517f181faf373f1dc99b"
+        },
+        {
+          "path": "known-cve-ancestry/9960-followup.json",
+          "bytes": 808,
+          "sha256": "622abd13bb3e6775802c3201f580e1fd545f0954b22a5c3654006300c95a11aa"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-1.json",
+          "bytes": 1207565,
+          "sha256": "5a749e93a4dbe087a902e1a5ee67855619097b7f231d4fb5ee9dffb2ed3b7ff8"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-2.json",
+          "bytes": 1150359,
+          "sha256": "6daaeb7c7b3b787c373e33f99313a14cbb1810d8db1bf503f718b916230abe6a"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-3.json",
+          "bytes": 1159993,
+          "sha256": "10dceec383161f17b6b564abcec7ff37b4d590f6e7c6f5524908e2138483cf06"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-4.json",
+          "bytes": 1096478,
+          "sha256": "f1ef1d09ebf324a535e36b1497ef672e786a58864c8248bea4bea7b16b1d8e5f"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-5.json",
+          "bytes": 1036949,
+          "sha256": "0db5bcbce592a141a7bb3ed8e18e5fb93756c886adb158020134060115b21ebd"
+        },
+        {
+          "path": "known-cve-ancestry/ancestor-6.json",
+          "bytes": 1031802,
+          "sha256": "603962bc1a126c05fdafd7e55780f744ec63f36cfafbf24a3f4a42fb371f644b"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/09704940dd21e5a45c0d09fa917879c7e6f3bd0d.json",
+          "bytes": 1214,
+          "sha256": "ad04e9152cf6718ddeedf3a497255b9114c5dc208ed78c4375bf1527eea8d5f6"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/09704940dd21e5a45c0d09fa917879c7e6f3bd0d.patch",
+          "bytes": 877,
+          "sha256": "b46a8e778d14da3a1425500cfef50d4fd0c9e19a05d56af6b1fc043e1a291dd7"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0a21f66dd0c665dc4d6dbdafc150e93528cb0020.json",
+          "bytes": 1704,
+          "sha256": "be9b44b3e057887b0ba3836024a4d5231acdc1874b7c805bbd07130eb32780b1"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0a21f66dd0c665dc4d6dbdafc150e93528cb0020.patch",
+          "bytes": 4793,
+          "sha256": "3b96615cf05022a2af6ff3ae37882f0ad376bb11aacf31ec401bb6b0aadc1e5c"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0a42f6e64f28603f3aee118a1c140e9bd0647b71.json",
+          "bytes": 2666,
+          "sha256": "ed6f904346818945b6d9274c70bc7c3e674d604dc6f5a068b561e68548c5908a"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0a42f6e64f28603f3aee118a1c140e9bd0647b71.patch",
+          "bytes": 10642,
+          "sha256": "8e3fa269e802c270e6535abf74c7ddfd7d0491c7575b57ecf2f751581ebf54bb"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0edc2c51443c64b3589c2a919a0c1076c9d5547b.json",
+          "bytes": 2105,
+          "sha256": "eae6f3c6a2700f3a7615827ff2f3ebea36f1ac5b91836f8cca768399a9fd9a3e"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/0edc2c51443c64b3589c2a919a0c1076c9d5547b.patch",
+          "bytes": 10643,
+          "sha256": "bf958e12eb742e136b47b8521780021971bfd7ed256d88bff114f319371c578e"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/159b664535720a9c466425c3a01de3947b154456.json",
+          "bytes": 1742,
+          "sha256": "de87d2a7b06b7dd15b05ba0de3de21e452b1d0696041c394ea41f7dd8a55f0da"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/159b664535720a9c466425c3a01de3947b154456.patch",
+          "bytes": 1940,
+          "sha256": "bcf61ed0e50365c830b039085be2c1d814383360a4ff47c94ea68d31e3047026"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/1765e514c52f0bbda24041e37fd1c61d09bda831.json",
+          "bytes": 1112,
+          "sha256": "b510af54e0cd525b257b2fa0b1b620eda8abc1e3bce050d74ec00e04655c7351"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/1765e514c52f0bbda24041e37fd1c61d09bda831.patch",
+          "bytes": 2540,
+          "sha256": "d0afd7523c9acea790e10e7df39b7107f72a8cae6374d5f130ae9b24d715af59"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/237bc015b08696881bf0a2007bec95d0aecf8e67.json",
+          "bytes": 1900,
+          "sha256": "320799827fb7e08a3fcedf94af517921573429b8f1255fea9d0c00448d3e9f2c"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/237bc015b08696881bf0a2007bec95d0aecf8e67.patch",
+          "bytes": 1918,
+          "sha256": "c901250269ad8a2048cbf46731d3da8f8f9ad256a17afb07e0b4839f0b5e2642"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/40e5a93503adcdd4b9b3fdc085a31a58b7b0f2dd.json",
+          "bytes": 1911,
+          "sha256": "00ca1ead5ccd53ca683a1e3450843f7d33d16012802c01a45dd80fa970e77e77"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/40e5a93503adcdd4b9b3fdc085a31a58b7b0f2dd.patch",
+          "bytes": 3683,
+          "sha256": "edd0b15561e69e07df4a8fe01faf505d8f5df4545686c16e974d6287ebadfa5a"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/4150fb564e0d83109f33a06385d22bb13cc3cd97.json",
+          "bytes": 2013,
+          "sha256": "fc6f3ec3eb4dfafdb87a68ba3b7574c35661b0895aea13fdfcf5e15efaaf53a6"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/4150fb564e0d83109f33a06385d22bb13cc3cd97.patch",
+          "bytes": 2564,
+          "sha256": "a9c40e219ac9a390f8154b2fa06f281b5674f370c7340af2768aa81d9f2e9df2"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/43d7e7335473060ea993d1029ee81e6b2b5d6f07.json",
+          "bytes": 1349,
+          "sha256": "4bc987e3d480be473124ed62fb733939ff707f2a5add15924e2dfa3e9ca99ac5"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/43d7e7335473060ea993d1029ee81e6b2b5d6f07.patch",
+          "bytes": 695,
+          "sha256": "2d589ed6f0530f77085d9963b7cd580e02817c4b8d9fbb331d06b1d198e04a71"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/48af8b61057256b50cfdb4eae55b9b050924b48f.json",
+          "bytes": 2531,
+          "sha256": "479eabed03f68605ddc37ed534877973f0f4844fe6a6f4b4220a8fb1fabd7cd3"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/48af8b61057256b50cfdb4eae55b9b050924b48f.patch",
+          "bytes": 2416,
+          "sha256": "10509a5090d0f2046cd92a199c7959f1b4ca4be011868ee3efb3f59e03310483"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/4a36628222bb647c23b4ef3b8f3fc64e93e1dd3b.json",
+          "bytes": 2488,
+          "sha256": "15c4ad5b0d0fdc548f250c36780f2b0b7f8b4724495198692fb6881f233d58ce"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/4a36628222bb647c23b4ef3b8f3fc64e93e1dd3b.patch",
+          "bytes": 6334,
+          "sha256": "51d429301a96ca46fba921a2b4a9367cd108b365757148d8003eb5aa0e78d628"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/5553c74255c2d41c5d68d8bed33925c0c73ae827.json",
+          "bytes": 2767,
+          "sha256": "e26e4226366d160cfb1a4bbbee2ab9c8351516160b9095e176164adffb40f4c1"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/5553c74255c2d41c5d68d8bed33925c0c73ae827.patch",
+          "bytes": 13059,
+          "sha256": "f7ce8780bcc21790f3a23922cefbf4f52e78e6c9f53d29edef2e596d68ee4d59"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/58e11305710a506ce3369581662eeb14440639cf.json",
+          "bytes": 2640,
+          "sha256": "e5c5232922801161f7bb316aacf8d2510f174e345bacb46076f41ab901d7e8d9"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/58e11305710a506ce3369581662eeb14440639cf.patch",
+          "bytes": 2055,
+          "sha256": "a4b155d242fec2a97af2e32ce963e7b778a892066912212665af808f396e50a6"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/67e899575690dd52875592e0b3e09bff89cdaa56.json",
+          "bytes": 3398,
+          "sha256": "206a5d2aead3c06dfb68769e44cb08805d2a4027a02da6eea14f8722a3a5bf39"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/67e899575690dd52875592e0b3e09bff89cdaa56.patch",
+          "bytes": 4600,
+          "sha256": "2b43fe60213b47eeabd42dd4056afd7bde450301055c2c60a2bb4a280251efc9"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/7c53431c7e353de36f70df5fddd0e397ad9d79cf.json",
+          "bytes": 1493,
+          "sha256": "330c5afabc114405d887f6d21b26363826300e4103c724eeba4ffb4b7c354d8d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/7c53431c7e353de36f70df5fddd0e397ad9d79cf.patch",
+          "bytes": 1067,
+          "sha256": "5ac04b74ae1aca4c621425af9e8f0e0322ae4441ce95b24036f10a370bf041c7"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9c97da0e4421342fcf9406e76930a4cd8fb3eb67.json",
+          "bytes": 1167,
+          "sha256": "d3397478d71908c2ca3f259f561e2f67385e9b18ce1c78893b516422042d8169"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9c97da0e4421342fcf9406e76930a4cd8fb3eb67.patch",
+          "bytes": 974,
+          "sha256": "a0771cc679da77e6e20df2c33ad315f42c4cd9a5288a6b99f8aab00dcf9315a6"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9e5d491ff73630b6a423689698290650050e7b3f.json",
+          "bytes": 1587,
+          "sha256": "fb728f8fe5355f5ace059d091942e990f72068d7daabcfb8d78cbc164eae8303"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9e5d491ff73630b6a423689698290650050e7b3f.patch",
+          "bytes": 747,
+          "sha256": "ccf68e6285101055d8f36eb03a31fbc4d24ec02983bb21409726f169ff8ef7cb"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9f6089d4d38d4fd67b9411d0d2de54c0c5ca8023.json",
+          "bytes": 1216,
+          "sha256": "0f59199f657faa0dbfa0156fa73bdbfa4cd632da112ecec9ea479b687ba6def5"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/9f6089d4d38d4fd67b9411d0d2de54c0c5ca8023.patch",
+          "bytes": 744,
+          "sha256": "af16f0c72d1b9d526d538036e82d3e19eeb5688ea35b11e4d065f408ba92a37e"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/bce2e672827992dcd7289e2872ca10c5c20bf056.json",
+          "bytes": 1188,
+          "sha256": "7b7217c6097e1e299e6041b7c3ad90f874301a5f6cf4e64d790722a8f93c754a"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/bce2e672827992dcd7289e2872ca10c5c20bf056.patch",
+          "bytes": 984,
+          "sha256": "f17e7f22e572a057c004cf2543e51b3c6576e893ab6b377d02bce0908dcc9b44"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/c7dec2a900e0684ce1e500eb9835c21d503eb640.json",
+          "bytes": 2256,
+          "sha256": "f97fd7b50c350e64dd2b6a3c27f0300d35063da8e6a1a0fdcd0e38a8bf41c851"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/c7dec2a900e0684ce1e500eb9835c21d503eb640.patch",
+          "bytes": 1538,
+          "sha256": "3947441da482513605394a726f006f9d78b0993a0c203e4113a6272d663bcc44"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/c9a34bc1d8b93531cfaa0a0ab3c2c8519d6270bb.json",
+          "bytes": 1676,
+          "sha256": "af95bf5c3e3b95100e4f020ea2be695ce0dfb73888af8716b0c83df657d19c0b"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/c9a34bc1d8b93531cfaa0a0ab3c2c8519d6270bb.patch",
+          "bytes": 2249,
+          "sha256": "977acbafb7e15042e23569ae5daba30d62893ce352430f9f2b045af0778a720d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ca8a943c247c208fd7a9cd21b4de049f22b93070.json",
+          "bytes": 1881,
+          "sha256": "a0da53c886ff39b6aa8a33a0f538e040fbe240d90e89e836a569afc614ac814e"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ca8a943c247c208fd7a9cd21b4de049f22b93070.patch",
+          "bytes": 2472,
+          "sha256": "fdd3d4131b8854bf07c457d2a49d8de7c0cc43f40523aa5f77520c6fddc94928"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/cae4b1b6b08628f43d3dcfe8d722cbea8f9064b0.json",
+          "bytes": 2027,
+          "sha256": "520575146b8bc257472132952f80ea236207be2c1aef5f15aa3fb40dc8d105ce"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/cae4b1b6b08628f43d3dcfe8d722cbea8f9064b0.patch",
+          "bytes": 2117,
+          "sha256": "0c23c7aa91829d6f014e971cf5a2d157b279c3fafdd452bc35db2467bcc3b51d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/cce5c5ed801f54cadb5b039d98ed43804994764c.json",
+          "bytes": 1421,
+          "sha256": "cb0d6a79da0f4e1f591297811f7a13118591873750b6cd29cd7f9c6d2157994e"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/cce5c5ed801f54cadb5b039d98ed43804994764c.patch",
+          "bytes": 1146,
+          "sha256": "cd558d0c3557e6cfcac5e9cf4d4faf9479a5fcde93673bfd77ff92421ca76792"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/df3e2a600e0d961f15f9b01d479550ff74f7124f.json",
+          "bytes": 1865,
+          "sha256": "228ef2c4ec67356af51c48576ea19a2f395a744b003ebccb4b7b2f105c7320e9"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/df3e2a600e0d961f15f9b01d479550ff74f7124f.patch",
+          "bytes": 3289,
+          "sha256": "70175479742e6b82363247abecb888e864f1671525d1ca48c8957abdac4ab982"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/e14569d5800ff6728c21a48c87271fb69dce8278.json",
+          "bytes": 1383,
+          "sha256": "4bdbf7d519be9b9e48cec7996c91b071d5516902e93a1f1fcf584d02970ef066"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/e14569d5800ff6728c21a48c87271fb69dce8278.patch",
+          "bytes": 888,
+          "sha256": "f09381d0dffe1a9743eeb7a65d91d1b9f0877b785bff4f15704d6793e29e3a3d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ee47c0ef8b813c8c681643688e9e425e87ee391f.json",
+          "bytes": 1297,
+          "sha256": "c601287f96e64f93effc621b61e74daa9b25d5921ba5ed4cd219d2b4d25e02cd"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ee47c0ef8b813c8c681643688e9e425e87ee391f.patch",
+          "bytes": 593,
+          "sha256": "d4a82f4f2168485cd5ae15f4b1d908fab5def2cba64ed7d51b6bfacce57ea3fd"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ee83ca8ef7b8804ef7ed735b200a1e27c5285bac.json",
+          "bytes": 1125,
+          "sha256": "880e2e3c81a4cd7c23a201c4b7ec5faf0ae82753cb710236465ccf8bd0f4940d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/ee83ca8ef7b8804ef7ed735b200a1e27c5285bac.patch",
+          "bytes": 829,
+          "sha256": "1c5799ed4fccb02042b1bb6c7764a25349f770874133e1bd9342e2d1f4d96b93"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/f1d22ed2e44393d0a16577ce941d5c002f2b378e.json",
+          "bytes": 2130,
+          "sha256": "e2dede0a7b77db23a166b0c1803c79d4bcdb2d1781296189d72659fb4fb0517d"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/f1d22ed2e44393d0a16577ce941d5c002f2b378e.patch",
+          "bytes": 4035,
+          "sha256": "0e324d76482c74644caeba5bcbeff2a08b74abf1c0cc22510f35ed7c475650c0"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/fa5db8d5509374c3014314771dd7f3621375402f.json",
+          "bytes": 1230,
+          "sha256": "849196ff15223954df853aacfd91a717750b7b3195a77f1222d81d66406c5d04"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/fa5db8d5509374c3014314771dd7f3621375402f.patch",
+          "bytes": 5505,
+          "sha256": "197342cfb173b7b8c7056bfad7d651f703ed2e38286ec8d2857bdaaa364e5bd3"
+        },
+        {
+          "path": "known-cve-ancestry/fix-diffs/manifest.json",
+          "bytes": 23469,
+          "sha256": "875db98da1066ef86aa327747d81df0f5308071abff5d9b9f24fb2c3bd5f5c84"
+        },
+        {
+          "path": "known-cve-ancestry/freetype-APKBUILD",
+          "bytes": 2275,
+          "sha256": "f3a9cd80e85de497c7811222fbdb2ce5805b8fbc4866b214171e10ee809c8609"
+        },
+        {
+          "path": "known-cve-ancestry/freetype-build-options.txt",
+          "bytes": 24775,
+          "sha256": "d1321b9c017034cfcd3a41323e789d0e9a4b43687ba7390366641b8c47d85fd3"
+        },
+        {
+          "path": "known-cve-ancestry/freetype-candidate-commit.json",
+          "bytes": 830,
+          "sha256": "86d605dd89bdd1bedcf122582ecd259f2212f303d9b298f60daa51bc6a89ea32"
+        },
+        {
+          "path": "known-cve-ancestry/freetype-candidate-log.json",
+          "bytes": 102830,
+          "sha256": "945df44521e71e86e047b8c9876b496f9f635d9eb36a48f7825f1a3e7405fe5a"
+        },
+        {
+          "path": "known-cve-ancestry/freetype-candidate-metadata.json",
+          "bytes": 901,
+          "sha256": "3ff2bbb9287725b8ab03bb995172c7145652056c01979db46ec8597847bdb269"
+        },
+        {
+          "path": "known-cve-ancestry/results.json",
+          "bytes": 21930,
+          "sha256": "f5dfc91f6434194db98736c02ff9e159a93ca261b6b40628d6a4f39d730eccc6"
+        },
+        {
+          "path": "nvd-pdfium.json",
+          "bytes": 561339,
+          "sha256": "2ade44189a818f06a74572890fcd30be88cb5a904b4d1fdb951cfed4b1f8f34f"
+        },
+        {
+          "path": "runtime-preparation.json",
+          "bytes": 49941,
+          "sha256": "a6c3a75496f860624c9a4b27c16832ff593b81ba83ee00c1d73bf986983f78cf"
+        },
+        {
+          "path": "system-source-review/CVE-2026-6192.patch",
+          "bytes": 1294,
+          "sha256": "11629189432e52a0325b047ad0b8aa396434d0088ff8f545039121751b88f0fc"
+        },
+        {
+          "path": "system-source-review/OSV-2025-219.patch",
+          "bytes": 1689,
+          "sha256": "233bf4c149d7740dd802c36c3e78e80352454b27d5579c1a4ef3260c2f4e90a1"
+        },
+        {
+          "path": "system-source-review/lcms2-APKBUILD",
+          "bytes": 1323,
+          "sha256": "4358dd9c19c5dc38346963bd02efaa1d74d367826f4d326b6f06556a2e99060a"
+        },
+        {
+          "path": "system-source-review/lcms2-cmslut.c",
+          "bytes": 52626,
+          "sha256": "1eff4f8401bc6e429856ecb9e6ff61dc3e0253ec0852c950c8f6739070d884c4"
+        },
+        {
+          "path": "system-source-review/libjpeg-turbo-APKBUILD",
+          "bytes": 2667,
+          "sha256": "1218c9432f4de37d43ed320d4ddb78989f0e9f8660f00c67df8505240821de61"
+        },
+        {
+          "path": "system-source-review/library-source-manifest.json",
+          "bytes": 1763,
+          "sha256": "24fde1a44c6113f1cd6427101b498d31cc2be067725ff551067271dde5e35271"
+        },
+        {
+          "path": "system-source-review/manifest.json",
+          "bytes": 1488,
+          "sha256": "154db698868900c448095cf67641687127cb8549b0640969062f4fba23df69bc"
+        },
+        {
+          "path": "system-source-review/openjpeg-APKBUILD",
+          "bytes": 2320,
+          "sha256": "7bee256f2d6fd4b80e583eb34aef808df77bdb1fc2a7930de265bfedc1ab2e39"
+        },
+        {
+          "path": "system-source-review/openjpeg-backports.json",
+          "bytes": 827,
+          "sha256": "1c4dceb90b473f5669a3643bf40c5d3336ba891a7e741653b679d5ec78524745"
+        },
+        {
+          "path": "system-source-review/openjpeg-j2k.c",
+          "bytes": 514588,
+          "sha256": "a6ad86347e52b0108f4a3dedf5f844f274c35a61a08dafc4d15af0b4413f3194"
+        },
+        {
+          "path": "system-source-review/openjpeg-patched/src/lib/openjp2/j2k.c",
+          "bytes": 514780,
+          "sha256": "3d620476b17cb0a16ef8fab769ed4024eed3212109ad06a2aef8134d279a4e49"
+        },
+        {
+          "path": "system-source-review/source-comparison.json",
+          "bytes": 1847,
+          "sha256": "4e8cb8dcbf6e51d217f6cdc700c103cb316ad735ecdbcee67802a2b5c89c9a4a"
+        },
+        {
+          "path": "system-source-review/tiff-APKBUILD",
+          "bytes": 3251,
+          "sha256": "8b7e2998b389cb5ece3c8951a59935675fdef3052847dcf35bf875b34a4a3b7a"
+        },
+        {
+          "path": "system-source-review/tiff-tif_jpeg.c",
+          "bytes": 100541,
+          "sha256": "f6b80b90e7fb8f17448d07ceebb075dc1b8371fba5f84ab3ed00df2730a13c21"
+        }
+      ]
+    },
+    {
+      "file": "security-originals.zip",
+      "bytes": 3409,
+      "sha256": "08b43c42d2bbbc5c01607469c7de3aa5111bcd57d583d9fa01d25aff6f784a18",
+      "entries": [
+        {
+          "path": "public-archives/sdk-public-archives-secrets.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "public-archives/sdk-public-archives-secrets.txt",
+          "bytes": 81,
+          "sha256": "004e5b2481c0f70e7431093e631c35c181d59e670c8284ca318d7fb4bb92a849"
+        },
+        {
+          "path": "working-snapshot/initial-result.json",
+          "bytes": 292,
+          "sha256": "9c46944256f80174008c0b675a0b3ef6d6076b70903e1cca65293aa84f370682"
+        },
+        {
+          "path": "working-snapshot/initial.json",
+          "bytes": 1564,
+          "sha256": "9bcc2304aefd97a539743fe1f7c81c0caabc594320e7abf6d69ec820252a1dee"
+        },
+        {
+          "path": "working-snapshot/initial.txt",
+          "bytes": 79,
+          "sha256": "b3f4a068b040a84c755a58bf4cc9b1d09c13b9cee3f8c105b68bffa50a3619e7"
+        },
+        {
+          "path": "working-snapshot/synthetic-rejected.json",
+          "bytes": 501,
+          "sha256": "ae664d08b210b5d741cc9616f5732b88b8d4f59f9a296b7a40a0f665a424a82c"
+        },
+        {
+          "path": "working-snapshot/synthetic-rejected.txt",
+          "bytes": 79,
+          "sha256": "c51b689517109b7977c93b175ab1bd084ccd3026cb410485f97deb05b310f5f8"
+        },
+        {
+          "path": "working-snapshot/verified-result.json",
+          "bytes": 1555,
+          "sha256": "53f73f8c2ccb5b5e4a4d0955cd144251395d8fee34582d3b422c92764c71076d"
+        },
+        {
+          "path": "working-snapshot/verified.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "working-snapshot/verified.txt",
+          "bytes": 79,
+          "sha256": "2c098660cb2e434181f6ef4f501c18c0cc77a7f583010990d316db932a3373df"
+        }
+      ]
+    }
+  ]
+}

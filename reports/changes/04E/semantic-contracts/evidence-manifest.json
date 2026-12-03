@@ -1,0 +1,374 @@
+{
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scope": "C1.2 machine contracts/real candidate SQL constraints and C2 Go rank component, not default semantic APIs/migration9/formal quality/latency or release",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 119522,
+    "sha256": "63716a23fe6ef7a155bc73e05ffc5a982d3e2f7c9d0d9e51b4e2c7ec8af7b5bd"
+  },
+  "members": [
+    {
+      "path": "backend/internal/semantic/native_proof_test.go",
+      "bytes": 2236,
+      "sha256": "148de85fd42cb3ef627615e5a00e6fae591810ec21cef36e966755fd3a28a419"
+    },
+    {
+      "path": "backend/internal/semantic/rank.go",
+      "bytes": 5321,
+      "sha256": "6175be56cbbac2e99ce1e444b3018abf176df4048e66b8ec32e80d190ec699f8"
+    },
+    {
+      "path": "backend/internal/semantic/rank_test.go",
+      "bytes": 4792,
+      "sha256": "a1a00fdac2a5909117692dedee9e8414401f652a46ce1bcdbe2d8f4543ac321a"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/000009_semantic_index.down.sql",
+      "bytes": 412,
+      "sha256": "0e53092bcf4630490f0346c6e8721be2a9ece70499999a6288995bb1b6490736"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/000009_semantic_index.up.sql",
+      "bytes": 8329,
+      "sha256": "3e4b76a75bd62e726adcf7e0dd96350952ff418f5fd8f9436dd05fcdbf6a3d81"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/architecture.json",
+      "bytes": 5444,
+      "sha256": "28cdf8b1bbb396dcf929b485e44b53ca3dfbdb8f785681872b80e886203f0a8a"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/contract-lock.json",
+      "bytes": 2228,
+      "sha256": "93620ea51b2babcfd1b9b33fa25e6ba14533e2cb5d3b5fdbe1789d17cd8e9509"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/migration.json",
+      "bytes": 6942,
+      "sha256": "8050f92803d9ae1bb0f5a81ae36c8df1239a5ae488740d00d4ae3b036f139352"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.private.json",
+      "bytes": 11326,
+      "sha256": "961113304a1399b134d832bd6c15bc1fc03ede660fbcc10c5bc478388b276478"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.public.json",
+      "bytes": 32527,
+      "sha256": "8c92cdc863f348182296ca7e1390c466a69e27221b5c85cf9639cec0176a9b45"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/profile-v1.json",
+      "bytes": 2617,
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/README.md",
+      "bytes": 7645,
+      "sha256": "be8257d26ede18229807daf6486373afbe214c292051707ffd108df0a16d6c7f"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/receipt-price-v1.json",
+      "bytes": 971,
+      "sha256": "91ef9f69052e6641086b8f1f4aea95fd81f0111d94e9b1a4a3708c5c46aa7f4e"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/runtime.json",
+      "bytes": 7522,
+      "sha256": "1054769ef40b7f998b20f28b0b36a72da25a2aa025c5bdcca328864a68e4e97f"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/SemanticPrivate.schema.json",
+      "bytes": 5172,
+      "sha256": "572796995b72135434e89a39bd0022ffb5edc38dad0299fab0486a1a8b793954"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/SemanticPublic.schema.json",
+      "bytes": 8890,
+      "sha256": "df7bb3f80f0bcd904add85cad71ad59f1aac836c5ffbf8ca4fdd14b159625bde"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/structure-v1.json",
+      "bytes": 13034,
+      "sha256": "45cb8a990245d1d7e0742af355c919c9aea18113cb92a09da26721e8fb2254a0"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "bytes": 14694,
+      "sha256": "609329fa5bd213528e50d95b84a598d06a92dc800fc26150134aedf607e5e189"
+    },
+    {
+      "path": "model-service/test_embedding_price.py",
+      "bytes": 2123,
+      "sha256": "b0a2d5382ebfda279eb56722ffc9d5d4fc4faf812915ccbf846d67ff69736802"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/address-red.txt",
+      "bytes": 803,
+      "sha256": "0a0eba2c210fe194c29ca4e4ce41272d29746e838b4a30ff16c5bfec6379cdf9"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/address-restored.txt",
+      "bytes": 226,
+      "sha256": "d2dee74bb82bbf54e551a28bb056dc038ea821ff4e002193703c11a3ced0d463"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/certificates.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/identity-red.txt",
+      "bytes": 817,
+      "sha256": "f478364969572dd61dbe598efdfd04016e261c4e2af42e2e9847bd3ed5ae3c5d"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/identity-restored.txt",
+      "bytes": 233,
+      "sha256": "c3476339e799d5d04b1d9329eadeaa50a27583921071b8f4d8d76e12479e55ce"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/price-red.txt",
+      "bytes": 926,
+      "sha256": "d8ebcd2691c9282cb001e9efa0cdf1d130e935337bb9270f0c03d81c05cf9346"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/price-restored.txt",
+      "bytes": 270,
+      "sha256": "e14121519a1fcfa2eed1915e33ac4ef0747cfd49d10f23950152e9b32f0d1835"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/receipt-cap-red.txt",
+      "bytes": 930,
+      "sha256": "c2fe33eff082ea3b561675f3a57fdb3b744fc65a3c572c6b0de1b9a5e09491c1"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/receipt-cap-restored.txt",
+      "bytes": 260,
+      "sha256": "5d2fa6e1a2fd4cefa125f7f9a2422590140239a2d46db95bb8622be2a13fe86c"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/results.json",
+      "bytes": 7461,
+      "sha256": "fde2ac42e30dd9c711ab7f84d3781ab9bfaaa3594f51b9e5df5c9c67dd0fc9ad"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/tests.txt",
+      "bytes": 7857,
+      "sha256": "094af201eaaa5286ed72341b6e582394454236b3f160405e0315ef2eaea160d6"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/timer-red.txt",
+      "bytes": 832,
+      "sha256": "5300ef53b8b21877cc11064f21e681a14f69230c4a5f2a88b02f8d15a7982c33"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/timer-restored.txt",
+      "bytes": 238,
+      "sha256": "93fc4505145da4aa2ee459863ced38bfe78abea091572170ac6fd3a93d18b217"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-52cd876bec5e/windows.txt",
+      "bytes": 7921,
+      "sha256": "11334841b4206b7febe7d73a22339ec1e6d28e2b5720050e6081790866d61499"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-201d59a16da3/formal-guard-red.txt",
+      "bytes": 2096,
+      "sha256": "e851e30745af03a0742000145911e4e2a2433f72ac08448afab768d463407e32"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-201d59a16da3/formal-guard-restored.txt",
+      "bytes": 258,
+      "sha256": "9cd7894a33cb9f21aa219600d11b8c06a0c77edacdffe072cfdbe3e609fa90ff"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-201d59a16da3/normal.txt",
+      "bytes": 2078,
+      "sha256": "73b4156fe7128dfa360ac480478d7c9da7603e7d7a4b59ec79985d0c4a5a4aa3"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-201d59a16da3/real-recovery-ledger.txt",
+      "bytes": 295,
+      "sha256": "07d04749608af78635e351278a0a812e703b89f26879f7fd3991bd4d47753464"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-201d59a16da3/results.json",
+      "bytes": 3367,
+      "sha256": "beacd3c952671baa88f04d391840cd120c00d6cd44baa867bae91005631ee00a"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-37dac76e5401/normal.txt",
+      "bytes": 1046,
+      "sha256": "cad58832d4ab558ceec64acb1168ce6864042cf12084ec6f449cbe41c4efe220"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-37dac76e5401/results.json",
+      "bytes": 3343,
+      "sha256": "f9f3f4b63d064da7da8cf159af4a9a0e50269bd5db723e1cad31a84a1d873989"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-37dac76e5401/unicode-range-red.txt",
+      "bytes": 2113,
+      "sha256": "b6cf13e8d3985c10b0fcd1f3ff2070ad0bf682fff3cc60b1cec1b1fe4f44642f"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-37dac76e5401/unicode-range-restored.txt",
+      "bytes": 1047,
+      "sha256": "70a3e9988f7b18a37820bad6a4ff99006cec4148376e1d95d3b1c7c816a293b4"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-9aa5e627a970/normal.txt",
+      "bytes": 1047,
+      "sha256": "3d65127dcd8f5893b4c61bb1601439ee593df0b2368796caab50f41c224e1538"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-9aa5e627a970/results.json",
+      "bytes": 3343,
+      "sha256": "2bd788a183a127353f2ea6dbe17af49d371b6a6d7192cea3b78bd7fae744f99f"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-9aa5e627a970/unicode-range-red.txt",
+      "bytes": 2111,
+      "sha256": "2310aa2af55b3581737b9a9130eeae5f5ef1f7dad23b43bc50f401b3ad01d512"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-9aa5e627a970/unicode-range-restored.txt",
+      "bytes": 1048,
+      "sha256": "aa14650e5f72cff1ce225ea82663bde3b92e6894b11cf24b76425cc788fb28ca"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5f0356fb4baf/extract.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5f0356fb4baf/gap-red.txt",
+      "bytes": 242,
+      "sha256": "c1bd567fe2583e5f92e1657f9b9d363d6646c455d2994a67110797a9f0b705f6"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5f0356fb4baf/gap-restored.txt",
+      "bytes": 163,
+      "sha256": "6ad5cdc86b21d90eab9b48aad78185fbb578b4498c241e29394b62ca8d40e45e"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5f0356fb4baf/normal.txt",
+      "bytes": 1087,
+      "sha256": "cef7b03e568e8ecf0d3bd3dda5b826cb645f680c35e1e75a811e20b2e41e0d82"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5f0356fb4baf/results.json",
+      "bytes": 2062,
+      "sha256": "845e9e9fc7e13aa9b18702f2ca390e8fec13bf43e54412b05d09a73ec068d4a5"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-9e0086b1ce63/extract.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-9e0086b1ce63/gap-red.txt",
+      "bytes": 242,
+      "sha256": "2e946901c0df69b4f12492e1b7c29c44af980b09c65abfeb37bbf79733cd4f8f"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-9e0086b1ce63/gap-restored.txt",
+      "bytes": 165,
+      "sha256": "7796bd1745ede3b20bf8790b940b53621a6723935a8a8ab702a7f23ea391fed2"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-9e0086b1ce63/normal.txt",
+      "bytes": 1087,
+      "sha256": "cef7b03e568e8ecf0d3bd3dda5b826cb645f680c35e1e75a811e20b2e41e0d82"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-9e0086b1ce63/results.json",
+      "bytes": 2062,
+      "sha256": "fc8448b989536ed394ee386d2c5ca19f54b9e5a3b69641479084708811ad8ba2"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-03323f2fde61/results.json",
+      "bytes": 25577,
+      "sha256": "620cccd48df20a23a582b38ef05ee456dee6e32efdf13b2db07a26bdab2bcb1f"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-232f098f60e2/results.json",
+      "bytes": 25769,
+      "sha256": "528c50406323cd4a4936976e741b8532f1504672a328b11170d1d8c1714e598e"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-6d1e1e5586b4/results.json",
+      "bytes": 25769,
+      "sha256": "872f5cce00bd5c441f8d99c355ae1468d0f18d718f1ef859be762c80d55c1289"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-944b01397f8b/results.json",
+      "bytes": 23187,
+      "sha256": "4bc8d759107dd89feffbf7cb991d54f963fc3f166b6d805b3c7f7d80c4b2279f"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-a2819488870e/results.json",
+      "bytes": 24332,
+      "sha256": "4358139b31cdaadf479781bc129c36b9fef5202b820b8633b38f056826686437"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-f39d20dfed14/results.json",
+      "bytes": 26176,
+      "sha256": "dead422c1e9de09dc00fccbfbe66eb57aed02454e947346a4bac33f155b7064b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 6739,
+      "sha256": "41ca1f50f7deb45127697bc391a0bb2efa490c2c97cdaf058eae8a55896c3efe"
+    },
+    {
+      "path": "scripts/check-embedding-component.mjs",
+      "bytes": 11075,
+      "sha256": "da16afd624c388ede64160ae055282422c1dfdbd4d3c03262102b529e63115fa"
+    },
+    {
+      "path": "scripts/check-semantic-contract.mjs",
+      "bytes": 2625,
+      "sha256": "2cedbf1060fae2df58e0592887de57c7756e3077fc23d9df48366ac32c971976"
+    },
+    {
+      "path": "scripts/check-semantic-ranking.mjs",
+      "bytes": 7437,
+      "sha256": "09bd55fd75b162830abfd6fc496b3a7d145626cc0c171538825d929eb528307d"
+    },
+    {
+      "path": "scripts/check-semantic-storage-contract.mjs",
+      "bytes": 13364,
+      "sha256": "47e12095dc7abba9fb114fb49744988b577f73b24ca43ac2fc6b5aabb02bc534"
+    },
+    {
+      "path": "scripts/semantic-contract.mjs",
+      "bytes": 7797,
+      "sha256": "6cda71825fcb2569a3a310ddf09d8d4264e9d321cde43a567fb94523fbec8724"
+    },
+    {
+      "path": "scripts/semantic-contract.test.mjs",
+      "bytes": 10974,
+      "sha256": "3aa2b1a768478bc51e58c14f10c55ba8aa3e3790f715da49ed8e78c9e45895f0"
+    }
+  ],
+  "actual_budget_micro_cny": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "paid_calls_this_batch": 0,
+  "formal_model_executions": 0,
+  "remaining": [
+    "C2 gateway/index/jobs/quota/HTTP/UI",
+    "real migration9/dirty/repair/backup8/restore8",
+    "C3 formal quality/200 authorization/performance",
+    "new original full gate",
+    "deferred remote closeout"
+  ]
+}

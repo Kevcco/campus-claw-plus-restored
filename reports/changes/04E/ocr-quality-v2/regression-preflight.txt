@@ -1,0 +1,23 @@
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs scripts/ocr-quality.test.mjs && node scripts/check-ocr-quality-profile.mjs
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (93.432ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (83.496ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (8.8675ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (0.4578ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.3076ms)
+✔ DI-SC-16 separate scorer counts substitutions/deletions/insertions and deterministic alignment (1.268ms)
+✔ DI-SC-17 repeated words use global character position, not best geometry or first text match (0.8447ms)
+✔ DI-SC-17 split words union boxes without using gold geometry during matching (1.0165ms)
+✔ DI-SC-16/17 missing pages, empty/duplicated denominators and omitted boxes cannot pass (0.7945ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.0099
+DI-SC-16/17: recognition and scoring configuration frozen before first blind run; no production activation

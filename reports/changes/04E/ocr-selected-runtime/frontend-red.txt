@@ -1,0 +1,29 @@
+✔ DI-SC-05/18 frontend agrees with both frozen schema paths and preserves 200-page original status (198.5408ms)
+✖ DI-SC-17/18 source words use Unicode offsets and immutable original raster boxes (0.3382ms)
+✔ DI-SC-18 reviewed page membership and historical citations are checked against fixed revisions (0.3902ms)
+✔ DI-SC-18 review validates full byte limits, preserves whitespace and snapshots caller mutation (61.4333ms)
+✔ DI-SC-18/19 seven operations keep exact paths, empty POST bodies, accepted revisions and Unicode query (1.1498ms)
+✔ DI-SC-18 private source and writes stop before transport for students; no automatic replay of lost receipts (0.6927ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 852.4634
+
+✖ failing tests:
+
+test at frontend\tests\ocr.test.mjs:23:1
+✖ DI-SC-17/18 source words use Unicode offsets and immutable original raster boxes (0.3382ms)
+  Error: OCR响应格式无效，请刷新后重试。
+      at bad (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/frontend/src/ocr/contracts.ts:14:34)
+      at parseSource (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/frontend/src/ocr/contracts.ts:50:320)
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/frontend/tests/ocr.test.mjs:25:19)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)

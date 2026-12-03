@@ -1,0 +1,30 @@
+{
+  "model": "qwen3-vl-plus",
+  "scope": "synthetic visual capability only, not grading quality",
+  "image_sha256": "f0e445ad5e36361dc9195ab77ba6f7f7e1c9f21d94da4ca72cc972b9b25823c7",
+  "expected_number": "932599",
+  "call_limit": 1,
+  "batch_ceiling_micro_cny": 32560,
+  "source_sha256": "000657f9168ea4e08a05244071626db2478f04afcfeb9617c231718a41a1fce8",
+  "budget_before": [
+    20000000,
+    104892,
+    614192,
+    0
+  ],
+  "reserved_ceiling_micro_cny": 32560,
+  "attempted": true,
+  "completed": false,
+  "error_class": "VisionUpstreamError",
+  "upstream_status": 403,
+  "upstream_code": "AccessDenied.Unpurchased",
+  "duration_ms": 2231,
+  "budget_after": [
+    20000000,
+    104892,
+    646752,
+    0
+  ],
+  "number_correct": false,
+  "success": false
+}

@@ -1,0 +1,329 @@
+{
+  "owner": "小张",
+  "scope": "independent six exact patched artifacts and controls, not same-run runtime/full gate or release",
+  "archive": {
+    "path": "originals.zip",
+    "bytes": 243106,
+    "sha256": "2744aa00680dd5e1494683a1d6dcbb8a3edbd2dd6f0bf91a9109a0fe97771a53"
+  },
+  "images": [
+    {
+      "image_id": "sha256:919a95e0aca1a405b956adbfcdefa7a0571cae2e3c3662cb62f7ea99b54a21df",
+      "scanner": "aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+      "raw_sha256": "423cafa98e1d6f5d4906c61876599a258fcac18f3d8aa659d33803a2f2c928ed",
+      "HIGH": 0,
+      "CRITICAL": 0,
+      "gosu_go": "1.27.4",
+      "security_rpms": [
+        "krb5-libs 1.21.1-10.0.1.el9_9.2 x86_64",
+        "libblkid 2.37.4-28.0.1.el9_9.1 x86_64",
+        "libmount 2.37.4-28.0.1.el9_9.1 x86_64",
+        "libsmartcols 2.37.4-28.0.1.el9_9.1 x86_64",
+        "libuuid 2.37.4-28.0.1.el9_9.1 x86_64"
+      ],
+      "filesystem_layers": 1,
+      "image_bytes": 378458304,
+      "vulnerability_database": {
+        "Version": 2,
+        "NextUpdate": "2026-11-20T19:04:59.970326708Z",
+        "UpdatedAt": "2026-11-19T19:04:59.970326968Z",
+        "DownloadedAt": "2026-11-19T19:35:17.450462205Z"
+      }
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:ec9a63ce52b743deb1e7ce9cd129b9d98f9422678a252c741b44f89db5a809d9",
+      "dockerfile_sha256": "0a04f7de82ad88e7035f3c379ac0c1f79565b86f145a913fbad3a383861c0f55",
+      "raw_sha256": "b9befdd2788a7d8da7a48deab2d1e7e3b8a825b2cacc8676c469bc7857df3bb8",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:486b44880f1dccad91d0ac28bbc83dd5968ab9e24f354d2de3c8e9ba2839f5d3",
+      "dockerfile_sha256": "c7b76c7861a84baa48630c5b1074c96e974b03d81ee68da77f2ed1f93ee1cd14",
+      "raw_sha256": "5a60bc18c3a1accad0356a642bc3b5a7ee66c9e96ca935a6e5ce1aff9245517c",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:a47b5b359a9710b21fad387fc65e223c47ed8584297d2f7ece204b8d804fb141",
+      "dockerfile_sha256": "79bb30a19090624b882732fc7defc18b8cf08703ef47836d46d30625c572a90f",
+      "raw_sha256": "48bc618dd7425858a427fe6189ef27fa6d233e946ecffe929f2ce0699f6331b9",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:fc0af13ede013b30ceeacf956fb8c9889b3db982ea539d948e86025055d9cea8",
+      "dockerfile_sha256": "120e8a3448ca78465a2c1ed224726e36b0445410c4b1dc44b65c751ed52e19fa",
+      "raw_sha256": "fdee58699da6b658af657a1e1eb49de9764c2c63d08bca1fa6eb85069e9c219d",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:82f5ca6ac1c0d473bd36084ba39c975b5c2f1605001a7956e34ecd98b070721a",
+      "dockerfile_sha256": "e4fa43c65afe3afa06d1645e84a5d8834b442780f87c10ebbf20d9338b329363",
+      "raw_sha256": "21ffda395287667f26213453939f3ff8c2fc2a02104d49000c2e01cb5b95675e",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "backend/Dockerfile",
+      "bytes": 538,
+      "sha256": "0a04f7de82ad88e7035f3c379ac0c1f79565b86f145a913fbad3a383861c0f55"
+    },
+    {
+      "path": "backend/Dockerfile.identity",
+      "bytes": 801,
+      "sha256": "c7b76c7861a84baa48630c5b1074c96e974b03d81ee68da77f2ed1f93ee1cd14"
+    },
+    {
+      "path": "deploy/identity/mysql/Dockerfile",
+      "bytes": 3979,
+      "sha256": "f626e7784031043eb6b1cfe76cc4a0c62b8740bff6500aba3df983af910ec9bd"
+    },
+    {
+      "path": "docs/contracts/mysql-runtime-filesystem-20261120.json",
+      "bytes": 3776,
+      "sha256": "6c0435ef58235eb76a72569e29f0458301f6cf028dd53a5a5a576c76c31acc9a"
+    },
+    {
+      "path": "docs/contracts/mysql-security-maintenance-20261120.json",
+      "bytes": 7265,
+      "sha256": "d210add91efc3beb3da1824b1a19ee4c5bdb85f50eeb308d9eb3dd1b109ef857"
+    },
+    {
+      "path": "docs/contracts/nginx-security-20261120.json",
+      "bytes": 1648,
+      "sha256": "0fc53b5d4c0d6b7786202a4056f8ea42e1bb15d076a61ba1e2fcef6734a55b6c"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "bytes": 703,
+      "sha256": "79bb30a19090624b882732fc7defc18b8cf08703ef47836d46d30625c572a90f"
+    },
+    {
+      "path": "output/application-image-verify/admin.json",
+      "bytes": 6550,
+      "sha256": "5a60bc18c3a1accad0356a642bc3b5a7ee66c9e96ca935a6e5ce1aff9245517c"
+    },
+    {
+      "path": "output/application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "b9befdd2788a7d8da7a48deab2d1e7e3b8a825b2cacc8676c469bc7857df3bb8"
+    },
+    {
+      "path": "output/application-image-verify/document-ocr.json",
+      "bytes": 124140,
+      "sha256": "21ffda395287667f26213453939f3ff8c2fc2a02104d49000c2e01cb5b95675e"
+    },
+    {
+      "path": "output/application-image-verify/document-parser.json",
+      "bytes": 89588,
+      "sha256": "fdee58699da6b658af657a1e1eb49de9764c2c63d08bca1fa6eb85069e9c219d"
+    },
+    {
+      "path": "output/application-image-verify/frontend.json",
+      "bytes": 162295,
+      "sha256": "48bc618dd7425858a427fe6189ef27fa6d233e946ecffe929f2ce0699f6331b9"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "bytes": 22073,
+      "sha256": "5510fc3ac00fa4c9c6cbea0ef109d1d88fd95bd415bc22f3e13a22c6be787d39"
+    },
+    {
+      "path": "output/security-maintenance-20261120/application-before-results.json",
+      "bytes": 11377,
+      "sha256": "3ee58c1bc32cf1fef2472f74905fda1924a3e5f2c9418dd0df60302ee284cba9"
+    },
+    {
+      "path": "output/security-maintenance-20261120/application-images-check.txt",
+      "bytes": 591,
+      "sha256": "bccf898a809e97fe512fb1a51f8a93bf131609432185b16aa70499978ed2c08f"
+    },
+    {
+      "path": "output/security-maintenance-20261120/application-images-patched-check.txt",
+      "bytes": 988,
+      "sha256": "7a80f6b32d240de02d133e8445fc121020a84364e5116e9ababc834210835f38"
+    },
+    {
+      "path": "output/security-maintenance-20261120/backend-check.txt",
+      "bytes": 10250,
+      "sha256": "b8ae3897c163e2edd16afa8cba03741d3900a0fe5f8e85c0c3f16139c55df7ae"
+    },
+    {
+      "path": "output/security-maintenance-20261120/frontend-before.json",
+      "bytes": 180690,
+      "sha256": "ade32d49b2fd9cc81685b861b9bfb0fb5604f0e2a2bced5d48fc0c9271284bc8"
+    },
+    {
+      "path": "output/security-maintenance-20261120/go-version.txt",
+      "bytes": 32,
+      "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+    },
+    {
+      "path": "output/security-maintenance-20261120/golang-1.27.4-index.json",
+      "bytes": 9695,
+      "sha256": "205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf"
+    },
+    {
+      "path": "output/security-maintenance-20261120/maintenance-unit-current.txt",
+      "bytes": 513,
+      "sha256": "ba3400ee84ec68ddb4152082ecb7002dbdb2d6f53cad159853a4e2ac67eff6a1"
+    },
+    {
+      "path": "output/security-maintenance-20261120/mysql-first-candidate-audit-results.json",
+      "bytes": 15266,
+      "sha256": "882a78b66e519a29419d94f48cd316dc3bc0a5c58d0702b6ccb2ea7252067639"
+    },
+    {
+      "path": "output/security-maintenance-20261120/mysql-first-candidate-audit.txt",
+      "bytes": 478,
+      "sha256": "d04bdcabfe3cdb73927937ab5dd67e60728b382e15dafb26f439b2e1d733d19f"
+    },
+    {
+      "path": "output/security-maintenance-20261120/mysql-patched-results.json",
+      "bytes": 11392,
+      "sha256": "8ce214f45c54265034ea224a2239d5b603ad78a8a6e827a39e33b543db50f2f9"
+    },
+    {
+      "path": "output/security-maintenance-20261120/mysql-patched.json",
+      "bytes": 1185176,
+      "sha256": "423cafa98e1d6f5d4906c61876599a258fcac18f3d8aa659d33803a2f2c928ed"
+    },
+    {
+      "path": "output/security-maintenance-20261120/mysql-prepared-candidate-audit.txt",
+      "bytes": 503,
+      "sha256": "eed1a4a1ddebc4cc6235efcf73033315922c34a746e33abd807a6fc9858936e9"
+    },
+    {
+      "path": "output/security-maintenance-20261120/nginx-1.30.7-index.json",
+      "bytes": 9040,
+      "sha256": "bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598"
+    },
+    {
+      "path": "output/security-maintenance-20261120/official-rpm-inputs.json",
+      "bytes": 2490,
+      "sha256": "b9730b055d5d30e1bd9566b3988f68165b78178c87e119e525d799400d4af941"
+    },
+    {
+      "path": "output/security-maintenance-20261120/package-controls-current.txt",
+      "bytes": 224,
+      "sha256": "fc5262130969072ab76b41c4eb3809db0f32fa87304560076a46aa44ca0245f3"
+    },
+    {
+      "path": "output/security-maintenance-20261120/repomd.xml",
+      "bytes": 4362,
+      "sha256": "8276828369a882d70ca273129596bd379c2fecd5349a709347e2f4755b4d6ff1"
+    },
+    {
+      "path": "output/security-maintenance-20261120/rpm-signatures.txt",
+      "bytes": 1064,
+      "sha256": "a63cfb41007caa4e42154ffca6c278548232ebb1accf1bd0708767bf54e2beed"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/build-actual-pinned-rpm-stage.txt",
+      "bytes": 4121,
+      "sha256": "da04907791c8cb77bae04d327e1e8b36784ad45681cc102f5419222cd16698da"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/compiler-normal.txt",
+      "bytes": 399,
+      "sha256": "c6de16d71aad935a8ca03d7727110bab1f21586d680ce68ef5b9daf97347dc37"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/compiler-restored.txt",
+      "bytes": 400,
+      "sha256": "4edcd88b1b2a4a6996e59f032169cd39735b67d5fff574db61de8bad9283c369"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/compiler-version-red.txt",
+      "bytes": 1476,
+      "sha256": "8f7e04cc46ca3e1e25a367ca2cd6c63110a4ddb7236f5a1da2121fcd04f9b221"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/copy-only-public-rpms.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/create-owned-copy-container.txt",
+      "bytes": 65,
+      "sha256": "9746860e8e9be0a8103389381bdc8f767b789e0adc76cfb321a1d10a6da304b6"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/empty-trust-red.txt",
+      "bytes": 186,
+      "sha256": "a94f86ccd04755d9485f810ad3a9e6021ac776e9408646a84371f0196d0d3cba"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/real-five-signatures.txt",
+      "bytes": 919,
+      "sha256": "45e48a1b51670579eb3ed1ba4a572c5ded7df6d6ac66f1f2d57369b982b9585e"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/results.json",
+      "bytes": 2626,
+      "sha256": "892ecba549997db0255d52202d3e06ebe353874d7d1ed7392d9a87e81a1150bd"
+    },
+    {
+      "path": "output/security-package-controls/campus-security-controls-920bd239fd35/tampered-payload-red.txt",
+      "bytes": 588,
+      "sha256": "2c6452cff57acc0aa26647570600a4fd1730d32b251fc5c28068b5801c5477da"
+    },
+    {
+      "path": "reports/changes/10/security-maintenance-20261120/oracle-advisory-extract.xml",
+      "bytes": 17082,
+      "sha256": "80d14857155d05b2ebc6dfcd7b8b19e1b4ae31dff316e19889a4c66d089d185d"
+    },
+    {
+      "path": "scripts/application-image-report.mjs",
+      "bytes": 2350,
+      "sha256": "8cd776d2cd2a654b34cea3b169d857700fbc8a64355c12840d8dc2fae5d34e22"
+    },
+    {
+      "path": "scripts/application-image-report.test.mjs",
+      "bytes": 3168,
+      "sha256": "1c96ceee306b538f65d9785663d5bd3e652d8e24968791016ae29aee8103487e"
+    },
+    {
+      "path": "scripts/check-backend.mjs",
+      "bytes": 1310,
+      "sha256": "a52ae6d2a6eab22d2966880fbbfc12a2eaa8516b14eaf38755ece6bbc5b895ef"
+    },
+    {
+      "path": "scripts/toolchain-maintenance.test.mjs",
+      "bytes": 2351,
+      "sha256": "11879192e409931508cc03757b00cfb5ea347356e5b92877cc08334bc33abc5a"
+    },
+    {
+      "path": "scripts/toolchain.json",
+      "bytes": 795,
+      "sha256": "95b4a27cebbadcf48148a4b9dc85b5a4b616960a34e6c23fe2750598b3439875"
+    },
+    {
+      "path": "scripts/verify-mysql-image.mjs",
+      "bytes": 8126,
+      "sha256": "13d48d0921cd54624992224b45c6e0eca4352c29745d85ed20ba66c259757984"
+    },
+    {
+      "path": "scripts/verify-security-package-controls.mjs",
+      "bytes": 5324,
+      "sha256": "84e7ac3583309abdcb8c72847d84629f892128ee58135f2976d336ea2d3223e5"
+    }
+  ],
+  "oracle_extract": "two structured update elements, complete original signed/checksummed updateinfo retained only in ignored research; official source URL/full SHA in official-rpm-inputs.json",
+  "model_calls": 0,
+  "remaining": [
+    "original complete gate",
+    "default HTTPS/SQL/restore",
+    "final public source scan",
+    "04E C2/C3 and five proposal closure"
+  ]
+}

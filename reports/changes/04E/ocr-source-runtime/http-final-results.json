@@ -1,0 +1,139 @@
+{
+  "run_id": "campus-source-http-7556e8edbfa3",
+  "exit_code": 0,
+  "scope": "Image-owned real HTTP/OCR development regression; not formal quality or default activation",
+  "image_id": "sha256:4786343e09db6017761cefbed47adec59807ea927e3a15e72cdb75a876263572",
+  "baseline_image_id": "sha256:64fa04a29ab922c9a442aa941089ab9cebacd49baa3c220903da98da6f860cae",
+  "test_sha256": "a1e76a90b952dab4ef6f62f2434631a8b1936a680e84b55f93ef2c9b65677960",
+  "driver_sha256": "7fbcd217b6aef771f170792e33f16ffe192a7ff7e36990cd2ed4c65a34e3d54f",
+  "fixtures": [
+    {
+      "name": "dev-01.png",
+      "source": "document-parser/testdata/ocr-v1/development-positive/dev-01.png",
+      "sha256": "3293b3495ecf415c5d27df53ca1bf7f0b740ddde884b14230aaf2b847f22ecae"
+    },
+    {
+      "name": "dev-02.jpg",
+      "source": "document-parser/testdata/ocr-v1/development-positive/dev-02.jpg",
+      "sha256": "8317527f512daa93c0cf1fc93f2bd3d3238b2694e1e26fe011ad28fd1c0a8e14"
+    },
+    {
+      "name": "dev-03.png",
+      "source": "document-parser/testdata/ocr-v1/development-positive/dev-03.png",
+      "sha256": "134d0284239aafc50e9b0999f4a02d911b76d870768c5a412a9f2ece0c8806f5"
+    },
+    {
+      "name": "dev-04.png",
+      "source": "document-parser/testdata/ocr-v1/development-positive/dev-04.png",
+      "sha256": "8d2b1cc9ecc5d71b97af7af6243997b993ae5d1f7db3abf379763de658041fa4"
+    },
+    {
+      "name": "development-positive.pdf",
+      "source": "document-parser/testdata/ocr-v1/pdf/development-positive.pdf",
+      "sha256": "bfb8a3728453b52a80a254e872b6d417fe0ee4314310e28045b5f81a079e2135"
+    },
+    {
+      "name": "partial-blank.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/partial-blank.pdf",
+      "sha256": "18eae8ecea363be5a324eb33aef87d45d90c467fb2f2799c2d22e59cb9f2c005"
+    },
+    {
+      "name": "encrypted.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/encrypted.pdf",
+      "sha256": "98f4e7784e6ea733511b8068bbdd3de8665d3b2eb48de604263bb4bc504bb961"
+    },
+    {
+      "name": "oversized.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/oversized.pdf",
+      "sha256": "a52ebd3a81fc025fe0acca4c09daa94bfdd083b3b8f0a6687a29bbe5116666ca"
+    },
+    {
+      "name": "too-many.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/too-many.pdf",
+      "sha256": "0b64cd6f090cfd8cd59190b8f18a9f305e4d4e21db0e935d8a031bb7a35a2a10"
+    },
+    {
+      "name": "corrupt.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/corrupt.pdf",
+      "sha256": "0d766bb4d197b94ace3389d0451cbc7c661abc524eef736a8549153d9705e529"
+    },
+    {
+      "name": "text-only.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/text-only.pdf",
+      "sha256": "9160d3acb2349879d1e6b794ae4f6f31c1770847a647de2281a93a51f515f917"
+    },
+    {
+      "name": "mixed.pdf",
+      "source": "document-parser/testdata/ocr-mixed-v2/mixed.pdf",
+      "sha256": "e19438b029f503f70f4d2134623efa9d3dc1388d7222d16c10f82111fb17ba22"
+    }
+  ],
+  "results": [
+    {
+      "label": "source",
+      "image_id": "sha256:4786343e09db6017761cefbed47adec59807ea927e3a15e72cdb75a876263572",
+      "exit_code": 0,
+      "duration_ms": 30270
+    },
+    {
+      "label": "baseline",
+      "image_id": "sha256:64fa04a29ab922c9a442aa941089ab9cebacd49baa3c220903da98da6f860cae",
+      "exit_code": 0,
+      "duration_ms": 29566
+    }
+  ],
+  "responses": [
+    {
+      "name": "dev-01.png.response.json",
+      "source_sha256": "36954c93adf92a113298005fb762bab6fbb25fcdecf1ccbf121f5d11aaaace77",
+      "baseline_sha256": "36954c93adf92a113298005fb762bab6fbb25fcdecf1ccbf121f5d11aaaace77",
+      "byte_equal": true
+    },
+    {
+      "name": "dev-02.jpg.response.json",
+      "source_sha256": "2f1d51dca409392f606b0f835a2a954b02b0597095a8cc0f8b0cea8208121472",
+      "baseline_sha256": "2f1d51dca409392f606b0f835a2a954b02b0597095a8cc0f8b0cea8208121472",
+      "byte_equal": true
+    },
+    {
+      "name": "dev-03.png.response.json",
+      "source_sha256": "b41cdc216c982ec970b09799d9f2fcd1ef45b940f6a2ef4c3dc256df38c60e7d",
+      "baseline_sha256": "b41cdc216c982ec970b09799d9f2fcd1ef45b940f6a2ef4c3dc256df38c60e7d",
+      "byte_equal": true
+    },
+    {
+      "name": "dev-04.png.response.json",
+      "source_sha256": "12103a0170eeca14c0fb0fcbe36f68b215a2a699c900e80c64bcccab97bd3c71",
+      "baseline_sha256": "12103a0170eeca14c0fb0fcbe36f68b215a2a699c900e80c64bcccab97bd3c71",
+      "byte_equal": true
+    },
+    {
+      "name": "development-positive.pdf.response.json",
+      "source_sha256": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4",
+      "baseline_sha256": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4",
+      "byte_equal": true
+    },
+    {
+      "name": "mixed.pdf.response.json",
+      "source_sha256": "b7d5059d1858c94e7d568fbe315a2c24feb4ef78c927e390b6d02df3636a8ca1",
+      "baseline_sha256": "b7d5059d1858c94e7d568fbe315a2c24feb4ef78c927e390b6d02df3636a8ca1",
+      "byte_equal": true
+    },
+    {
+      "name": "text-only.pdf.response.json",
+      "source_sha256": "4d8291581d53efc17db53b84257c6eca844f6f7cbb9cd623a41bf52029da9218",
+      "baseline_sha256": "4d8291581d53efc17db53b84257c6eca844f6f7cbb9cd623a41bf52029da9218",
+      "byte_equal": true
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "campus-source-http-7556e8edbfa3-source",
+      "ok": true
+    },
+    {
+      "name": "campus-source-http-7556e8edbfa3-baseline",
+      "ok": true
+    }
+  ]
+}

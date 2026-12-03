@@ -6,27 +6,40 @@ import (
 	"errors"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/assignments"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"time"
 )
 
 type Store struct {
-	DB *sql.DB
+	SessionPolicies bool
+	PersonalModels  bool
+	DB              *sql.DB
+	ImageOriginals  bool // Explicit prepared8 component; default assembly is false.
 	// Nil in production; interrupts public document transactions in real SQL tests.
 	DocumentHook func(stage string) error
+	// SemanticHook interrupts owned prepared9 integration transactions only.
+	SemanticHook func(stage string) error
 	// MaterialHook injects transaction failures in tests; production leaves it nil.
 	MaterialHook func(stage string, step int) error
 	// Assignment hooks are nil in production; deterministic SQL/transaction
 	// fault boundaries exist only for integration-test assembly.
-	AssignmentHook  func(stage string, step int) error
-	AssignmentClock func(context.Context, *sql.Tx) (time.Time, error)
+	AssignmentHook                  func(stage string, step int) error
+	AssignmentClock                 func(context.Context, *sql.Tx) (time.Time, error)
+	AssignmentGrading               bool // Explicitly provisioned grading runtime only.
+	AssignmentFilesEnabled          bool // Explicitly provisioned original answer files.
+	VisualGradingEnabled            bool
+	AssignmentTranscriptionsEnabled bool
+	VisualAutoApproved              bool
+	VisualAutoGuard                 func(context.Context) bool
 	// A successful execution requires an explicitly bound transaction adapter.
-	// Production has no executor or adapter; integration tests use an isolated
-	// receipt table. Future 08 writes its own result in this same transaction.
+	// The default runtime leaves it nil. The grading runtime uses the same
+	// transaction to preserve the approved result and close the task.
 	AssignmentReceipt func(context.Context, *sql.Tx, assignments.Receipt) error
 }
 type transaction struct {
-	tx  *sql.Tx
-	ctx context.Context
+	tx       *sql.Tx
+	ctx      context.Context
+	policies bool
 }
 
 func translated(e error) error {
@@ -47,7 +60,7 @@ func (s *Store) Within(ctx context.Context, fn func(identity.Tx) error) error {
 		return translated(e)
 	}
 	defer tx.Rollback()
-	if e = fn(&transaction{tx, ctx}); e != nil {
+	if e = fn(&transaction{tx: tx, ctx: ctx, policies: s.SessionPolicies}); e != nil {
 		return e
 	}
 	// An unsuccessful COMMIT response does not prove rollback. Never retry it.
@@ -89,6 +102,9 @@ const sessionCols = "id,user_id,class_id,version,security_version,refresh_hash,r
 
 func (t *transaction) session(query string, arg any) (s identity.Session, e error) {
 	e = t.tx.QueryRowContext(t.ctx, query, arg).Scan(&s.ID, &s.UserID, &s.ClassID, &s.Version, &s.SecurityVersion, &s.RefreshHash, &s.RefreshExpires, &s.Revoked)
+	if e == nil {
+		e = t.loadPolicy(&s)
+	}
 	return s, translated(e)
 }
 func (t *transaction) SessionByRefresh(hash []byte) (identity.Session, error) {
@@ -141,5 +157,11 @@ func (t *transaction) RevokeUser(uid string) error {
 }
 func (t *transaction) Audit(a identity.Audit) error {
 	_, e := t.tx.ExecContext(t.ctx, "INSERT INTO auth_audit (action,result,user_id,session_id,request_id,occurred_at) VALUES (?,?,NULLIF(?,''),NULLIF(?,''),?,?)", a.Action, a.Result, a.UserID, a.SessionID, a.RequestID, a.At)
-	return translated(e)
+	if e != nil {
+		return translated(e)
+	}
+	if publicaudit.RecordWrite(t.ctx, t.tx) != nil {
+		return identity.ErrUnavailable
+	}
+	return nil
 }

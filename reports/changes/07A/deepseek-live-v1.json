@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-23",
+  "model": "deepseek-flash",
+  "scope": "isolated HTTPS/MySQL with synthetic materials",
+  "authorized_calls": 2,
+  "actual_provider_calls": 2,
+  "authorized_maximum_hold_micro_cny": 417792,
+  "amount_convention": "Project ledger in micro CNY using reported usage and published peak rates. The cancelled request has no complete usage receipt.",
+  "preflight_model_calls": 0,
+  "profile_sha256": "895de6056d196592ac2e5cae6288907f69627c6443f31b8c20241f7dc8450f92",
+  "wallet_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 16883,
+    "held": 372736,
+    "breached": false,
+    "available": 19610381
+  },
+  "wallet_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 17321,
+    "held": 581632,
+    "breached": false,
+    "available": 19401047
+  },
+  "wallet": [
+    {
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 438
+    },
+    {
+      "state": "unknown",
+      "reserved": 208896,
+      "actual": null
+    }
+  ],
+  "outcomes": [
+    {
+      "case": "complete",
+      "frames": 10,
+      "status": "completed",
+      "terminal": "done",
+      "turn_id": "1",
+      "usage": {
+        "input_tokens": 106,
+        "output_tokens": 10
+      }
+    },
+    {
+      "case": "cancel",
+      "frames": 1,
+      "status": "cancelled",
+      "terminal": "CANCELLED",
+      "turn_id": "2",
+      "usage": null
+    }
+  ],
+  "upstream": [
+    {
+      "event": "assistant_validation_closed",
+      "case": "complete",
+      "upstream_opened": true,
+      "upstream_closed": true,
+      "token_frames": 10,
+      "duration_ms": 1633
+    },
+    {
+      "event": "assistant_validation_closed",
+      "case": "cancel",
+      "upstream_opened": true,
+      "upstream_closed": true,
+      "token_frames": 2,
+      "duration_ms": 1117
+    }
+  ],
+  "test_exit": 0,
+  "owned_resources_cleaned": true
+}

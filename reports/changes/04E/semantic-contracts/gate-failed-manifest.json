@@ -1,0 +1,265 @@
+{
+  "owner": "小张",
+  "scope": "same-source original gate stopped by refreshed vulnerability database; no runtime acceptance or success claim",
+  "exit_code": 1,
+  "time": "2026-11-19T19:36:34.483Z",
+  "source_fingerprint": "2c3cf8f37575dea5111cc55a116084f290dcc8e7c0e7930e6833bae5ccd2d19a",
+  "source_paths": 4029,
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 561551
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 4883
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 99714
+    },
+    {
+      "name": "verify",
+      "exitCode": 1,
+      "reason": "failed",
+      "signal": null,
+      "durationMs": 143907
+    }
+  ],
+  "HIGH": 24,
+  "CRITICAL": 0,
+  "affected_packages": [
+    "krb5-libs",
+    "libblkid",
+    "libmount",
+    "libsmartcols",
+    "libuuid",
+    "stdlib"
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-107364",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-107708",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-107778",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-107884",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-111423",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112314",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112315",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112316",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112317",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112318",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112319",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112320",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112321",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112322",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-112323",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-118380",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-119079",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-71199",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-71200",
+      "package": "krb5-libs",
+      "installed": "1.21.1-10.0.1.el9_8.1",
+      "fixed": "1.21.1-10.0.1.el9_9.2"
+    },
+    {
+      "id": "CVE-2026-53615",
+      "package": "libblkid",
+      "installed": "2.37.4-28.0.1.el9_9",
+      "fixed": "2.37.4-28.0.1.el9_9.1"
+    },
+    {
+      "id": "CVE-2026-53615",
+      "package": "libmount",
+      "installed": "2.37.4-28.0.1.el9_9",
+      "fixed": "2.37.4-28.0.1.el9_9.1"
+    },
+    {
+      "id": "CVE-2026-53615",
+      "package": "libsmartcols",
+      "installed": "2.37.4-28.0.1.el9_9",
+      "fixed": "2.37.4-28.0.1.el9_9.1"
+    },
+    {
+      "id": "CVE-2026-53615",
+      "package": "libuuid",
+      "installed": "2.37.4-28.0.1.el9_9",
+      "fixed": "2.37.4-28.0.1.el9_9.1"
+    },
+    {
+      "id": "CVE-2026-97054",
+      "package": "stdlib",
+      "installed": "v1.27.3",
+      "fixed": "1.26.11, 1.27.4"
+    }
+  ],
+  "archive": {
+    "path": "gate-failed-originals.zip",
+    "sha256": "2628c29185a368beb37e0a50cfaa6a4bfb268544d4d59c641967f58b4e93c289",
+    "bytes": 541422
+  },
+  "files": [
+    {
+      "path": "output/semantic-preparation/semantic-contracts-current-gate.txt",
+      "bytes": 57197,
+      "sha256": "0f812379ee65e44573bfe0fd631cb553a10cce21061571c5d22752187f04b506"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-current-gate-result.json",
+      "bytes": 646,
+      "sha256": "62621a301cd4ca866183e52c7d8e39c33955cadb23b19d8c437da9a0f36f466d"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-gate-source-before.json",
+      "bytes": 795382,
+      "sha256": "279f8c06fecce73969e6031766541a03dde3f837671c5f0e28cfa8a83e0683eb"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-gate-source-after.json",
+      "bytes": 795382,
+      "sha256": "279f8c06fecce73969e6031766541a03dde3f837671c5f0e28cfa8a83e0683eb"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-budget-before.json",
+      "bytes": 126,
+      "sha256": "a985cfdb7ba0069427992ceb3491aa58441b24549e1ac6ef2d4451123ae731c8"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-budget-after.json",
+      "bytes": 126,
+      "sha256": "a985cfdb7ba0069427992ceb3491aa58441b24549e1ac6ef2d4451123ae731c8"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-failed-gate/mysql-results.json",
+      "bytes": 9476,
+      "sha256": "16a50d3ac169646beca9f65e98a48d540f7868d28da75e2d1ccdb4802a15d08a"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-failed-gate/mysql.json",
+      "bytes": 1327215,
+      "sha256": "0857ed59068919452bdbc0d11ef63adcd88145d69a8138b2500c824c1e93313e"
+    },
+    {
+      "path": "output/semantic-preparation/semantic-contracts-failed-gate/service-batches-results.json",
+      "bytes": 4522,
+      "sha256": "2ae39e3ce708c625491cc4af530e4e3e3307130bea8f19c3bc35ba883d8dcef7"
+    }
+  ],
+  "project_budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "project_budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "paid_model_calls": 0
+}

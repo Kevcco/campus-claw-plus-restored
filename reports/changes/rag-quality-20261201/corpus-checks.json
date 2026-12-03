@@ -1,0 +1,140 @@
+{
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "scope": "DI-SC-20..23: offline actual100 formal/20 development gold/quote checks and synthetic metric unit tests; no real retrieval/quality result",
+  "image": "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+  "tests": 43,
+  "original_tests": 13,
+  "new_rag_tests": 22,
+  "classroom_wiring_tests": 3,
+  "corpus_tests": 5,
+  "sources": [
+    {
+      "path": "scripts/semantic_evaluation.py",
+      "sha256": "0ce01c92d911269efc350e847b2e8310199c536c0495511fbf02d650ce8e1f40"
+    },
+    {
+      "path": "scripts/test_semantic_evaluation.py",
+      "sha256": "42925f49be6dd5d090f094321d23d44f23e4bd7d8812b7b966d9d99e9fd5d960"
+    },
+    {
+      "path": "scripts/rag_quality.py",
+      "sha256": "1f80d584927ef80162ffdc00995b9117833149b310640dc6236345694357872e"
+    },
+    {
+      "path": "scripts/test_rag_quality.py",
+      "sha256": "08db17a6a4cd500130cd2591aecae3f7216cae685b47972e6b370098a127f77e"
+    },
+    {
+      "path": "scripts/build_rag_quality_corpus.py",
+      "sha256": "a4fbd0343cfac014551041d5091ebf9f2460f0a88ce29001dacc1933a6e3a8da"
+    },
+    {
+      "path": "scripts/test_rag_corpus.py",
+      "sha256": "7ca36d44a081ad229145ae34ed5cd1ff4ec6c0cce2a9742ab3dded218c9dd818"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/authoring.json",
+      "sha256": "160842aebd1822b77eb65b4de3fd68def30d2cd50db08df8588d45165b750b58"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/dataset.json",
+      "sha256": "79c77cb7aa72062322cfc398059b7a363ab6838df82221c29fdeaac8025ea14c"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/development.json",
+      "sha256": "030c07cfd631044ffe97b064efd0ea4e0c47fcda17efca215a110e3cbf812e82"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/formal.json",
+      "sha256": "e95cb327a7075d0e7f476d8859847874a33ee055637522990eebda62d4bc6986"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/documents.json",
+      "sha256": "3649e3b202647c6228060752f850fc1557ae7b3c8740eb3b183cd4160e60556a"
+    },
+    {
+      "path": "document-parser/testdata/rag-quality-v1/freeze.json",
+      "sha256": "07997a173db543b7f6892ab90ed30f14baa73dff95a0285b2ebb1fde5c0d8584"
+    },
+    {
+      "path": "scripts/local_delivery_generation.py",
+      "sha256": "6ab99ec2410622313378ea9b05c652ad1e9f4fbe8722addca0b29ebf7cf931bf"
+    },
+    {
+      "path": "scripts/test_classroom_generation_wiring.py",
+      "sha256": "4bf9315904c1f3ae27042b171fe0d84f3e6b138c688c060cf75e55d4d786463a"
+    },
+    {
+      "path": "model-service/budget.py",
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "sha256": "2a82ec7eaeed9ac00654bed26fd81903ceca7b725e3e6edcf2ea68623373651e"
+    },
+    {
+      "path": "model-service/google_embeddings.py",
+      "sha256": "04d1ce8b75fdc1b9931450510e108eabbc38232eb32e86cccb6e1472ee10435c"
+    },
+    {
+      "path": "model-service/transport_pool.py",
+      "sha256": "26c51f9241a577af500c6df125da1515b8d6ade0c68896f37e6ee7ee81bcfbb2"
+    },
+    {
+      "path": "model-service/runtime_wallet.py",
+      "sha256": "8ac25439780fcad90760d5277dc0a79edaf82cc60485fbff85474b21d666a779"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "sha256": "e23dfa83d256d955a70ee2432b355722b7dcc0b92ea68ebd57cdff2647667f12"
+    },
+    {
+      "path": "model-service/gateway_http.py",
+      "sha256": "328ee7de07474b0a3d6bbb9b31be801d436cd7219ecad57c0cf810973577ea5a"
+    },
+    {
+      "path": "model-service/gateway_main.py",
+      "sha256": "a3cf568d9d486d212a1d219728fc6add30b4d4d9ed92d55f709a0bc2ba0ef64c"
+    },
+    {
+      "path": "model-service/generation.py",
+      "sha256": "2428619047f7a136ded597b65ea3cbe09d253654f7fe0270babf1b694b6b26af"
+    },
+    {
+      "path": "model-service/generation_main.py",
+      "sha256": "464d931d71685eb8cada702e5c8c2a0c971f349426917253caf94a1a0d1c9140"
+    },
+    {
+      "path": "model-service/test_gateway_core.py",
+      "sha256": "4ead6f0e4fb76f0cb5c325bf5576447debe3a094a8155a0141fefc8efdee8965"
+    },
+    {
+      "path": "model-service/test_runtime_wallet.py",
+      "sha256": "7422b20b39ed79dd50295d4ce2335b4d623cf0bb8deae4a0e9022b44ad22d132"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/candidate-inputs.zip",
+      "sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/development-questions.json",
+      "sha256": "09ce7f1d43e3403d2c575f855e8afdf8fe3bf16303cec237f84f580e8c7f094a"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/formal-questions.json",
+      "sha256": "7adf7dd1c238d0c80422f0f58539f35323ae8316e2e4f864db61f22eef51470d"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v3/formal-questions.json",
+      "sha256": "1a9d5152b64b0c8e9f1ecb48efeccf55969aaf4375cb2f61e3de61c74568135e"
+    }
+  ],
+  "source_unchanged": true,
+  "cleanup": true,
+  "cleanup_probe": {
+    "id": "campus-semantic-evaluation-0c04a712d4d8",
+    "exit_code": 1,
+    "stderr": "error: no such object: campus-semantic-evaluation-0c04a712d4d8\n"
+  }
+}

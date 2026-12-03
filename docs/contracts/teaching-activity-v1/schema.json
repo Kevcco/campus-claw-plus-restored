@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.local/contracts/teaching-activity-v1/schema.json",
+  "$defs": {
+    "Activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "class_id",
+        "as_of",
+        "from",
+        "filters",
+        "counts",
+        "undated_reviews",
+        "undated_publications",
+        "total",
+        "items"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "class_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "days",
+            "kind",
+            "state",
+            "page",
+            "page_size"
+          ],
+          "properties": {
+            "days": {
+              "enum": [
+                7,
+                30
+              ]
+            },
+            "kind": {
+              "enum": [
+                "all",
+                "assignment",
+                "submission",
+                "publication",
+                "grading",
+                "indexing"
+              ]
+            },
+            "state": {
+              "enum": [
+                "all",
+                "succeeded",
+                "failed",
+                "unknown",
+                "running"
+              ]
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assignments",
+            "submissions",
+            "publications",
+            "attempts",
+            "succeeded",
+            "failed",
+            "unknown",
+            "running",
+            "ended",
+            "input_tokens",
+            "output_tokens",
+            "missing_usage"
+          ],
+          "properties": {
+            "assignments": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "submissions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "publications": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "succeeded": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "running": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ended": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "input_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "output_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "missing_usage": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "undated_reviews": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "undated_publications": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "object_id",
+              "title",
+              "at",
+              "state",
+              "input_tokens",
+              "output_tokens",
+              "duration_ms"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assignment",
+                  "submission",
+                  "publication",
+                  "grading",
+                  "indexing"
+                ]
+              },
+              "object_id": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "state": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "unknown",
+                  "running"
+                ]
+              },
+              "input_tokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "output_tokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "duration_ms": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Query": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "enum": [
+            "7",
+            "30"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "all",
+            "assignment",
+            "submission",
+            "publication",
+            "grading",
+            "indexing"
+          ]
+        },
+        "state": {
+          "enum": [
+            "all",
+            "succeeded",
+            "failed",
+            "unknown",
+            "running"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,3}|10000)$"
+        },
+        "page_size": {
+          "type": "string",
+          "pattern": "^(?:[1-9]|[1-4][0-9]|50)$"
+        }
+      }
+    }
+  }
+}

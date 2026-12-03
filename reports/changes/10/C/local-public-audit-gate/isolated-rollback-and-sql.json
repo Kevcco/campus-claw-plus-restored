@@ -1,0 +1,77 @@
+{
+  "scope": "Independent rollback drill and one instrumented integration case after the tenth gate",
+  "started": "2026-11-22T19:33:57.202Z",
+  "source": "ff72eef5e1a9c88ac257606feb5c869315c185396f697bab0735f64ee798fca9",
+  "full_gate_rerun": false,
+  "audit_and_rollback": {
+    "rollback_exit": 0,
+    "rollback_ms": 179992,
+    "audit_exit": 0,
+    "audit_ms": 237654
+  },
+  "rollback": {
+    "run_id": "campus-schema8-https-0e154c52b0e5",
+    "source_schema": 9,
+    "restored_schema": 8,
+    "rto_ms": 49976.517,
+    "driver_ms": 156895.488,
+    "valid_existing_sessions": 2,
+    "browser_old_cookie_valid": true,
+    "dual_path_responses": 33,
+    "project_model_calls": 0,
+    "real_budget_mounted": false,
+    "budget_same": true,
+    "runtime_cleanup_entries": 4
+  },
+  "image_cleanup": {
+    "current_tags": 7,
+    "rollback_references": 5,
+    "exit": 0
+  },
+  "standalone_sql_case": {
+    "name": "TestATBusinessWritePointRollbackAndControlledDeadline",
+    "exit": 0,
+    "wall_ms": 6530,
+    "phases_ms": {
+      "connect": 7,
+      "migrations": 5793,
+      "seed": 237,
+      "sessions": 222
+    },
+    "fixture_creation_share_percent": 88.7,
+    "resources_removed": true
+  },
+  "matching_tests": {
+    "historical_completed": 39,
+    "latest_completed": 25,
+    "common": 25,
+    "historical_sum_s": 97.35,
+    "latest_sum_s": 239.75
+  },
+  "receipts": [
+    {
+      "file": "output/delivery-gate/audit54-rollback-focus-1795376036068/timings.json",
+      "sha256": "5a58e3e090f742a40d83022bd6b3083f101b77c8bbfbf0673fb06ec4e84a8f16"
+    },
+    {
+      "file": "output/delivery-gate/audit54-rollback-focus-1795376036068/cleanup.json",
+      "sha256": "c11f5a8710b257d78429b9f56babda3cd9ed46f50423d3822d0baee2f350cb33"
+    },
+    {
+      "file": "output/delivery-gate/audit54-rollback-focus-1795376036068/sql-timing.mjs",
+      "sha256": "0b2336ecf372167e408863fdb4c23d437a8569825519040d3ce5a61c7d40559a"
+    },
+    {
+      "file": "output/delivery-gate/audit54-rollback-focus-1795376036068/sql-timing.json",
+      "sha256": "3bf78c7dffa7387880b0cbeb36ef520bcf804920a18a40107da7f0ceb382b2e2"
+    },
+    {
+      "file": "output/schema8-https-verify/campus-schema8-https-0e154c52b0e5/results.json",
+      "sha256": "6bb237f0728c50fa8759b78fba7fc37ed63acb4ba1693d4c4c2a27397ed6cda7"
+    },
+    {
+      "file": "reports/changes/04E/semantic-https-rollback8/gate-v2-success-originals.zip",
+      "sha256": "4cf7d6a7180dde001b6e28d627298644f9ecca44ec08057c4374022c45500d67"
+    }
+  ]
+}

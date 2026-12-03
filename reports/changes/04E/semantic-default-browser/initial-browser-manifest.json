@@ -1,0 +1,140 @@
+{
+  "scope": "first real default HTTPS/browser source+index succeeded; vector timed out at native5s; hybrid/student queries not sent; not C2/C3/full gate pass",
+  "exit_code": 1,
+  "provider_attempts": 2,
+  "new_confirmed_units": 4,
+  "new_unknown_reserved_units": 4096,
+  "unknown_attempts_retained": 7,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "available": 19923456,
+    "breached": false
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source_before": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "91d4ab4dc1580165365e04baecb420e8fabea6b8603b4915bbc4267a0c2ab17c"
+  },
+  "source_after": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "91d4ab4dc1580165365e04baecb420e8fabea6b8603b4915bbc4267a0c2ab17c"
+  },
+  "actual_receipts": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "c7cabd137b23473faae7862e2814e1fa",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 4865.092,
+      "prompt_tokens": 36,
+      "total_tokens": 36,
+      "provider_cost_usd": "3.6E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 4864.355,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.066,
+        "connect_tls_ms": 0.41,
+        "send_ms": 6.009,
+        "headers_ms": 4507.116,
+        "body_ms": 326.208,
+        "response_bytes": 88288
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "73f0b1bc40f3404a866780adb216a76f",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 504,
+      "reason": "model_timeout",
+      "duration_ms": 5017.463,
+      "prompt_tokens": null,
+      "total_tokens": null,
+      "provider_cost_usd": null,
+      "budget_units": null,
+      "attempt_state": "unknown",
+      "model_timings": {
+        "elapsed_ms": 5016.863,
+        "stage": "headers",
+        "operation_budget_seconds": 5,
+        "dns_ms": 0.053,
+        "connect_tls_ms": 0.361,
+        "send_ms": 15.26
+      }
+    }
+  ],
+  "artifact_count_independently_queried": false,
+  "files": [
+    {
+      "path": "output/semantic-default-browser/campus-wiring-d423434c51bb/driver.txt",
+      "sha256": "77b3b57dd7e46763cf3ae10827586b1b70116f70565dc33283387874a9cbbddd"
+    },
+    {
+      "path": "output/semantic-default-browser/campus-wiring-d423434c51bb/failure.txt",
+      "sha256": "b9924cd3a8b8afae0ad8e3b755b31f63e5b60c6ecaf08b8c5f626415569415c4"
+    },
+    {
+      "path": "output/semantic-default-browser/campus-wiring-d423434c51bb/results.json",
+      "sha256": "2dfe5017ccef40c39080fdfd6f5822d322a77567fefac60fedb00bf1a2bf25c7"
+    },
+    {
+      "path": "output/semantic-default-browser/campus-wiring-d423434c51bb/receipts.json",
+      "sha256": "bbd322d4644fb0c58d1656d3902a76f434ba843798f3c05fde26938c6410c7c9"
+    },
+    {
+      "path": "output/semantic-default-browser/campus-wiring-d423434c51bb/gateway.jsonl",
+      "sha256": "20c1c28c91ae4c66356b51ad7699b2dcea4e93c5f62de2df694d33e9b8691b25"
+    },
+    {
+      "path": "output/semantic-default-browser/results-v2.json",
+      "sha256": "a732f6f8f79dd33cce512a92f5f61c81e33e6812abf613a20fcdb7e150f6e221"
+    },
+    {
+      "path": "output/semantic-default-browser/attempt-v1.json",
+      "sha256": "977708523239b2bbd00d4453aa13e278d638030a1d8aef4b9f9e51a0d1c1e111"
+    },
+    {
+      "path": "output/semantic-default-browser/attempt-v2.json",
+      "sha256": "476db33066f13aa0a49108143749b82eb119ada146f12b19635469d1bbc0d479"
+    },
+    {
+      "path": "output/semantic-default-browser/claim-v2.json",
+      "sha256": "7a335a9ca07d5dd6dda6239a6fa98b3a87261ed8e7c88fa9d0f0040631433382"
+    },
+    {
+      "path": "output/semantic-default-browser/audits-v2.txt",
+      "sha256": "0aa3d8074690507eb66bcab1a68206dfed4ff105b9ccb5d11f8333602d2048b7"
+    },
+    {
+      "path": "output/semantic-default-browser/runtime-v2.txt",
+      "sha256": "72b086bf094263b133426ce7d4b18da14a4cc5b761948a81a62fbf19908ba2f4"
+    },
+    {
+      "path": "output/semantic-default-browser/project-images-cleanup-v2.json",
+      "sha256": "242ac7bbc1380f3e66d8ec164b376d89a4f782d1035246b25590f29d9ec7af48"
+    }
+  ],
+  "archive_sha256": "70b6812bd37d20ac13a70475339e455e286c87bf49faf3cf9347838910d9e088",
+  "next": "等待用户对5/6秒上限及正式p95目标是否改变的选择；不新增付费请求、不释放unknown或删除marker。可继续不依赖该选择的门禁/恢复检查。"
+}

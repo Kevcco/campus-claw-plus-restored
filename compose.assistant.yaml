@@ -1,0 +1,15 @@
+services:
+  backend:
+    command: ["--assistant"]
+  model-gateway:
+    build:
+      context: ${ASSISTANT_GATEWAY_CONTEXT:?Prepare the assistant gateway context}
+    env_file:
+      - ${ASSISTANT_PRIVATE_DIR:?Provide the assistant private runtime directory}/generation.env
+    volumes:
+      - type: bind
+        source: ${ASSISTANT_PRIVATE_DIR:?Provide the assistant private runtime directory}/profile.json
+        target: /run/generation/profile.json
+        read_only: true
+        bind:
+          create_host_path: false

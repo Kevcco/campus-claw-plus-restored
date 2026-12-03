@@ -75,7 +75,15 @@ func (s *Store) executeOCR(ctx context.Context, w Work, recognize Recognize, hea
 		reason string
 	}
 	done := make(chan answer, 1)
-	go func() { raw, reason := recognize(callCtx, w.Original); done <- answer{raw, reason} }()
+	finished := make(chan struct{})
+	go func() {
+		defer close(finished)
+		raw, reason := recognize(callCtx, w.Original)
+		done <- answer{raw, reason}
+	}()
+	// Cancellation/lease loss must also wait for the bounded private HTTP call,
+	// so application close cannot release its pool with recognition still live.
+	defer func() { cancel(); <-finished }()
 	ticker := time.NewTicker(heartbeat)
 	defer ticker.Stop()
 	for {

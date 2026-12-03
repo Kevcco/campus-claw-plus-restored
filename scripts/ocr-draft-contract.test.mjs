@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import SwaggerParser from '@apidevtools/swagger-parser'
 import {validateOCRResult,validateReview} from './ocr-contract-semantics.mjs'
+import {semanticLegacyRegistryView} from './contracts/semantic-runtime.mjs'
 const root=new URL('../docs/contracts/ocr-draft/',import.meta.url)
 const names=['OCRResult','OCRReview','OCRReviewReceipt']
 const schemas=names.map(n=>JSON.parse(readFileSync(new URL(n+'.schema.json',root))))
@@ -28,11 +29,12 @@ test('DI-SC-18 review requires explicit acknowledgement, bounded content and ser
  for(const c of [{...context,role:'student'},{...context,sameClass:false},{...context,latestDraftRevision:3},{...context,pageCount:2}])assert.throws(()=>validateReview(review,c))
  assert.throws(()=>validateReview({...review,pages:[{page:2,text:'text'}]},context))
 })
-test('DI-SC-25 candidate is explicitly draft and cannot activate current endpoints/config/migration',()=>{
+test('DI-SC-25 historical draft stays inert while explicit B runtime activation is bound separately',()=>{
  const limits=JSON.parse(readFileSync(new URL('limits.json',root)))
  assert.equal(api['x-contract-status'],'draft');assert.equal(api['x-runtime-activation'],false)
  assert.equal(limits.runtime_activation,false);assert.equal(limits.migration_frozen,false);assert.equal(limits.public_activation,false)
  assert.equal(limits.input_bytes,10485760);assert.equal(limits.page_pixels,20000000);assert.equal(limits.page_ms,15000);assert.equal(limits.task_ms,180000)
- const register=JSON.parse(readFileSync('docs/contracts/endpoint-register.json'));assert.equal(register.operations.filter(o=>o.status==='current').length,28)
- assert.ok(register.operations.every(o=>!String(o.path).includes('ocr-review')))
+ const current=JSON.parse(readFileSync('docs/contracts/endpoint-register.json')),register=semanticLegacyRegistryView(current);assert.equal(register.operations.filter(o=>o.status==='current').length,35)
+ for(const mutate of [r=>r.operations.pop(),r=>r.operations.find(o=>o.path==='/api/v1/document-index').owner='other',r=>r.operations.push({...r.operations.find(o=>o.path==='/api/v1/document-index')})]){const altered=structuredClone(current);mutate(altered);assert.throws(()=>semanticLegacyRegistryView(altered))}
+ assert.deepEqual(api.paths??{},{});const runtime=JSON.parse(readFileSync('docs/contracts/ocr-runtime-activation.json'));assert.equal(runtime.runtime_activation,true);assert.equal(runtime.database.target,8)
 })

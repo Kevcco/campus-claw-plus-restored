@@ -1,0 +1,31 @@
+{
+  "same_source": true,
+  "results": [
+    {
+      "name": "check:semantic-probe",
+      "exit_code": 0,
+      "seconds": 32.054270200000246,
+      "timeout_seconds": 600
+    },
+    {
+      "name": "audit",
+      "exit_code": 0,
+      "seconds": 9.372493400000167,
+      "timeout_seconds": 180
+    },
+    {
+      "name": "secret-scan",
+      "exit_code": 0,
+      "seconds": 161.44080609999946,
+      "timeout_seconds": 300
+    },
+    {
+      "name": "verify",
+      "exit_code": 1,
+      "seconds": 319.6009051000001,
+      "timeout_seconds": 900
+    }
+  ],
+  "success": false,
+  "scope": "Final source: original check except one failed semantic-probe suite + original suite rerun and full audit/secret-scan/verify. Split execution, NOT same-run check or gate."
+}

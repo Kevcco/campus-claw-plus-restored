@@ -1,0 +1,32 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-local-check-schedule",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "reason": "当前默认9修复后check552696ms在正常预算生命周期子进程原150秒限时失败；保留失败原件。仅将10个独立随机test卷场景分入两个真实子进程，原全部断言、normal整体150秒、红绿单项150秒和根check600秒保持。",
+  "test_file": "scripts/model-budget-project.test.mjs",
+  "test_sha256": "b2dfeee18e01a4bb2481125b22061cb55d7e264c62567db6c3f092a2f671a99a",
+  "maximum_children": 2,
+  "normal_total_timeout_ms": 150000,
+  "groups": [
+    [
+      "DI-SC-24 real project profile is fixed and every test cleanup refuses it",
+      "DI-SC-24 actual container/process rebuild keeps charged and uncertain funds shared",
+      "DI-SC-24 complete adopts a real partially initialized ledger without erasing incurred fees",
+      "DI-SC-24 real corrupt ledger refuses instead of supplying new credit",
+      "DI-SC-24 real absent-attempt lookup and one-shot successor never erase uncertain fees"
+    ],
+    [
+      "DI-SC-24 binding and volume identities must match before every access",
+      "DI-SC-24 missing DB after interruption cannot be completed or initialized again",
+      "DI-SC-24 actual simultaneous initialization has one winner and one durable identity",
+      "DI-SC-24 new diagnosis keeps an actual settled prior fee and refuses unknown receipts",
+      "DI-SC-24 development plan gets one durable batch identity set and bulk authoritative fee proof"
+    ]
+  ],
+  "invariants": "精确10名称每项一次，任一失败/遗漏/重复/skip/超时阻断；各进程继续使用随机自有测试卷/绑定/目录，无真实预算或模型调用。原nonce破坏/恢复保留。"
+}

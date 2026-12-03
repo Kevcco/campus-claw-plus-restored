@@ -1,0 +1,151 @@
+{
+  "owner": "小张",
+  "time": "2026-11-20T09:53:50.380402+00:00",
+  "exit_code": 0,
+  "scope": "exact audited Python PID1 while an authenticated partial body is actively read; no embedding dispatch, native provider, paid-attempt shutdown, default activation or network-separation claim",
+  "image_id": "sha256:a44246df0dd1d4ca67277655a3661b6ff462165f6a270c2f0b7ff30a2e5ff7cf",
+  "stop_ms": 2100,
+  "active_pid1_threads": 3,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "project_model_calls": 0,
+  "limitation": "仅已认证半请求读取，未进入embedding或账单发送；不是已付费/unknown调用取消",
+  "first_failure": "首轮客户端只接受可写400，实际终止后客户端1；原stderr未保存，不声称准确异常堆栈。后续先保存输出，接受不完整请求的400或EOF/连接关闭，超时仍失败。",
+  "members": [
+    {
+      "member": "current/1.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/1.txt",
+      "bytes": 72,
+      "sha256": "44f3d4dad0405cce72e657fad6cf84f597c5920f979e9f2a735907859c9ebbe4"
+    },
+    {
+      "member": "current/2.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/2.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "current/3.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/3.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "current/4.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/4.txt",
+      "bytes": 65,
+      "sha256": "511a9a969e8ed354f56e813ab506dbf64b4737dec420e46a6a8033256d306db0"
+    },
+    {
+      "member": "current/5.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/5.txt",
+      "bytes": 65,
+      "sha256": "ee670d6878c4a35327f737b37662c14e8ec70ac6b4abcdc74e9035795163161e"
+    },
+    {
+      "member": "current/6.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/6.txt",
+      "bytes": 2,
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "member": "current/7.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/7.txt",
+      "bytes": 98,
+      "sha256": "ba8aaac5ce26ef7b982738b04f6c1e2bf4cc57353300db6736c6f248e35cbaad"
+    },
+    {
+      "member": "current/8.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/8.txt",
+      "bytes": 283,
+      "sha256": "29c18d71cc50c0ef7dae94308a9a31f1236bee32fc61c9c1c19836c22788cfdb"
+    },
+    {
+      "member": "current/9.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/9.txt",
+      "bytes": 566,
+      "sha256": "87494ab97d676871476e92be6eb257ae0c073025255296a9349c155556d11db6"
+    },
+    {
+      "member": "current/client.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/client.txt",
+      "bytes": 82,
+      "sha256": "51a40ecc434fbf466f01601f815849b8f8d155856470e0772ba4571c5dfccfd2"
+    },
+    {
+      "member": "current/results.json",
+      "origin": "output/model-gateway-active/campus-gateway-active-f6d4712e4590/results.json",
+      "bytes": 1830,
+      "sha256": "7377fad29b36830e2ce52399e7d18bb6605fd21ddf9e3ceaa05b4497f88bf0d0"
+    },
+    {
+      "member": "retained-first/1.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/1.txt",
+      "bytes": 72,
+      "sha256": "44f3d4dad0405cce72e657fad6cf84f597c5920f979e9f2a735907859c9ebbe4"
+    },
+    {
+      "member": "retained-first/2.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/2.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "retained-first/3.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/3.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "retained-first/4.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/4.txt",
+      "bytes": 65,
+      "sha256": "750a3a8c83d56b93f2a53700d7bbb65ac07319df5fb0820f1d564630e8be63f5"
+    },
+    {
+      "member": "retained-first/5.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/5.txt",
+      "bytes": 65,
+      "sha256": "5002e762a026da824dcdab6c7750cb519c5bf47521d5779ececa7b1a6351465a"
+    },
+    {
+      "member": "retained-first/6.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/6.txt",
+      "bytes": 2,
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "member": "retained-first/7.txt",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/7.txt",
+      "bytes": 98,
+      "sha256": "01ff4ebb1f5d38a5b8a40cfaec2028879a788334f4e0f1913808bc5613538e72"
+    },
+    {
+      "member": "retained-first/results.json",
+      "origin": "output/model-gateway-active/campus-gateway-active-8bb31526b100/results.json",
+      "bytes": 1353,
+      "sha256": "8eda6294edad4a2b001e3c06d6dd945fcbce7eea3c1658f76605977dbfc2e283"
+    }
+  ],
+  "archive": {
+    "path": "reports/changes/04E/model-gateway-active-body/originals.zip",
+    "bytes": 5395,
+    "sha256": "99c501cf96ef73cedfc9f2d25e56f7d57474cc599b3373282531cd8c38a25e25"
+  }
+}

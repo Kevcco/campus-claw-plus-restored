@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "status": "local-candidate",
+  "authorization": "docs/contracts/local-development-scope.json",
+  "base": "deploy/service-batches.json",
+  "admission": {
+    "dependencies": "docs/contracts/change-dependencies.md",
+    "g2": "reports/changes/00/main-integration-2026-11-05.md",
+    "g3": "reports/changes/10/A/g3-verification-2026-11-07.json"
+  },
+  "local_runtime_receipt": "reports/changes/10/B/classroom-credential-boundary-20261124.json",
+  "overlays": [
+    "compose.assistant.yaml",
+    "compose.classroom-tools.yaml",
+    "compose.audited-classroom.yaml"
+  ],
+  "changes": [
+    {
+      "id": "05",
+      "spec": "openspec/changes/2026-11-24-assignment-grading-executor/specs/assignment-grading/spec.md",
+      "depends_on": ["01", "07B"],
+      "contracts": ["docs/contracts/assignment-grading-v1/rubric.schema.json", "docs/contracts/schemas/GradeResult.schema.json"],
+      "services": ["admin", "backend", "mysql", "model-gateway"]
+    },
+    {
+      "id": "07A",
+      "spec": "openspec/changes/2026-11-23-common-model-adapter/specs/model-adapter/spec.md",
+      "depends_on": ["01", "04"],
+      "contracts": ["docs/contracts/assistant-v1/openapi.json", "docs/contracts/assistant-v1/deepseek-flash.profile.json"],
+      "services": ["admin", "backend", "mysql", "model-gateway"]
+    },
+    {
+      "id": "07B",
+      "spec": "openspec/changes/2026-11-24-teaching-skills/specs/teaching-skills/spec.md",
+      "depends_on": ["07A"],
+      "contracts": ["docs/contracts/assistant-v1/learning-skills.md", "docs/contracts/schemas/SkillInput.schema.json", "docs/contracts/schemas/GradeResult.schema.json"],
+      "services": ["backend", "model-gateway"]
+    },
+    {
+      "id": "03/07C",
+      "spec": "openspec/changes/2026-11-24-classroom-mcp-tools/specs/classroom-mcp/spec.md",
+      "depends_on": ["07A", "07B"],
+      "contracts": ["docs/contracts/classroom-mcp-v1/README.md"],
+      "services": ["backend", "mcp"]
+    },
+    {
+      "id": "08",
+      "spec": "openspec/changes/2026-11-24-grade-review-and-corrections/specs/grade-review/spec.md",
+      "depends_on": ["05", "07B"],
+      "contracts": ["docs/contracts/grade-review-v1/openapi.json", "docs/contracts/schemas/GradeResult.schema.json"],
+      "services": ["admin", "backend", "mysql"]
+    },
+    {
+      "id": "09",
+      "spec": "openspec/changes/2026-11-24-assistant-feedback-pages/specs/learning-pages/spec.md",
+      "depends_on": ["02", "06", "07A", "07B", "03/07C", "08"],
+      "contracts": ["docs/contracts/assistant-v1/openapi.json", "docs/contracts/assistant-v1/learning-skills.md", "docs/contracts/grade-review-v1/openapi.json", "docs/contracts/classroom-mcp-v1/README.md"],
+      "services": ["frontend", "backend"]
+    }
+  ],
+  "private_configuration": {
+    "ASSISTANT_GATEWAY_CONTEXT": "",
+    "ASSISTANT_PRIVATE_DIR": "",
+    "GENERATION_API_KEY": "",
+    "GENERATION_APPROVED_PROFILE_SHA256": "",
+    "MCP_PRIVATE_DIR": "",
+    "MCP_ENABLED_CLASS_ID": "",
+    "MCP_NETWORK_SUBNET": "",
+    "MCP_SERVICE_IP": "",
+    "MCP_TOKEN": ""
+  },
+  "mcp": {
+    "build": { "context": "./backend", "dockerfile": "Dockerfile.mcp" },
+    "network": "classroom_tools",
+    "host": "backend",
+    "required_for_host_readiness": false
+  },
+  "probe_timeout_ms": 3000,
+  "deployment_wait_ms": 120000
+}

@@ -1,0 +1,24 @@
+{
+  "status": "owner-frozen-complete-artifact-reuse-v1-before-implementation",
+  "date": "2026-11-22",
+  "reason": "免费v13真实180秒后仅649/1000已复用向量关联，模型发送0；逐份关联重复完整来源清单核验。",
+  "scope": "仅全部来源都已具备合法settled artifact时，在一次原有5秒数据库事务内完整核验来源、lease/owner/epoch/profile/全部逐向量字节SHA/范数/出处后批量附着。任何缺失回到原逐份路径；任何损坏报错、零部分写入。",
+  "unchanged": {
+    "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+    "database_transaction_ms": 5000,
+    "lease_seconds": 60,
+    "free_republication_ms": 180000,
+    "free_driver_ms": 240000,
+    "root_gate_ms": [
+      600000,
+      180000,
+      300000,
+      600000
+    ],
+    "sql_schema": 9,
+    "model_provider_profile_quality": "不变，非排名/参数调优；新100题及gold保持冻结。"
+  },
+  "atomicity": "只有全部验证成功才一次INSERT generation_items与同事务processed计数；错误回滚全部。仍由原CompleteSemanticBuild的新事务重核完整来源/全部向量并CAS发布head；不在批量阶段发布head/创建attempt或调用model。",
+  "failure": "missing/foreign class or profile/artifact input mismatch不能复用；坏向量/旧owner/过期lease/改来源阻断；hook失败全回滚。",
+  "tests": "真实MySQL全部复用零新attempt/费用、缺项fallback、末项损坏回滚、来源变化与旧authority拒绝、实际同源破坏红→恢复0；原全部构建测试和原守卫保持。"
+}

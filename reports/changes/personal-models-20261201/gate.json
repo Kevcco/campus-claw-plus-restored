@@ -1,0 +1,60 @@
+{
+  "exit_code": 0,
+  "duration_seconds": 512.767,
+  "all_stages_passed": true,
+  "source_unchanged": true,
+  "source_files": 1721,
+  "budget_before": [
+    20000000,
+    2300095,
+    1559040,
+    0
+  ],
+  "budget_after": [
+    20000000,
+    2300095,
+    1559040,
+    0
+  ],
+  "budget_after_verified": true,
+  "execution_mode": "segmented-same-source",
+  "prior_receipt": "gate-v8/result.json",
+  "reason": "Gate-v8 check/audit/secret passed; verify interrupted by observed WSL global OOM, no source changes. Gate-v9 all runtime stages passed but final IPC wallclock receipt reversed by2ms, retained unchanged. Full original verify rerun after stopping66 old demonstrations.",
+  "original_gate": {
+    "time": "2026-12-01T14:48:02.439Z",
+    "node": "v25.2.1",
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 518835
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 6713
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 121468
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 508762
+      }
+    ],
+    "notRun": []
+  },
+  "log_sha256": "d307d59c07596119434f3d412af9a6ff0275fd1754d935e25b433718d687043a"
+}

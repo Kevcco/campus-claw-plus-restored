@@ -1,0 +1,188 @@
+{
+  "local_tasks": "10/10",
+  "origin": "https://localhost:32821/app",
+  "gate": {
+    "gate": {
+      "time": "2026-12-01T09:20:24.072Z",
+      "node": "v25.2.1",
+      "exitCode": 0,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 529149
+        },
+        {
+          "name": "audit",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 6530
+        },
+        {
+          "name": "secret-scan",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 125933
+        },
+        {
+          "name": "verify",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 548809
+        }
+      ],
+      "notRun": []
+    },
+    "source_unchanged": true,
+    "exit_code": 0
+  },
+  "source_manifest_sha256": "0093e69da4fbd797284af849a1c2cb2564e6bc8c541a0edf623fa6b3e9b3410d",
+  "deployment": {
+    "success": true,
+    "origin": "https://localhost:32821",
+    "budget_before": [
+      20000000,
+      2283483,
+      659040,
+      0
+    ],
+    "rollback_needed": false,
+    "preexisting_logical_snapshot_unchanged": true,
+    "idempotent_install": true,
+    "encrypted_backup_bytes": 43624156,
+    "snapshot_sha256": "f6916064d03e5fa5078e68a81c94e66f047cbf73037e09fd72ffcd4351dbb073",
+    "new_tables": [
+      "assistant_answer_evidence",
+      "assistant_answer_corrections"
+    ],
+    "healthy_services": 8,
+    "old_credentials_and_port_preserved": true,
+    "unrelated_configuration_unchanged": true,
+    "budget_after": [
+      20000000,
+      2283483,
+      659040,
+      0
+    ]
+  },
+  "browser": {
+    "success": true,
+    "pages": 14,
+    "errors": []
+  },
+  "old_session_readback": {
+    "success": true,
+    "sessions": 2,
+    "refresh_or_relogin": false
+  },
+  "independent_restore": {
+    "success": true,
+    "cleanup": true,
+    "withdrawn_source_redacted_for_both_roles": true,
+    "rto_seconds": 17.931,
+    "new_table_rows": {
+      "assistant_answer_evidence": 2,
+      "assistant_answer_corrections": 1
+    },
+    "all_tables_and_rows_exact": true,
+    "source_sha256": "f08269fd5558b35df445ed3f79c2e3dae2f5a9fd8ec2b5d61cbd20244da105c1",
+    "encrypted_bytes": 112796,
+    "invalid_backups_rejected": 3,
+    "constraint_rejections": 3
+  },
+  "exact8_https": {
+    "run_id": "campus-schema8-https-a89567434116",
+    "rto_ms": 37983.423,
+    "exit_code": 0
+  },
+  "cleanup": {
+    "success": true,
+    "removed_tags": [
+      {
+        "tag": "campus-rag-formal-20261201-backend:candidate",
+        "image_id": "sha256:3f66bf6764cf592f740055f4185bc7fef1e9d30316f0b6c348ad47bb78d29d45"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-admin:candidate",
+        "image_id": "sha256:4944f0c136d195672b142d618431d289ed8b467d81b141cd397e4e61f795524f"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-frontend:candidate",
+        "image_id": "sha256:fe4cd39d3bc2907dd8952c92826ac3811ff1e321d0968d00d961238562ccba0f"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-document-parser:candidate",
+        "image_id": "sha256:847e16d3536339526de562b51a3422f2016cbd6a1feeb665892500316c37279f"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-document-ocr:candidate",
+        "image_id": "sha256:133cad4ac854b0eb32f7267fc80c3d5f7c42b0be2b468d21df0e668a6ef01ec9"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-model-gateway:candidate",
+        "image_id": "sha256:8c6fb04c2e3413c523e30cd4d19976bd83e32ec274bc2b97c4733cb801559e49"
+      },
+      {
+        "tag": "campus-rag-formal-20261201-mysql:candidate",
+        "image_id": "sha256:302127faf97056a313bb83552ce215a84db6ea9eb9921818dccc8c7cca41114b"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-backend:verification",
+        "image_id": "sha256:3048141dd72461ba1f37e441778382c107ce06d0bf20d70ad4b19410d12e9b4d"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-admin:verification",
+        "image_id": "sha256:074fd173173892abb0e311719cf765f675177eef4e9c7ea2442e2d032a1486ad"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-frontend:verification",
+        "image_id": "sha256:8e589a5052629753c3300df4175ce27eb0c27495ddeb76644dab70071e1c00fe"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-document-parser:verification",
+        "image_id": "sha256:4b55d80a140e36f99d834af8558c89bbe149e1d89b4a9a14f4f26125a649e6f4"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-document-ocr:verification",
+        "image_id": "sha256:281678346c052ecf03b13808809497200deaf4ff3515f30c8caf77f8e8e4be74"
+      },
+      {
+        "tag": "campus-app-audit-54e904365a99-model-gateway:verification",
+        "image_id": "sha256:572f552b0080e3b5e6cad84faa8e3f40efaa8e297d7745a77e669a7957f3ced2"
+      },
+      {
+        "tag": "campus-mysql-audit-49f224a4c249:verification",
+        "image_id": "sha256:ce22766dd9729021740116f6ab0fbb83087ed171fd93a75aeaae119ea48c00ce"
+      },
+      {
+        "tag": "campus-visual-e4bf14e7ab:frontend",
+        "image_id": "sha256:b055beb85b8e67b30a545bbb9e943156b9cb453f96e4252509b4d5c1a1a9327d"
+      },
+      {
+        "tag": "campus-visual-e4bf14e7ab:model-gateway",
+        "image_id": "sha256:46ba0c2288b8d6af551cea025be5d060d76af7db685af63444c3e20201c8640d"
+      }
+    ],
+    "external_budget_volumes_preserved": true,
+    "blocked_firefox_profiles_retained": true,
+    "unrelated_running_containers_unchanged": 66,
+    "unrelated_with_healthy_probe": 34,
+    "unrelated_without_probe": 32
+  },
+  "budget": {
+    "limit_units": 20000000,
+    "charged_units": 2283483,
+    "held_units": 659040,
+    "available_units": 17057477
+  },
+  "quality_admission": false,
+  "retained_retrieval": "baseline",
+  "old_04E": "35/40 unchanged",
+  "archive": false,
+  "remote_operations": false
+}

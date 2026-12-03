@@ -1,0 +1,134 @@
+{
+  "success": true,
+  "scope": "Frontend copy and exact metadata names; not a new whole-site gate",
+  "frontend_tests": 123,
+  "typecheck": true,
+  "production_build_method": "Windows same-version production compiler; unchanged previous nginx runtime; exact static assets replaced; Linux npm download failure retained",
+  "image": "sha256:6d6340c3ba7abdc6a41ce8d22398e92a785f3c2a0d278066f176c6c3826f146d",
+  "candidate_logins": 4,
+  "candidate_layouts": 44,
+  "deployed_logins": 4,
+  "deployed_layouts": 49,
+  "encrypted_backup_roundtrip": true,
+  "table_count": 81,
+  "names_changed": [
+    {
+      "table": "classes",
+      "id": "9",
+      "column": "name",
+      "before": "Semantic A",
+      "after": "一班"
+    },
+    {
+      "table": "classes",
+      "id": "10",
+      "column": "name",
+      "before": "Semantic B",
+      "after": "二班"
+    },
+    {
+      "table": "assignments",
+      "id": "2",
+      "column": "title",
+      "before": "长度与比例 · 68e2",
+      "after": "长度与比例"
+    },
+    {
+      "table": "assignments",
+      "id": "3",
+      "column": "title",
+      "before": "体验检查—长度换算",
+      "after": "长度单位换算"
+    },
+    {
+      "table": "assignments",
+      "id": "9",
+      "column": "title",
+      "before": "视觉批改验收—长度换算",
+      "after": "长度换算练习"
+    },
+    {
+      "table": "assignments",
+      "id": "11",
+      "column": "title",
+      "before": "本机流程验收1130—图片答案",
+      "after": "长度换算 · 图片作答"
+    },
+    {
+      "table": "assignments",
+      "id": "12",
+      "column": "title",
+      "before": "本机流程验收1130—错误答案",
+      "after": "长度换算 · 巩固练习"
+    },
+    {
+      "table": "assignments",
+      "id": "13",
+      "column": "title",
+      "before": "本机流程验收1130—PDF答案",
+      "after": "长度换算 · 文档作答"
+    },
+    {
+      "table": "materials",
+      "id": "2",
+      "column": "title",
+      "before": "本机课堂练习出处",
+      "after": "课堂练习参考资料"
+    },
+    {
+      "table": "documents",
+      "id": "148",
+      "column": "title",
+      "before": "Foreign semantic decoy",
+      "after": "二班阅读资料"
+    }
+  ],
+  "protected_before": {
+    "classes": "ebc642ea2dbd180df8709d5c908a824641619aa4904732503a543b1e61a3dbe7",
+    "assignments": "eda603b816b15ab6d4065d959f38c5eaf953ac2762b3fea084ebbd2af803f831",
+    "materials": "063b19a8c3bc9bcc307a901b83e5be12afd39e1614b061d8dbefef463dab1f6c",
+    "documents": "777038fbbb344bb016fce93a09141019bd6273abe00953013e6e9c1932793424",
+    "all_other_tables": "c6a41f05fae4ab6cad77d453cbfffbb35efdbcb44675e95d07afa2b9a48cbe4a"
+  },
+  "protected_after": {
+    "classes": "ebc642ea2dbd180df8709d5c908a824641619aa4904732503a543b1e61a3dbe7",
+    "assignments": "eda603b816b15ab6d4065d959f38c5eaf953ac2762b3fea084ebbd2af803f831",
+    "materials": "063b19a8c3bc9bcc307a901b83e5be12afd39e1614b061d8dbefef463dab1f6c",
+    "documents": "777038fbbb344bb016fce93a09141019bd6273abe00953013e6e9c1932793424",
+    "all_other_tables": "c6a41f05fae4ab6cad77d453cbfffbb35efdbcb44675e95d07afa2b9a48cbe4a"
+  },
+  "old_sessions_preserved": 2,
+  "old_public_views_preserved": 8,
+  "document_vectors": 0,
+  "historical_material_citations": 0,
+  "historical_document_citations": 0,
+  "high": null,
+  "critical": null,
+  "latest_scan_completed": false,
+  "scan_exception_user_authorized": true,
+  "healthy_services": 8,
+  "unrelated_containers_unchanged": 123,
+  "builder_peak_mib": 596.69,
+  "builder_oom_events": 0,
+  "host_available_mib": 3202,
+  "new_model_calls": 0,
+  "budget_before": [
+    20000000,
+    2686055,
+    2459600,
+    0
+  ],
+  "budget_after": [
+    20000000,
+    2686055,
+    2459600,
+    0
+  ],
+  "temporary_files_removed": [
+    "runtime-base-oci",
+    "local-artifact",
+    "typescript-linux-x64-7.0.2.tgz",
+    "proxy-probe-package.tgz"
+  ],
+  "history_readme_sha256": "b9f4a8b5e4f2117e02e25c93525f2da838c7257569930d5943d407a7a043cad2"
+}

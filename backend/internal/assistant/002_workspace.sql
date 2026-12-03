@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS assistant_questions (
+ turn_id BIGINT UNSIGNED PRIMARY KEY,
+ question TEXT NOT NULL,
+ FOREIGN KEY(turn_id) REFERENCES assistant_turns(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS assistant_profiles (
+ user_id BIGINT UNSIGNED NOT NULL,
+ class_id BIGINT UNSIGNED NOT NULL,
+ version BIGINT UNSIGNED NOT NULL,
+ preferences JSON NOT NULL,
+ PRIMARY KEY(user_id,class_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS assistant_files (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ conversation_id BIGINT UNSIGNED NOT NULL,
+ name VARCHAR(160) NOT NULL,
+ body MEDIUMTEXT NOT NULL,
+ FOREIGN KEY(conversation_id) REFERENCES assistant_conversations(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

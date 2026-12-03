@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-18T10:19:17.524903+00:00",
+  "engine": "tesseract-5.5.4-fast-8741641-osd6-script",
+  "base_image": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "model_source_files": {
+    "chi_sim.traineddata": {
+      "bytes": 2469156,
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "source": "existing pinned fast research image /opt/tessdata/chi_sim.traineddata"
+    },
+    "eng.traineddata": {
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "source": "existing pinned fast research image /opt/tessdata/eng.traineddata"
+    }
+  },
+  "engine_files": {
+    "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "ocr_orientation.py": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1",
+    "ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+    "ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+    "ocr_result.py": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da"
+  },
+  "scope": "development-positive4 and development-negative10 only; no v1 blind inputs; no production install",
+  "v1_blind_used": false,
+  "params_unchanged": false,
+  "postprocessing": "none; OSD Han -> chi_sim; other scripts -> chi_sim+eng; preserve original raster mapping",
+  "scorer_changed": false,
+  "osd_ms": 3000,
+  "psm": 6,
+  "orientation_low_confidence": 7,
+  "parent_input_sha256": "20f04f3da720470d780fdb0b8837f5c230442677b37fcbd6ce0629fd64967e5d"
+}

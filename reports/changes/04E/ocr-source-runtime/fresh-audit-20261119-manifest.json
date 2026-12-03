@@ -1,0 +1,50 @@
+{
+  "scope": "Same exact retained source-native image, fresh actual OS/recognized-package audit; manual embedded-source audit and production activation remain separate",
+  "image_id": "sha256:306e613166874b5a6bad6fb0583108bd0331ba8a52caa5c6f855f5dec80d38a9",
+  "HIGH": 0,
+  "CRITICAL": 0,
+  "os_packages": 54,
+  "archive_sha256": "0b711e32bf0363404b551b58ddfdf09406add09ab9d7650d0ef269390e0b967f",
+  "files": [
+    {
+      "path": "1.txt",
+      "bytes": 72,
+      "sha256": "9b2a30a5dc5caab816a7d9dc138e31235d394b018a143e1480b3f25faa64a39b"
+    },
+    {
+      "path": "2.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "3.txt",
+      "bytes": 539,
+      "sha256": "84cfee541988d8cb4285a0f4d4c5f0fdb57184c61a1c77b7fdfddd6e9c3922af"
+    },
+    {
+      "path": "4.txt",
+      "bytes": 152,
+      "sha256": "e77b013d460ac77633ad38f1ae23f1ab1533eb0d546c2685785a2141f255e38c"
+    },
+    {
+      "path": "audit-lock.json",
+      "bytes": 133,
+      "sha256": "c9164dd1908e5fc5bb9f5ec6d97f28d1a3222384a0be6aab280d3543eb86d946"
+    },
+    {
+      "path": "native.json",
+      "bytes": 123926,
+      "sha256": "ce366358b25ebe0ab6ba633ef5e2c947cc635ea461cd9b714d3e238142826a8f"
+    },
+    {
+      "path": "results.json",
+      "bytes": 986,
+      "sha256": "192d3484dce7ad64334968d37f10766c93e0bf3b31a9b08489684f05bab805f1"
+    },
+    {
+      "path": "source/verify-ocr-native-image.mjs",
+      "bytes": 3072,
+      "sha256": "2bd04eaaedd6fee37de424c009c5e16c25f44aafb73e1acb25fd05f4cc77e322"
+    }
+  ]
+}

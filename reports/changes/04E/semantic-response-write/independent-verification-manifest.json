@@ -1,0 +1,85 @@
+{
+  "verify": {
+    "exit_code": 0,
+    "scope": "Standalone original runtime verify with unchanged600s cap/all old scenarios. Separate from failed full gate; never claim combined all-green gate.",
+    "source_before": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "3b728196bc5ae9bf50204c3cf35f520578bde7382c8493d11c175c126f7c3fb7"
+    },
+    "budget_before": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 15322,
+      "held": 102400,
+      "breached": false,
+      "available": 19882278
+    },
+    "time": "2026-11-22T10:12:30.798Z",
+    "stage": {
+      "name": "independent original verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 581329
+    },
+    "source_after": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "3b728196bc5ae9bf50204c3cf35f520578bde7382c8493d11c175c126f7c3fb7"
+    },
+    "source_unchanged": true,
+    "budget_after": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 15322,
+      "held": 102400,
+      "breached": false,
+      "available": 19882278
+    },
+    "budget_unchanged": true,
+    "private_configuration_unchanged": true,
+    "finished_at": "2026-11-22T10:22:18.291Z"
+  },
+  "scope": "原response-write源码的独立verify581329ms0；同源码独立audit两锁0漏洞、公共secret4536文件0。原完整gate第三轮仍check0/audit网络失败1，不拼成完整gate通过。新refusal策略在本次verify之后实施。",
+  "screenshot_review": "准确8恢复before/after的360/1440四图均逐张核对：原文/下载/逻辑块一致、布局无裁切。",
+  "archive": {
+    "path": "reports/changes/04E/semantic-response-write/independent-verification-originals.zip",
+    "sha256": "d0151fc441eb39c6159e11a550ee4e05b654bd340bbeec90bbed5bb33f21f443",
+    "bytes": 113938
+  },
+  "members": [
+    {
+      "path": "verify-controller.json",
+      "sha256": "90d187fd0659ea904b0a53c0f8420d91f86d3c02907838f6d0bad373c4fdcbda"
+    },
+    {
+      "path": "verify.txt",
+      "sha256": "ce5c49c257a9de40333687e98241f38dd6f5e07b8d549752427f28f6792dd3cf"
+    },
+    {
+      "path": "audit.txt",
+      "sha256": "674bfb37464b3a19adec5177437e796a0e0a92691ec9aa707ea2ec6520e46493"
+    },
+    {
+      "path": "secret-results.json",
+      "sha256": "753406c75ede57b163cb127a8182585779deca96a038189dce4fea4507771217"
+    },
+    {
+      "path": "schema8/before-360.png",
+      "sha256": "c83014641df50e627ffd815b064e7a2a4ec568be2aa6291b5cd5de65e8ae1b00"
+    },
+    {
+      "path": "schema8/before-1440.png",
+      "sha256": "521e22bfeef9d2b5be0ac34accaf56a45689e33cdfd4f0eca3cef04912aecca9"
+    },
+    {
+      "path": "schema8/after-360.png",
+      "sha256": "c83014641df50e627ffd815b064e7a2a4ec568be2aa6291b5cd5de65e8ae1b00"
+    },
+    {
+      "path": "schema8/after-1440.png",
+      "sha256": "521e22bfeef9d2b5be0ac34accaf56a45689e33cdfd4f0eca3cef04912aecca9"
+    }
+  ]
+}

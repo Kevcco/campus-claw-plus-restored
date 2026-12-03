@@ -1,0 +1,55 @@
+{
+  "status": "local-independent-default9-sql-runtime-pass",
+  "change": "04E",
+  "original_failure_ms": 193414,
+  "current_success_ms": 337489,
+  "current_target": 9,
+  "accepted8": "docs/contracts/semantic-runtime-verification-v1.json",
+  "historical_recovery": [
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "new_matrix": [
+    "accepted8 rejects9",
+    "current9 rejects8",
+    "current9 accepts9 and preserved session/originals/pending/original202"
+  ],
+  "ddl_boundaries": 12,
+  "separate_restores": [
+    8,
+    9
+  ],
+  "source_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "9ffeb13d3872210ff6aa0d538dc604616b32ecbe219677e62d28eeb9626068a7"
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "unknown_attempts_retained": 7,
+  "archive": {
+    "file": "sql-originals.zip",
+    "bytes": 65205,
+    "sha256": "a330926e9f8d9769bc6788f99cd60239a501eccb760d61d02a7b5476943894f3",
+    "members": 19
+  },
+  "limitations": "No paid requests; not exact8 HTTPS restore, full gate, browser success, C3, archive or holder upgrade. Subsequent boundary-record assertion addition is validated by next full gate, not this earlier run."
+}

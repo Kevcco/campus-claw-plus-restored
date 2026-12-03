@@ -1,0 +1,210 @@
+{
+  "source_before": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "b8143e3597cd231bf5cecf802bb1ce263e9c64f88c0460ce955837c05f193d87"
+  },
+  "source_after": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "b8143e3597cd231bf5cecf802bb1ce263e9c64f88c0460ce955837c05f193d87"
+  },
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 541229
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 5269
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 110015
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 533438
+    }
+  ],
+  "regular_suite_exit_code": 0,
+  "public_scan": {
+    "files": 4637,
+    "bytes": 280831824,
+    "exit_code": 0
+  },
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:83f52f8cfd6878517b8b2cdb10cf0eacb0b1615a06b43c0457d3294107da3c48",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:12ed55adc1949537a37be6e17f5ea1c2b0be029fd8fdb99d504f43f705ad746c",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:219b541f62ee1f281d13144f89ef311e79bea1555e2aa4000ffd4686ddb15841",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:93bf13c3540079e0494a220d7bfd45f8fc7313b3d08f3a556a7056472af958f9",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:20c6f61e8eb5899809a0358ba410b4607a183e107f36ea76d8bcd74f13834ce5",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:c2aea57e7c0ae01d18332ab153a2b6198df4f56b8ce0b6abfc8945360713d51e",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "model-gateway",
+      "image_id": "sha256:9728cb5c68e9be174c1efefe8a4fe4b567546b70214a567aa6e27e6edacf5d46",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "schema8": {
+    "rto_ms": 38029.078,
+    "saved_sessions_valid": 2,
+    "responses": 35,
+    "project_model_calls": 0,
+    "real_budget_mounted": false
+  },
+  "synthetic_wallet_attempts": 0,
+  "audited_tags_cleanup": [
+    {
+      "tag": "campus-mysql-audit-e26d97d7d04f:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1530
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1635
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 637
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 708
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 340
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-document-ocr:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 272
+    },
+    {
+      "tag": "campus-app-audit-49e598beee43-model-gateway:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 269
+    }
+  ],
+  "rollback_cleanup": [
+    {
+      "resource": "campus-schema8-audit-de006f1b1e2a-frontend:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-schema8-audit-de006f1b1e2a-frontend:retained-base",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+      "absent": true,
+      "ok": true
+    },
+    {
+      "resource": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "additional_build_tags_removed": 7,
+  "private_local_receipt_hashes": [
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/mysql-image-verify.json",
+      "sha256": "5faccade20925a63469ec673523ca47007863a02fe9379da39d23b8ad73a97af"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/application-image-verify.json",
+      "sha256": "34d72f728e93420967d7cad1fb8eb8b9f4ed3fdebd8287145066161fa0c14217"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/identity-wiring.json",
+      "sha256": "01db8cd2d8581b36b5d7519de4ee7b08eab7b9687025f5ea6ddb2ec5fc6d80de"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/identity.json",
+      "sha256": "6325e047e7b7019afa05b497f0ab5d5a5511c155cbb4f8f2bcf04412f348a401"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/schema8-https.json",
+      "sha256": "16e33d73af4fc433a8761e15f9d9b1c4dd4cfba484ad6f7b2c569f5aeeea5a0b"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/npm-audit.json",
+      "sha256": "3fcf365134f3583764a422f1796c7a747afe67f38b1a93ac42a8a71799d5623d"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/public-secret-scan.json",
+      "sha256": "81320786e20e08eca08ad1b99297632e4423063ec5691862d0279b5e7233fcb3"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/batch.json",
+      "sha256": "2cf4f91be368bbafe44a170d79bcf8a964efbd6beca38dc2f5f6fcb534eaaf6a"
+    },
+    {
+      "local_file": "output/delivery-gate/20261122-213446/evidence/schema8-images.json",
+      "sha256": "9bbe35008505ae10c6815f7262b3d04e7374e1e0d8d333196789b09bcc289dda"
+    }
+  ]
+}

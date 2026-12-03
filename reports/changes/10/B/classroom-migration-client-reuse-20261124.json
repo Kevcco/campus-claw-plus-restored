@@ -1,0 +1,171 @@
+{
+  "run_id": "campus-semantic-migration-7549f81d8ef3",
+  "exit_code": 0,
+  "duration_ms": 86299,
+  "mysql_version": "8.4.13",
+  "ddl_boundaries": 12,
+  "old_source_archive_unchanged": true,
+  "distinct_compiles": 5,
+  "original_go_phases": 12,
+  "rejected_mutation_used_different_executable": true,
+  "restored_guard_used_original_executable": true,
+  "separate_restores": [
+    8,
+    9
+  ],
+  "sources_unchanged": true,
+  "private_env_removed": true,
+  "compiled_fixtures_removed": true,
+  "migration_cases": [
+    {
+      "name": "prepared9 snapshot unit checks",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 5155
+    },
+    {
+      "name": "prepared9 all real migration/repair/reverse groups",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 23362
+    },
+    {
+      "name": "strict committed structure guard red",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "duration_ms": 5141
+    },
+    {
+      "name": "strict committed structure restored",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 2353
+    },
+    {
+      "name": "retained8 source creates real populated6 fixture",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 6868
+    },
+    {
+      "name": "retained8 source upgrades7 with real OCR/review",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 1355
+    },
+    {
+      "name": "retained8 source upgrades8 with exact image originals",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 1337
+    },
+    {
+      "name": "actual populated8 to9",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 8612
+    },
+    {
+      "name": "retained8 source rejects upgraded9",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "duration_ms": 770
+    },
+    {
+      "name": "exact retained8 source validates isolated restored8",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 920
+    },
+    {
+      "name": "current9 source validates isolated restored9",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 973
+    },
+    {
+      "name": "upgraded9 still intact after separate8/9 restores",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "duration_ms": 935
+    }
+  ],
+  "cleanup": [
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-client-1",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-1",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-client-2",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-2",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-client-3",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-3",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-4",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-client-4",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-5",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-6",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-7",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-client-5",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-8",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-9",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-10",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-11",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3-go-12",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-migration-7549f81d8ef3:probe",
+      "exit_code": 0
+    }
+  ]
+}

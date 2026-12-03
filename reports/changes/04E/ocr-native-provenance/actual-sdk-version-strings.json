@@ -1,0 +1,27 @@
+{
+  "scope": "Actual published wheel ELF bytes, version-string evidence only; not a complete embedded SBOM or CVE decision",
+  "files": [
+    {
+      "file": "pypdfium2.libs/libgcc_s-0cd532bd.so.1",
+      "sha256": "42b5f2c8ca13e5e173d837f5117a04b6c042437548112bde7879251ae8dcff8f",
+      "literal_version_evidence": [
+        "GCC: (Alpine 14.2.0) 14.2.0"
+      ]
+    },
+    {
+      "file": "pypdfium2.libs/libstdc++-5d72f927.so.6.0.33",
+      "sha256": "28c43a1f2578b73358b8b63b4bc6f0a8ceaa34b0151d42d049b518d8337c930f",
+      "literal_version_evidence": [
+        "GCC: (Alpine 14.2.0) 14.2.0"
+      ]
+    },
+    {
+      "file": "pypdfium2_raw/libpdfium.so",
+      "sha256": "aa224cee2b8ba09d1b9d20f9acc7a07ae9aed03f4a59578ca4dffbb862db47b9",
+      "literal_version_evidence": [
+        "1.3.2.1-motley",
+        "GCC: (Alpine 14.2.0) 14.2.0"
+      ]
+    }
+  ]
+}

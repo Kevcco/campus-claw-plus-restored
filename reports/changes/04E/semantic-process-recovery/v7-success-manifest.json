@@ -1,0 +1,412 @@
+{
+  "exit_code": 0,
+  "scope": "independent actual backend OS-process interruption and natural lease recovery; earlier active-query SIGTERM evidence remains separate v6 overall failure",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "397ae7fe6bedade11ad4210e6bb268c414a87ce6b51c77462f5c51f306a1c295"
+  },
+  "same_round_audits": {
+    "artifacts": 7,
+    "high_critical": 0,
+    "images": {
+      "mysql": {
+        "image": "sha256:300bad29ee3754f29448644708d2d5e3e37db313484bf94220efbab5f8581141",
+        "pull_policy": "never"
+      },
+      "backend": {
+        "image": "sha256:85a015bd4c10772ffd9410a75c39de038a1e14d8b1353556828f85ddaa691fd5",
+        "pull_policy": "never"
+      },
+      "admin": {
+        "image": "sha256:2cfc86d0f70cd1c57d8b27fe04eb0d799e736887784b4a0d82f7ab9bc56a857c",
+        "pull_policy": "never"
+      },
+      "frontend": {
+        "image": "sha256:dc59b2d294e193becaebf9a6665cbe3f24d7b3c48cbf3da2b7224bcb40b1f41d",
+        "pull_policy": "never"
+      },
+      "document-parser": {
+        "image": "sha256:fec935bdb8217f2a6befd4b878139b6c08a8ace698bc6183314d00c181ec6af4",
+        "pull_policy": "never"
+      },
+      "document-ocr": {
+        "image": "sha256:58f0858ee7495c0c3794a8b242e05257fc3fc5f1051e9a9e1861a5aa6e8aeb6a",
+        "pull_policy": "never"
+      },
+      "model-gateway": {
+        "image": "sha256:9294c2d91c0ff6d953fc9fc86425285cb2492ca1669429cc0c71037b4a7e82ec",
+        "pull_policy": "never"
+      }
+    }
+  },
+  "lifecycle": {
+    "baseline_ready_to_rebuild_ms": 4316.979399998672,
+    "backend_sent": {
+      "ready": {
+        "event": "ready",
+        "counts": {
+          "canceled": 3,
+          "settled": 111,
+          "unknown": 8
+        }
+      },
+      "sent": {
+        "event": "sent",
+        "counts": {
+          "canceled": 3,
+          "sent": 1,
+          "settled": 111,
+          "unknown": 8
+        },
+        "observed_ns": 1795255602364275560
+      },
+      "signal_after_observation_ms": 100
+    },
+    "backend_kill": {
+      "exit_code": 137,
+      "oom_killed": false,
+      "running": false
+    },
+    "lease_observed_ms": 61571.20579999901,
+    "automatic_model_dispatches": 0,
+    "final_snapshot": {
+      "artifacts": 2,
+      "settled_intents": 2,
+      "uncertain_intents": 1,
+      "heads": [
+        "13248E2D2F73264412258DBDC031BACD24AA32526292716A89E4A45ABA275289"
+      ]
+    }
+  },
+  "actual_calls": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "23129c61ffd94db4b84f12e2f7175341",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 2435.027,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 2434.248,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.076,
+        "connect_tls_ms": 0.382,
+        "send_ms": 6.233,
+        "headers_ms": 2203.276,
+        "body_ms": 199.719,
+        "response_bytes": 88296
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "72b1c75ad00c44dfabacc6dd9e4e5022",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1413.541,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1412.944,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.063,
+        "connect_tls_ms": 0.34,
+        "send_ms": 5.078,
+        "headers_ms": 990.641,
+        "body_ms": 394.195,
+        "response_bytes": 88373
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "ecbfbe28b2484b0780a3fd46b2f44526",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 5593.743,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 5593.216,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 931.894,
+        "connect_tls_ms": 0.261,
+        "send_ms": 5.637,
+        "headers_ms": 4403.942,
+        "body_ms": 230.402,
+        "response_bytes": 88362
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "52dd283e6e64404fbec6cc5f1806de35",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 9644.788,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 9644.296,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.044,
+        "connect_tls_ms": 0.359,
+        "send_ms": 6.993,
+        "headers_ms": 9439.53,
+        "body_ms": 176.757,
+        "response_bytes": 88612
+      }
+    }
+  ],
+  "observations": {
+    "exit_code": 0,
+    "events": [
+      {
+        "ts": "2026-11-21T10:08:00.594284671Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "8ab143927cc3b66e849e2979bdcebdba",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 9667.234,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "eligible",
+        "candidate_count": 2,
+        "literal_count": 2,
+        "selected_count": 2,
+        "top1_cosine": 0.6830023703527113,
+        "top10_cosine": 0,
+        "gap": 0.6830023703527113,
+        "admission_ms": 7.996,
+        "load_ms": 6.846,
+        "model_ms": 9646.567,
+        "rank_ms": 0.045,
+        "verify_ms": 5.749,
+        "index_ms": 12.64,
+        "search_ms": 9667.234
+      }
+    ],
+    "successful_model_queries": 1,
+    "scope": "numeric observations only; technical success is not a retrieval-quality pass"
+  },
+  "contract_and_storage": {
+    "dual_path_responses": 14,
+    "vector_artifacts": 2,
+    "settled_build_intents": 2,
+    "uncertain_build_intents": 1
+  },
+  "visual_review": {
+    "inspected": 8,
+    "screenshots": [
+      "parsed-original-360.png",
+      "parsed-original-1440.png",
+      "index-ready-360.png",
+      "index-ready-1440.png",
+      "second-parsed-original-360.png",
+      "second-parsed-original-1440.png",
+      "recovered-vector-360.png",
+      "recovered-vector-1440.png"
+    ],
+    "scope": "two DOCX exact originals/index and actual recovered vector two citations at360/1440; no overflow"
+  },
+  "billing_note": "The lost document reply genuinely settled in the real wallet, but backend died before saving its artifact; old DB intent remains dispatched. Explicit new job paid for that missing artifact only. This is distinct from the eight retained unknown wallet attempts. All charges remain counted.",
+  "receipt_scope_text_note": "Raw receipts.scope inherited early template text not OS kill. Original bytes remain unchanged. Actual OS proof is the owned PID1 SIGKILL137/non-OOM,61.571s natural lease, zero automatic sends, explicit new job and persisted/citation records; future generator wording is corrected separately.",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2876,
+    "held": 81920,
+    "breached": false,
+    "available": 19915204
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "breached": false,
+    "available": 19915186
+  },
+  "unknown_attempts_preserved": 8,
+  "all_owned_resources_and_tags_cleaned": true,
+  "not_claimed": "not formal100 quality/200 permissions/100 warm p95, exact8 HTTPS restore, final whole-source gate or04E archive",
+  "originals": {
+    "path": "reports/changes/04E/semantic-process-recovery/v7-success-originals.zip",
+    "sha256": "babe59b33263b918c7c80baf8e34b271f5f89ef47d23e2d21348c1a8652b94e0",
+    "members": [
+      {
+        "path": "output/semantic-default-browser/results-v7.json",
+        "bytes": 484288,
+        "sha256": "748e0db984538281df112a70ddafc352ae610558f05c74a2d27d6d2de5f55634"
+      },
+      {
+        "path": "output/semantic-default-browser/attempt-v7.json",
+        "bytes": 126,
+        "sha256": "b3845833d9d48d43b6388b9b398c309b696a0f6049c31e582ff2064f8b8ee481"
+      },
+      {
+        "path": "output/semantic-default-browser/claim-v7.json",
+        "bytes": 170,
+        "sha256": "dce1c9c8a567730bdbe1b953825f2ccc9c399f75d8771e88755ce1113c27fb7b"
+      },
+      {
+        "path": "output/semantic-default-browser/audits-v7.txt",
+        "bytes": 1935,
+        "sha256": "0aa3d8074690507eb66bcab1a68206dfed4ff105b9ccb5d11f8333602d2048b7"
+      },
+      {
+        "path": "output/semantic-default-browser/runtime-v7.txt",
+        "bytes": 9408,
+        "sha256": "5ed137c7b19d45fd33d4bb94b892a5d883e45f53c3042be85ca22d2a4d8a7b67"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/backend.jsonl",
+        "bytes": 22056,
+        "sha256": "1326163595e62bc6fed437c61b450f88a2cfc06872f743561ffa452d4d8048cc"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/contract-and-storage.json",
+        "bytes": 119,
+        "sha256": "098afafacb0a48ce6e72ba0f362067098d6ed114960985629e44eec916402d4f"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/driver.txt",
+        "bytes": 435,
+        "sha256": "e52064de45972ac37bd496d909774e1992c00b9c257f8ab5101af7a2ba6f75e6"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/gateway.jsonl",
+        "bytes": 16893,
+        "sha256": "228f69e9301d0a1ee4aab60c9837ebc5681e63a9a3cb541e5d17d6aa7136f021"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/index-ready-1440.png",
+        "bytes": 50622,
+        "sha256": "cfd022a148a3b4041cf1b3a4ad10c56d9f34708c50a24f41b50caf45a9bc8492"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/index-ready-360.png",
+        "bytes": 42231,
+        "sha256": "86ce98169ecb1b416328a994bbc075a4bac9aa27eb41df8ab27a372349751fec"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/index-ready.aria.txt",
+        "bytes": 1431,
+        "sha256": "b69b9d198d8409841124c00e47a1f209d0eeee9ebb81a98a22b07e2d7008c6cb"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/numeric-observations.json",
+        "bytes": 937,
+        "sha256": "9beb8fef62cc666533b0768eb6c8d99143bfd28f8c4717b2c78a741a6984c942"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/parsed-original-1440.png",
+        "bytes": 38792,
+        "sha256": "a0cb6f587f2dd5f3c72375cc81b49a10bd4129590727e4c08979bc4cb5eb3717"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/parsed-original-360.png",
+        "bytes": 29854,
+        "sha256": "47f5c5b704e2987c70ac42589316cb313e8a4dd48db630978e8dc35e4405285a"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/parsed-original.aria.txt",
+        "bytes": 863,
+        "sha256": "f8e935c05aab0eb44919c1cb4298a6fd027dca6b391470bf926f96665aae45b7"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/receipts.json",
+        "bytes": 3395,
+        "sha256": "dbef759a697e882fcc048fe3ba8cc9bb19107b921cc5fb1063d9bf9793a4574a"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/recovered-vector-1440.png",
+        "bytes": 73871,
+        "sha256": "ed124a7c7a6523dd8da871e1546ba57fce77dffbf3adbdba3edc79b4124c02c8"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/recovered-vector-360.png",
+        "bytes": 59981,
+        "sha256": "d9fb35d81078c9bb35761344472fadc1436c27318597c710a4de63988ad8c53e"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/recovered-vector.aria.txt",
+        "bytes": 2098,
+        "sha256": "5216d46a130b11e84bcdfb9e03f865a71c7ee5dee82fe751f55e6059bfc04399"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/results.json",
+        "bytes": 18845,
+        "sha256": "1cf938260f7c7c684bbb6083cd6fbea6b30bbd35918e3912dd81b5ff2318a5e7"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/second-parsed-original-1440.png",
+        "bytes": 38759,
+        "sha256": "017d5483ba60a24a3fc75da92ab84bc926447fac39398bad4adfad7f1390deb8"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/second-parsed-original-360.png",
+        "bytes": 29852,
+        "sha256": "27412b0d98f3e5781a0459429b4195bb193252ff70c4619fb65abc9e16bf75d7"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/second-parsed-original.aria.txt",
+        "bytes": 863,
+        "sha256": "58a554b2586670663a31d405f9af20a91c508f6684812c869c1acd50d893c671"
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-1788c1644249/storage-snapshot.json",
+        "bytes": 90,
+        "sha256": "89358705af2667bdee91176061ca249528a29468cbbda243852bc5315fc7d3f6"
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "bytes": 12156,
+        "sha256": "63c7faaeaed78e29213dc29c19bccdff52995054ef8343d4561372ec0cb91faf"
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "bytes": 26871,
+        "sha256": "3d8989fb4edcdf3a779078500e74b609809c8832bebdf44b8be8f72f7c81ab31"
+      },
+      {
+        "path": "output/identity-wiring/results.json",
+        "bytes": 476951,
+        "sha256": "a8e715e5834d049f744010a4b2b12cf816b00124a798f29d4154c01cbf89f60d"
+      }
+    ]
+  },
+  "progress": "33/40 C2/C3 unchecked"
+}

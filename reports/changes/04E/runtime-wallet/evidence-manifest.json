@@ -1,0 +1,72 @@
+{
+  "owner": "小张",
+  "scope": "临时合成SQLite和project形状绑定；非真实project卷准备或模型网关默认接线",
+  "exit_code": 0,
+  "tests_each_platform": 9,
+  "platforms": [
+    "Windows",
+    "Linux pinned Python3.14.10 network none UID65532"
+  ],
+  "marker_guard": {
+    "red": 1,
+    "restored": 0
+  },
+  "model_calls": 0,
+  "actual_budget_volume_mounted": false,
+  "archive_sha256": "38b373bd6f5defb2e4226fc454c8671539ae2de843b0ad656320f4f5012a2ef3",
+  "members": [
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-6fa648bb9255/linux.txt",
+      "sha256": "6c168fa6c09395be6f4cc8d027fbab74738e270684b91ff2df519c65cb25df59"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-6fa648bb9255/marker-red.txt",
+      "sha256": "1d4ed29a09af5211dd60705d604d80167b706d3549b5cf6798638b8f8668f07a"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-6fa648bb9255/marker-restored.txt",
+      "sha256": "9efa4311ba58a2ff081278a8bd9fa76eeb6d0c12a6fbac9a3ac7fedbd041d5de"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-6fa648bb9255/windows.txt",
+      "sha256": "2de5c51110d261ee204da7e8ab6fcc6db5d881d46f7a494ac4e64a78435f492d"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-6fa648bb9255/results.json",
+      "sha256": "53eae2aad8b1bcbf6812e02ae96771f586ecaeaa663f4c32beec4c6dd403e2a8"
+    },
+    {
+      "path": "model-service/runtime_wallet.py",
+      "sha256": "8ac25439780fcad90760d5277dc0a79edaf82cc60485fbff85474b21d666a779"
+    },
+    {
+      "path": "model-service/test_runtime_wallet.py",
+      "sha256": "7422b20b39ed79dd50295d4ce2335b4d623cf0bb8deae4a0e9022b44ad22d132"
+    },
+    {
+      "path": "scripts/check-runtime-wallet.mjs",
+      "sha256": "29701fb1c8ee51c4a6c4b33a4d31530042391ccd0cfcd19987b1b61cf293c1a2"
+    },
+    {
+      "path": "output/semantic-migration-preparation/runtime-wallet-first.txt",
+      "sha256": "1c6615cb317c87a541d886418cb33ca170c43809ea1be7ac73b29e3ee8e2f75c"
+    },
+    {
+      "path": "output/semantic-migration-preparation/runtime-wallet-final.txt",
+      "sha256": "d162278334970685ca0c789ec6f8ed6825877b06218bb55762a997543931051f"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-7a6adb390ddf/windows.txt",
+      "sha256": "682f9e449b14b3a9546a368e86b2600d70f41d558bd241cae9c59da9036cd7b7"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-7a6adb390ddf/results.json",
+      "sha256": "74c6dac2f0b1a860f504a4d071d012931540ecc33e60a58703cc486e21d049a2"
+    }
+  ],
+  "remaining": [
+    "宿主实际卷标签验证和显式marker准备器",
+    "网关/HTTP/停机/资源与费用实测",
+    "默认C2/正式质量和原完整gate"
+  ]
+}

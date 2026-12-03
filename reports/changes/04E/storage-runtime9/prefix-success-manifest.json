@@ -1,0 +1,135 @@
+{
+  "owner": "小张",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scope": "original check600/audit180/secret300 prefix, current local dirty source; verify not run, not full four-stage gate/C2/C3/formal quality or holder deployment",
+  "exit_code": 0,
+  "tested_source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "78226902b186b17ea02c5328e98a401393401a4b2951b08dd00359613c5134d2"
+  },
+  "source_after": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "78226902b186b17ea02c5328e98a401393401a4b2951b08dd00359613c5134d2"
+  },
+  "source_unchanged": true,
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 514856,
+      "log_sha256": "ebe7589cd97a2093cde0f48c34077638b00c2df05b3036b074b0e57b25281787"
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 6499,
+      "log_sha256": "d1ffbe1667a57603686d25e189173657117b94ba996a6a4f0a6d4e33c419bc36"
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 132073,
+      "log_sha256": "389237f9c0cf29886bbff759b2f021add1d4f66cf6b8bd6efc31e26d2c541182"
+    }
+  ],
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "provider_calls": 0,
+  "published_sql1_to8": {
+    "contract": "docs/contracts/semantic-v1/migration.json",
+    "contract_sha256": "8ba2c3a8adeb8ed75fc5452d4265afdf1a3a8e11d7ee1182bfef8bbc9ee3d499",
+    "verified_files": 16,
+    "unchanged": true,
+    "reason": "复用既有准确冻结SQL摘要单源，避免公开摘要中冗余复制已知SQL3公开SHA误报值；原值与失败manifest保留于本机output，无新增扫描豁免。"
+  },
+  "default": {
+    "target": 9,
+    "current_operations": 37,
+    "active_blank_keys": 25,
+    "artifacts": 7
+  },
+  "progress": {
+    "complete": 33,
+    "total": 40
+  },
+  "archive": "reports/changes/04E/storage-runtime9/prefix-success-originals.zip",
+  "archive_sha256": "3eee371caaa867b4ac655d1f75e453917a458ad48579fb5e47ab9b232bdd0c43",
+  "files": [
+    {
+      "path": "output/storage-runtime9/current-prefix-v3/results.json",
+      "sha256": "50d9d066d006ee5473cffef60b12a5814bf2d13a333a207aa5ab889f7f5d5047"
+    },
+    {
+      "path": "output/storage-runtime9/current-prefix-v3/check.txt",
+      "sha256": "ebe7589cd97a2093cde0f48c34077638b00c2df05b3036b074b0e57b25281787"
+    },
+    {
+      "path": "output/storage-runtime9/current-prefix-v3/audit.txt",
+      "sha256": "d1ffbe1667a57603686d25e189173657117b94ba996a6a4f0a6d4e33c419bc36"
+    },
+    {
+      "path": "output/storage-runtime9/current-prefix-v3/secret-scan.txt",
+      "sha256": "389237f9c0cf29886bbff759b2f021add1d4f66cf6b8bd6efc31e26d2c541182"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "sha256": "969cd8b47b2bf3b7dbd13ada8e0901f7ec9abab2bcab6286503f499357e3427c"
+    },
+    {
+      "path": "output/post-storage-checks/results.json",
+      "sha256": "fe40869c11c4f56f8c671dcff342359cd968d901a2df4d503c2d4f7d384211d1"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/results.json",
+      "sha256": "100b8ad49c32a93c836672bab07f2cb42c3d767eb255ecfd866e892b1fa9d331"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/normal-results.json",
+      "sha256": "08ba0cfb43969d6864c93bd24a34ac812ef0217582e6062b393fe6faae7cfa72"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/normal-0.txt",
+      "sha256": "088ee17553de12359339cdb88f65f016de36d76e2b2a40e3e09910e6036f242b"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/normal-1.txt",
+      "sha256": "6fd6b0f6da2b369aa0156a928dc1bb8a75325c1628ae0f1e14ed74c0b2eabab2"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/nonce-removed-red.txt",
+      "sha256": "fb9312933ebc24f4c9c282eb6c02d481380999dc1fc4b89d5c3ddd938a63f964"
+    },
+    {
+      "path": "output/model-budget-lifecycle/check-20be5dcefe6f/nonce-restored-green.txt",
+      "sha256": "6cc95c70f0b67b8017bf01511091d9967202c9683bcf7f1a06673e88d3ab8ec5"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-5e8f612c554b/results.json",
+      "sha256": "9c8efb77a3ed9c8363b9485c1242e5acf68eeabe94d161c00317ee6c69c9c4cb"
+    }
+  ],
+  "remaining": "default whole-site real-provider browser; active dispatched shutdown/OS kill; exact audited8 HTTPS recovery; integrate migration9 into verify under original gate; C3 formal100/permission200/performance100; remote deferred",
+  "final_metadata_scan": "output/storage-runtime9/final-secret-v2/results.json; execute after canonical-reference summary; preserve final-secret original failure"
+}

@@ -1,0 +1,65 @@
+{
+  "exit_code": 1,
+  "scope": "免费新策略准备：180秒内仅649/1000关联、未发布新head、关键词/正式题均未执行；真实/合成模型发送均0，真实预算/源保持，专属清理0。父层readiness缺失断言是后续提示，原始原因由child保留。",
+  "last_job": {
+    "job_id": "11",
+    "state": "running",
+    "processed": 649,
+    "total": 1000,
+    "failure_reason": null,
+    "can_retry": false
+  },
+  "provider_calls": 0,
+  "budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 15322,
+    "held": 102400,
+    "breached": false,
+    "available": 19882278
+  },
+  "source_unchanged": true,
+  "cleanup": [
+    {
+      "project": "campus-wiring-a7e904e8bd42",
+      "resource": "test-project-and-volume",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-a7e904e8bd42",
+      "resource": "proxy",
+      "ok": true
+    }
+  ],
+  "secret_scan": "独立扫描发现两个新ZIP单行reference里的337+337课程片段key SHA误报；项目凭据前缀0，尚未豁免/计通过。",
+  "archive": {
+    "path": "reports/changes/04E/semantic-refusal-development/readiness-v13-failed-originals.zip",
+    "sha256": "6ddaef93c1889f4c4abfc4d52131bc21514105a7962ea7921f482349d9b55975"
+  },
+  "members": [
+    {
+      "path": "parent.json",
+      "sha256": "36718d85259edbcfede6f995e7c3af6f25ca8f25712673af039ad9032ab53f80"
+    },
+    {
+      "path": "child.json",
+      "sha256": "615124dd3f5bb81bc735751d72674120c193bcd5ab1a413b83d4ab451ab8d7f1"
+    },
+    {
+      "path": "log.txt",
+      "sha256": "14390b6d711e2b9bf3792d58c4305f1a925d31ad8bf6c47c7618a11c41f34b5b"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "611eb35f7737b4e10355743fb47c0a77e8eee62e4c7518c0da6598c62bad2362"
+    },
+    {
+      "path": "secret-scan-results.json",
+      "sha256": "23878bbd07cf2b4ec69f03526469ab89910ef988a8f07b4e9d189d4a00ec4016"
+    },
+    {
+      "path": "secret-redacted-findings.json",
+      "sha256": "1b44a1fdcbf8915d5e09f8eb9b9f3c850ba3fc2fcc0d992e17bec5617a49323f"
+    }
+  ]
+}

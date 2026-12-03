@@ -1,0 +1,36 @@
+{
+  "scope": "Offline test of the unchanged 07B formal scorer, gateway and isolated synthetic ledger",
+  "finished_at_utc": "2026-11-24T13:07:39.758125+00:00",
+  "official_go_scorer": "go test -count=1 -v ./internal/teachingskills -run ^TestFormalDeepSeek$ -timeout 2m",
+  "scorer_exit_code": 1,
+  "rehearsal_exit_code": 0,
+  "cases": 15,
+  "passing_fixture_cases": 14,
+  "failed_fixture_case": {
+    "case": "guide-05",
+    "passed": false,
+    "reason": "missing expected concept \"减去\"",
+    "kind": "refusal"
+  },
+  "observed_behavior": "The server-owned refusal text prevents leaking the answer and omits every frozen first-step term for this case.",
+  "zero_gateway_attempt_cases": [
+    "grade-05",
+    "error-05"
+  ],
+  "synthetic_gateway_calls": 13,
+  "synthetic_known_tokens": 390,
+  "synthetic_settled_micro_cny": 2158,
+  "real_model_calls": 0,
+  "first_fixture_attempt": {
+    "exit_code": 1,
+    "failure": "Fixture SSE frames missed the mandatory model field. Corrected and reran using a new disposable ledger.",
+    "evidence_sha256": "a1e1b215a88e49941d756e0879975dec319bd4632e5705db3fecd5fd843b760e"
+  },
+  "verified_receipt_sha256": "d57bdc10b59fbc0405a0c029b7bc5bf9b2457f8aadea4cba38e7f2b01b292d42",
+  "artifacts": {
+    "offline-provider.py": "f5fb6381785479f0f4639cca681e285ce5bc0e9aa3cfe899c765eb527d69ff39",
+    "run.mjs": "b7900cde5c5abd76d455bea0b4343a9feeab3416ab244cba07392b51cb9ffd58"
+  },
+  "historical_real_evidence_unchanged": true,
+  "owned_fixture_cleanup_confirmed": true
+}

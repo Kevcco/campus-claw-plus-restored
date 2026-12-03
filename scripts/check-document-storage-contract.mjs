@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process'
 import { randomBytes, createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { storageRuntimeTarget } from './storage-runtime-target.mjs'
+import { runMySQLProbeWrites } from './mysql-probe-writes.mjs'
 
 // DI-SC-07/09/15: reviewed DDL constraints only. Real embedded migration6,
 // interruption/repair/backup tests run separately in verify-identity.mjs.
@@ -22,12 +24,12 @@ assert.deepEqual(sources, contract.migration.files)
 const targetSource = readFileSync('backend/internal/migrations/target.go')
 assert.equal(sha(targetSource), contract.migration.runtime_files['backend/internal/migrations/target.go'])
 const runtimeTarget = Number(targetSource.toString('utf8').match(/\bconst\s+Target\s*=\s*(\d+)/)?.[1])
-assert.equal(runtimeTarget, 6)
+assert.equal(runtimeTarget, storageRuntimeTarget())
 assert.equal(runtimeTarget, contract.migration.current_target)
 const results = []
 const report = { run_id: runId, time: new Date().toISOString(), exit_code: 1,
   source: { commit: git(['rev-parse', 'HEAD']), dirty: git(['status', '--porcelain']) !== '' },
-  candidate_sql: sources, scope: 'isolated reviewed SQL constraints and actual Go document queue with runtime Target6 registered; actual migration/repair/backup evidence is separate identity suite; no holder database or RPC activation' }
+  candidate_sql: sources, probe_batch_sha256: sha(readFileSync('scripts/mysql-probe-writes.mjs')), scope: 'isolated reviewed SQL constraints and actual Go document queue with exact runtime Target9 verified against frozen activation; unchanged original migration6 SQL is probed independently; actual migration/repair/backup evidence is separate identity suite; no holder database or RPC activation' }
 
 function docker(args, input, timeout = 30000) {
   return spawnSync('docker', args, { input, encoding: 'utf8', timeout, maxBuffer: 4 * 1024 * 1024,
@@ -39,20 +41,17 @@ function command(label, args, timeout = 180000) {
   if (r.status !== 0) throw new Error(label + ' failed: ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-2000))
   return r.stdout.trim()
 }
-function sql(label, text, { reject = false, code, database = 'di_contract_probe' } = {}) {
+function sql(label, text, { database = 'di_contract_probe' } = {}) {
   const r = docker(['exec', '-i', '-e', 'MYSQL_PWD', container, 'mysql', '--protocol=TCP', '-h127.0.0.1', '-uroot', '--batch', '--raw', '--skip-column-names', '--default-character-set=utf8mb4', ...(database ? [database] : [])], text)
-  const actualCode = (r.stderr ?? '').match(/\bERROR (\d+) /)
-  results.push({ label, exit_code: r.status, expected_rejection: reject, error_code: code,
-    actual_error_code: actualCode ? Number(actualCode[1]) : null })
-  if (reject) {
-    assert.notEqual(r.status, 0, label + ' must reject')
-    assert.match(r.stderr ?? '', new RegExp(`ERROR ${code} `), label + ' wrong failure')
-  } else if (r.status !== 0) {
-    throw new Error(label + ' failed: ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-2000))
-  }
-  console.log('Document DDL ' + label + ': ' + (reject ? 'expected reject' : 'passed'))
+  const actualCode = r.stderr?.match(/\bERROR (\d+) /)
+  results.push({ label, exit_code: r.status, expected_rejection: false, actual_error_code: actualCode ? Number(actualCode[1]) : null })
+  assert.equal(r.status, 0, label + ': ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-2000))
+  console.log('Document DDL ' + label + ': passed')
   return (r.stdout ?? '').trim()
 }
+const writes = cases => runMySQLProbeWrites(docker, container, 'di_contract_probe', cases, (label, status, code, actual) => {
+  results.push({ label, exit_code: status, expected_rejection: code !== undefined, error_code: code, actual_error_code: actual })
+})
 const insertDocument = (id, classId = 1, creator = 1, extra = '') => `INSERT INTO documents(id,class_id,created_by,title,format,version,status,original_bytes,original_digest,size_bytes,attempts,created_at,updated_at${extra ? ',body,page_count' : ''}) VALUES(${id},${classId},${creator},'课程','pdf',1,'${extra ? 'ready' : 'queued'}','abc',UNHEX(SHA2('abc',256)),3,${extra ? 1 : 0},UTC_TIMESTAMP(3),UTC_TIMESTAMP(3)${extra ? ',' + extra : ''});`
 try {
   // No credential file exists until every candidate/baseline preflight passed.
@@ -76,7 +75,7 @@ try {
   sql('fresh isolated schema only', 'CREATE DATABASE di_contract_probe CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;', { database: null })
   const old = readdirSync('backend/internal/migrations/sql').filter(n => n.endsWith('.up.sql') && Number(n.slice(0,6)) < 6).sort()
   assert.equal(old.length, 5)
-  for (const name of old) sql('published table baseline ' + name, readFileSync('backend/internal/migrations/sql/' + name, 'utf8'))
+  writes(old.map(name => ['published table baseline ' + name, readFileSync('backend/internal/migrations/sql/' + name, 'utf8')]))
   const count = () => Number(sql('inspect isolated table count', "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='di_contract_probe';"))
   assert.equal(count(), 14)
   sql('exact five candidate DDL', readFileSync(candidate + '000006_documents.up.sql', 'utf8'))
@@ -92,7 +91,7 @@ try {
   const measuredCounts = sql('actual MySQL counts emoji as one codepoint', 'SELECT CHAR_LENGTH(body),OCTET_LENGTH(body) FROM documents WHERE id=1;')
   assert.equal(measuredCounts, '8\t21')
   report.unicode_body_counts = measuredCounts.split('\t').map(Number)
-  for (const [label, query, code] of [
+  writes([
     ['ready PDF cannot omit page count', insertDocument(3, 1, 1, "'text',NULL"), 3819],
     ['ready cannot omit body', insertDocument(3, 1, 1, 'NULL,1'), 3819],
     ['fourth parse attempt', 'UPDATE documents SET attempts=4 WHERE id=1;', 3819],
@@ -104,15 +103,19 @@ try {
     ['empty source range', "INSERT INTO document_locations VALUES(1,1,1,3,'pdf_page',5,5);", 3819],
     ['chunk cross-class FK', "INSERT INTO document_chunks(document_id,class_id,document_version,unit,ordinal,char_start,char_end,quote) VALUES(1,2,1,1,1,0,1,'x');", 1452],
     ['chunk Unicode range mismatch', "INSERT INTO document_chunks(document_id,class_id,document_version,unit,ordinal,char_start,char_end,quote) VALUES(1,1,1,1,2,0,4,'课程😀');", 3819],
-  ]) sql(label, query, { reject: true, code })
+  ])
   sql('valid leased owner epoch', "START TRANSACTION;UPDATE documents SET status='processing',attempts=1 WHERE id=2;INSERT INTO document_parse_jobs VALUES(2,2,1,'leased',UTC_TIMESTAMP(3),REPEAT('a',32),1,DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 60 SECOND));COMMIT;")
-  sql('leased owner cannot be null', 'UPDATE document_parse_jobs SET worker_owner=NULL WHERE document_id=2;', { reject: true, code: 3819 })
-  sql('leased epoch cannot be zero', 'UPDATE document_parse_jobs SET execution_epoch=0 WHERE document_id=2;', { reject: true, code: 3819 })
+  writes([
+    ['leased owner cannot be null', 'UPDATE document_parse_jobs SET worker_owner=NULL WHERE document_id=2;', 3819],
+    ['leased epoch cannot be zero', 'UPDATE document_parse_jobs SET execution_epoch=0 WHERE document_id=2;', 3819],
+  ])
   const replay = (user, key) => `INSERT INTO document_idempotency VALUES(${user},1,'${key}',UNHEX(SHA2('payload',256)),1,1,'{"status":"queued"}');`
   sql('binary idempotency key case remains distinct', replay(1, 'ABCDEFGHIJKLMNOP') + replay(1, 'abcdefghijklmnop'))
-  sql('same scoped key cannot duplicate', replay(1, 'ABCDEFGHIJKLMNOP'), { reject: true, code: 1062 })
-  sql('snapshot cannot bind another creator', replay(2, 'ABCDEFGHIJKLMNOP'), { reject: true, code: 1452 })
-  sql('closed original response must be JSON', "UPDATE document_idempotency SET response_body='not JSON';", { reject: true, code: 3819 })
+  writes([
+    ['same scoped key cannot duplicate', replay(1, 'ABCDEFGHIJKLMNOP'), 1062],
+    ['snapshot cannot bind another creator', replay(2, 'ABCDEFGHIJKLMNOP'), 1452],
+    ['closed original response must be JSON', "UPDATE document_idempotency SET response_body='not JSON';", 3819],
+  ])
   // Show the SQL/application boundary honestly: quote equality needs a source
   // read in the future service, not just a length CHECK. Never persist poison.
   sql('same-length wrong quote requires application recheck (rolled back)', "START TRANSACTION;UPDATE document_chunks SET quote='错错错' WHERE id=1;ROLLBACK;")

@@ -1,0 +1,56 @@
+/packages/libblkid-2.37.4-28.0.1.el9_9.x86_64.rpm:
+    Header V4 RSA/SHA256 Signature, key ID 8d8b756f: OK
+    Header SHA256 digest: OK
+    Header SHA1 digest: OK
+    Payload SHA256 digest: OK
+    MD5 digest: OK
+/packages/libmount-2.37.4-28.0.1.el9_9.x86_64.rpm:
+    Header V4 RSA/SHA256 Signature, key ID 8d8b756f: OK
+    Header SHA256 digest: OK
+    Header SHA1 digest: OK
+    Payload SHA256 digest: OK
+    MD5 digest: OK
+/packages/libsmartcols-2.37.4-28.0.1.el9_9.x86_64.rpm:
+    Header V4 RSA/SHA256 Signature, key ID 8d8b756f: OK
+    Header SHA256 digest: OK
+    Header SHA1 digest: OK
+    Payload SHA256 digest: OK
+    MD5 digest: OK
+/packages/libuuid-2.37.4-28.0.1.el9_9.x86_64.rpm:
+    Header V4 RSA/SHA256 Signature, key ID 8d8b756f: OK
+    Header SHA256 digest: OK
+    Header SHA1 digest: OK
+    Payload SHA256 digest: OK
+    MD5 digest: OK
+libblkid 2.37.4-28.0.1.el9_9 x86_64
+libmount 2.37.4-28.0.1.el9_9 x86_64
+libsmartcols 2.37.4-28.0.1.el9_9 x86_64
+libuuid 2.37.4-28.0.1.el9_9 x86_64
+9badfdf6c90098658e3154fed1b8d4d0eefd19c193982b27c68f6a73a1b21695  /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+gpg-pubkey-8d8b756f-61e772ef
+gpg-pubkey-8b4efbe6-61e77439
+* Thu Nov 12 2026 EL Errata <el-errata_ww@oracle.com> - 2.37.4-28.0.1
+- Orabug 35995271 - report lost loop device
+
+* Mon Sep 14 2026 Karel Zak <kzak@redhat.com> 2.37.4-28
+- fix RHEL-215634 - libblkid: use-after-free in nested partition probing [CVE-2026-13595]
+- fix RHEL-244825 - mount: TOCTOU via ancestor directory swap on target path [CVE-2026-53613]
+
+* Thu Aug 13 2026 Karel Zak <kzak@redhat.com> 2.37.4-27
+- fix RHEL-153737 - agetty: fix stdin conversion to tty name
+
+* Thu Jul 16 2026 Karel Zak <kzak@redhat.com> 2.37.4-26
+- fix RHEL-192480 - script: fix use of utempter (utmp registration)
+
+* Mon Jan 19 2026 Karel Zak <kzak@redhat.com> 2.37.4-25
+- fix RHEL-132706 - use sysusers.d for uuidd
+
+* Mon Dec 15 2025 Karel Zak <kzak@redhat.com> 2.37.4-24
+- fix RHEL-133956 - login-utils: fix setpwnam() buffer use [CVE-2025-14104]
+
+* Mon Nov 10 2025 Karel Zak <kzak@redhat.com> 2.37.4-23
+- fix RHEL-123527 - mount: improve --all documentation
+- fix RHEL-123531 - libblkid: use snprintf() instead of sprintf()
+- fix RHEL-123536 - libfdisk: (dos) fix off-by-one in maximum last sector calculation
+
+* Mon Oct 13 2025 Karel Zak <kzak@redhat.com> 2.37.4-22

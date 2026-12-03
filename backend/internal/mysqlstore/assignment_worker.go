@@ -41,9 +41,13 @@ func (s *Store) Ready(ctx context.Context, limit int) (out []assignments.Candida
 		}
 		// Separate indexed scans keep expired/cancelled work from starving behind
 		// a growing queue, and cap the combined observation batch at twenty.
+		eligibility := ""
+		if s.AssignmentGrading {
+			eligibility = " AND EXISTS (SELECT 1 FROM assignment_grading_jobs g WHERE g.task_id=t.id AND g.submission_id=t.submission_id)"
+		}
 		queries := []string{
-			"SELECT t.id,t.execution_epoch,t.version,(t.cancel_requested=1 OR t.attempt>=3) FROM tasks t FORCE INDEX(ix_task_lease) JOIN task_outbox o ON o.task_id=t.id WHERE t.status='running' AND t.lease_until<=? AND o.delivery_state='leased' ORDER BY t.lease_until,t.id LIMIT ?",
-			"SELECT t.id,t.execution_epoch,t.version,0 FROM task_outbox o FORCE INDEX(ix_outbox_delivery) JOIN tasks t ON t.id=o.task_id WHERE o.delivery_state='pending' AND o.available_at<=? AND t.status='pending' AND t.attempt<3 ORDER BY o.available_at,o.task_id LIMIT ?",
+			"SELECT t.id,t.execution_epoch,t.version,(t.cancel_requested=1 OR t.attempt>=3) FROM tasks t FORCE INDEX(ix_task_lease) JOIN task_outbox o ON o.task_id=t.id WHERE t.status='running' AND t.lease_until<=? AND o.delivery_state='leased'" + eligibility + " ORDER BY t.lease_until,t.id LIMIT ?",
+			"SELECT t.id,t.execution_epoch,t.version,0 FROM task_outbox o FORCE INDEX(ix_outbox_delivery) JOIN tasks t ON t.id=o.task_id WHERE o.delivery_state='pending' AND o.available_at<=? AND t.status='pending' AND t.attempt<3" + eligibility + " ORDER BY o.available_at,o.task_id LIMIT ?",
 		}
 		for _, query := range queries {
 			if len(out) == limit {
@@ -124,6 +128,16 @@ func (s *Store) Claim(ctx context.Context, c assignments.Candidate, owner string
 		}
 		if !observed(v, c) || v.Task.CancelRequested || v.Task.Attempt >= 3 {
 			return assignments.ErrLeaseLost
+		}
+		if s.AssignmentGrading {
+			var bound bool
+			e = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM assignment_grading_jobs WHERE task_id=? AND submission_id=?)", c.TaskID, v.Task.SubmissionID).Scan(&bound)
+			if e != nil {
+				return materialError(ctx, e)
+			}
+			if !bound {
+				return assignments.ErrLeaseLost
+			}
 		}
 		pending := v.Task.Status == "pending" && v.Delivery == "pending" && !v.Available.After(now)
 		expired := v.Task.Status == "running" && v.Delivery == "leased" && v.Until.Valid && !v.Until.Time.After(now)

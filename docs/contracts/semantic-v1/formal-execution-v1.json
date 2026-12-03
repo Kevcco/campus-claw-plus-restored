@@ -1,0 +1,77 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-formal-execution-v1",
+  "prepared_directory": "output/semantic-formal-preparation/campus-wiring-0a4698293f01",
+  "retention_directory": "output/semantic-formal-preparation/accepted7-12905b538a94",
+  "references": [
+    {
+      "path": "docs/contracts/semantic-v1/formal-runtime-v1.json",
+      "sha256": "155e938860a43493027fe16902afd20bf7918709e3c1ed407988c39741f95a94"
+    },
+    {
+      "path": "reports/changes/04E/semantic-formal-preparation/corpus-v2-success-manifest.json",
+      "sha256": "1daa557bcdcb2e5567069f9fa0132c5d0ae829bed341c7e101949fb3c47807eb"
+    },
+    {
+      "path": "output/semantic-formal-preparation/results-v2.json",
+      "sha256": "270af90b2fa9b2eab38a6ade53800feec424d01238f99a9d125c2ae9146dba71"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-0a4698293f01/prepared.json",
+      "sha256": "d5c148a63b0841f26d3dafc24df1a2ef17eccbf831d6dc4d22a0d7558b779af0"
+    },
+    {
+      "path": "output/semantic-formal-preparation/accepted7-12905b538a94/retention.json",
+      "sha256": "0b04c7b99b588ceeebceba490ec44b9ff7810eca24e952d65ed343aede47ca34"
+    },
+    {
+      "path": "scripts/verify-semantic-formal.mjs",
+      "sha256": "7dbf0399e06540cd018d449513ed844709d64e7f6a54e1342e7f04ad03dc4467"
+    },
+    {
+      "path": "scripts/verify_semantic_formal.py",
+      "sha256": "e07bf03fa751c2d9a3536030aecff8edd604d403b6c98468e3c10aa21cc47f31"
+    },
+    {
+      "path": "scripts/semantic_formal_protocol.py",
+      "sha256": "af5641c8e49d0d07301b60737c8b1c39a78e75fa121031ecdb6e5fb119ceac05"
+    },
+    {
+      "path": "scripts/semantic_formal_runtime.py",
+      "sha256": "0088458cb283ac43d71f380ba3fe884618ff356f3c152ffdd3d614ec1ca6b57e"
+    },
+    {
+      "path": "scripts/test_semantic_formal.py",
+      "sha256": "20757869578cea123d503955c658b368895c4fd79c2ad1e3d5c0082fe2e5c612"
+    },
+    {
+      "path": "scripts/semantic-formal.test.mjs",
+      "sha256": "63bb6a6126add78dda54b884a812702b2c1ffc8ca44404f32b21188c3a023a3b"
+    }
+  ],
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "breached": false,
+    "available": 19915186
+  },
+  "maximum_provider_calls": 1206,
+  "maximum_reserved_micro_cny": 4939776,
+  "one_source_job": true,
+  "no_automatic_retry": true,
+  "query_model_ms": 10000,
+  "public_query_ms": 11000,
+  "formal_p95_ms": 6000,
+  "document_ms": 8000,
+  "bulk_source_build_ms": 8600000,
+  "standalone_bulk_controller_ms": 9000000,
+  "root_gate_limits_unchanged": true,
+  "reuse_audit": "复用语料v2刚完成的准确七不可变ID、TAR完整SHA与同轮扫描原件；461应用字节全部不变，不重建、不称新扫描。本执行合同细化formal-runtime-v1的付费前制品门槛；先实际恢复同一9检查点、TLS/资源/零发送免费预检，付费仍通过默认HTTPS。",
+  "formal_cohort": "vector100诊断、hybrid100主质量及同批正式性能；每模式固定3非计分预热；全部错误/耗时保留，不改题/参数/阈值/质量，不自动重试。",
+  "permissions": "50跨班真实文档404、50已撤销令牌401、50学生重建403、25伪造class_id与25过期index_version额外字段400；200零出处/零模型。另在性能后真实30并发接纳依赖错误、31拒绝429，显式keyword及网关恢复。",
+  "privacy": "真实配置、令牌、DB一致备份只在自有忽略目录。原预算与八unknown不重置/释放，保留单次标记和失败。",
+  "preflight_revision": "UTF8 client/exact Error envelope/owned cleanup; refresh/logout follow existing empty-body contract and are exercised free. Paid phase never started."
+}

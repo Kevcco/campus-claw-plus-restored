@@ -1,0 +1,90 @@
+{
+  "exit_code": 1,
+  "observed_original_wrapper_exit_code": null,
+  "recovered_after_interruption": true,
+  "original_wrapper_completion_receipt_missing": true,
+  "source_guard_completed": false,
+  "scope": "Actual interrupted source build, no formal query/quality/performance claim",
+  "last_driver_progress": 492,
+  "actual_persisted_vectors": 499,
+  "source_job": {
+    "id": 5,
+    "state": "failed",
+    "total": 1000,
+    "failure": "worker_interrupted",
+    "retry_of": 4,
+    "processed": 499,
+    "lease_expired": null
+  },
+  "database_attempts": {
+    "settled": 499,
+    "dispatched": 4
+  },
+  "calls_this_run": {
+    "document": 114,
+    "settled": 113,
+    "uncertain_sent": 1,
+    "confirmed_tokens": 11574,
+    "confirmed_fee_micro_cny": 1203,
+    "last": {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "fd3b97d6b6c44d7b8369c6fefb8b7d17",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 503,
+      "reason": "billing_unconfirmed",
+      "duration_ms": 1144.631,
+      "prompt_tokens": null,
+      "total_tokens": null,
+      "provider_cost_usd": null,
+      "budget_units": null,
+      "attempt_state": "sent",
+      "model_timings": {
+        "elapsed_ms": 1144.076,
+        "stage": "headers",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.044,
+        "connect_tls_ms": 0.423,
+        "send_ms": 8.094
+      }
+    }
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 7234,
+    "held": 86016,
+    "breached": false,
+    "available": 19906750
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 8437,
+    "held": 90112,
+    "breached": false,
+    "available": 19901451
+  },
+  "uncertain_attempts_retained_total": 10,
+  "uncertain_includes_sent": true,
+  "private_configuration_unchanged": true,
+  "public_snapshot_recheck": {
+    "snapshot_files": 4453,
+    "changed_snapshot_files": [],
+    "added_public_files": [],
+    "all_app_inputs_verified": 463,
+    "original_wrapper_source_guard_incomplete": true
+  },
+  "private_checkpoint": {
+    "private_file": "private/interrupted5-final9.sql",
+    "bytes": 19823685,
+    "sha256": "21b752becb86e999652a2c0f57dad41fe9e5dd3a1b3d4c83508a672a160da3bf"
+  },
+  "private_bytes_excluded": true,
+  "formal_queries_sent": 0,
+  "only_own_database_restarted_for_backup": true,
+  "archive": "source-v5-interrupted-originals.zip",
+  "archive_sha256": "30039fb6969e54fbaf05d9b8ae142f52bdfde7b60e489ed6df17531cec6977df",
+  "cleanup_pending_independent_restore": true
+}

@@ -1,0 +1,55 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-dns-preparation-default-context-v1",
+  "authorization": "docs/contracts/semantic-v1/dns-preparation-v1.json",
+  "before": [
+    {
+      "path": "compose.yaml",
+      "sha256": "803aa50c92b29c4f28f6cba859b4dc5c1934dec36798e7e050501006c6551dda"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "3310d039030dcb90dc62008b3b69c53ad3f7530fc17ece19f5fa6bb702fe73ba"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "5e1221a095cb7fb44e0f940d0e4b070eccb6b5c16962ff944db5eaffffaa1461"
+    }
+  ],
+  "previous_inputs": [
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/semantic-dns-preparation/before-compose.yaml",
+      "sha256": "803aa50c92b29c4f28f6cba859b4dc5c1934dec36798e7e050501006c6551dda"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/semantic-dns-preparation/before-service-batches.json",
+      "sha256": "3310d039030dcb90dc62008b3b69c53ad3f7530fc17ece19f5fa6bb702fe73ba"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/semantic-dns-preparation/before-document-integration.json",
+      "sha256": "5e1221a095cb7fb44e0f940d0e4b070eccb6b5c16962ff944db5eaffffaa1461"
+    }
+  ],
+  "after": [
+    {
+      "path": "compose.yaml",
+      "sha256": "d40b854539be1a54173fcbe31d270535a13f23cceb368a4e7e47ae9d1ada810a"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "8f474f89ba3fd328e2e126acbacb6ed1245bebaca3b14f14fdc71b5166fa0641"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "78fd970ad3dbc1e83f28b6058819e404367850517254425d89035f5081f6aa71"
+    }
+  ],
+  "new_context": "output/model-gateway-default-runtime/context-96044c138ac4",
+  "digest": "96044c138ac4b464ac792580289ac3a8382c0865b72bcad1c5e526e7f22f568c",
+  "public_files": 10,
+  "legacy_assertions": "Current exact3 bindings checked first; original query-v3 old3 SHA assertions preserved against exact public before snapshots. Any current/context/source drift still refused."
+}

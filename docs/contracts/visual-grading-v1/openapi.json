@@ -1,0 +1,338 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CampusClaw 可选视觉批改",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/assignments/{id}/visual-grading": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "operationId": "getVisualGradingSettings",
+        "responses": {
+          "200": {
+            "description": "授权读取或保存成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Settings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "operationId": "setVisualGradingSettings",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "授权读取或保存成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Settings"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "非教师或无写权限"
+          },
+          "404": {
+            "description": "不存在或跨班"
+          },
+          "409": {
+            "description": "设置版本冲突"
+          },
+          "503": {
+            "description": "视觉或自动模式尚未启用"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{id}/visual-report": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "operationId": "getVisualGradingReport",
+        "responses": {
+          "200": {
+            "description": "授权读取或保存成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/ReportReply"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "模型报告仅教师可读"
+          },
+          "404": {
+            "description": "不存在或跨班"
+          }
+        }
+      }
+    },
+    "/api/v1/assignment-files/{id}/transcription": {
+      "get": {
+        "operationId": "getAssignmentTranscription",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "授权转录状态及持久文字",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "schema.json#/$defs/Transcription"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "401": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "403": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "404": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "409": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "413": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "429": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "503": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "504": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          }
+        }
+      },
+      "post": {
+        "operationId": "startAssignmentTranscription",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "授权转录状态及持久文字",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "schema.json#/$defs/Transcription"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "401": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "403": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "404": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "409": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "413": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "429": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "503": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "504": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "schema.json#/$defs/TranscriptionStart"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "editAssignmentTranscription",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "授权转录状态及持久文字",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "schema.json#/$defs/Transcription"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "401": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "403": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "404": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "409": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "413": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "429": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "503": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          },
+          "504": {
+            "description": "参数、身份、版本、预算或处理失败；不自动重发"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "schema.json#/$defs/TranscriptionEdit"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

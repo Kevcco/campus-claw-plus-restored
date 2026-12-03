@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "scope": "Actual strict TLS preflight only; no application, model, network proxy or holder key",
+  "python": "3.13.11",
+  "verify_flags": 557088,
+  "strict_x509": true,
+  "requests": [
+    {
+      "host": "campus.test",
+      "accepted": false,
+      "verify_code": 85,
+      "reason": "Missing Authority Key Identifier"
+    },
+    {
+      "host": "wrong-host.invalid",
+      "accepted": false,
+      "verify_code": 85,
+      "reason": "Missing Authority Key Identifier"
+    }
+  ],
+  "server": [
+    "rejected-handshake",
+    "rejected-handshake"
+  ]
+}

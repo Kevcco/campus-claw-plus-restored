@@ -1,0 +1,65 @@
+{
+  "exit_code": 1,
+  "scope": "Actual source-only failure, no formal query or metric result",
+  "job": {
+    "job_id": "9",
+    "state": "failed",
+    "processed": 550,
+    "total": 1000,
+    "failure_reason": "model_unavailable",
+    "can_retry": true
+  },
+  "new_gateway_document_calls": 1,
+  "new_settled": 0,
+  "new_uncertain": 0,
+  "tokens_confirmed": 0,
+  "charged_this_run_micro_cny": 0,
+  "last_call": {
+    "event": "request_complete",
+    "service": "model-gateway",
+    "request_id": "c3cafc8c8bbc4d55bead4b1bd8750bd4",
+    "operation": "embeddings",
+    "purpose": "document",
+    "status": 503,
+    "reason": "model_unavailable",
+    "duration_ms": 2024.177,
+    "prompt_tokens": null,
+    "total_tokens": null,
+    "provider_cost_usd": null,
+    "budget_units": null,
+    "attempt_state": "canceled",
+    "model_timings": {
+      "elapsed_ms": 2021.87,
+      "stage": "connect_tls",
+      "operation_budget_seconds": 20,
+      "dns_ms": 0.086
+    }
+  },
+  "persisted_vectors": 550,
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 8982,
+    "held": 102400,
+    "breached": false,
+    "available": 19888618
+  },
+  "uncertain_attempts_retained": 13,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    }
+  ],
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 22124097,
+    "sha256": "59d8241724ecfc8a5fb81d516cd185b9b35c40f4ba26fa164aa54f12b41515e1",
+    "not_public": true
+  },
+  "private_bytes_excluded": true,
+  "archive": "source-v9-failed-originals.zip",
+  "archive_sha256": "a05dc9a611c63368b435ba0b052352760072552f7c69ad2c72f35fa5afad8210"
+}

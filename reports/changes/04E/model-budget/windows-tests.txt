@@ -1,0 +1,19 @@
+test_actual_multiprocess_reservations_never_exceed_shared_ceiling (__main__.SharedBudgetTests.test_actual_multiprocess_reservations_never_exceed_shared_ceiling) ... ok
+test_aggregate_corruption_fails_closed (__main__.SharedBudgetTests.test_aggregate_corruption_fails_closed) ... ok
+test_both_services_share_twenty_yuan_and_rounding_unit (__main__.SharedBudgetTests.test_both_services_share_twenty_yuan_and_rounding_unit) ... ok
+test_exactly_one_dispatch_and_no_replayed_attempt (__main__.SharedBudgetTests.test_exactly_one_dispatch_and_no_replayed_attempt) ... ok
+test_existing_ledger_never_reinitializes_or_changes_limit (__main__.SharedBudgetTests.test_existing_ledger_never_reinitializes_or_changes_limit) ... ok
+test_invalid_inputs_cannot_create_credit (__main__.SharedBudgetTests.test_invalid_inputs_cannot_create_credit) ... ok
+test_missing_or_corrupt_ledger_never_creates_new_credit (__main__.SharedBudgetTests.test_missing_or_corrupt_ledger_never_creates_new_credit) ... ok
+test_only_known_unsent_reservation_can_be_released (__main__.SharedBudgetTests.test_only_known_unsent_reservation_can_be_released) ... ok
+test_price_ceiling_breach_records_actual_cost_then_blocks (__main__.SharedBudgetTests.test_price_ceiling_breach_records_actual_cost_then_blocks) ... ok
+test_real_child_crash_cannot_release_a_dispatched_reservation (__main__.SharedBudgetTests.test_real_child_crash_cannot_release_a_dispatched_reservation) ... ok
+test_real_sql_failure_rolls_back_balance_and_attempt_together (__main__.SharedBudgetTests.test_real_sql_failure_rolls_back_balance_and_attempt_together) ... ok
+test_uncertain_charge_stays_reserved_across_restart (__main__.SharedBudgetTests.test_uncertain_charge_stays_reserved_across_restart) ... ok
+test_unproven_or_repeated_receipt_never_releases_reservation (__main__.SharedBudgetTests.test_unproven_or_repeated_receipt_never_releases_reservation) ... ok
+test_zero_budget_blocks_before_dispatch (__main__.SharedBudgetTests.test_zero_budget_blocks_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.990s
+
+OK

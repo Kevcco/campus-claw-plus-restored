@@ -1,0 +1,117 @@
+{
+  "scope": "actual bounded verify124, independent audit0, five scans0 and complete SQL output; not a successful full gate",
+  "source_unchanged": true,
+  "archive_sha256": "12f7b0576f7ba4492878888c1ac45a132e8e4edd40a580d3b2b143cfcf2953e6",
+  "files": [
+    {
+      "path": "verify/console.txt",
+      "bytes": 9387,
+      "sha256": "0673b0fc76c433c2587fbd6430529c0c1aab28d64d1708193aed3c7608031a2b"
+    },
+    {
+      "path": "verify/source.json",
+      "bytes": 161,
+      "sha256": "82229aff6f6a06b49d089293faad50bae5e954dd54c620a272fd6aca72d365a4"
+    },
+    {
+      "path": "verify/results.json",
+      "bytes": 704,
+      "sha256": "6974c48d77ed19662e3d0ff9c8c6a38759ac3162e8d43145d15a413706966b2e"
+    },
+    {
+      "path": "verify/cleanup.json",
+      "bytes": 1968,
+      "sha256": "bf5407ad7d585a41bd1a4d9e3614e1b9ecf65cbef796a32893a64acc0dfd8441"
+    },
+    {
+      "path": "gate/check-pass-audit-network-failure.txt",
+      "bytes": 40723,
+      "sha256": "dc807850e0335f59027a92d13d9dae838efef55ddb65dc18da7f0a070cc3269b"
+    },
+    {
+      "path": "gate/source.json",
+      "bytes": 161,
+      "sha256": "82229aff6f6a06b49d089293faad50bae5e954dd54c620a272fd6aca72d365a4"
+    },
+    {
+      "path": "gate/results.json",
+      "bytes": 411,
+      "sha256": "b66e2d753955b04b92a4a0aed887e2c3ecc617bec40dcb5d1b2b7c112b8a362d"
+    },
+    {
+      "path": "audit/proxy-failure.txt",
+      "bytes": 495,
+      "sha256": "89033cbd5bedcf6925f29744849aef6d2c3f7160ee7ac4ce2e87405dbcfa0f02"
+    },
+    {
+      "path": "audit/direct-partial-failure.txt",
+      "bytes": 520,
+      "sha256": "7d43fa902df691c96328a1de8192fd458e18bd7bad0ae88102aa9921e702ab8f"
+    },
+    {
+      "path": "audit/direct-ipv4-pass.txt",
+      "bytes": 168,
+      "sha256": "b80a70f74a2ead883bd1883d1d2068a8e18909f5be1eefc2f6484658c38add40"
+    },
+    {
+      "path": "mysql-image-verify/mysql.json",
+      "bytes": 1196972,
+      "sha256": "805b0bc9eea852a25b1d718bf1ac0438f9f63e34451755a71ab0f27a10f66956"
+    },
+    {
+      "path": "mysql-image-verify/results.json",
+      "bytes": 9393,
+      "sha256": "18a37946839b5be044f40c2f06373a6594c2d39a9c969f028888eea08b72fa13"
+    },
+    {
+      "path": "application-image-verify/admin.json",
+      "bytes": 6551,
+      "sha256": "8e7d4370d5b2c3d0e4c24c73c714a236ad596e7f3e5ea4800747f0979cf4772c"
+    },
+    {
+      "path": "application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "32674b1ec56055210a5fee1218e1ed4e477924eecfe7e5f347d64455b15d3cb1"
+    },
+    {
+      "path": "application-image-verify/document-parser.json",
+      "bytes": 89587,
+      "sha256": "4fef49066f7d9d5e74ce4aadf5dabbc29fa4e3ed5824f27a952f2a2b84d3e1e5"
+    },
+    {
+      "path": "application-image-verify/frontend.json",
+      "bytes": 162295,
+      "sha256": "9974ae83d5a91e40317473d9665994c1028fa2b2c2951482d43429c51e5dd9f7"
+    },
+    {
+      "path": "application-image-verify/results.json",
+      "bytes": 15969,
+      "sha256": "dad140f7161668fd892f0b99a0e6580b9dbdbfe0451c73ea94d380a01a3be32c"
+    },
+    {
+      "path": "document-parser/scan/parser.json",
+      "bytes": 89417,
+      "sha256": "c61aa45567ecc14cc73dde8774e80e3f89fef7ed140032fed7b658b8f06ffc87"
+    },
+    {
+      "path": "document-parser/scan/results.json",
+      "bytes": 42809,
+      "sha256": "b58e8489d2f363701fc90c3bf97ac0a373d69cc5e4b16047d18ceed93f07d662"
+    },
+    {
+      "path": "document-parser/scan/tests.json",
+      "bytes": 7166,
+      "sha256": "4b5beda74d8b1f8d263f2ad268260e2b039a95c369d1b278eec40d629c057752"
+    },
+    {
+      "path": "sql/results.json",
+      "bytes": 27743,
+      "sha256": "51403981f75361abeb772312f9a2c49b4aa2e62087fb6e36cf0be415296b94ce"
+    },
+    {
+      "path": "remote/status.json",
+      "bytes": 209,
+      "sha256": "9510e78a50c21dae6ce59f972d9b854b25749bacde60ca7591610a7960087edc"
+    }
+  ]
+}

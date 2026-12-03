@@ -1,0 +1,391 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "个人模型配置 PMC-01/02",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/learning-workspace/models": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Models"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        }
+      },
+      "put": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Save"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/models/{purpose}/test": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Action"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purpose",
+            "required": true,
+            "schema": {
+              "enum": [
+                "chat",
+                "vision",
+                "embedding"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/models/{purpose}/enable": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Action"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purpose",
+            "required": true,
+            "schema": {
+              "enum": [
+                "chat",
+                "vision",
+                "embedding"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/models/{purpose}/disable": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Action"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purpose",
+            "required": true,
+            "schema": {
+              "enum": [
+                "chat",
+                "vision",
+                "embedding"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/models/{purpose}/delete": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅当前账号的无密钥元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "来源或身份拒绝"
+          },
+          "404": {
+            "description": "操作不存在"
+          },
+          "409": {
+            "description": "配置版本过期、未测试或向量索引不兼容"
+          },
+          "429": {
+            "description": "并发超限"
+          },
+          "503": {
+            "description": "存储或模型不可用"
+          },
+          "504": {
+            "description": "超时"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/Action"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purpose",
+            "required": true,
+            "schema": {
+              "enum": [
+                "chat",
+                "vision",
+                "embedding"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

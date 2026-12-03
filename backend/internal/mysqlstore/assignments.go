@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"strconv"
 	"time"
 
@@ -92,9 +93,13 @@ func assignmentPrincipal(ctx context.Context, tx *sql.Tx, p identity.Principal, 
 	return nil
 }
 func (s *Store) assignmentTx(ctx context.Context, p identity.Principal, write bool, fn func(context.Context, *sql.Tx) error) error {
+	return s.assignmentTxIsolation(ctx, p, write, sql.LevelRepeatableRead, fn)
+}
+
+func (s *Store) assignmentTxIsolation(ctx context.Context, p identity.Principal, write bool, isolation sql.IsolationLevel, fn func(context.Context, *sql.Tx) error) error {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	tx, e := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead})
+	tx, e := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: isolation})
 	if e != nil {
 		return materialError(ctx, e)
 	}
@@ -104,6 +109,11 @@ func (s *Store) assignmentTx(ctx context.Context, p identity.Principal, write bo
 	}
 	if e = fn(ctx, tx); e != nil {
 		return e
+	}
+	if write {
+		if e = publicaudit.RecordWrite(ctx, tx); e != nil {
+			return identity.ErrUnavailable
+		}
 	}
 	if e = tx.Commit(); e != nil {
 		return identity.ErrTimeout
@@ -197,6 +207,9 @@ func (s *Store) ListAssignments(ctx context.Context, p identity.Principal, page,
 	return
 }
 func (s *Store) SubmitAssignment(ctx context.Context, p identity.Principal, id, key string, in assignments.SubmitInput, permit assignments.Permit) (out assignments.Accepted, e error) {
+	if !assignments.ValidFileIDs(in.FileIDs) || len(in.FileIDs) > 0 && !s.AssignmentFilesEnabled {
+		return out, identity.ErrInvalid
+	}
 	if e = assignments.Action(p, "student"); e != nil {
 		return
 	}
@@ -205,7 +218,7 @@ func (s *Store) SubmitAssignment(ctx context.Context, p identity.Principal, id, 
 		if err != nil {
 			return err
 		}
-		if !assignments.ValidKey(key) || !assignments.Text(in.Answer, 20000) || (!in.Version.Large && in.Version.Value == 0) {
+		if !assignments.ValidKey(key) || !assignments.ValidSubmitAnswer(in) || (!in.Version.Large && in.Version.Value == 0) {
 			return identity.ErrInvalid
 		}
 		var digest [32]byte
@@ -241,7 +254,11 @@ func (s *Store) SubmitAssignment(ctx context.Context, p identity.Principal, id, 
 		if err = permit(); err != nil {
 			return err
 		}
-		result, err := tx.ExecContext(ctx, "INSERT INTO submissions(assignment_id,class_id,assignment_version,student_id,answer,created_at) VALUES(?,?,?,?,?,?)", id, p.ClassID, a.Version, p.UserID, in.Answer, now)
+		answer, err := s.assignmentFileAnswer(ctx, tx, p, id, a.Version, in)
+		if err != nil {
+			return err
+		}
+		result, err := tx.ExecContext(ctx, "INSERT INTO submissions(assignment_id,class_id,assignment_version,student_id,answer,created_at) VALUES(?,?,?,?,?,?)", id, p.ClassID, a.Version, p.UserID, answer, now)
 		if err != nil {
 			return materialError(ctx, err)
 		}
@@ -250,6 +267,9 @@ func (s *Store) SubmitAssignment(ctx context.Context, p identity.Principal, id, 
 			return identity.ErrUnavailable
 		}
 		out.SubmissionID = strconv.FormatInt(sub, 10)
+		if err = bindAssignmentFiles(ctx, tx, p, id, a.Version, out.SubmissionID, in.FileIDs); err != nil {
+			return err
+		}
 		if err = s.assignmentHook(ctx, "submit", 1); err != nil {
 			return err
 		}
@@ -268,6 +288,16 @@ func (s *Store) SubmitAssignment(ctx context.Context, p identity.Principal, id, 
 		}
 		if _, err = tx.ExecContext(ctx, "INSERT INTO task_outbox(task_id,available_at,delivery_state) VALUES(?,?,'pending')", out.TaskID, now); err != nil {
 			return materialError(ctx, err)
+		}
+		if s.AssignmentGrading {
+			if err = s.bindGradeJob(ctx, tx, out.TaskID, out.SubmissionID, a, p.UserID); err != nil {
+				return err
+			}
+			if s.VisualGradingEnabled {
+				if err = bindVisualJob(ctx, tx, out.TaskID); err != nil {
+					return err
+				}
+			}
 		}
 		if err = s.assignmentHook(ctx, "submit", 3); err != nil {
 			return err

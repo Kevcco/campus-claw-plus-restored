@@ -1,0 +1,20 @@
+{
+  "version": "refusal-development-experiment-v1",
+  "cohort": "development-only",
+  "inputs": "existing338document20queryvectors",
+  "family": "unchanged .65/.08 cosine gate plus IDF weighted query evidence token coverage in top1,3,5,10 vector passages",
+  "tokenization": "lowercase ASCII words/numbers; suffix ies->y,ing,ed,es,s removed for length>=5; fixed English function-word stoplist",
+  "coverage_thresholds": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "selection": "feasible correct_empty>=9/10,true_answer>=8/10,Recall5>=.64; then highest hybrid F1,Recall5,MRR10,fewer false_answers,fewer evidence passages,higher coverage threshold",
+  "prohibition": "No formal questions, formal scores, four false-answer texts or vectors read; no provider calls. No feasible candidate means no production selection."
+}

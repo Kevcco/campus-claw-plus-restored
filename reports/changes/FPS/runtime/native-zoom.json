@@ -1,0 +1,345 @@
+{
+  "files": {
+    "frontend/src/auth/client.ts": {
+      "algorithm": "sha256",
+      "digest": "aabc2d6729dca6c521bef3304eb57e8a686c7fb42f6fe59b9c44a2d982847e0f"
+    },
+    "frontend/src/components/ui.tsx": {
+      "algorithm": "sha256",
+      "digest": "968cd32b2ce5010d688a22ab2be0de250289e9bc7190b7277c24c64e664885c5"
+    },
+    "frontend/src/pages/App.tsx": {
+      "algorithm": "sha256",
+      "digest": "ce456208a3e01b8c8f82afce16166f91cdf606bce92893e642607dcb29810de2"
+    },
+    "frontend/src/materials/Pages.tsx": {
+      "algorithm": "sha256",
+      "digest": "1510ad6fd51ba91bb41992f7ecd053fa0bcbb25d94d2baddc4a64420e879804a"
+    },
+    "frontend/src/materials/contracts.ts": {
+      "algorithm": "sha256",
+      "digest": "a44ac6e7697ebc150bc4cc0f7bb4a8c72e15e3ec15062015556f2c588fa0691e"
+    },
+    "frontend/src/materials/materials.css": {
+      "algorithm": "sha256",
+      "digest": "8c006bebc924b8c9f1c51bcc81c277022c9d57d7a924eafbef4791d1216b5df0"
+    },
+    "frontend/src/shared/values.ts": {
+      "algorithm": "sha256",
+      "digest": "6aec7483f46215c5ddd3b0843e323fee468da638f27b52c42c5a238cfe50eb71"
+    },
+    "frontend/src/sample-theme.css": {
+      "algorithm": "sha256",
+      "digest": "b3545fa6304c5004954620e5e843975bed91b71abe933bc77a7066e7a6b16c7d"
+    }
+  },
+  "source": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "sourceDirty": true,
+  "browser": "143.0.7499.4",
+  "executedAt": "2026-11-18T03:59:26.108Z",
+  "executor": "gjj6666，AI辅助",
+  "sourceType": "mock HTTP responses on actual production app routes",
+  "cases": [
+    {
+      "name": "teacher-list-long",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "teacher-list-long-360-zoom2.png"
+    },
+    {
+      "name": "account",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/account",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "account-360-zoom2.png"
+    },
+    {
+      "name": "workspace",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "workspace-360-zoom2.png"
+    },
+    {
+      "name": "home",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "home-360-zoom2.png"
+    },
+    {
+      "name": "upload-txt",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/upload",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "upload-txt-360-zoom2.png"
+    },
+    {
+      "name": "upload-documents",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents/upload",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "upload-documents-360-zoom2.png"
+    },
+    {
+      "name": "detail-txt",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/9223372036854775807",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "detail-txt-360-zoom2.png"
+    },
+    {
+      "name": "list-document",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "list-document-360-zoom2.png"
+    },
+    {
+      "name": "detail-document",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents/9223372036854775807",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "detail-document-360-zoom2.png"
+    },
+    {
+      "name": "login",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/login",
+      "width": 360,
+      "height": 800,
+      "nativeZoom": 2,
+      "layoutWidth": 180,
+      "scrollWidth": 180,
+      "dpr": 2,
+      "screenshot": "login-360-zoom2.png"
+    },
+    {
+      "name": "teacher-list-long",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "teacher-list-long-1440-zoom2.png"
+    },
+    {
+      "name": "account",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/account",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "account-1440-zoom2.png"
+    },
+    {
+      "name": "workspace",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "workspace-1440-zoom2.png"
+    },
+    {
+      "name": "home",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "home-1440-zoom2.png"
+    },
+    {
+      "name": "upload-txt",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/upload",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "upload-txt-1440-zoom2.png"
+    },
+    {
+      "name": "upload-documents",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents/upload",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "upload-documents-1440-zoom2.png"
+    },
+    {
+      "name": "detail-txt",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/9223372036854775807",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "detail-txt-1440-zoom2.png"
+    },
+    {
+      "name": "list-document",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "list-document-1440-zoom2.png"
+    },
+    {
+      "name": "detail-document",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/app/materials/documents/9223372036854775807",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "detail-document-1440-zoom2.png"
+    },
+    {
+      "name": "login",
+      "role": "teacher",
+      "url": "http://127.0.0.1:5197/login",
+      "width": 1440,
+      "height": 900,
+      "nativeZoom": 2,
+      "layoutWidth": 720,
+      "scrollWidth": 720,
+      "dpr": 2,
+      "screenshot": "login-1440-zoom2.png"
+    }
+  ],
+  "checks": [],
+  "errors": [],
+  "contrast": [
+    {
+      "foreground": "rgb(39, 36, 33)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 14.281682400505913
+    },
+    {
+      "foreground": "rgb(104, 97, 92)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 5.627333013394766
+    },
+    {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(148, 7, 10)",
+      "ratio": 9.154497551025868
+    },
+    {
+      "foreground": "rgb(148, 7, 10)",
+      "background": "rgb(250, 238, 238)",
+      "ratio": 8.077415242054448
+    },
+    {
+      "foreground": "rgb(39, 36, 33)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 15.434610156785826
+    },
+    {
+      "foreground": "rgb(148, 7, 10)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 8.470678898389933
+    },
+    {
+      "foreground": "rgb(23, 105, 68)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 6.1872784822701465
+    },
+    {
+      "foreground": "rgb(104, 97, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.081614815988506
+    },
+    {
+      "width": 360,
+      "zoom": 2,
+      "controls": {
+        "border": 3.632084452693414,
+        "focus": 8.470678898389933
+      }
+    },
+    {
+      "width": 1440,
+      "zoom": 2,
+      "controls": {
+        "border": 3.632084452693414,
+        "focus": 8.470678898389933
+      }
+    }
+  ],
+  "result": "pass"
+}

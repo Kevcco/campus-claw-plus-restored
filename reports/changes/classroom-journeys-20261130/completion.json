@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "steps": [
+    "readback.py",
+    "deploy.py",
+    "readback.py",
+    "restore-environments.py"
+  ],
+  "candidate_cleaned": true,
+  "temporary_tags_removed": [
+    "admin",
+    "frontend",
+    "frontend-v2",
+    "frontend-v3",
+    "frontend-v4",
+    "frontend-v5"
+  ],
+  "original_services_healthy": 8,
+  "old_environments_healthy": 66
+}

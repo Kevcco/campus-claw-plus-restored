@@ -1,0 +1,710 @@
+
+> campus-claw-plus@0.0.1 gate
+> node scripts/gate.mjs
+
+
+Gate: check
+
+> campus-claw-plus@0.0.1 check
+> npm run check:foundation && npm run check:ocr-corpus && npm run check:ocr-draft && npm run check:gate && npm run check:contracts && npm run check:service-batches && npm run check:identity-wiring && npm run check:frontend-auth && npm run typecheck && npm run build && npm run check:sample-isolation && npm run check:backend && npm run check:spec && npm run check:document-parser && npm run check:document-storage-contract && npm run check:ocr-revisions && npm run check:ocr-migration && npm run check:ocr-public && npm run check:ocr-image-storage
+
+
+> campus-claw-plus@0.0.1 check:foundation
+> node scripts/check-foundation.mjs
+
+Foundation: rule/skill entry points exist, sample keys are empty, .env is ignored, Nginx runtime digest matches its register.
+This check is separate from real authorization review and full-history secret scanning.
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (116.825ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (112.0174ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (12.3544ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (0.6051ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.2672ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 430.1341
+
+> campus-claw-plus@0.0.1 check:ocr-draft
+> node --test scripts/ocr-draft-contract.test.mjs scripts/ocr-private-contract.test.mjs scripts/ocr-public-contract.test.mjs && node --test scripts/ocr-tsv.test.mjs && node scripts/check-ocr-raster.mjs
+
+✔ DI-SC-16/17 private draft single-source 2020-12 and OpenAPI paths accept only closed bounded data (4.7428ms)
+✔ DI-SC-17 semantic pixel/range/quote/order/bbox guards reject structurally valid false citations (9.2896ms)
+✔ DI-SC-18 review requires explicit acknowledgement, bounded content and server authority/CAS (2.2678ms)
+✔ DI-SC-25 candidate is explicitly draft and cannot activate current endpoints/config/migration (11.979ms)
+✔ DI-SC-16/19 private OCR exact fixed origin, canonical auth and three bounded binary media (13.8105ms)
+✔ DI-SC-17/19 exact HTTP status and single-source success/failure data agree (721.424ms)
+✔ DI-SC-18 public revision/status/citation single-source and OpenAPI agree on closed bounded resources (6.1522ms)
+✔ DI-SC-17/18 semantic Unicode byte budgets and immutable URLs reject valid-schema false claims (30.5316ms)
+✔ DI-SC-19 exact seven operations freeze request/response budgets without production activation (15.7842ms)
+✔ DI-SC-18/19 exact public error envelope, 201/202 Locations and no-store apply (55.7584ms)
+✔ DI-SC-25 frozen public component binds only explicit local single-source files (12.9685ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1956.9424
+✔ DI-SC-17 actual TSV shape yields original boxes and Unicode codepoint quotes across pages (2.2269ms)
+✔ DI-SC-17 malformed, forged boxes, nonfinite confidence, unordered and empty TSV fail closed (9.0085ms)
+✔ DI-SC-18 low raw confidence remains a review result and never publishes ready (0.2618ms)
+✔ DI-SC-17 real engine whitespace word rows are layout rather than fabricated text (0.2753ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.4262
+{"request_id": "e4e0bc3b47d54ab194a4cd35f952af65", "path": "/health", "status": 401, "duration_ms": 1}
+{"request_id": "6f4e663667ed4f87a83d93750572c85f", "path": "/health", "status": 200, "duration_ms": 1}
+{"request_id": "e15e492f84b04d84ad8a78b09f65ecb0", "path": "unknown", "status": 404, "duration_ms": 0}
+{"request_id": "34a1e7df32d1469cb640701040a6d6e6", "path": "unknown", "status": 400, "duration_ms": 1}
+{"request_id": "d1f48ac9ec594171af3d230c22cd8928", "path": "/internal/ocr", "status": 503, "duration_ms": 1}
+{"request_id": "4d6c4b7532bc4ecf86d942809c6353ac", "path": "/internal/ocr", "status": 422, "duration_ms": 2}
+{"request_id": "775e7df7608a411fa6bcf19f2316da81", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "e77da05f295b444b9546d83a53d413c3", "path": "/internal/ocr", "status": 422, "duration_ms": 0}
+{"request_id": "d5cda83f602e457fa057434666499a9a", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "437139b059cf4834b676ed5c3b7e121e", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "1b1a154bcccc414fb4c7b6c1a42cba16", "path": "/internal/ocr", "status": 400, "duration_ms": 0}
+{"request_id": "cffc25f8ef8d4393b454d73fff748f40", "path": "/internal/ocr", "status": 422, "duration_ms": 31}
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.602s
+
+OK
+
+> campus-claw-plus@0.0.1 check:gate
+> node --test scripts/gate.test.mjs
+
+✔ DO-SC-03 serial success executes all stages in order (423.4627ms)
+✔ DO-SC-04 check failure preserves exit code and prevents subsequent execution (116.5048ms)
+✔ DO-SC-04 audit failure preserves exit code and prevents subsequent execution (244.2986ms)
+✔ DO-SC-04 secret-scan failure preserves exit code and prevents subsequent execution (340.8624ms)
+✔ DO-SC-04 verify failure preserves exit code and prevents subsequent execution (398.9651ms)
+✔ DO-SC-05 missing executable is failure, not a skipped pass (21.731ms)
+✔ DO-SC-05 signalled child cannot pass (88.7395ms)
+✔ DO-SC-05 timeout terminates stage and fails closed (610.5736ms)
+✔ DO-SC-05 cancellation before and during a stage prevents later commands (478.5002ms)
+✔ DO-SC-05 concurrent calls in one checkout fail without stealing its lock (6.3195ms)
+✔ DO-SC-05 different runs isolate images and atomically assigned ports; keep contract/probes (1.6415ms)
+✔ DO-SC-03/06 Make remains a thin npm wrapper, stable CI delegates complete gate (20.2359ms)
+✔ DO-SC-05 Make installation failure stops setup; -j does not run targets concurrently (24.2338ms)
+ℹ GNU Make unavailable: real Make execution unverified here; use npm gate. CI and Docker test environment must execute this case.
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2948.4181
+
+> campus-claw-plus@0.0.1 check:contracts
+> node scripts/check-contracts.mjs && node --test scripts/contracts/validate.test.mjs scripts/contracts/identity-phase.test.mjs scripts/contracts/materials.test.mjs scripts/contracts/assignments.test.mjs scripts/contracts/documents.test.mjs scripts/contracts/document-integration.test.mjs scripts/contracts/document-integration-preflight.test.mjs
+
+Contracts: 49 schemas; 225 positive/negative fixtures, 6 semantic inputs and 43 generated boundary cases agree in both paths; 198 operation examples;28 current identity/health/material/assignment/document operations. OCR/vector/hybrid runtime operations remain absent.
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ AT-SC-01 nine operations retain their migration5 prefix with exact appended DI migration6 (58.5492ms)
+✔ AT-SC-02/03/08 actions, owner chain and original class precede all business conditions (50.3866ms)
+✔ AT-SC-04 input framing, exact parameters, independent quota and error responses stay closed (66.6279ms)
+✔ AT-SC-05..08 only committed authorized same-payload records replay the original 202 before new conditions (56.6291ms)
+✔ AT-SC-06 canonical payload bytes and digest match five independently generated Go vectors (6.4842ms)
+✔ AT-SC-04 request byte cap is distinct from codepoint cap; deadline equality fails (4.7389ms)
+✔ AT-SC-02/03 consistent pages sort created time before exact string ID tie-breaks (1.2476ms)
+✔ AT-SC-09..19 task mechanism declarations forbid fake production execution, stale CAS and cancellation revival (99.6713ms)
+✔ AT-SC-09/13..18 Task snapshots preserve safe errors, counts, version and cancellation flags (1.9682ms)
+✔ AT-SC-13/14/15 pending cannot requeue an exhausted third claim (0.5115ms)
+✔ DI-SC-14/15 candidate preflight failure creates no temporary credential file (302.2521ms)
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ DI-SC-19 prepared migration7 binds both SQL files and one exact structure snapshot without activating Target7 (104.6966ms)
+✔ DI-SC-01/11 public activation cannot read unknown files or rehash away auth and original operations (28.7029ms)
+✔ DI-SC-14 canonical exact internal URL and random token examples; no runtime config reads (1.9659ms)
+✔ DI-SC-01/14 exact private activation, replay ordering and bounded RPC cannot drift (106.767ms)
+✔ DI-SC-15 candidate exact DDL/hash and composite owner/location FKs remain guarded (129.7414ms)
+✔ DI-SC-14 private activation binds all four LF inputs, original thirteen keys and exact unapproved dependencies (21.3655ms)
+✔ DI-SC-02..06/14 private Schema/OpenAPI dual paths and semantic failures (931.758ms)
+✔ DI-SC-15 exact6 runtime metadata cannot weaken old SQL, entry-point target or restore boundary by rehashing (54.7862ms)
+✔ DI-SC-15 migration runtime SHA binds portable LF bytes even when CRLF is rehashed locally (30.3848ms)
+✔ DI-SC-14 contract references cannot fetch URLs or escape local Schema files (38.9511ms)
+✔ DI-SC-01/25 exactly six approved Document operations activate28 current without OCR/vector runtime (45.5109ms)
+✔ DI-SC-02/11 authorization, private downloads and strict input declarations cannot weaken (78.6055ms)
+✔ DI-SC-02/06/14 upload and expanded parser resource declarations stay bounded (48.2403ms)
+✔ DI-SC-07/10 original 202, atomic job, shared quota and CAS retry declarations are exact (53.3195ms)
+✔ DI-SC-12 keyword only, snapshot and dependency errors cannot silently change (67.4351ms)
+✔ DI-SC-12 actual normalized q and page schemas reject type, bounds and default drift (35.9409ms)
+✔ DI-SC-02 binary envelope examples test byte/title limits; no real parsing claim (19.6356ms)
+✔ DI-SC-03/04/05 page/block boundaries and exact Unicode quote require persisted source (8.4182ms)
+✔ ICF-SC-01/02 active identity health is unique and anonymous; no skeleton fallback (70.5209ms)
+✔ ICF-SC-03/04 activation preserves required, process-separated secret metadata (83.016ms)
+✔ ICF-SC-05/06 available SQL rejects duplicates, forward dependencies and false deployment claims (56.8038ms)
+✔ MR-SC-01/02 six implemented contracts preserve activation and identity/class/role declarations (68.9483ms)
+✔ MR-SC-03/04/05/06 wire declarations reject unknown inputs, missing quotas, wrong replay and download headers (95.6064ms)
+✔ MR-SC-07/08/10 dependency failures must remain 503/504, not a successful empty search (17.9678ms)
+✔ MR-SC-04 Unicode examples enforce original UTF-8 bytes, normalized whitespace and title codepoints (16.5835ms)
+✔ MR-SC-01/03 material examples preserve original byte size, canonical detail and unique pagination (7.4971ms)
+✔ MR-SC-03/09 optional query defaults remain 1/20 and keyword/4 in sole-source schemas (2.6143ms)
+✔ MR-SC-09/10 citation examples bind codepoint range, exact quote, source/version, URL and literal query (2.8371ms)
+✔ BC-SC-06 accepts trusted rubric, rejects incorrect grading, stale and missing context (11.7336ms)
+✔ BC-SC-05 nonempty Citation codepoint range (1.2206ms)
+✔ BC-SC-08/14 terminal sequence, cancellation and disconnected persistence (2.7494ms)
+✔ BC-SC-10 MCP exception remains exact, disabled and subject to both future reviews (2.3801ms)
+✔ BC-SC-09 registered empty keys only; no weakening historical HTTP_PORT requirement (63.1115ms)
+✔ DI-SC-14 exact parser outbound exception cannot widen origin, approvals, redirect or network constraints (1.4711ms)
+✔ BC-SC-18 planned operations and anonymous auth bypass cannot enter OpenAPI (250.1005ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2599.299
+
+> campus-claw-plus@0.0.1 check:service-batches
+> node scripts/check-service-batches.mjs && node --test scripts/service-batches.test.mjs scripts/document-migration-evidence.test.mjs scripts/document-runtime-evidence.test.mjs scripts/document-http-evidence.test.mjs && node --test scripts/runtime-batch-runner.test.mjs
+
+DO-SC-11/13: identity-materials-assignment-tasks-private-document-worker, 5 registered services; pinned image sources and <=3s probes. Runtime and Ge review remain separate.
+✔ DI-SC-11..14 public HTTP needs all real ordered stages and production test result (12.5397ms)
+✔ DI-SC-07..12 skipped missing duplicate nested or failed public SQL tests block (5.9042ms)
+✔ DI-SC-15 exact real migration groups and every stopped5/interrupted6/restored5 phase required (8.7686ms)
+✔ DI-SC-15 missing/nested/duplicate PASS, skips and omitted DDL interruption block verification (1.4143ms)
+✔ DI-SC-15 binary/dump identity, real RTO and separate database data boundary cannot be omitted (7.9307ms)
+✔ DI-SC-14 actual persisted corpus and all recovery stages require full evidence (2.9849ms)
+✔ DI-SC-07/10 skip/fail/duplicate/out-of-order phases and success text cannot substitute for real worker execution (16.4938ms)
+✔ DI-SC-03/14 wrong corpus, image, isolation or recovery attempt cannot pass (3.5687ms)
+✔ DO-SC-13 runtime evidence binds removed and new inputs while excluding ignored files (3303.631ms)
+✔ DO-SC-11/13 current batch covers only real approved services/configuration and pinned sources (159.7993ms)
+✔ DO-SC-11 unregistered services, wrong build target/network and inactive keys block check (312.5599ms)
+✔ DO-SC-12 exactly3s probes pass while4s/image drift and unpinned base fail (92.8553ms)
+✔ DI-SC-14 private parser cannot gain ports, DB secrets, public network, extra resources or startup dependency (164.8946ms)
+✔ DO-SC-11/12 current real reports produce four immutable artifact IDs; fixtures are structural tests only (33.8826ms)
+✔ DO-SC-11/13 stale/missing/failed evidence, source mismatch and high vulnerabilities block (216.5922ms)
+✔ DO-SC-11/12 every real05 SQL/worker suite and recovery step is mandatory; zero exit without tests is insufficient (1271.2409ms)
+✔ DO-SC-12 each real HTTPS phase must prove05 pending persistence, without failed/skipped/nested substitute tests (238.6471ms)
+✔ DO-SC-12 backup success text and duplicate HTTPS phases cannot substitute for real complete evidence (31.7384ms)
+✔ DO-SC-11/12 repeated required top-level PASS records cannot satisfy unique real05 execution evidence (287.4324ms)
+✔ DO-SC-03/11 npm verify retains the original three real programs and CI retains the new summary (2.3636ms)
+✔ DO-SC-11 exact audited IDs are selected with no pulls; incomplete/unsafe scans cannot start runtime (97.0352ms)
+✔ DO-SC-11 verification cleanup excludes old reports and unrelated image references (16.1021ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6977.9838
+✔ DI-SC-14 real runtime children wait for images, then must overlap to pass (306.7554ms)
+✔ DI-SC-14 failed prerequisite blocks both; failed sibling still waits for real cleanup (704.7457ms)
+✔ DI-SC-14 actual timeout and cancellation remain failures; both children terminate (1649.0633ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2920.9736
+
+> campus-claw-plus@0.0.1 check:identity-wiring
+> node --test scripts/identity-wiring.test.mjs scripts/application-image-report.test.mjs scripts/local-system.test.mjs scripts/local-seed.test.mjs
+
+✔ IDF-SC-17 complete application coverage accepts a clean actual runtime report (1.8804ms)
+✔ IDF-SC-17 a vulnerability or absent binary coverage cannot become a scan pass (2.1463ms)
+✔ IDF-SC-18 required input, hostname and exact proxy boundaries (29.6936ms)
+✔ IDF-SC-17/18 isolated wiring keeps secrets, ports and current phase separated (30.5713ms)
+✔ IDF-SC-18 verification reserves distinct data/ingress subnets without consuming exhausted default pools (0.8261ms)
+✔ FPS-SC-06 local overlay exposes no independent port or secrets and preserves the default template (3.425ms)
+✔ FPS-SC-04/05/06 pairing, authorization, canonical role and shared upstream outcomes (106.854ms)
+✔ local installation accepts its own saved scope (1.3466ms)
+✔ local installation rejects other project, path, and origin (2.1921ms)
+✔ local installation rejects invalid ports and schema versions (6.7933ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 584.8626
+
+> campus-claw-plus@0.0.1 check:frontend-auth
+> node --experimental-strip-types --test frontend/tests/auth.test.mjs frontend/tests/reviewer-auth.test.mjs frontend/tests/materials.test.mjs frontend/tests/documents.test.mjs frontend/tests/catalog.test.mjs frontend/tests/assignments.test.mjs
+
+✔ AFF-SC-01/02 contracts preserve original text and 19-digit string IDs (14.7026ms)
+✔ AFF-SC-01/03 field and encoded byte boundaries fail before transport (42.0184ms)
+✔ AFF-SC-05 malformed responses, wrong resources and unknown routes are rejected (8.0567ms)
+✔ AFF-SC-01/02/04 nine operations use fixed paths, methods, versions and private credentials (7.0752ms)
+✔ AFF-SC-01/05 role guards prevent any write request (2.7954ms)
+✔ AFF-SC-03 duplicate writes are blocked; uncertain submission only replays explicitly with original payload/key (1.8147ms)
+✔ AFF-SC-03/04 documented errors are sanitized, conflict codes retained as conflicts, cooldown blocks requests (12.2736ms)
+✔ AFF-SC-05 read 401 recovers once; write 401 never resends automatically (13.2103ms)
+✔ AFF-SC-05 caller cancellation and cleared context reject delayed responses (5.541ms)
+✔ AFF-SC-04 valid state actions and invalid task semantics (0.7899ms)
+✔ AFF-SC-03/06 ten-second bound rejects fetchers which ignore abort without automatic retry (1.1667ms)
+✔ FEF-SC-03 login bounds, unchanged input, duplicate clicks and private credentials (43.2248ms)
+✔ FEF-SC-03/09 uniform 401, Retry-After and malformed CSRF are fail closed (3.6593ms)
+✔ FPS-SC-04/05 shortcut uses the session flow and shares the manual login write lock and cooldown (2.5468ms)
+✔ FEF-SC-04/05 recover order, one refresh and one replay, no logout after contention (3.0388ms)
+✔ FEF-SC-06 switch role and int64 boundaries, retain original class only after verification (3.2259ms)
+✔ FEF-SC-07 late old class response is discarded and writes are serialized (6.6512ms)
+✔ FEF-SC-07/08 uncertain writes never replay; 204 and 401 clear identity (8.8681ms)
+✔ FEF-SC-09 malformed response cannot install identity or leak the response body (0.543ms)
+✔ FPS-SC-09 mixed pages preserve both identities, order and unequal page counts (3.9887ms)
+✔ FPS-SC-09/10 one failed source can resume the same page without replaying the successful source (0.6279ms)
+✔ FPS-SC-07/10 search retains the successful match, retries only failed search and rejects late results (1.2927ms)
+✔ FPS-SC-08 shared picker dispatches exactly one write and keeps the retry key and bytes (2.6514ms)
+✔ DI-SC-02/05 Document states, UTF codepoints, exact milliseconds and nullable fields are closed (7.2483ms)
+✔ DI-SC-02 binary selection validates extension/signature, size and title without decoding PDF as text (8.1277ms)
+✔ DI-SC-11/12 six fixed operations preserve bearer isolation, literal search and binary headers (50.0775ms)
+✔ DI-SC-07/11 writes never auto-replay, explicit same-key retry remains possible and binary failures are rejected (7.7158ms)
+✔ DI-SC-11 invalid routes/parameters and student writes fail before business requests; context reset rejects late data (6.4061ms)
+✔ MF-SC-01/02/07 invalid routes/IDs/queries fail before network, ID stays a string (38.9252ms)
+✔ MF-SC-02 fixed pagination/keyword request and no exposed credentials (4.0274ms)
+✔ MF-SC-06/09 malformed material/page/citation/body are rejected (2.7809ms)
+✔ MF-SC-03 upload validates Go whitespace/UTF-8/control/byte/codepoint boundaries and preserves file (3.9589ms)
+✔ MF-SC-03/04 multipart boundary/browser bytes and duplicate write/manual same-key confirmation (3.5024ms)
+✔ MF-SC-07/09 GET 401 recovers one time then replays, second 401 clears identity (6.7359ms)
+✔ MF-SC-07/09 recovery into a different class never replays material request (1.9736ms)
+✔ MF-SC-09 upload/download 401 recover credentials but never automatically replay (3.7724ms)
+✔ MF-SC-08 context reset discards a response even when fetch ignores cancellation (1.312ms)
+✔ MF-SC-08 external notification aborts immediately during material 401 recovery (9.5342ms)
+✔ MF-SC-07 student writes fail locally; 403 rechecks identity (3.889ms)
+✔ MF-SC-09 404/409/413/429/503/504 give safe errors, Retry-After survives (7.8792ms)
+✔ MF-SC-09 deadline is 10000ms and bounds a fetch which ignores AbortSignal (20.1757ms)
+✔ MF-SC-06 download returns original bytes with no URL token (1.8706ms)
+✔ MF-SC-04/08 same-identity background refresh keeps the material form context authenticated (0.8292ms)
+✔ MF-SC-08/09 delayed old-token 401 reuses recovered credentials while another read is in flight (1.9406ms)
+✔ MF-SC-08/09 delayed download 401 does not refresh again or replay the download (1.2837ms)
+✔ FEF-SC-07/08 reviewer: late successful identity cannot resurrect a logged-out session (38.4538ms)
+✔ FEF-SC-04/08 reviewer: revoked access and refresh hide identity without retrying or logging out another session (4.3694ms)
+✔ FEF-SC-07 reviewer: another tab changing context invalidates an already pending old identity response (2.9044ms)
+✔ FEF-SC-05/08 reviewer: logout obtains CSRF for the current shared cookie after another tab refreshes (1.3246ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 796.7594
+
+> campus-claw-plus@0.0.1 typecheck
+> npm run typecheck --prefix frontend
+
+
+> @campus-claw-plus/frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+> campus-claw-plus@0.0.1 build
+> npm run build --prefix frontend
+
+
+> @campus-claw-plus/frontend@0.0.1 build
+> tsc --noEmit && node build.mjs build
+
+
+> campus-claw-plus@0.0.1 check:sample-isolation
+> node scripts/check-sample-isolation.mjs
+
+FEF-SC-13: production excludes samples; normal dev rejects test entry; explicit samples mode serves it.
+
+> campus-claw-plus@0.0.1 check:backend
+> node scripts/check-backend.mjs
+
+?   	github.com/zwh9616/campus-claw-plus/backend/cmd/identity-admin	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/cmd/server	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/assignments	0.015s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/config	0.015s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documentparser	0.639s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documentqueue	0.019s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documents	0.030s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/httpserver	16.544s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/identity	0.139s
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/identityapp	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/integration/fixture	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/integration/wiring	0.035s
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/integration/wiringfixture	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/materials	0.039s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/migrations	0.035s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/mysqlstore	0.035s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/observability	0.037s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/ocrreview	0.035s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/privateocr	1.023s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/probe	3.048s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/runtimeapp	0.006s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/strictjson	0.006s
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-1b6694bcc065	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-4dae7dfebe4d	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-8fe1af22d9f5	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-a76864cbebe2	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-d8c833d8e13a	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-e3e8576138ce	[no test files]
+
+> campus-claw-plus@0.0.1 check:spec
+> node --test scripts/openspec-glob.test.mjs && openspec validate --all --strict
+
+✔ FPS OpenSpec artifact discovery retains sorting, file filtering and path containment (138.5676ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.5184
+- Validating...
+✓ change/2026-11-04-business-contracts
+✓ change/2026-11-05-delivery-observability
+✓ change/2026-11-05-reviewer-fix-workflow
+✓ change/2026-11-06-identity-public-contracts
+✓ change/2026-11-13-materials-document-intelligence
+✓ spec/assignment-tasks
+✓ change/complete-assignment-frontend
+✓ spec/frontend-foundation
+✓ spec/identity-foundation
+✓ spec/materials-frontend
+✓ spec/materials-retrieval
+✓ change/polish-frontend-and-add-seed-login
+✓ spec/project-bootstrap
+Totals: 13 passed, 0 failed (13 items)
+
+> campus-claw-plus@0.0.1 check:document-parser
+> node --test scripts/independent-checks.test.mjs && node scripts/check-document-parser.mjs
+
+✔ DI-SC-14 all isolated checks start before any completes; all results required (4.7565ms)
+✔ DI-SC-14 real child failure does not return before siblings finish and propagates (523.5507ms)
+✔ DI-SC-14 synchronous failure, timeout and missing executable never turn into success (173.0185ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.8885
+Document parser build pinned candidate: exit 0
+Document parser record immutable image: exit 0
+Document parser private HTTP adapter real corpus and boundary tests: exit 0
+Document parser actual authenticated health and startup process tests: exit 0
+Document parser actual bounded acceptance: exit 0
+
+> campus-claw-plus@0.0.1 check:document-storage-contract
+> node scripts/check-document-storage-contract.mjs
+
+Document DDL actual database version: passed
+Document DDL fresh isolated schema only: passed
+Document DDL published table baseline 000001_identity_users_classes.up.sql: passed
+Document DDL published table baseline 000002_identity_sessions.up.sql: passed
+Document DDL published table baseline 000003_identity_auth_audit.up.sql: passed
+Document DDL published table baseline 000004_materials_retrieval.up.sql: passed
+Document DDL published table baseline 000005_assignment_tasks.up.sql: passed
+Document DDL inspect isolated table count: passed
+Document DDL exact five candidate DDL: passed
+Document DDL inspect isolated table count: passed
+Document DDL inspect six candidate FK constraints: passed
+Document DDL inspect eleven enforced candidate CHECK constraints: passed
+Document DDL synthetic identity keys only: passed
+Document DDL queued documents for two distinct classes: passed
+Document DDL Unicode codepoint body and valid ready state: passed
+Document DDL non-BMP page positions and chunk: passed
+Document DDL actual MySQL counts emoji as one codepoint: passed
+Document DDL ready PDF cannot omit page count: expected reject
+Document DDL ready cannot omit body: expected reject
+Document DDL fourth parse attempt: expected reject
+Document DDL original byte count mismatch: expected reject
+Document DDL Word cannot use PDF page count: expected reject
+Document DDL location cross-class composite FK: expected reject
+Document DDL location cross-version composite FK: expected reject
+Document DDL PDF logical unit exceeds page bound: expected reject
+Document DDL empty source range: expected reject
+Document DDL chunk cross-class FK: expected reject
+Document DDL chunk Unicode range mismatch: expected reject
+Document DDL valid leased owner epoch: passed
+Document DDL leased owner cannot be null: expected reject
+Document DDL leased epoch cannot be zero: expected reject
+Document DDL binary idempotency key case remains distinct: passed
+Document DDL same scoped key cannot duplicate: expected reject
+Document DDL snapshot cannot bind another creator: expected reject
+Document DDL closed original response must be JSON: expected reject
+Document DDL same-length wrong quote requires application recheck (rolled back): passed
+Document DDL original quote survived rollback: passed
+Document DDL remove only synthetic candidate rows: passed
+Document DDL candidate reverse DDL only after all five are empty: passed
+Document DDL inspect isolated table count: passed
+
+> campus-claw-plus@0.0.1 check:ocr-revisions
+> node scripts/check-ocr-revisions.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-migration
+> node scripts/check-ocr-migration.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-public
+> node scripts/check-ocr-public.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-image-storage
+> node scripts/check-ocr-image-storage.mjs
+
+actual version: passed
+baseline 000001_identity_users_classes.up.sql: passed
+baseline 000002_identity_sessions.up.sql: passed
+baseline 000003_identity_auth_audit.up.sql: passed
+baseline 000004_materials_retrieval.up.sql: passed
+baseline 000005_assignment_tasks.up.sql: passed
+baseline 000006_documents.up.sql: passed
+baseline 000007_ocr_revisions.up.sql: passed
+two classes and synthetic user: passed
+old ready PDF, Word and scanned PDF: passed
+old metadata/raw bytes snapshot: passed
+candidate single atomic ALTER: passed
+old metadata/raw bytes snapshot: passed
+PNG/JPEG needs_ocr admission without fake parse attempt: passed
+image cannot become ready: rejected as required
+image cannot become parse queued: rejected as required
+image cannot consume parse attempt: rejected as required
+image page count is exactly one: rejected as required
+NULL cannot evade image page constraint: rejected as required
+image cannot fabricate original body: rejected as required
+image original version immutable: rejected as required
+raw length still enforced: rejected as required
+old Word still cannot needs_ocr: rejected as required
+old PDF ready requires pages: rejected as required
+old PDF cannot zero-attempt needs_ocr: rejected as required
+old Word ready requires body: rejected as required
+original source cross-class FK: rejected as required
+existing OCR composite FK accepts image original: passed
+old metadata/raw bytes snapshot: passed
+four original CHECK constraints retained: passed
+no parse jobs created: passed
+
+Gate: audit
+
+> campus-claw-plus@0.0.1 audit
+> npm audit --audit-level=high && npm audit --prefix frontend --audit-level=high
+
+found 0 vulnerabilities
+found 0 vulnerabilities
+
+Gate: secret-scan
+
+> campus-claw-plus@0.0.1 secret-scan
+> node scripts/check-secrets.mjs
+
+4:15PM INF 270 commits scanned.
+4:15PM INF scanned ~13241715 bytes (13.24 MB) in 27.9s
+4:15PM INF no leaks found
+4:15PM INF scanned ~0 bytes (0) in 151ms
+4:15PM INF no leaks found
+Full-history and staged-content secret scans passed.
+
+Gate: verify
+
+> campus-claw-plus@0.0.1 verify
+> node scripts/verify-service-batches.mjs
+
+Batch verify: scripts/verify-image-audits.mjs
+prepare Trivy vulnerability database
+verify-mysql-image.mjs
+build fixed MySQL 8.4.13 runtime: exit 0
+record immutable built artifact: exit 0
+MySQL version, mysqlsh removal, real gosu UID/GID drop: exit 0
+export artifact for scanner without Docker socket: exit 0
+Trivy HIGH/CRITICAL audit of fixed artifact: exit 0
+record actual vulnerability database metadata: exit 0
+MySQL image audit: HIGH=0 CRITICAL=0; gosu Go1.27.3; no ignore flags
+verify-application-images.mjs
+build production backend: exit 0
+record immutable backend artifact: exit 0
+export backend without scanner Docker socket: exit 0
+Trivy HIGH/CRITICAL backend: exit 0
+build production admin: exit 0
+record immutable admin artifact: exit 0
+export admin without scanner Docker socket: exit 0
+Trivy HIGH/CRITICAL admin: exit 0
+build production frontend: exit 0
+record immutable frontend artifact: exit 0
+export frontend without scanner Docker socket: exit 0
+Trivy HIGH/CRITICAL frontend: exit 0
+build production document-parser: exit 0
+record immutable document-parser artifact: exit 0
+export document-parser without scanner Docker socket: exit 0
+Trivy HIGH/CRITICAL document-parser: exit 0
+record actual vulnerability database: exit 0
+prepare Trivy vulnerability database: passed, exit=0
+verify-mysql-image.mjs: passed, exit=0
+verify-application-images.mjs: passed, exit=0
+Batch verify: scripts/verify-skeleton.mjs
+Batch verify: scripts/verify-identity.mjs
+generate disposable wiring credentials/certificates: PASS (exit 0)
+inventory existing networks for own proxy: PASS (exit 0)
+inspect allocated prefixes for own proxy: PASS (exit 0)
+build reviewed MySQL runtime without mysqlsh and with current Go gosu: PASS
+create explicit isolated proxy subnet: PASS (exit 0)
+validate explicit candidate compose: PASS (exit 0)
+SC-09 missing HTTP_PORT is rejected before startup: PASS (exit 1)
+missing HTTPS key is rejected before startup: PASS (exit 1)
+DI-SC-14 missing DOCUMENT_PARSER_URL rejects Compose: PASS (exit 1)
+DI-SC-14 missing DOCUMENT_PARSER_TOKEN rejects Compose: PASS (exit 1)
+test fixtures: PASS
+build pinned MySQL, offline admin and production applications: PASS (exit 0)
+build actual accepted pre-04 artifacts: PASS
+AT-SC-20 build actual accepted schema4 artifacts: PASS
+DI-SC-15 build actual accepted schema5 artifacts: PASS
+DI-SC-15 record actual accepted5 and candidate6 artifact IDs: PASS
+isolated network: PASS
+isolated MySQL: PASS
+start fresh persistent MySQL: PASS (exit 0)
+offline migrations: PASS (exit 0)
+offline manifest/schema check: PASS (exit 0)
+database CA file missing is rejected: PASS (exit 2)
+valid but wrong database trust certificate is rejected: PASS (exit 1)
+offline initialize via stdin: PASS (exit 0)
+repeat initialize does not replace existing password: PASS (exit 0)
+initialize separate public Document actors: PASS (exit 0)
+trusted fixture class lookup on database-only network: PASS (exit 0)
+start isolated Go and HTTPS frontend: PASS (exit 0)
+resolve only this project HTTPS frontend: PASS (exit 0)
+inspect only published HTTPS binding: PASS (exit 0)
+Actual host published HTTPS and CA/SAN rejection: PASS
+resolve production backend image: PASS (exit 0)
+resolve own mysql for image validation: PASS (exit 0)
+DO-SC-13 record actual mysql image: PASS (exit 0)
+DO-SC-13 inspect mysql image configuration: PASS (exit 0)
+DO-SC-13 inspect mysql image history: PASS (exit 0)
+resolve own backend for image validation: PASS (exit 0)
+DO-SC-13 record actual backend image: PASS (exit 0)
+DO-SC-13 inspect backend image configuration: PASS (exit 0)
+DO-SC-13 inspect backend image history: PASS (exit 0)
+resolve own frontend for image validation: PASS (exit 0)
+DO-SC-13 record actual frontend image: PASS (exit 0)
+DO-SC-13 inspect frontend image configuration: PASS (exit 0)
+DO-SC-13 inspect frontend image history: PASS (exit 0)
+resolve own document-parser for image validation: PASS (exit 0)
+DO-SC-13 record actual document-parser image: PASS (exit 0)
+DO-SC-13 inspect document-parser image configuration: PASS (exit 0)
+DO-SC-13 inspect document-parser image history: PASS (exit 0)
+SC-04/05 production process missing: PASS (exit 2)
+SC-04/05 production process empty: PASS (exit 2)
+SC-04/05 production process whitespace: PASS (exit 2)
+SC-04/05 production process letters: PASS (exit 2)
+SC-04/05 production process zero: PASS (exit 2)
+SC-04/05 production process negative: PASS (exit 2)
+SC-04/05 production process aboveMaximum: PASS (exit 2)
+DI-SC-14 actual backend invalid DOCUMENT_PARSER_URL rejects before listen: PASS (exit 2)
+DI-SC-14 actual backend invalid DOCUMENT_PARSER_URL rejects before listen: PASS (exit 2)
+DI-SC-14 actual backend invalid DOCUMENT_PARSER_TOKEN rejects before listen: PASS (exit 2)
+DI-SC-14 actual backend invalid DOCUMENT_PARSER_TOKEN rejects before listen: PASS (exit 2)
+SC-07 occupied port rejects second real server: PASS (exit 1)
+SC-06 start real server with trimmed valid port: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 inspect own trimmed-port instance: PASS (exit 0)
+SC-06 active strict probe succeeds: PASS (exit 0)
+remove only trimmed-port test instance: PASS (exit 0)
+SC-01/02/03 real same-origin HTTPS, unique health, TLS rejection, login and revoked access: PASS (exit 0)
+capture sanitized Go request logs: PASS (exit 0)
+DI resolve own document-parser: PASS (exit 0)
+DI inspect own document-parser: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+DI inspect actual parser-only network: PASS (exit 0)
+DI parser cannot route to public network: PASS (exit 0)
+DI worker corpus: PASS (exit 0)
+DI public HTTPS main: PASS (exit 0)
+DI stop actual parser only: PASS (exit 0)
+DI-SC-14 parser outage preserves original HTTPS health TXT and pending tasks: PASS (exit 0)
+DI public HTTPS outage: PASS (exit 0)
+real MySQL identity scenarios: PASS
+DI recreate backend without parser dependency: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+prepare real pre-upgrade v3 backup: PASS
+DI worker outage-enqueue: PASS (exit 0)
+DI restore actual private parser: PASS (exit 0)
+DI resolve own document-parser: PASS (exit 0)
+DI inspect own document-parser: PASS (exit 0)
+actual old artifact rejection and restored identities: PASS
+AT-SC-20 prepare real pre-upgrade4 backup: PASS
+DI worker outage-retry: PASS (exit 0)
+DI stop real worker before durable enqueue: PASS (exit 0)
+DI worker restart-enqueue: PASS (exit 0)
+AT-SC-20 actual schema4/5 artifacts and restored identity/material bytes: PASS
+DI recreate actual worker on retained database: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+DI-SC-15 prepare5 data and stop actual accepted5 writer: PASS
+DI worker restart-verify: PASS (exit 0)
+DI resolve own document-parser: PASS (exit 0)
+DI inspect own document-parser: PASS (exit 0)
+DI pause own parser during actual claim: PASS (exit 0)
+DI-SC-15 actual migration6 interruption preserves dirty source: PASS
+DI worker kill-enqueue: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+DI SIGKILL actual leased worker: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+DI worker kill-expire: PASS (exit 0)
+DI-SC-15 actual5/6 recovery saved session TXT pending replay and forward repair: PASS
+DI unpause own parser: PASS (exit 0)
+DI restart private parser after killed request: PASS (exit 0)
+DI wait for restarted private probe: PASS (exit 0)
+DI recover worker with retained durable lease: PASS (exit 0)
+DI worker kill-verify: PASS (exit 0)
+DI resolve own backend: PASS (exit 0)
+DI inspect own backend: PASS (exit 0)
+DI resolve own document-parser: PASS (exit 0)
+DI inspect own document-parser: PASS (exit 0)
+DI parser temporary request files reclaimed: PASS (exit 0)
+stop database only: PASS (exit 0)
+real database-down health 503 and login 503 without credentials: PASS (exit 0)
+DO-SC-12 production probe rejects real database outage: PASS (exit 1)
+restore database: PASS (exit 0)
+account and class persist after database restart: PASS (exit 0)
+DI worker database-verify: PASS (exit 0)
+remove candidate containers while retaining named data volume: PASS (exit 0)
+SC-10 stopped production HTTP and HTTPS are unreachable: PASS (exit 0)
+recreate MySQL on retained volume: PASS (exit 0)
+recreated database migration state unchanged: PASS (exit 0)
+recreate isolated HTTPS path: PASS (exit 0)
+resolve recreated HTTPS frontend: PASS (exit 0)
+inspect recreated host binding: PASS (exit 0)
+same account and original password after full container recreation: PASS (exit 0)
+DI public HTTPS persist: PASS (exit 0)
+check combined logs contain no generated passwords: PASS (exit 0)
+remove only this disposable project and test data volume: PASS (exit 0)
+remove dedicated proxy network: PASS (exit 0)
+Document parser build pinned candidate: exit 0
+Document parser record immutable image: exit 0
+Document parser private HTTP adapter real corpus and boundary tests: exit 0
+Document parser actual authenticated health and startup process tests: exit 0
+Document parser actual bounded acceptance: exit 0
+Document parser export candidate without scanner socket: exit 0
+Document parser Trivy candidate HIGH/CRITICAL: exit 0
+Document parser record actual vulnerability database: exit 0
+DO-SC-11..13: current-batch real images, default HTTPS, database failure/recovery and isolation evidence passed; Ge review pending.
+Gate check: passed, exit=0
+Gate audit: passed, exit=0
+Gate secret-scan: passed, exit=0
+Gate verify: passed, exit=0

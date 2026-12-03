@@ -1,0 +1,99 @@
+{
+  "scope": "VI-04 local upload transcription; small regression, not a general accuracy benchmark",
+  "real_transcriptions": 5,
+  "ordinary_grading_submissions": 1,
+  "cases": [
+    {
+      "case": "handwriting",
+      "state": "succeeded",
+      "seconds": 2.972,
+      "charged_micro_cny": 2357,
+      "repeat_no_charge": true,
+      "original_unchanged": true,
+      "access_boundary": true
+    },
+    {
+      "case": "wrong",
+      "state": "succeeded",
+      "seconds": 1.743,
+      "charged_micro_cny": 1043,
+      "repeat_no_charge": true,
+      "original_unchanged": true,
+      "access_boundary": true
+    },
+    {
+      "case": "blank",
+      "state": "unreadable",
+      "seconds": 1.573,
+      "charged_micro_cny": 984,
+      "repeat_no_charge": true,
+      "original_unchanged": true,
+      "access_boundary": true
+    },
+    {
+      "case": "injection",
+      "state": "succeeded",
+      "seconds": 1.678,
+      "charged_micro_cny": 1041,
+      "repeat_no_charge": true,
+      "original_unchanged": true,
+      "access_boundary": true
+    }
+  ],
+  "browser": {
+    "success": true,
+    "refresh_no_charge": true,
+    "teacher_final_text": true,
+    "submitted_edit_rejected": true,
+    "task_status": "succeeded"
+  },
+  "process_interruption": {
+    "success": true,
+    "actual_process_interrupted": true,
+    "restored_active_record": true,
+    "displayed_interrupted": true,
+    "repeat_no_send": true,
+    "manual_edit_after_interruption": true,
+    "original_unchanged": true,
+    "seconds": 92.459
+  },
+  "restore": {
+    "success": true,
+    "rto_seconds": 16.571,
+    "transcription_rows": 5,
+    "all_original_tables_and_rows_exact": true,
+    "columns_exact": true,
+    "invalid_backups_rejected": 3,
+    "invalid_constraints_rejected": 3,
+    "additive_install_idempotent": true,
+    "cleanup_pending": false
+  },
+  "budget": {
+    "new_confirmed_micro_cny": 9570,
+    "confirmed_micro_cny": 958584,
+    "unknown_held_micro_cny": 646752,
+    "available_micro_cny": 18394664
+  },
+  "evidence_sha256": {
+    "transcription-live-v1/result.json": "f17253f5034bdf851d73e84c52ffdcabc8df6eb712ba1f1058afc7ae7a132434",
+    "transcription-browser-v1/result.json": "75aa018c842f2d71ad358aa4408e6dcd56364c6ea0e65e640f8ea4f26a7f41e6",
+    "interruption-v1/result.json": "50642b4ed5f4c063bc4bb310dc2d873dc88bab3dba14f233d73963f1b9b3df74",
+    "transcription-restore-v1/result.json": "c71a2fcbb95c71c02b103c4236baf9d879d4d6114f18658c822ca80e745d1f9e",
+    "transcription-sql-v1.log": "c1429b074f2e988000d277c207b70696b241ec8549feec384173dfd4153be1aa",
+    "transcription-red.log": "5352c6e31cb1862cb3c5db75b42d5bfe3873d2d581f392477142eb3fadb67f28",
+    "transcription-green.log": "297cc1c474fb725b9359889616e39a6f6978cc782f702b41b05742b95f89854a"
+  },
+  "edit_conflict_browser": {
+    "success": true,
+    "stale_edit_rejected": true,
+    "unsaved_text_not_silently_discarded": true,
+    "explicit_reload_recovers": true,
+    "paid_calls": 0
+  },
+  "artifact_audit": {
+    "success": true,
+    "fresh_scanned_artifacts": 9,
+    "high": 0,
+    "critical": 0
+  }
+}

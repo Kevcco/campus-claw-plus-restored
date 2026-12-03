@@ -1,0 +1,31 @@
+{
+  "image_id": "sha256:64fa04a29ab922c9a442aa941089ab9cebacd49baa3c220903da98da6f860cae",
+  "build_exit_code": 0,
+  "native_binaries_and_models_byte_equal_to_quality_image": [
+    "/usr/local/bin/tesseract",
+    "/opt/pdfium/pypdfium2_raw/libpdfium.so",
+    "/opt/tessdata/eng.traineddata",
+    "/opt/tessdata/chi_sim.traineddata",
+    "/opt/tessdata/osd.traineddata"
+  ],
+  "runtime_package_change": {
+    "zlib": [
+      "1.3.2-r1",
+      "1.4-r0"
+    ]
+  },
+  "normal_resource_http_tests": 4,
+  "http_exit_code": 0,
+  "actual_seven_responses_byte_equal": true,
+  "recognized_os_packages": 40,
+  "recognized_python_wrapper": "pypdfium2 5.15.2",
+  "scanner_high": 0,
+  "scanner_critical": 0,
+  "scope": "native payload candidate, not default service activation or full embedded-component audit",
+  "files": {
+    "docs/contracts/ocr-v2/native-build.json": "6ed69e932bfc9118536c062e215821c6c57eafa70f852a4418234f6162d2357d",
+    "document-parser/OCRNative.Dockerfile": "ff2fe586ab2dd4e82f15beaf17c8a241daeaaf8b1ced5619c64c70d6588c750b",
+    "scripts/prepare-ocr-native-build.mjs": "26ae94100f3a1cdfe8aae3f5accc4dddb64c7596a3387cbd589dda763b6ea789",
+    "scripts/verify-ocr-native-image.mjs": "2bd04eaaedd6fee37de424c009c5e16c25f44aafb73e1acb25fd05f4cc77e322"
+  }
+}

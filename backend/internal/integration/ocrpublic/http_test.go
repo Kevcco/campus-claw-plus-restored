@@ -1,4 +1,4 @@
-//go:build ocrpublic
+//go:build ocrpublic || imagepublic || ocrlive
 
 package ocrpublic
 
@@ -12,6 +12,7 @@ import (
 	"io"
 	"log/slog"
 	"mime/multipart"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -41,6 +42,7 @@ type response struct {
 	Location     string
 }
 type fixture struct {
+	repo     *mysqlstore.Store
 	t        *testing.T
 	db       *sql.DB
 	store    *ocrreview.Store
@@ -57,6 +59,10 @@ type fixture struct {
 }
 
 func setup(t *testing.T, index int) *fixture {
+	return setupOrigin(t, index, "https://campus.test", false)
+}
+
+func setupOrigin(t *testing.T, index int, origin string, live bool) *fixture {
 	t.Helper()
 	password := os.Getenv("MYSQL_PWD")
 	if password == "" {
@@ -78,10 +84,15 @@ func setup(t *testing.T, index int) *fixture {
 	db.SetMaxOpenConns(20)
 	t.Cleanup(func() { db.Close() })
 	ctx := context.Background()
-	if e = (migrations.Executor{DB: db, Database: name}).Up(ctx, 7); e != nil {
+	target := 7
+	images := index >= 80 && index < 90
+	if images {
+		target = 8
+	}
+	if e = (migrations.Executor{DB: db, Database: name}).Up(ctx, target); e != nil {
 		t.Fatal(e)
 	}
-	repo := &mysqlstore.Store{DB: db}
+	repo := &mysqlstore.Store{DB: db, ImageOriginals: images}
 	seed := mysqlstore.Seed{Classes: []mysqlstore.SeedClass{{Key: "a", Name: "A"}, {Key: "b", Name: "B"}}}
 	for _, row := range []struct {
 		name, role string
@@ -92,8 +103,8 @@ func setup(t *testing.T, index int) *fixture {
 	if e = repo.Initialize(ctx, seed, nil); e != nil {
 		t.Fatal(e)
 	}
-	f := &fixture{t: t, db: db, store: &ocrreview.Store{DB: db}, actors: map[string]identity.Issued{}}
-	f.auth, e = identity.New(repo, nil, "https://campus.test")
+	f := &fixture{t: t, db: db, repo: repo, store: &ocrreview.Store{DB: db}, actors: map[string]identity.Issued{}}
+	f.auth, e = identity.New(repo, nil, origin)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -108,9 +119,17 @@ func setup(t *testing.T, index int) *fixture {
 	limiter := materials.NewLimiter(func() time.Time { return time.Unix(f.minute.Load()*60, 0) })
 	logger := slog.New(slog.NewJSONHandler(&f.log, nil))
 	base := httpserver.IdentityHandler(logger, f.auth, repo, config.Identity{}, identity.NewLimiter(nil))
-	base = httpserver.MaterialsHandler(logger, f.auth, &materials.Service{Repo: repo}, "https://campus.test", limiter, base)
-	base = httpserver.DocumentsHandler(logger, f.auth, &documents.Service{Repo: repo}, "https://campus.test", limiter, base)
-	f.server = httptest.NewTLSServer(httpserver.OCRHandler(logger, f.auth, f.store, "https://campus.test", limiter, base))
+	base = httpserver.MaterialsHandler(logger, f.auth, &materials.Service{Repo: repo}, origin, limiter, base)
+	base = httpserver.DocumentsHandler(logger, f.auth, &documents.Service{Repo: repo, ImageOriginals: images}, origin, limiter, base)
+	f.server = httptest.NewUnstartedServer(httpserver.OCRHandler(logger, f.auth, f.store, origin, limiter, base))
+	if live {
+		f.server.Listener.Close()
+		f.server.Listener, e = net.Listen("tcp", "0.0.0.0:8095")
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+	f.server.StartTLS()
 	t.Cleanup(func() {
 		f.server.Close()
 		raw, _ := json.Marshal(f.rows)

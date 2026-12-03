@@ -1,0 +1,13 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "scenarios": ["DI-SC-14", "DI-SC-19", "DO-SC-14", "DO-SC-18"],
+  "reason": "真实原PID1解析服务健康0，但收到SIGTERM后等待诊断宽限3秒仍未退出，Docker强制终止137、无OOM；既有完整HTTPS两次正常down均约16秒。本修订修复有界停机，不认定它是600秒超时的唯一原因。",
+  "baseline": {"server.py": "11b60e9597d95f4231602d80622a0f0d803083c865d237d7ab63761dee4b3d98", "runner.py": "ffb764cad93d4af816b1f1b8930a1cc24320e94cbbbca73680dd76f72c24bd22"},
+  "shutdown": "主线程显式处理SIGTERM/SIGINT，仅设置服务停止事件；有界handle_request循环停止接收新连接，服务关闭等待既有非daemon请求线程。解析子进程监督检查同一停止事件，返回既有worker_interrupted并在finally杀死/等待自有进程组；临时文件和连接按原finally回收。不得从serve_forever同线程调用shutdown而死锁，也不得把线程改daemon来跳过等待。",
+  "budgets": "原请求头5秒、请求体5秒、解析30秒/请求35秒、Compose15秒停机宽限和全gate600秒均保持；空闲和运行中解析停机须正常退出0，不以Docker stop命令0或无OOM冒称进程正常退出。原核心/HTTP/权限/质量断言全部保留。",
+  "verification": "真实Linux PID1镜像：先健康、发送SIGTERM，断言宽限内退出0；真实运行中子进程被终止等待、响应为503/worker_interrupted且无半成功；慢头/慢体有界退出。隔离副本移除信号注册或取消检查必须失败，恢复再通过。原非PID1run_child取消验证不得误杀独立哨兵。",
+  "versioning": "共享server/runner改变后旧OCR源码候选的代码漂移守卫继续拒绝；准确新候选须重新冻结源码摘要、真实构建/装载/扫描/HTTP/质量和持久链路，并更新离线包，不能只重写旧证据摘要。旧306e及原始107输入包作为历史证据保持，不借其结果验收新制品。",
+  "unchanged": "无新业务路由、配置键、依赖或模型调用；默认Target6/28current/15空active/五服务及CNY20保持。旧CLI无取消参数时语义不变，取消仅为服务内部监督输入。"
+}

@@ -1,0 +1,79 @@
+{
+  "owner": "小张",
+  "status": "precommitted-evaluation-design-only-not-runtime-contract",
+  "time_utc": "2026-11-19T10:44:37.876181+00:00",
+  "questions_written": 0,
+  "project_inference_calls": 0,
+  "corpus_archive_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+  "model_identity_sha256": "ed19ab35775177119fb6ef4edd0c4a5e2890f57adba894d78b8b7c5a93a6660a",
+  "dimension": 4096,
+  "provider_candidate": "nebius/bf16",
+  "provider_fallbacks": false,
+  "provider_price_ceiling_usd_per_million_input_tokens": "0.01",
+  "provider_data_collection": "deny",
+  "model_parameters_source": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+  "query_instruction": "Instruct: Given a course question, retrieve passages from the course materials that directly support its answer.\nQuery:",
+  "document_input": "persistent title + newline + authoritative chunk quote; no questions/relevance labels",
+  "vector": "L2 normalized, finite float32, exact cosine; zero/nonfinite/wrong dimensions reject; deterministic source-reference tie ordering",
+  "fusion": {
+    "method": "equal-weight reciprocal rank fusion",
+    "k": 60,
+    "candidate_limit": 100,
+    "keyword_semantics": "unchanged case-sensitive binary literal substring, stable current source order; real HTTP/SQL baseline remains required",
+    "exact_literal_hits": "may remain eligible in hybrid; vector-only still requires semantic eligibility"
+  },
+  "no_answer_calibration": {
+    "data": "only independent20 development questions; never formal100 questions/results",
+    "cosine_grid": [
+      "0.35",
+      "0.40",
+      "0.45",
+      "0.50",
+      "0.55",
+      "0.60",
+      "0.65",
+      "0.70",
+      "0.75",
+      "0.80",
+      "0.85"
+    ],
+    "top1_minus_top10_grid": [
+      "0.00",
+      "0.02",
+      "0.04",
+      "0.06",
+      "0.08",
+      "0.10",
+      "0.12"
+    ],
+    "selection": "maximize development answerability F1, then development Recall@5, MRR@10; deterministic remaining tie favors lower false-answer rate then larger thresholds",
+    "formal": "one frozen execution after development parameters are sealed; no result-driven rule or sample changes"
+  },
+  "queries": {
+    "formal": 100,
+    "paraphrase": 50,
+    "exact": 30,
+    "no_answer": 20,
+    "development": 20,
+    "relevant_chunks_per_answerable_question": [
+      1,
+      5
+    ],
+    "gold_not_in_index": true,
+    "query_cache_for_measurements": false
+  },
+  "performance": "fixed4vCPU/8GiB, formal1000 chunks;100 real end-to-end model-backed queries,4 legitimate same-class actors25 each; separate fresh actor verifies31st429; no quota override or hidden fallback",
+  "budget_pending": "Before paid requests, prove token/price/currency bounds, settle trustworthy receipts and retain uncertain holds in the same CNY20 ledger used by future chat; do not create a new allowance per fixture/process or roll back budget on database restore. Actual caller/runtime contracts remain unfrozen.",
+  "remaining_contracts": [
+    "full closed public/private schemas",
+    "class/role/source snapshot rules",
+    "index generation/version/CAS and schema9 migration/real backup8 recovery",
+    "exact outstation/TLS/DNS/no redirect/limits",
+    "price metadata and token upper-bound proof",
+    "shared persistent ledger binding and protected cleanup",
+    "fees/usage/error receipts",
+    "all activation/config/Compose/image rules"
+  ],
+  "corpus_revision_note": "v2 control-text cleanup before any questions or model calls; retrieval method, calibration grids and ranking parameters unchanged",
+  "corpus_revision_utc": "2026-11-19T10:56:31.512887+00:00"
+}

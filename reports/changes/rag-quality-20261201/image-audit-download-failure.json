@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-01T07:03:39.932Z",
+  "scanner": "aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+  "results": [
+    {
+      "label": "build production backend",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 665B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf\n#2 DONE 1.6s\n\n#3 [internal] load .dockerignore\n#3 transferring context:\n#3 transferring context: 66B 0.0s done\n#3 DONE 1.6s\n\n#4 [build 1/7] FROM docker.io/library/golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf\n#4 resolve docker.io/library/golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf 0.0s done\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 33.17kB 0.1s done\n#5 DONE 0.1s\n\n#6 [build 7/7] RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w -buildid=\" -o /out/server ./cmd/server\n#6 CACHED\n\n#7 [build 2/7] WORKDIR /src\n#7 CACHED\n\n#8 [stage-1 1/2] COPY --from=build /out/server /server\n#8 CACHED\n\n#9 [build 3/7] COPY go.mod go.sum ./\n#9 CACHED\n\n#10 [build 5/7] COPY cmd ./cmd\n#10 CACHED\n\n#11 [build 4/7] COPY vendor ./vendor\n#11 CACHED\n\n#12 [build 6/7] COPY internal ./internal\n#12 CACHED\n\n#13 [stage-1 2/2] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt\n#13 CACHED\n\n#14 exporting to image\n#14 exporting layers done\n#14 exporting manifest sha256:e6e8b1b8056ef0739151b6a3c7a909ef14c593f1aff674175b5e767f85b47f95 done\n#14 exporting config sha256:3a616d6f5c07ee57440d8d08053359256b6b9a0ecb0050c119343530e5286790 0.0s done\n#14 exporting attestation manifest sha256:b2e2be08396d2931856dee2fb325685171ba45affc478baf62dbfa4ee1050839\n#14 exporting attestation manifest sha256:b2e2be08396d2931856dee2fb325685171ba45affc478baf62dbfa4ee1050839 0.0s done\n#14 exporting manifest list sha256:09f00ee1c8f9dfbeb4a9e2975b130dfee57857c0f14d657e45368eb022927389 0.0s done\n#14 naming to docker.io/library/campus-app-audit-c8ab1ed0b7c2-backend:verification done\n#14 unpacking to docker.io/library/campus-app-audit-c8ab1ed0b7c2-backend:verification done\n#14 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/up9efmpsq1mw0g2kmnx444w02\n"
+    },
+    {
+      "label": "record immutable backend artifact",
+      "exit_code": 0,
+      "output": "sha256:09f00ee1c8f9dfbeb4a9e2975b130dfee57857c0f14d657e45368eb022927389\n"
+    },
+    {
+      "label": "export backend without scanner Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL backend",
+      "exit_code": 1,
+      "output": "2026-12-01T07:00:37Z\tINFO\t[vulndb] Need to update DB\n2026-12-01T07:00:37Z\tINFO\t[vulndb] Downloading vulnerability DB...\n2026-12-01T07:00:37Z\tINFO\t[vulndb] Downloading artifact...\trepo=\"ghcr.io/aquasecurity/trivy-db:2\"\n2026-12-01T07:03:37Z\tWARN\tProvide a higher timeout value, see https://trivy.dev/docs/v0.76/guide/references/troubleshooting#timeout\n2026-12-01T07:03:37Z\tFATAL\tFatal error\trun error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from ghcr.io/aquasecurity/trivy-db:2: oci download error: copy error: context deadline exceeded\n"
+    },
+    {
+      "label": "remove own scanner if timed out",
+      "exit_code": 0
+    },
+    {
+      "label": "remove own image tag",
+      "exit_code": 0
+    },
+    {
+      "label": "remove own scanner cache",
+      "exit_code": 0
+    }
+  ],
+  "summaries": [],
+  "retained_tags": [],
+  "exit_code": 1
+}

@@ -373,20 +373,12 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "allOf": [
+                  "oneOf": [
                     {
-                      "$ref": "../ocr-draft/OCRResult.schema.json"
+                      "$ref": "../ocr-draft/OCRResult.schema.json#/oneOf/0"
                     },
                     {
-                      "type": "object",
-                      "properties": {
-                        "status": {
-                          "const": "needs_review"
-                        }
-                      },
-                      "required": [
-                        "status"
-                      ]
+                      "$ref": "../ocr-v2/OCRSource.schema.json"
                     }
                   ]
                 }

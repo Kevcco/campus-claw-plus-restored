@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Optional answer evidence and teacher correction",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/learning-workspace/{conversation}/{turn}/evidence": {
+      "parameters": [
+        {
+          "name": "conversation",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,19}$"
+          }
+        },
+        {
+          "name": "turn",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,19}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read owned answer evidence",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned result; null for historical turns",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Evidence"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid closed input"
+          },
+          "401": {
+            "description": "Session invalid"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Not owned or not found"
+          },
+          "409": {
+            "description": "Answer or correction version conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      },
+      "put": {
+        "summary": "Teacher records own answer correction",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned result; null for historical turns",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/Evidence"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid closed input"
+          },
+          "401": {
+            "description": "Session invalid"
+          },
+          "403": {
+            "description": "Role or origin rejected"
+          },
+          "404": {
+            "description": "Not owned or not found"
+          },
+          "409": {
+            "description": "Answer or correction version conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schema.json#/$defs/CorrectionRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "exit_code": 0,
+  "source": "campus-wiring-e2ba0e13889c",
+  "target": "campus-wiring-da0533d5bb7a",
+  "alert": {
+    "events": [
+      {
+        "project": "campus-wiring-e2ba0e13889c",
+        "dependency": "mysql",
+        "state": "firing",
+        "consecutive": 3,
+        "received_utc_epoch": 1795352202.847118
+      },
+      {
+        "project": "campus-wiring-e2ba0e13889c",
+        "dependency": "mysql",
+        "state": "recovered",
+        "consecutive": 3,
+        "received_utc_epoch": 1795352207.189
+      }
+    ],
+    "health_samples": [
+      {
+        "status": 200,
+        "duration_ms": 5.232
+      },
+      {
+        "status": 200,
+        "duration_ms": 8.621
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.548
+      },
+      {
+        "status": 503,
+        "duration_ms": 19.503
+      },
+      {
+        "status": 503,
+        "duration_ms": 17.047
+      },
+      {
+        "status": 503,
+        "duration_ms": 20.193
+      },
+      {
+        "status": 503,
+        "duration_ms": 20.353
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.902
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.396
+      },
+      {
+        "status": 200,
+        "duration_ms": 6.746
+      },
+      {
+        "status": 200,
+        "duration_ms": 23.897
+      },
+      {
+        "status": 200,
+        "duration_ms": 21.714
+      }
+    ],
+    "outage_me": 503,
+    "outage_homepage": 200,
+    "recovered_me": 200
+  },
+  "restore": {
+    "rto_seconds": 37.595,
+    "backup_age_at_declaration_seconds": 3.177,
+    "plaintext_bytes": 37724666,
+    "backup_sha256": "ee291eaa3ed2b32305a40f4370e243756684d22806f2af71d861cf8b6840cbc1",
+    "encrypted_bytes": 37724938,
+    "ciphertext_sha256": "946281d6438d73fbb8480e892269a0428d53738ca40b3f09dbf9c467e6f07655",
+    "protection": "Windows current-user DPAPI",
+    "source_only_marker_isolated": true,
+    "corrupt_backup_rejected_before_import": true,
+    "before_after_equal": {
+      "documents": {
+        "rows": 148,
+        "sha256": "8c90c23e09878ec7d0b34cf6d198374935a015497fe232ba52cf004c4cd9459d"
+      },
+      "citations": {
+        "rows": 1214,
+        "sha256": "1875f9029abe0e9a027cf5b9c765f3b697bcb15f95a78e2b6e996d206cb0a63f"
+      },
+      "vectors": {
+        "rows": 1000,
+        "sha256": "ea5fcb9f981c1ce4488303ce06b38c1415a4f306017d6d26f04e85e92b8b94af"
+      },
+      "schema": {
+        "rows": 9,
+        "sha256": "e311aeb4a64a2c63b274a0bbe5cf89e764230fedfa4087d50be6a38f5a8b4aea"
+      }
+    },
+    "business": {
+      "document": "4d39ed2aff5f5c34f7aaa57c0944eeb5a3a0b506b474c78ef573dfe5aed02f4f",
+      "cross_class": 404,
+      "task_state": "pending",
+      "task_attempt": 0,
+      "replay_202": "85e6aa37dfcfabf04064c150c1b4e67b046f645ca142c619dd2cc55ed0b296bf"
+    },
+    "restored_sessions": 3
+  },
+  "runtime_steps": {
+    "campus-wiring-e2ba0e13889c": [
+      {
+        "label": "issue fresh disposable TLS certificates",
+        "exit_code": 0,
+        "duration_ms": 909.819,
+        "expected": 0
+      },
+      {
+        "label": "inventory network IDs",
+        "exit_code": 0,
+        "duration_ms": 111.743,
+        "expected": 0
+      },
+      {
+        "label": "inventory occupied prefixes",
+        "exit_code": 0,
+        "duration_ms": 207.031,
+        "expected": 0
+      },
+      {
+        "label": "create owned internal HTTPS proxy",
+        "exit_code": 0,
+        "duration_ms": 118.143,
+        "expected": 0
+      },
+      {
+        "label": "validate exact current9/7-role formal Compose",
+        "exit_code": 0,
+        "duration_ms": 261.434,
+        "expected": 0
+      },
+      {
+        "label": "start independent formal MySQL",
+        "exit_code": 0,
+        "duration_ms": 10542.411,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 3696.411,
+        "expected": 0
+      },
+      {
+        "label": "exact current9 admin validates restored checkpoint",
+        "exit_code": 0,
+        "duration_ms": 899.527,
+        "expected": 0
+      },
+      {
+        "label": "start audited current9 HTTPS/real gateway in bounded resources",
+        "exit_code": 0,
+        "duration_ms": 11396.143,
+        "expected": 0
+      },
+      {
+        "label": "resolve formal frontend",
+        "exit_code": 0,
+        "duration_ms": 278.008,
+        "expected": 0
+      },
+      {
+        "label": "resolve loopback HTTPS",
+        "exit_code": 0,
+        "duration_ms": 100.459,
+        "expected": 0
+      },
+      {
+        "label": "apply own exact HTTPS origin",
+        "exit_code": 0,
+        "duration_ms": 6536.043,
+        "expected": 0
+      },
+      {
+        "label": "resolve actual formal service instances",
+        "exit_code": 0,
+        "duration_ms": 296.699,
+        "expected": 0
+      },
+      {
+        "label": "inspect only own formal resources",
+        "exit_code": 0,
+        "duration_ms": 117.396,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 290.248,
+        "expected": 0
+      },
+      {
+        "label": "stop only source fixture MySQL",
+        "exit_code": 0,
+        "duration_ms": 3578.441,
+        "expected": 0
+      },
+      {
+        "label": "restart source fixture MySQL",
+        "exit_code": 0,
+        "duration_ms": 425.331,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 291.632,
+        "expected": 0
+      },
+      {
+        "label": "quiesce all source writers",
+        "exit_code": 0,
+        "duration_ms": 1643.335,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 306.792,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 290.637,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 407.312,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 310.268,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 290.0,
+        "expected": 0
+      },
+      {
+        "label": "fresh consistent MySQL backup",
+        "exit_code": 0,
+        "duration_ms": 696.793,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 304.223,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 280.897,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 299.525,
+        "expected": 0
+      },
+      {
+        "label": "remove only own formal test project and test volume",
+        "exit_code": 0,
+        "duration_ms": 2942.117,
+        "expected": 0
+      },
+      {
+        "label": "verify exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 94.214,
+        "expected": 0
+      },
+      {
+        "label": "remove exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 276.127,
+        "expected": 0
+      }
+    ],
+    "campus-wiring-da0533d5bb7a": [
+      {
+        "label": "inventory network IDs",
+        "exit_code": 0,
+        "duration_ms": 110.241,
+        "expected": 0
+      },
+      {
+        "label": "inventory occupied prefixes",
+        "exit_code": 0,
+        "duration_ms": 234.919,
+        "expected": 0
+      },
+      {
+        "label": "create second isolated proxy",
+        "exit_code": 0,
+        "duration_ms": 118.789,
+        "expected": 0
+      },
+      {
+        "label": "start new isolated restore DB",
+        "exit_code": 0,
+        "duration_ms": 10640.02,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 324.465,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 3773.806,
+        "expected": 0
+      },
+      {
+        "label": "validate restored schema9 with actual admin",
+        "exit_code": 0,
+        "duration_ms": 925.762,
+        "expected": 0
+      },
+      {
+        "label": "serve restored site",
+        "exit_code": 0,
+        "duration_ms": 11496.817,
+        "expected": 0
+      },
+      {
+        "label": "resolve restored frontend",
+        "exit_code": 0,
+        "duration_ms": 276.063,
+        "expected": 0
+      },
+      {
+        "label": "inspect restored loopback",
+        "exit_code": 0,
+        "duration_ms": 96.668,
+        "expected": 0
+      },
+      {
+        "label": "set restored trusted origin",
+        "exit_code": 0,
+        "duration_ms": 6621.569,
+        "expected": 0
+      },
+      {
+        "label": "resolve actual formal service instances",
+        "exit_code": 0,
+        "duration_ms": 253.641,
+        "expected": 0
+      },
+      {
+        "label": "inspect only own formal resources",
+        "exit_code": 0,
+        "duration_ms": 114.705,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 302.928,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 291.825,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 296.232,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 290.696,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 302.829,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 307.087,
+        "expected": 0
+      },
+      {
+        "label": "remove only own formal test project and test volume",
+        "exit_code": 0,
+        "duration_ms": 4400.552,
+        "expected": 0
+      },
+      {
+        "label": "verify exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 104.469,
+        "expected": 0
+      },
+      {
+        "label": "remove exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 242.312,
+        "expected": 0
+      }
+    ]
+  }
+}

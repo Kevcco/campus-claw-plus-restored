@@ -1,0 +1,26 @@
+{
+  "status": "owner-frozen-explicit-google-doh-client",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "extends": "docs/contracts/semantic-corpus/embedding-component.json",
+  "reason": "实际系统DNS给出198.18假IP，原公网守卫正确拒绝。无密钥/账本/模型数据的独占容器诊断实际确认Cloudflare和Google固定IP严格TLS查询均200且给出相同两条原生公网A；Google约513ms，Cloudflare约1010ms。选择固定Google策略，不接受假IP，不修改原IP/CA/SAN/Host安全条件。 后续真实生产解析器0.75秒两次失败，独立5秒计时调用498.504ms通过，另一次原0.75秒在751.610ms终止。仅解析子预算改为最多2秒且受原调用者总deadline限制；不把偶次快调用当稳定延迟或放宽查询1.5秒/C3 p95。",
+  "resolver": {
+    "address": "8.8.8.8",
+    "tls_host": "dns.google",
+    "port": 443,
+    "path": "/resolve?name=openrouter.ai&type=A&edns_client_subnet=0.0.0.0/0",
+    "accept": "application/json",
+    "source": "https://developers.google.com/speed/public-dns/docs/doh/json"
+  },
+  "bounds": "单次解析总2秒且不超过调用者原deadline，响应64KiB，状态0/准确Question openrouter.ai A、1..16个同名A答案；拒绝重复JSON字段、非IPv4/非原生公网/混合私有答案、异常TTL、错误类型/状态及重定向，无系统/Cloudflare/备用DNS回退。固定IP连接Google并严格CA/SAN/SNI/Host，不用系统DNS解析resolver自己，不读代理。",
+  "cache": "仅固定域名的公网地址/到期时间，进程内单一有界缓存，至多min(所有TTL,60)秒，不延长过期值，不缓存失败或模型查询/向量。并发锁等待受同一deadline限制，命中仍重新校验原生公网；无后台计费或模型预热。",
+  "model_invariants": "显式GoogleClient只改变DNS来源，后续模型连接仍固定OpenRouter、原IP钉住、严格CA/SAN/SNI/Host；query原0.5秒连接，明确document连接按document_transport，原POST一次/模型/路由/价格/真实项目账本不变；查询总1.5秒、文档8秒和C3端到端p95≤2秒目标不放宽。原系统DNS Client仍保留并继续拒绝假IP，旧DNS子进程回收测试不删；默认服务不激活。",
+  "data_flow": "Google只得到公开固定域名openrouter.ai及查询类型，edns_client_subnet=0.0.0.0/0；不发送认证、文档、问题或用户标识。模型资料仍仅去已冻结OpenRouter/Nebius路径。",
+  "activation": "只为另行冻结的已证明未发出探针接续和后续准确C1.2调用方使用，不授权删除旧marker、重置额度、忽略未知收费或自动重试。",
+  "revision": 3,
+  "document_transport": "另一次无密钥/无HTTP请求的严格公网TLS诊断两条真实A地址分别803.285/807.573ms握手成功，先前0.5秒在metadata握手实际超时。只为明确document目的和公开metadata使用GoogleDocumentConnection，连接+TLS最多2秒且受原document8秒/metadata8秒总预算限制。query仍复用原Connection的0.5秒连接和1.5秒总预算，C3预热后p95<=2秒不改；不将开发单次成功算质量/延迟通过。原系统DNS Client及其37项用例保留，全部CA/SAN/SNI/Host、固定目标/公网校验、一次POST/无重试/共享费用规则不改，无配置可选超时。"
+}

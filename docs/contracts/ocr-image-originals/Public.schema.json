@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/ocr/image-originals/Public.schema.json",
+  "title": "ImageOriginalCompatibility",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Document"
+    }
+  ],
+  "$defs": {
+    "Image": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/id"
+        },
+        "title": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/title"
+        },
+        "format": {
+          "enum": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "version": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/version"
+        },
+        "status": {
+          "const": "needs_ocr"
+        },
+        "size_bytes": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/size_bytes"
+        },
+        "attempts": {
+          "const": 0
+        },
+        "page_count": {
+          "const": 1
+        },
+        "failure_reason": {
+          "type": "null"
+        },
+        "created_at": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/created_at"
+        },
+        "updated_at": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json#/properties/updated_at"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "format",
+        "version",
+        "status",
+        "size_bytes",
+        "attempts",
+        "page_count",
+        "failure_reason",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "Document": {
+      "oneOf": [
+        {
+          "$ref": "https://campusclaw.invalid/contracts/v1/Document.schema.json"
+        },
+        {
+          "$ref": "#/$defs/Image"
+        }
+      ]
+    },
+    "Detail": {
+      "oneOf": [
+        {
+          "$ref": "https://campusclaw.invalid/contracts/v1/DocumentDetail.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "document": {
+              "$ref": "#/$defs/Image"
+            },
+            "body": {
+              "type": "null"
+            },
+            "locations": {
+              "type": "array",
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "document",
+            "body",
+            "locations"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Page": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/Document"
+          }
+        },
+        "page": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/DocumentPage.schema.json#/properties/page"
+        },
+        "page_size": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/DocumentPage.schema.json#/properties/page_size"
+        },
+        "total": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/DocumentPage.schema.json#/properties/total"
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

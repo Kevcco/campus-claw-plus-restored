@@ -1,0 +1,24 @@
+{
+  "status": "frozen-before-first-new-blind-run",
+  "at": "2026-11-18T10:44:24.298779+00:00",
+  "runtime_activation": false,
+  "fresh_corpus": "document-parser/testdata/ocr-v2",
+  "regression_corpus": "document-parser/testdata/ocr-v1",
+  "thresholds_unchanged": true,
+  "response_validation": "shared OCRResult schema with only exact candidate engine const override; no actual response rewriting",
+  "failure_policy": "all50 blind and10 negatives executed; every failed positive retains whole gold denominator and unmatched boxes; any invalid response or recognition failure exits nonzero",
+  "files": {
+    "docs/contracts/ocr-quality/v2/candidate.json": "2063f95c8d3d35be21bcda2836425a699267b3e7f0505da5512e3dbb81c7f693",
+    "scripts/benchmark-ocr-v2.mjs": "1730ffbcef36e5e1423fb7dad2a71ec8d10d426dacb8f647fbaab3ec8fecab8f",
+    "scripts/ocr-v2-corpus.mjs": "65e78f0e614a9cf95fddc79378719f5c12d885070eb946245d0c3bf139bb3a7c",
+    "scripts/check-ocr-v2.mjs": "b0ec73078e6f61d06d4a77cc2bd4d3b3f87e9aeff7c313afbc2c5e410d0faaad",
+    "scripts/generate-ocr-v2.py": "c94a88dce2a51b73f08f1b339a255f550adcf2a03229506a8e4a1f5c66f90f35",
+    "scripts/ocr-quality.mjs": "c5a7f671a5ab6cdd570d908c7d6275109f5769e82391ad02538dec1cd70a0dd5",
+    "scripts/ocr-corpus.mjs": "206a065d4873b05cc223a2034833b49d92178e2bbb9e10ccced32a2414a636a9",
+    "document-parser/testdata/ocr-v2/manifest.json": "5ab9dd073518d822a549b35d33f853c4a98435a76ef81e71ddb9580700f3b976",
+    "document-parser/testdata/ocr-v2/corpus-lock.json": "c941228f52dac226760b973cf00aad8a21251322ebfb31392e8da06440ab04fc",
+    "document-parser/testdata/ocr-v1/manifest.json": "ac75dcf41ed40834a108ac488601a0df7b3145da84d6318a97682ec66592514b",
+    "document-parser/testdata/ocr-v1/corpus-lock.json": "ae436a5bf28a59cea31d7691f15abd698aafc1a04a037ded72a4875da0386144",
+    "reports/changes/04E/ocr-quality-v2/input-pdf-qa.json": "66dd53cf1abe04502e4babac1f786a09b024ba4efe6183320cc6b1e59d6a8da2"
+  }
+}

@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs'
 import { assignmentOperations, validateAssignmentOperationProfiles } from './assignments.mjs'
 import { materialOperations, validateMaterialOperationProfiles } from './materials.mjs'
 import { documentOperations, documentChange, validateDocumentOperationProfiles } from './documents.mjs'
+import {ocrOperations,validateOCRRuntimeOperations} from './ocr-runtime.mjs'
+import {semanticOperations,validateSemanticRuntimeOperations} from './semantic-runtime.mjs'
 
 // BC-SC-09: configuration values are never accepted by this registry check.
 export function validateConfigSample(text, register, exists = existsSync) {
@@ -36,7 +38,7 @@ export const expectedOperations = [
 
 // BC-SC-10: registration is not permission to enable an outbound exception.
 export function validateOutboundCandidate(register) {
-  assert.equal(register.outbound_exceptions.length, 2)
+  assert.equal(register.outbound_exceptions.length, 6)
   const entry = register.outbound_exceptions[0]
   assert.deepEqual(Object.keys(entry).sort(), ['url', 'enabled', 'required_approvals', 'constraints', 'removal'].sort())
   assert.equal(entry.url, 'http://mcp:8090/mcp')
@@ -55,6 +57,18 @@ export function validateOutboundCandidate(register) {
     '仅backend/parser独占internal网络，无宿主端口/数据库或模型秘密/互联网',
     '无userinfo/query/fragment/redirect/环境代理，禁止用户URL'])
   assert.ok(parser.removal?.trim())
+  const ocr=register.outbound_exceptions[2]
+  assert.deepEqual(Object.keys(ocr).sort(),['url','enabled','required_approvals','constraints','removal'].sort())
+  assert.equal(ocr.url,'http://document-ocr:8092');assert.equal(ocr.enabled,true)
+  assert.deepEqual(ocr.required_approvals,['04E'])
+  assert.deepEqual(ocr.constraints,['精确origin及GET /health、POST /internal/ocr',
+    '仅backend/OCR独占internal网络，无宿主端口/数据库或模型服务秘密/互联网',
+    '无userinfo/query/fragment/redirect/环境代理，禁止用户URL'])
+  assert.ok(ocr.removal?.trim())
+  assert.deepEqual(register.outbound_exceptions.slice(3),[
+    {url:'http://model-gateway:8093',enabled:true,required_approvals:['04E'],constraints:['精确origin及GET /internal/health、POST /internal/embeddings，恒定时间内部鉴权','仅backend/gateway独占internal semantic_model；backend无公网、网关无data/proxy/MySQL权限','无userinfo/query/fragment/redirect/环境代理/用户URL，模型秘密仅网关'],removal:'停用语义检索时移除本精确例外'},
+    {url:'https://openrouter.ai:443/api/v1/embeddings',enabled:true,required_approvals:['04E'],constraints:['固定qwen/qwen3-embedding-8b与nebius/bf16，无fallback','仅网关，经严格CA/SAN/SNI/Host及公网地址固定，无代理或重定向','同一CNY20账本/价格上界/预留后单次发送；数据仅授权title+LF+quote或固定instruction+query，非账号/答案/金标准'],removal:'停用固定模型供应链时移除'},
+    {url:'https://dns.google:443/resolve',enabled:true,required_approvals:['04E'],constraints:['对端固定8.8.8.8且严格dns.google CA/SAN/SNI/Host','仅openrouter.ai/A及edns_client_subnet=0.0.0.0/0，公网结果按TTL至多60秒缓存','仅网关，不开放通用DNS/URL/代理/重定向'],removal:'停用固定DoH解析时移除'}])
 }
 
 // BC-SC-18: the list is intentionally independent of the endpoint register.
@@ -70,26 +84,30 @@ export function validateOperationBoundary(api, register) {
       const material = materialOperations.some(([m,p]) => `${m} ${p}` === key)
       const assignment = assignmentOperations.some(([m,p]) => `${m} ${p}` === key)
       const document = documentOperations.some(([m,p]) => `${m} ${p}` === key)
+      const ocr = ocrOperations.some(([m,p]) => `${m} ${p}` === key)
+      const semantic = semanticOperations.some(([m,p]) => `${m} ${p}` === key)
       assert.equal(operation['x-contract-status'], 'current', `Wrong operation stage: ${key}`)
-      assert.equal(operation['x-owner-change'], document ? '04E' : assignment ? '05' : material ? '04' : key === 'GET /health' ? 'bootstrap' : '01')
+      assert.equal(operation['x-owner-change'], document || ocr || semantic ? '04E' : assignment ? '05' : material ? '04' : key === 'GET /health' ? 'bootstrap' : '01')
       const entry = register.operations.find(x => `${x.method} ${x.path}` === key)
       assert.ok(entry, `Unregistered operation: ${key}`)
       assert.equal(entry.status, operation['x-contract-status'])
       assert.equal(entry.owner, operation['x-owner-change'])
       if (assignment) assert.equal(entry.introduced_by, operation['x-spec-change'])
-      if (document) assert.equal(entry.introduced_by, documentChange)
+      if (document || ocr || semantic) assert.equal(entry.introduced_by, documentChange)
     }
   }
-  const allowed = [...expectedOperations, ...materialOperations.map(([m,p]) => `${m} ${p}`), ...assignmentOperations.map(([m,p]) => `${m} ${p}`), ...documentOperations.map(([m,p]) => `${m} ${p}`)].sort()
+  const allowed = [...expectedOperations, ...materialOperations.map(([m,p]) => `${m} ${p}`), ...assignmentOperations.map(([m,p]) => `${m} ${p}`), ...documentOperations.map(([m,p]) => `${m} ${p}`), ...ocrOperations.map(([m,p])=>`${m} ${p}`),...semanticOperations.map(([m,p])=>`${m} ${p}`)].sort()
   assert.deepEqual(seen.sort(), allowed, 'Planned/missing operation in OpenAPI')
   assert.deepEqual(register.operations.map(x => `${x.method} ${x.path}`).sort(), allowed)
   assert.equal(register.planned.some(x => x.owner === '04'), false)
   assert.equal(register.planned.some(x => x.owner === '05'), false)
   validateAssignmentOperationProfiles(api)
   validateMaterialOperationProfiles(api)
-  assert.equal(register.operations.filter(x => x.status === 'current').length, 28, 'DI-SC-01 only the approved six Document operations may be added')
+  assert.equal(register.operations.filter(x => x.status === 'current').length, 37, 'Exact seven OCR and two semantic management additions')
   assert.equal(register.operations.filter(x => x.status === 'frozen').length, 0, 'DI-SC-01 no unimplemented operations may be registered here')
   validateDocumentOperationProfiles(api)
+  validateOCRRuntimeOperations(api)
+  validateSemanticRuntimeOperations(api)
   const security = (path, method = 'post') => api.paths[path][method].security
   assert.deepEqual(security('/health', 'get'), [])
   assert.deepEqual(security('/api/v1/auth/login'), [])

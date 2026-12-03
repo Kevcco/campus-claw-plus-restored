@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-18T10:07:22.793470+00:00",
+  "engine": "tesseract-5.5.4-best-4fef2d1-chi",
+  "base_image": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "model_source_files": {
+    "chi_sim.traineddata": {
+      "bytes": 13077423,
+      "sha256": "4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b",
+      "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/chi_sim.traineddata"
+    },
+    "eng.traineddata": {
+      "bytes": 15400601,
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+      "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata"
+    },
+    "LICENSE": {
+      "bytes": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/LICENSE"
+    },
+    "README.md": {
+      "bytes": 470,
+      "sha256": "08c87523fb799c5bae6380f6ffa1a823494ab78f63906d7255dddd7671f94a5f",
+      "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/README.md"
+    }
+  },
+  "engine_files": {
+    "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "ocr_pdf.py": "3431b293e33260e7a939b703304bb9c2ed7fbf678806e671e21b45ef03d5ad69",
+    "ocr_process.py": "0bb0052a74a29057530211f2405764fb2c2f086614b86906e3f2df1e9183149c",
+    "ocr_result.py": "9e00d911e7c4565c49e6525fcc7c8f2ee3328f589f76d2c91b92f742e2a89f54"
+  },
+  "scope": "development-positive4 and development-negative10 only; no v1 blind inputs; no production install",
+  "v1_blind_used": false,
+  "params_unchanged": false,
+  "language": "chi_sim",
+  "parent_input_sha256": "8bb4a62de80af8cc9634994dd6100fbaa5e75bedf0d6a6559e473133cc672b70"
+}

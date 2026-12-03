@@ -1,0 +1,295 @@
+{
+  "date": "2026-11-20",
+  "scope": "Actual owned tests and one rejected paid development response; no complete semantic/index/quality or fresh full-gate claim",
+  "archive": "originals.zip",
+  "archive_sha256": "8391485830115dc4bb18f1a3d186eca586786bb86efde5d50823f6ad3283409d",
+  "actual_budget_micro_cny": {
+    "limit": 20000000,
+    "charged": 6,
+    "held": 0,
+    "available": 19999994
+  },
+  "original_native_usd_tokens_for_v2": "not retained; do not infer or fabricate",
+  "members": [
+    {
+      "path": "actual-v1/intent.json",
+      "bytes": 1525,
+      "sha256": "a03fabedc4afe3a3b3e2fa2cadaffc4ed9855d47254996cae41ce66fca0069b4"
+    },
+    {
+      "path": "actual-v1/preparation.json",
+      "bytes": 1170,
+      "sha256": "622453e6d9f54f4c538b85ec77938c8f37a477c2174d81faa4a8fc21363aab19"
+    },
+    {
+      "path": "actual-v1/proof.json",
+      "bytes": 677,
+      "sha256": "507de6f3031799bd653c4ccce5536262f8b7e6b4abe6a50ee1d13bdd0961aa20"
+    },
+    {
+      "path": "actual-v1/results.json",
+      "bytes": 2621,
+      "sha256": "56a445d0d53e593d221eab8c7b0a4c93749631435ee7ac674a18193a47d34560"
+    },
+    {
+      "path": "actual-v2-source/docs/contracts/model-budget/development-probe-v2.json",
+      "bytes": 5276,
+      "sha256": "0dab93b3f7b5dcacda8cd7c8561c16a4b86186c5a2e4d1dd5e944370e655777b"
+    },
+    {
+      "path": "actual-v2-source/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "actual-v2-source/model-service/development_probe.py",
+      "bytes": 5110,
+      "sha256": "1dbc4629c35df4c5a889d477084d0d7734fc0833de63312d3d1e41736684bfb3"
+    },
+    {
+      "path": "actual-v2-source/model-service/embeddings.py",
+      "bytes": 13008,
+      "sha256": "4ef0ea9ea0b62d6b2c0c1849c35b5ee172c4ad20ccfddf1835794223950e6848"
+    },
+    {
+      "path": "actual-v2-source/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "actual-v2-source/scripts/run-semantic-development-probe.mjs",
+      "bytes": 7424,
+      "sha256": "0b9d9f01d076da62972f24dbd2efa12f46dd346f8e62c27e02d583519f126b94"
+    },
+    {
+      "path": "actual-v2/intent.json",
+      "bytes": 1699,
+      "sha256": "3e2a3eccd0e9f7d574f6be9193fd0d2af997d290f48daac3ce000edc966919bf"
+    },
+    {
+      "path": "actual-v2/preparation.json",
+      "bytes": 1344,
+      "sha256": "7ca056a4b43dc6048eeed6a28d3c4e74f9a795511ff62afca9484cf7ca9a67bf"
+    },
+    {
+      "path": "actual-v2/proof.json",
+      "bytes": 1148,
+      "sha256": "784ee52f9446b068b612041754eb93fc636ece84d78f41fafc62b4a468f7debe"
+    },
+    {
+      "path": "actual-v2/results.json",
+      "bytes": 3304,
+      "sha256": "3b390cf7d0a6e27c59cde67d98d3e0739c37c6816e45a57ba228978971ce802c"
+    },
+    {
+      "path": "components40/address-red.txt",
+      "bytes": 803,
+      "sha256": "0a0eba2c210fe194c29ca4e4ce41272d29746e838b4a30ff16c5bfec6379cdf9"
+    },
+    {
+      "path": "components40/address-restored.txt",
+      "bytes": 226,
+      "sha256": "ced9fc5e16c09cf8e2973b8cf66d8aafe1b38d3b14888bb88afa001a5a440a9c"
+    },
+    {
+      "path": "components40/identity-red.txt",
+      "bytes": 817,
+      "sha256": "77df42808caa283b391fbddc0d35e25c3e4265f3ff47ef58608f7b7c81f39338"
+    },
+    {
+      "path": "components40/identity-restored.txt",
+      "bytes": 233,
+      "sha256": "1749bea0a0889a0fa5d461905414d653a30b5edb28d55c9446d140de3cb0fe31"
+    },
+    {
+      "path": "components40/price-red.txt",
+      "bytes": 926,
+      "sha256": "f5dae2c0da267ff3b7fe9b5921c89de5b3fc9b107b52b5d115bb25ac8469779c"
+    },
+    {
+      "path": "components40/price-restored.txt",
+      "bytes": 270,
+      "sha256": "6cac01865abb995f454c8595a0b4bd9c5832a3c0313bb0046d64bcdcf7674482"
+    },
+    {
+      "path": "components40/results.json",
+      "bytes": 6118,
+      "sha256": "c3110480010f45e7f0c23ddc4c0732c43cdbbd0162470ac0b3414bde34d58846"
+    },
+    {
+      "path": "components40/tests.txt",
+      "bytes": 6369,
+      "sha256": "d73a6526721100829d125a4dd3978e2aa54072cda9a34948443d5421d71a3763"
+    },
+    {
+      "path": "components40/timer-red.txt",
+      "bytes": 831,
+      "sha256": "6defe5d4f17a260ceb46bfb2382dedc86a23ad7838319dfadba91d38b9b00d64"
+    },
+    {
+      "path": "components40/timer-restored.txt",
+      "bytes": 238,
+      "sha256": "b1cfec706fa2a1cb164cdc5174e1de6390be5679fe4c80fcee4d5d0ceeea9d05"
+    },
+    {
+      "path": "components40/windows.txt",
+      "bytes": 6424,
+      "sha256": "85cbf4677d8dbc5d053f97df2d0be9c1630e40f5190e7a0ac511de5f03eb5fa6"
+    },
+    {
+      "path": "current-source/docs/contracts/model-budget/development-probe-v2.json",
+      "bytes": 5276,
+      "sha256": "0dab93b3f7b5dcacda8cd7c8561c16a4b86186c5a2e4d1dd5e944370e655777b"
+    },
+    {
+      "path": "current-source/docs/contracts/model-budget/dns-v2.json",
+      "bytes": 3374,
+      "sha256": "53967b60713884538b355ce0e73d0829c97630ec7f4efea1e38ab571fedf4313"
+    },
+    {
+      "path": "current-source/docs/contracts/model-budget/lifecycle-v1.json",
+      "bytes": 3729,
+      "sha256": "1f016a32e14833f46057fd0d12daeb37fa4526df5bc03c99c5d4216e61e66edd"
+    },
+    {
+      "path": "current-source/model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "current-source/model-service/development_probe.py",
+      "bytes": 5178,
+      "sha256": "bde3b4069ab23c1ec3086dfcab134502efcac16ef60172cdca903294deb533ed"
+    },
+    {
+      "path": "current-source/model-service/embeddings.py",
+      "bytes": 13127,
+      "sha256": "2e195ef7364272e46cbebece00afba32161da297568569470f1bc73a6e6ddc5a"
+    },
+    {
+      "path": "current-source/model-service/google_embeddings.py",
+      "bytes": 4678,
+      "sha256": "42a5cb7c8e3eee6e6a2266d6b316b97d101f1a4d435016b169b05dd645bb2228"
+    },
+    {
+      "path": "current-source/model-service/project_ledger_volume.py",
+      "bytes": 2996,
+      "sha256": "f9b002610d8a3853a186e4a2b4818a09959c14f800ce021dd89819df63b57389"
+    },
+    {
+      "path": "current-source/scripts/model-budget-project.mjs",
+      "bytes": 11102,
+      "sha256": "2c4fac223609df83641a69a32e3c9380d5ea04ec318d1496f0e330f99e7b12bf"
+    },
+    {
+      "path": "current-source/scripts/model-budget.mjs",
+      "bytes": 629,
+      "sha256": "a68bf7a7349f2c8dbaa8385029218fe06bf438924c32285f9409eb158dadee1f"
+    },
+    {
+      "path": "current-source/scripts/private-budget-directory.ps1",
+      "bytes": 1393,
+      "sha256": "06f057e8db8ef6ad27eee5341b1720d4bee7695289dab7ed92b09c00ee290bb6"
+    },
+    {
+      "path": "current-source/scripts/run-semantic-development-probe.mjs",
+      "bytes": 7424,
+      "sha256": "0b9d9f01d076da62972f24dbd2efa12f46dd346f8e62c27e02d583519f126b94"
+    },
+    {
+      "path": "current-source/scripts/semantic-probe-config.mjs",
+      "bytes": 1487,
+      "sha256": "d3a767256c8507580b6462efbc646f1e1fcf071345e216dbf3c8f96c6b17fca5"
+    },
+    {
+      "path": "diagnostics/google-resolver-first-failure.txt",
+      "bytes": 519,
+      "sha256": "b96bc645239e71ea6f07654eb512db874599b0825f4c9255e17a6db4becb1885"
+    },
+    {
+      "path": "diagnostics/google-resolver-second-failure.txt",
+      "bytes": 480,
+      "sha256": "da4984d5b871cf81ecc75b9de08c42dd320d5223f6870a4f19fe97fe64ccc5f1"
+    },
+    {
+      "path": "diagnostics/openrouter-strict-tls-diagnostic.json",
+      "bytes": 468,
+      "sha256": "b8a64876f9c8261eba69e4bc96d4713ea673c0290d2c72fe5da7b61d92abaf19"
+    },
+    {
+      "path": "diagnostics/project-ledger-after-repeat.txt",
+      "bytes": 210,
+      "sha256": "356123647a7232de4d77c9fc43963f243f3d8343204236f099c6f6e821d4c874"
+    },
+    {
+      "path": "diagnostics/project-ledger-current-status.txt",
+      "bytes": 120,
+      "sha256": "ba9aec64bbe222a2126b12e34099570af2a4a92bf4ccb1234b9da02301554991"
+    },
+    {
+      "path": "diagnostics/project-ledger-initialize.txt",
+      "bytes": 218,
+      "sha256": "665778f2c743d8be2965c71e988fd1c0aa81cfebb7221ebc6fd4c4e88ad00391"
+    },
+    {
+      "path": "diagnostics/project-ledger-repeat-refused.txt",
+      "bytes": 195,
+      "sha256": "37684f054f94624579760b6301ea65d233145cfa095cdb5926b58546dfeea9c2"
+    },
+    {
+      "path": "diagnostics/public-dns-diagnostic.json",
+      "bytes": 550,
+      "sha256": "bd660159500f13b5019c7d42e17a6c9b0713201bdcb52ab402f470b4391fa92b"
+    },
+    {
+      "path": "diagnostics/real-google-resolver-check.txt",
+      "bytes": 288,
+      "sha256": "b23976f8fc7188e0fe2aea40d25ca33be640b43bc0f28a7905240c1ff328f109"
+    },
+    {
+      "path": "lifecycle/nonce-removed-red.txt",
+      "bytes": 1518,
+      "sha256": "29361f02ab2f59b7870603ac2bf02b94c691e978fbbb4c8643ef892e3929f137"
+    },
+    {
+      "path": "lifecycle/nonce-restored-green.txt",
+      "bytes": 201,
+      "sha256": "3e128b22e87727bc43247012c3a852fb0aedadd19b99e1fe15f35c5f07806fc9"
+    },
+    {
+      "path": "lifecycle/normal.txt",
+      "bytes": 891,
+      "sha256": "9fcddbb4496ce233f44c350c17f0e42dc0e41222f1d6a0cb5e1142ec2fb8e2c4"
+    },
+    {
+      "path": "lifecycle/results.json",
+      "bytes": 1498,
+      "sha256": "b155fe1f117d282c69725e966541344e41f51160aba135c02954e1108fd91237"
+    },
+    {
+      "path": "offline-probe/config.txt",
+      "bytes": 335,
+      "sha256": "31a2b098b17f4d44ab04a09a652951650b2b46372ca9fe24480fa5c7b9b47d29"
+    },
+    {
+      "path": "offline-probe/normal.txt",
+      "bytes": 1477,
+      "sha256": "ff230440fb24f99c4c8ea9b1d166d0176eb1d3643e94fd2475a417504a932122"
+    },
+    {
+      "path": "offline-probe/question-red.txt",
+      "bytes": 846,
+      "sha256": "9d18b8b000196c7258f2e2b9b8be6407a817555c618a7a00a2d2c8f8b2945f47"
+    },
+    {
+      "path": "offline-probe/question-restored.txt",
+      "bytes": 783,
+      "sha256": "94a7e083e7b398a944534823dc9bc9f9cfe9e91fd02362a3b777bd4cd64896f7"
+    },
+    {
+      "path": "offline-probe/results.json",
+      "bytes": 2974,
+      "sha256": "324b40e43c8aa19649c4d17bdf708488102a4afb6a6a47d1bdd6c926ee3bd632"
+    }
+  ]
+}

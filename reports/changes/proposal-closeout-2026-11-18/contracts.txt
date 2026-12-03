@@ -1,0 +1,61 @@
+
+> campus-claw-plus@0.0.1 check:contracts
+> node scripts/check-contracts.mjs && node --test scripts/contracts/validate.test.mjs scripts/contracts/identity-phase.test.mjs scripts/contracts/materials.test.mjs scripts/contracts/assignments.test.mjs scripts/contracts/documents.test.mjs scripts/contracts/document-integration.test.mjs scripts/contracts/document-integration-preflight.test.mjs
+
+Contracts: 49 schemas; 225 positive/negative fixtures, 6 semantic inputs and 43 generated boundary cases agree in both paths; 198 operation examples;28 current identity/health/material/assignment/document operations. OCR/vector/hybrid runtime operations remain absent.
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ AT-SC-01 nine operations retain their migration5 prefix with exact appended DI migration6 (36.3456ms)
+✔ AT-SC-02/03/08 actions, owner chain and original class precede all business conditions (37.2099ms)
+✔ AT-SC-04 input framing, exact parameters, independent quota and error responses stay closed (46.8447ms)
+✔ AT-SC-05..08 only committed authorized same-payload records replay the original 202 before new conditions (32.337ms)
+✔ AT-SC-06 canonical payload bytes and digest match five independently generated Go vectors (3.7745ms)
+✔ AT-SC-04 request byte cap is distinct from codepoint cap; deadline equality fails (3.0673ms)
+✔ AT-SC-02/03 consistent pages sort created time before exact string ID tie-breaks (0.9635ms)
+✔ AT-SC-09..19 task mechanism declarations forbid fake production execution, stale CAS and cancellation revival (50.3666ms)
+✔ AT-SC-09/13..18 Task snapshots preserve safe errors, counts, version and cancellation flags (1.1057ms)
+✔ AT-SC-13/14/15 pending cannot requeue an exhausted third claim (0.2955ms)
+✔ DI-SC-14/15 candidate preflight failure creates no temporary credential file (223.1174ms)
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ DI-SC-19 prepared migration7 binds both SQL files and one exact structure snapshot without activating Target7 (72.6659ms)
+✔ DI-SC-01/11 public activation cannot read unknown files or rehash away auth and original operations (20.3793ms)
+✔ DI-SC-14 canonical exact internal URL and random token examples; no runtime config reads (1.5086ms)
+✔ DI-SC-01/14 exact private activation, replay ordering and bounded RPC cannot drift (69.9131ms)
+✔ DI-SC-15 candidate exact DDL/hash and composite owner/location FKs remain guarded (72.9517ms)
+✔ DI-SC-14 private activation binds all four LF inputs, original thirteen keys and exact unapproved dependencies (11.8298ms)
+✔ DI-SC-02..06/14 private Schema/OpenAPI dual paths and semantic failures (388.0201ms)
+✔ DI-SC-15 exact6 runtime metadata cannot weaken old SQL, entry-point target or restore boundary by rehashing (32.5236ms)
+✔ DI-SC-15 migration runtime SHA binds portable LF bytes even when CRLF is rehashed locally (17.8083ms)
+✔ DI-SC-14 contract references cannot fetch URLs or escape local Schema files (23.6465ms)
+✔ DI-SC-01/25 exactly six approved Document operations activate28 current without OCR/vector runtime (21.787ms)
+✔ DI-SC-02/11 authorization, private downloads and strict input declarations cannot weaken (42.8941ms)
+✔ DI-SC-02/06/14 upload and expanded parser resource declarations stay bounded (32.765ms)
+✔ DI-SC-07/10 original 202, atomic job, shared quota and CAS retry declarations are exact (33.9882ms)
+✔ DI-SC-12 keyword only, snapshot and dependency errors cannot silently change (25.5215ms)
+✔ DI-SC-12 actual normalized q and page schemas reject type, bounds and default drift (16.9972ms)
+✔ DI-SC-02 binary envelope examples test byte/title limits; no real parsing claim (13.647ms)
+✔ DI-SC-03/04/05 page/block boundaries and exact Unicode quote require persisted source (2.3105ms)
+✔ ICF-SC-01/02 active identity health is unique and anonymous; no skeleton fallback (55.7785ms)
+✔ ICF-SC-03/04 activation preserves required, process-separated secret metadata (48.6862ms)
+✔ ICF-SC-05/06 available SQL rejects duplicates, forward dependencies and false deployment claims (38.5591ms)
+✔ MR-SC-01/02 six implemented contracts preserve activation and identity/class/role declarations (53.1168ms)
+✔ MR-SC-03/04/05/06 wire declarations reject unknown inputs, missing quotas, wrong replay and download headers (58.2361ms)
+✔ MR-SC-07/08/10 dependency failures must remain 503/504, not a successful empty search (10.1785ms)
+✔ MR-SC-04 Unicode examples enforce original UTF-8 bytes, normalized whitespace and title codepoints (7.0289ms)
+✔ MR-SC-01/03 material examples preserve original byte size, canonical detail and unique pagination (1.3331ms)
+✔ MR-SC-03/09 optional query defaults remain 1/20 and keyword/4 in sole-source schemas (0.7849ms)
+✔ MR-SC-09/10 citation examples bind codepoint range, exact quote, source/version, URL and literal query (1.3696ms)
+✔ BC-SC-06 accepts trusted rubric, rejects incorrect grading, stale and missing context (4.2258ms)
+✔ BC-SC-05 nonempty Citation codepoint range (0.3452ms)
+✔ BC-SC-08/14 terminal sequence, cancellation and disconnected persistence (1.4082ms)
+✔ BC-SC-10 MCP exception remains exact, disabled and subject to both future reviews (2.0919ms)
+✔ BC-SC-09 registered empty keys only; no weakening historical HTTP_PORT requirement (43.4605ms)
+✔ DI-SC-14 exact parser outbound exception cannot widen origin, approvals, redirect or network constraints (1.1441ms)
+✔ BC-SC-18 planned operations and anonymous auth bypass cannot enter OpenAPI (148.1997ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1499.1141

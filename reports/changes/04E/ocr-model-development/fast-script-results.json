@@ -1,0 +1,171 @@
+{
+  "at": "2026-11-18T10:19:17.745Z",
+  "scope": "development-positive4 and development-negative10 only; no v1 blind inputs; no production install",
+  "v1_blind_used": false,
+  "inputs_sha256": "14e771bc8ec48092620b4ed6a361b5d0f09373b5b6cebe99f3948e00757dc7c9",
+  "rows": [
+    {
+      "id": "dev-01",
+      "group": "development-positive",
+      "language": "zh",
+      "page": 1,
+      "errors": 11,
+      "denominator": 201,
+      "cer": 0.05472636815920398,
+      "pages": 1,
+      "boxes": [],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "exit_code": 0,
+      "elapsed_ms": 2540,
+      "output_sha256": "6345d9145991bc86f9631021a4474a8badb28f667187ab9eaa2a4ec09754164b"
+    },
+    {
+      "id": "dev-02",
+      "group": "development-positive",
+      "language": "zh",
+      "page": 1,
+      "errors": 11,
+      "denominator": 194,
+      "cer": 0.05670103092783505,
+      "pages": 1,
+      "boxes": [],
+      "page_correct": true,
+      "quality": "low_quality",
+      "exit_code": 0,
+      "elapsed_ms": 2684,
+      "output_sha256": "75759b22e1e887d0e4f2d7757823c578b38e4fa5c72b5dd4332d48cf4b36867b"
+    },
+    {
+      "id": "dev-03",
+      "group": "development-positive",
+      "language": "en",
+      "page": 1,
+      "errors": 0,
+      "denominator": 614,
+      "cer": 0,
+      "pages": 1,
+      "boxes": [],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "exit_code": 0,
+      "elapsed_ms": 2682,
+      "output_sha256": "1462bbd2ee734f022dedd63c5164a9185cf054e53b0b51ef92299ab16bd2e6c5"
+    },
+    {
+      "id": "dev-04",
+      "group": "development-positive",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 609,
+      "cer": 0.0016420361247947454,
+      "pages": 1,
+      "boxes": [],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "exit_code": 0,
+      "elapsed_ms": 2647,
+      "output_sha256": "80d53ef27efdcbd12df67065309f9986ddc3795f20d13f31e0c7b8f7d698024c"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "negative-01",
+      "exit_code": 1,
+      "elapsed_ms": 1559,
+      "output_sha256": "54d8ad8b97ce7de05e6ae75885df9a66b9c0173e79b022722f55fdec75d3def4",
+      "status": "failed",
+      "reason": "corrupt"
+    },
+    {
+      "id": "negative-02",
+      "exit_code": 0,
+      "elapsed_ms": 3173,
+      "output_sha256": "9706b7893bc804ee064327066ae33f7987945a4ff0016ec1786b1c174a27417d",
+      "status": "needs_review",
+      "quality": "low_quality"
+    },
+    {
+      "id": "negative-03",
+      "exit_code": 1,
+      "elapsed_ms": 1620,
+      "output_sha256": "54d8ad8b97ce7de05e6ae75885df9a66b9c0173e79b022722f55fdec75d3def4",
+      "status": "failed",
+      "reason": "corrupt"
+    },
+    {
+      "id": "negative-04",
+      "exit_code": 0,
+      "elapsed_ms": 2460,
+      "output_sha256": "41f0c650a3e31120308deffd3b4763e6166c96ec28f4c3ce5f93be55aeaa8279",
+      "status": "needs_review",
+      "quality": "low_quality"
+    },
+    {
+      "id": "negative-05",
+      "exit_code": 1,
+      "elapsed_ms": 1550,
+      "output_sha256": "54d8ad8b97ce7de05e6ae75885df9a66b9c0173e79b022722f55fdec75d3def4",
+      "status": "failed",
+      "reason": "corrupt"
+    },
+    {
+      "id": "negative-06",
+      "exit_code": 0,
+      "elapsed_ms": 3252,
+      "output_sha256": "0fc6601494e1d76cc5b1ea70b626c1679023b8c015ca4a5dc4583fe07edf9956",
+      "status": "needs_review",
+      "quality": "low_quality"
+    },
+    {
+      "id": "negative-07",
+      "exit_code": 1,
+      "elapsed_ms": 1674,
+      "output_sha256": "54d8ad8b97ce7de05e6ae75885df9a66b9c0173e79b022722f55fdec75d3def4",
+      "status": "failed",
+      "reason": "corrupt"
+    },
+    {
+      "id": "negative-08",
+      "exit_code": 0,
+      "elapsed_ms": 2599,
+      "output_sha256": "3480fac31c3523b1c55083e2664bd083e7f9da84c3189597853c95dbbeb6a46b",
+      "status": "needs_review",
+      "quality": "low_quality"
+    },
+    {
+      "id": "negative-09",
+      "exit_code": 1,
+      "elapsed_ms": 1551,
+      "output_sha256": "54d8ad8b97ce7de05e6ae75885df9a66b9c0173e79b022722f55fdec75d3def4",
+      "status": "failed",
+      "reason": "corrupt"
+    },
+    {
+      "id": "negative-10",
+      "exit_code": 0,
+      "elapsed_ms": 2819,
+      "output_sha256": "c568aeda483658a8df6cf8637a84085a35b186771cf840d9e86ae24c272dca51",
+      "status": "needs_review",
+      "quality": "low_quality"
+    }
+  ],
+  "cleanup": true,
+  "exit_code": 0,
+  "groups": {
+    "zh": {
+      "pages": 2,
+      "errors": 22,
+      "denominator": 395,
+      "cer": 0.05569620253164557
+    },
+    "en": {
+      "pages": 2,
+      "errors": 1,
+      "denominator": 1223,
+      "cer": 0.0008176614881439084
+    }
+  },
+  "negative_attention": 10
+}

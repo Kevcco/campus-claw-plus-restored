@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CorrectionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answer_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "correction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "state": {
+          "const": "pending"
+        }
+      },
+      "required": [
+        "answer_sha256",
+        "reason",
+        "correction",
+        "version",
+        "state"
+      ]
+    },
+    "Evidence": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sources": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "^资料[1-9][0-9]*$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "class_material",
+                      "personal_file"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 64
+                  },
+                  "citation": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "material_id": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,19}$"
+                          },
+                          "chunk_id": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,19}$"
+                          },
+                          "material_version": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 2147483647
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "ordinal": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "char_start": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "char_end": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "quote": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000
+                          },
+                          "url": {
+                            "type": "string",
+                            "pattern": "^/api/v1/materials/[1-9][0-9]{0,19}$"
+                          }
+                        },
+                        "required": [
+                          "material_id",
+                          "chunk_id",
+                          "material_version",
+                          "title",
+                          "ordinal",
+                          "char_start",
+                          "char_end",
+                          "quote",
+                          "url"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unavailable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "label",
+                  "kind",
+                  "name",
+                  "text",
+                  "version",
+                  "citation",
+                  "unavailable"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "unavailable": {
+                          "const": true
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "text": {
+                          "const": ""
+                        },
+                        "version": {
+                          "const": ""
+                        },
+                        "citation": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "answer_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "correction": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1200
+                    },
+                    "correction": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "state": {
+                      "const": "pending"
+                    }
+                  },
+                  "required": [
+                    "answer_sha256",
+                    "reason",
+                    "correction",
+                    "version",
+                    "state"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "sources",
+            "source_sha256",
+            "answer_sha256",
+            "correction"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

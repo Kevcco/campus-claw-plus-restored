@@ -1,0 +1,9 @@
+=== RUN   TestImagePublicHTTPSAtomicReplayWithoutAutomaticJobs
+    image_http_test.go:92: image HTTPS /api/v1/documents/{id}: got200 want404 err<nil>
+--- FAIL: TestImagePublicHTTPSAtomicReplayWithoutAutomaticJobs (1.07s)
+=== RUN   TestImagePublicPublishedVisibilityDownloadsAndSnapshot
+    image_http_test.go:92: image HTTPS /api/v1/documents/{id}: got200 want404 err<nil>
+--- FAIL: TestImagePublicPublishedVisibilityDownloadsAndSnapshot (0.96s)
+FAIL
+FAIL	github.com/zwh9616/campus-claw-plus/backend/internal/integration/ocrpublic	2.042s
+FAIL

@@ -1,0 +1,64 @@
+{
+  "status": "accepted-local-schema8-original-full-gate",
+  "source_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+  "head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "schema_target": 8,
+  "go_version": "1.27.4",
+  "nginx_version": "1.30.7",
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:9915f3544d02a84b60a9912049c4bbf80dc5e42f47977c9d7e69986f28982128",
+      "archive": "mysql-image.tar",
+      "bytes": 101899776,
+      "sha256": "0f427f47dfb5459a8f5122245411285454c7dd274cda26175398ff27ff52732c",
+      "inspect": "mysql-image-inspect.json",
+      "inspect_sha256": "1d99472996f285827205ccf6217afa42a176101abd90f40c76f13630a8936a5d",
+      "raw_scan_sha256": "aaae66608865cbc853cecd2b713e1a25bb4c03050a7b6c64a8bcc87b7dc9894d"
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+      "archive": "backend-image.tar",
+      "bytes": 3827200,
+      "sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+      "inspect": "backend-image-inspect.json",
+      "inspect_sha256": "46743d1ec5a35b2cc3420cfef65f4697341c4e863930aaf7346962bff67d14ae",
+      "raw_scan_sha256": "d9d38974aa91ce89bbbe001708fd25a6b0d7fc1f5c2dd34f6511eb75d466b215"
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+      "archive": "admin-image.tar",
+      "bytes": 2964992,
+      "sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+      "inspect": "admin-image-inspect.json",
+      "inspect_sha256": "cfedefa4a003c53b10f3e75772eba56c510cbd4512e359a09db529f79e237958",
+      "raw_scan_sha256": "1e6a237b78c843fdaccc33d15612bee76bb8bdb95f939454455a475c9af10733"
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+      "archive": "frontend-image.tar",
+      "bytes": 26284032,
+      "sha256": "5acebb2422c0bed90cfd9d54f55cba2be4a5128addc0cfbea6859ac10fe03972",
+      "inspect": "frontend-image-inspect.json",
+      "inspect_sha256": "308231106a6c25541d56c042707bcdc21581098f74a76a31b96afaacec9b0418",
+      "raw_scan_sha256": "2bb3e3f5d5c6de2057349253293ebeb79d9d517b06e1820b02e2c713acc043e1"
+    }
+  ],
+  "source": {
+    "archive": "public-source.zip",
+    "sha256": "5a19ac321c3b058fa391eb9709556340036cfd77df1b3d76993b7866824f6d8b",
+    "bytes": 262518217,
+    "public_inputs": 4040
+  },
+  "confirming_gate": {
+    "path": "reports/changes/10/security-maintenance-20261120/gate-success-manifest.json",
+    "time": "2026-11-19T20:23:17.628Z",
+    "source_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+    "exit_code": 0
+  },
+  "directory": "output/semantic-runtime-baseline/schema8-security-b48d179c36dd",
+  "boundary": "源码和四个实际本轮受审制品TAR只保留本机忽略目录；不发布镜像或升级持有人库，旧Go1.27.3/Nginx1.30.6历史留存不删改。本记录作为后续SQL9实际8备份/隔离恢复的安全基线，C2迁移合同需明确选择后再实施。"
+}

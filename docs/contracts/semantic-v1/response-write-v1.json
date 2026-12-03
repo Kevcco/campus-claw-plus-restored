@@ -1,0 +1,17 @@
+{
+  "status": "owner-frozen-semantic-response-write-v1",
+  "date": "2026-11-22",
+  "reason": "Actual model settled9779ms; backend logged semantic200 at10381ms but global10s HTTP WriteTimeout caused client502 at10391ms with no request correlation. Repair socket delivery for the already approved11s semantic context.",
+  "change": "Only semantic search response writer uses its existing absolute context deadline plus1s socket cleanup grace. Global10s write, query10/public11/proxy11, health3/other5, ranking/profile, document20 and all original gate caps remain.",
+  "before_sha256": "e9eae0e4924dbb565cacb91e520a836414462768fe04c6b00262fc047c7b7dac",
+  "scope": "Transport correctness only; not parameter tuning or permission to retry formal questions.",
+  "budgets_ms": {
+    "semantic_context": 11000,
+    "query_model": 10000,
+    "proxy_read": 11000,
+    "search_write_cleanup_grace": 1000,
+    "global_write_unchanged": 10000,
+    "document": 20000
+  },
+  "provider_calls_by_fix_validation": 0
+}

@@ -1,0 +1,21 @@
+{
+  "status": "owner-frozen-explicit-development-checkpoint-recovery",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "initial_run": "output/model-service/development/run-ebc1ef935652",
+  "base": "docs/contracts/semantic-corpus/development-calibration-v1.json",
+  "reason": "首轮20批/80个片段实际成功，第21批等待响应头超过原8秒而unknown；实际charged690/held16384微元，两个自身资源已清理。不得重跑成功20批或释放这笔未知预留。",
+  "activation": "仅显式--resume命令；无参数原入口仍不允许重跑已领取的首轮。每次先实际核对前次终态/容器不存在、源/plan/前缀向量SHA和90条真实SQL状态，再由小张显式发起一个新恢复轮次；任一轮失败仍立刻停止，父/子进程均不自行启动下一轮。",
+  "resume": "原338+20输入/顺序/模型/方法/计划字节/SHA完全不变。准确拷贝全部连续成功前缀的向量、出处、原生费用与attempt ID，不重新嵌入；失败批若已有记录，创建一个新attempt并永久保留原收费/unknown/sent/prepared预留，若SQL无记录则沿用未开始的ID；后续未开始批沿用原ID。所有新调用仍先reserve、一次begin_send，错误不能创建免费推理。",
+  "admission": "只接受已终态临时连接/DNS/响应超时类固定错误，不接受模型/维度/数据不匹配、校准已成功、缺失/损坏前缀或进程仍活跃。成功前缀逐向量SHA/float32有限单位范数/输入SHA及真实settled费用核对；未开始后缀实际SQL必须空。当前账本state与前次终态不一致时拒绝并先核对，不用历史JSON回滚余额。",
+  "marker": "独立系统私有目录development-calibration-recovery-01..10.json，闭合JSON、wx/fsync、0600，绑定原私有plan/attempt IDs、上一轮结果SHA/目录、前一markerSHA、前缀长度/内容SHA及新90个对应ID；必须连续且链匹配。保留初始/v1/v2/v3和全部旧轮次，不覆盖/删除/重置。",
+  "bounds": "最多10次显式恢复，初始90批之外最多10个新失败批attempt，总发送至多100次；每个额外批<=4输入/16384微元未知上界，最坏全部输入及额外调用上界1630208微元（1.630208元），仍受唯一20CNY全项目余额约束。每批原8秒、整轮900秒、供应商/价格/证书/公网/无fallback/资源不改；不以此改在线query1.5秒/C3 p95。",
+  "evidence": "新轮前后真实charged/held都保存，继承费用和本轮新费用分开；旧不明收费不记0，不计作已结清。最终选定358个向量须分别有可信原生回执；旧未知重复请求仍纳入全项目held。开发只做开发评分，正式题不参与。",
+  "cleanup": "只清理本轮自身容器/网络；旧输出/失败/账本/标记均保留，不升级持有人库/预览，不提交/访问远端。"
+}

@@ -19,3 +19,6 @@ POST ocr-reviews沿用唯一OCRReview Schema，要求Idempotency-Key、base_revi
 GET读取与两种作业动作必须空body，无额外query。检索只接受q/mode=keyword/top_k；q去首尾空白后1..2000码点，top_k默认4/最大10，与现有资料查询长度兼容。持久片段4096码点、相邻重叠1999，保证任何合法2000码点查询在某片内；出处输出逐字quote、页、全正文码点及显式修订URL，不查询旧发布片段或其他班级。仅加大新候选片段布局，无已部署OCR索引需迁移；production Target6没有OCR表。
 
 所有已识别路由返回no-store、服务端request_id，失败沿用现有Error单源。405带Allow且空body。未认证401、越权403、不存在404、状态409、配额429/Retry-After、SQL不可用503、5秒超时504均不写入或发布部分结果。识别180秒工作永不在HTTP请求或SQL事务内执行。
+# 2026-11-18 兼容边界补正（小张冻结）
+
+OCR状态中的 `page_count` 是原件元数据：允许既有PDF的1..200页及原有null，不将200页文字PDF误判为无效OCR响应。OCR识别结果、修订页数组和OCR出处仍最多100页，不提高识别预算。双路径合同反例先真实失败1，再修正单源Schema与锁摘要后通过；默认Target6、28 current及运行激活状态不变。

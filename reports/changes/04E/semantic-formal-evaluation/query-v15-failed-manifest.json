@@ -1,0 +1,227 @@
+{
+  "exit_code": 1,
+  "scope": "New100-question cohort complete206attempt collection; source1000/index reused without rebuild. All failures/slow samples kept. Formal primary hybrid cannot be quality-scored because2actual504 rows are not successful no-answer responses.",
+  "metrics": {
+    "vector": {
+      "scope": "offline metric calculation; runtime provenance must be supplied separately",
+      "cohort": "formal",
+      "mode": "vector",
+      "question_set_sha256": "746888ae76ac0aa784d6d56e9bd043410c352a4a3f6f518c5fe5f61c0f042678",
+      "answerable_count": 80,
+      "no_answer_count": 20,
+      "correct_empty": 19,
+      "true_answer": 71,
+      "false_answer": 1,
+      "missed_answer": 9,
+      "recall_at_5": 0.8604166666666666,
+      "mrr_at_10": 0.8334523809523808,
+      "paraphrase_recall_at_5": 0.8966666666666667,
+      "exact_recall_at_5": 0.8,
+      "answerability_f1": 0.9342105263157895
+    },
+    "hybrid": {
+      "passed": false,
+      "unscorable_dependency_or_contract_rows": 2,
+      "not_no_answer": true
+    }
+  },
+  "quality_gate": {
+    "passed": false,
+    "reason": "Incomplete or failed actual model queries; never coerced to empty no-answer"
+  },
+  "performance": {
+    "vector": {
+      "samples": 100,
+      "p95_ms": 6625.778,
+      "p50_ms": 1479.4155,
+      "maximum_ms": 9750.683,
+      "successful_http": 100,
+      "passed": false,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true
+    },
+    "hybrid": {
+      "samples": 100,
+      "p95_ms": 7989.991,
+      "p50_ms": 2846.283,
+      "maximum_ms": 10303.763,
+      "successful_http": 98,
+      "passed": false,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true
+    }
+  },
+  "phase_observations": {
+    "vector": {
+      "model_ms": {
+        "p95_ms": 6101.094,
+        "maximum_ms": 9205.368
+      },
+      "index_ms": {
+        "p95_ms": 558.501,
+        "maximum_ms": 653.713
+      },
+      "load_ms": {
+        "p95_ms": 297.878,
+        "maximum_ms": 390.94
+      },
+      "rank_ms": {
+        "p95_ms": 36.178,
+        "maximum_ms": 47.48
+      },
+      "verify_ms": {
+        "p95_ms": 261.93,
+        "maximum_ms": 278.114
+      },
+      "search_ms": {
+        "p95_ms": 6615.26,
+        "maximum_ms": 9723.485
+      }
+    },
+    "hybrid": {
+      "model_ms": {
+        "p95_ms": 7369.409,
+        "maximum_ms": 10000.756
+      },
+      "index_ms": {
+        "p95_ms": 554.479,
+        "maximum_ms": 604.469
+      },
+      "load_ms": {
+        "p95_ms": 301.426,
+        "maximum_ms": 349.04
+      },
+      "rank_ms": {
+        "p95_ms": 36.656,
+        "maximum_ms": 41.241
+      },
+      "verify_ms": {
+        "p95_ms": 245.987,
+        "maximum_ms": 297.098
+      },
+      "search_ms": {
+        "p95_ms": 7981.067,
+        "maximum_ms": 10294.738
+      }
+    }
+  },
+  "failed_model_calls": [
+    {
+      "purpose": "query",
+      "status": 504,
+      "attempt_state": "unknown",
+      "duration_ms": 10013.921,
+      "model_timings": {
+        "elapsed_ms": 10013.398,
+        "stage": "headers",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.041,
+        "connect_tls_ms": 0.312,
+        "send_ms": 6.09
+      }
+    },
+    {
+      "purpose": "query",
+      "status": 504,
+      "attempt_state": "unknown",
+      "duration_ms": 10009.78,
+      "model_timings": {
+        "elapsed_ms": 10009.253,
+        "stage": "headers",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.04,
+        "connect_tls_ms": 0.293,
+        "send_ms": 5.476
+      }
+    }
+  ],
+  "accounting": {
+    "calls": 206,
+    "document": 0,
+    "query": 206,
+    "prompt_tokens": 8367,
+    "new_charged_micro_cny": 919,
+    "new_unknown": 2,
+    "old_held_micro_cny": 102400,
+    "budget_valuation_cny_per_usd": 10,
+    "per_call_rounding": true
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 16241,
+    "held": 110592,
+    "breached": false,
+    "available": 19873167
+  },
+  "unknown_count_after": 15,
+  "old_unknowns_retained": 13,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 37730899,
+    "sha256": "ece527df7f2090e0cf8f10f06f857bfdbc73a6b6d5265fd3c29bc786d4c13e16",
+    "not_public": true
+  },
+  "source_job_posts": 0,
+  "source_reused_without_rebuild": true,
+  "cleanup": [
+    {
+      "project": "campus-wiring-51c09a25f3df",
+      "resource": "test-project-and-volume",
+      "ok": true
+    },
+    {
+      "project": "campus-wiring-51c09a25f3df",
+      "resource": "proxy",
+      "ok": true
+    }
+  ],
+  "interpretation": "等待模型回复的阶段占主要长尾；两失败的DNS约0.04ms/TLS借用约0.3ms/send约5-6ms，10秒内未取得响应头。没有通过删失败样本/当成空结果/改p95目标或重发题来补分。Vector100可独立计分（19/20无答案），不是缺失的hybrid质量通过。",
+  "archive": {
+    "path": "reports/changes/04E/semantic-formal-evaluation/query-v15-failed-originals.zip",
+    "sha256": "993c355eed2fe168ace2e82be961c7ace12f4d01972fb397fceecea13faae417",
+    "bytes": 698053
+  },
+  "members": [
+    {
+      "path": "parent.json",
+      "sha256": "bf318cbaff88b4e0a800fd549f38d80dddd8de89ca268e7a3f9b327e5bafc74c",
+      "bytes": 208316
+    },
+    {
+      "path": "child.json",
+      "sha256": "6860bb251f23e8c3d59353ed616f643527df10ae519563fef927504b8047cb12",
+      "bytes": 4107557
+    },
+    {
+      "path": "log.txt",
+      "sha256": "2cde8481078e61984da234b191f06b5b12e7b5fccc73bfbe9036d0b5654f4a22",
+      "bytes": 9156
+    },
+    {
+      "path": "attempt.json",
+      "sha256": "ecad87d1567749ec97f111adaf00f9734a7a250c2ddf9fb264a063c61638e76b",
+      "bytes": 295
+    },
+    {
+      "path": "claim.json",
+      "sha256": "e22fdb75f39820397e881a2073f3d6b3e86fe1b87e34bb9b8cd5ad2e68da9ee6",
+      "bytes": 168
+    },
+    {
+      "path": "execution.json",
+      "sha256": "2864cfb450a01892d2b297b43707bb83013d4d0b34b07f75a648c2a946fc6596",
+      "bytes": 3730
+    },
+    {
+      "path": "secret-scan.json",
+      "sha256": "142baa5bfb1bd2bb4e69761d02bf006945decfbf7416bceda40b86d04e2eefa3",
+      "bytes": 1620
+    }
+  ],
+  "next": "当前正式不通过，不归档。先继续原完整免费gate；任何新增付费正式题重发需用户新的明确授权。当前保持原供应商/model/拒答policy/新gold/quality/query10/public11/p95仍6/20CNY。"
+}

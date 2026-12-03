@@ -1,0 +1,31 @@
+{
+  "expected_questions": 20,
+  "query_rows": 20,
+  "answer_rows": 20,
+  "complete": true,
+  "semantic_quality_review": "pending",
+  "automatic_release_allowed": false,
+  "modes": {
+    "keyword": {
+      "success": 20,
+      "attempted": 20,
+      "expected": 20,
+      "answerable_denominator": 16,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "p95_ms": 28.932
+    },
+    "hybrid": {
+      "success": 19,
+      "attempted": 20,
+      "expected": 20,
+      "answerable_denominator": 16,
+      "recall_at_5": 0.75,
+      "mrr_at_10": 0.6770833333333334,
+      "p95_ms": 9415.74
+    }
+  },
+  "answers_completed": 19,
+  "new_charged_units": 44917,
+  "new_held_units": 4096
+}

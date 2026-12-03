@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/assignment-grading/v1/rubric.schema.json",
+  "type": "object",
+  "properties": {
+    "assignment_version": { "type": "integer", "minimum": 1 },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion_id": { "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json" },
+          "max_score": { "type": "integer", "minimum": 0, "maximum": 100000 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 300 }
+        },
+        "required": ["criterion_id", "max_score", "description"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["assignment_version", "criteria"],
+  "additionalProperties": false
+}

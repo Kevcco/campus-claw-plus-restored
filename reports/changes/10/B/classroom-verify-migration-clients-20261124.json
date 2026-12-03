@@ -1,0 +1,236 @@
+{
+  "scope": "Standalone verify under the original 600 second enclosing deadline",
+  "finished_at_utc": "2026-11-24T10:51:42.503Z",
+  "exit_code": 0,
+  "duration_ms": 563419,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "160ef8a93be8aaac633edb9d050063ad38a5988fea97e79fe4b0f4f468badbcf"
+  },
+  "stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 105594,
+      "startedAt": "2026-11-24T10:42:29.746Z",
+      "finishedAt": "2026-11-24T10:44:15.343Z"
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 273635,
+      "startedAt": "2026-11-24T10:44:15.343Z",
+      "finishedAt": "2026-11-24T10:48:48.99Z"
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 296364,
+      "startedAt": "2026-11-24T10:44:45.392Z",
+      "finishedAt": "2026-11-24T10:49:41.765Z"
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 51494,
+      "startedAt": "2026-11-24T10:42:29.808Z",
+      "finishedAt": "2026-11-24T10:43:21.304Z",
+      "componentPhase": {
+        "message": {
+          "event": "document-component-ready",
+          "run_id": "campus-di-4c19a8d4fc14",
+          "image_id": "sha256:427bea5b87bdf114a55bf259f9f3dfc4053c4481fc1ade0c87cc9865c2247dee",
+          "source_fingerprint": "f662233502ed600c2f4096646733faa8c2d044cc7ca7ea78303560e738a79012"
+        },
+        "sender_pid": 24320,
+        "received_at": "2026-11-24T10:43:12.65Z"
+      }
+    },
+    {
+      "name": "retained 8 artifact audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 29987,
+      "startedAt": "2026-11-24T10:44:15.402Z",
+      "finishedAt": "2026-11-24T10:44:45.392Z"
+    },
+    {
+      "name": "retained 8 HTTPS recovery",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 111183,
+      "startedAt": "2026-11-24T10:49:41.765Z",
+      "finishedAt": "2026-11-24T10:51:32.954Z"
+    }
+  ],
+  "audited_current_images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:519b8a1c05644e477ed2fb445ffab46f87913b4b05765a97ffc1f2642766a384",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:d9ad2d6b36b408e127ddb9174dab04b297ad6474fd672633cb510669176e7ebf",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:ce31c6043fb23ee13705f4d41ca5347a954c5880ecc3731d2489af2f8913a307",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:5bf38408b060387174c604ca9f39411fd58917e8d42b57b0f74d8acec18a772e",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:e8a1f6ad4eba45ffc0fc0f228ff5e4d1f2d416d51ac9ca2caf42be7f9a3fbccf",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:2abdc4898862e35c30cf05defdd30da131492f103db40c3f774c1261e33da829",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "model-gateway",
+      "image_id": "sha256:f000f5c21701d006d83edb78ea601555e94cf41673b48cd53f454bc171c12c23",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "default_https_status": 0,
+  "database": {
+    "target": 9,
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ]
+  },
+  "ocr_document_parser_exit": 0,
+  "retained_8_https": {
+    "run_id": "campus-schema8-https-1a645ebf137b",
+    "rto_ms": 36658.441,
+    "saved_sessions": 2,
+    "old_browser_cookie_refresh": true,
+    "response_contract_pairs": 33,
+    "desktop_retry_count": 0
+  },
+  "real_model_calls": 0,
+  "cleanup_ok": true,
+  "cleanup": {
+    "current_images": [
+      {
+        "tag": "campus-mysql-audit-314bb46db376:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 1126
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-backend:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 1268
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-admin:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 747
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-frontend:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 692
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-document-parser:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 271
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-document-ocr:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 362
+      },
+      {
+        "tag": "campus-app-audit-6de22e6383ae-model-gateway:verification",
+        "exit_code": 0,
+        "ok": true,
+        "duration_ms": 380
+      }
+    ],
+    "rollback_images": [
+      {
+        "resource": "campus-schema8-audit-e9600a633051-frontend:verification",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "campus-schema8-audit-e9600a633051-frontend:retained-base",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+        "absent": true,
+        "ok": true
+      },
+      {
+        "resource": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "resource": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "exit_code": 0,
+        "ok": true
+      }
+    ],
+    "rollback_projects": [
+      {
+        "project": "campus-wiring-28f22c685543",
+        "resource": "project-and-test-volume",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-28f22c685543",
+        "resource": "proxy",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-d982a591a4e7",
+        "resource": "project-and-test-volume",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-d982a591a4e7",
+        "resource": "proxy",
+        "ok": true
+      }
+    ]
+  }
+}

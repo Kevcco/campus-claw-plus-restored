@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/grade-review/v1/grade-review.schema.json",
+  "$defs": {
+    "score": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "criterion_id",
+        "score"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "max_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "criterion_id",
+        "score",
+        "max_score",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "criterion": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+        },
+        "max_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "criterion_id",
+        "max_score",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "reviewInput": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/score"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "expected_version",
+        "items",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "publishInput": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "required": [
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "total_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "max_total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "version",
+        "items",
+        "reason",
+        "total_score",
+        "max_total"
+      ],
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "original_answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "review",
+        "original_answer"
+      ],
+      "additionalProperties": false
+    },
+    "view": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "submission_id": {
+              "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "criteria": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/criterion"
+              }
+            },
+            "suggestion": {
+              "$ref": "https://campusclaw.invalid/contracts/v1/GradeResult.schema.json"
+            },
+            "draft": {
+              "$ref": "#/$defs/review"
+            },
+            "published": {
+              "$ref": "#/$defs/publication"
+            }
+          },
+          "required": [
+            "submission_id",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "submission_id": {
+              "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+            },
+            "published": {
+              "$ref": "#/$defs/publication"
+            }
+          },
+          "required": [
+            "submission_id",
+            "published"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "correctionInput": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "expected_version",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "correction": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "const": "submitted"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "version",
+        "status",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "correctionView": {
+      "type": "object",
+      "properties": {
+        "publication_version": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "item": {
+          "$ref": "#/$defs/item"
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "original_answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "correction": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/correction"
+            }
+          ]
+        }
+      },
+      "required": [
+        "publication_version",
+        "item",
+        "feedback",
+        "original_answer",
+        "correction"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

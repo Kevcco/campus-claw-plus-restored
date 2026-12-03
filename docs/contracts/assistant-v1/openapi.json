@@ -1,0 +1,415 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "07A 资料问答候选接口",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://campus.test"
+    }
+  ],
+  "security": [
+    {
+      "sessionBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v1/conversations": {
+      "post": {
+        "operationId": "createAssistantConversation",
+        "responses": {
+          "201": {
+            "description": "会话属于当前账号和班级",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/created"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/messages": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "assistant.schema.json#/$defs/id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "streamAssistantMessage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "assistant.schema.json#/$defs/message"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "按 D6 发送 meta、token 及唯一 done 或 error",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-event-data": {
+                  "meta": {
+                    "$ref": "assistant.schema.json#/$defs/meta"
+                  },
+                  "token": {
+                    "$ref": "assistant.schema.json#/$defs/token"
+                  },
+                  "done": {
+                    "$ref": "assistant.schema.json#/$defs/done"
+                  },
+                  "error": {
+                    "$ref": "assistant.schema.json#/$defs/stream_error"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/turns/{turn_id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "assistant.schema.json#/$defs/id"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "assistant.schema.json#/$defs/id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getAssistantTurn",
+        "responses": {
+          "200": {
+            "description": "已保存正文、序号和当前状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/turn"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/turns/{turn_id}/cancel": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "assistant.schema.json#/$defs/id"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "assistant.schema.json#/$defs/id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "cancelAssistantTurn",
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/cancelled"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "取消请求已受理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/cancel_requested"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "公共错误响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "assistant.schema.json#/$defs/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

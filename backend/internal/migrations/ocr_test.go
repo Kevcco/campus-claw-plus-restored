@@ -25,7 +25,7 @@ func TestOCRExactSnapshotAndImmutableFiles(t *testing.T) {
 			t.Fatal("OCR mutation not detected", pair)
 		}
 	}
-	if Target != 6 {
-		t.Fatal("preparing migration7 must not silently activate production")
+	if Target != 9 {
+		t.Fatal("default OCR runtime must require exact schema8")
 	}
 }

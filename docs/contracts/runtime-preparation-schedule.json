@@ -1,0 +1,24 @@
+{
+  "owner": "小张/zwh9616",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "revision": 5,
+  "scenario": "DO-SC-11..13 / DI-SC-14/15",
+  "reason": "revision3完整verify558564ms结束但独立核心在180367ms超时；相同核心单独87031ms通过。该结果提示需核对核心阶段与HTTPS重叠，不证明负载是唯一原因。以实际组件完成事件区分核心验收与后续扫描，保留全部原断言、扫描及180/600秒上限。",
+  "preparation": ["current seven pinned artifacts", "retained 8 artifact audit", "complete standalone parser component and its actual image scan"],
+  "schedule": "开始同时运行七个当前制品审计和独立解析器组件/扫描。当前制品成功后优先提交默认HTTPS，不再重建已审制品。默认HTTPS仍等待独立组件的核心/RPC/健康/Go互通结果，独立组件失败时等该进程终止后保留原运行诊断。独立的旧版本8制品审计同样依赖当前制品成功，可与默认HTTPS重叠。旧制品审计成功且默认HTTPS已提交后才启动SQL。旧制品审计和默认HTTPS均成功且SQL进程已经退出时，启动精确版本8 HTTPS恢复，避免两个恢复场景同时启动Docker夹具。最高两组；原三个程序、独立解析器扫描、旧制品审计和精确恢复均必须真实完成。",
+  "component_phase": {
+    "transport": "只为受控Node子进程启用私有IPC，不加CLI参数、环境配置或业务HTTP；无文件轮询或旧就绪文件。父进程绑定实际子PID，不能使用消息自称的PID。",
+    "event": "document-component-ready",
+    "fields": ["event", "run_id", "image_id", "source_fingerprint"],
+    "emission": "独立组件全部真实子进程及清理已返回成功后、导出扫描前发送至多一次。不含凭据、正文、查询串。父进程接收时间/PID/消息与本轮最终候选报告逐字绑定。",
+    "failure": "错误结构/未知字段/重复消息阻断；子进程成功但缺消息也阻断；超时、扫描失败、取消不算成功。全部已启动子进程仍等待终止，取消不启动排队SQL。"
+  },
+  "evidence_freshness": "scan取得独占锁后、构建前只删除该固定输出目录的results.json/tests.json/parser.json，防止失败时遗留旧成功原件。未取得锁不得清理固定证据/共享导出文件，也不得覆盖持锁者报告；失败写自有run_id报告。持锁直到报告落盘再释放；不删除父锁、其他目录、原归档或公共缓存。",
+  "scanner_cache": "Two separate persistent workspace-scoped volumes contain public vulnerability database data only: production and standalone-parser. Each has its own exclusive process lock. prepare:scan-db prepares both concurrently within the existing 15-minute preparation deadline per job. Normal scans still check freshness and update as needed, without skip-update flags. These public shared caches are intentionally retained; run-owned containers, images and private fixtures still require cleanup. This replaces revision1's repeatedly discarded standalone cache after actual scan/download measured77603ms and bounded verify still timed out.",
+  "network_allocation": "The real standalone Go/private-HTTP probe reuses the existing verificationSubnets allocator to reserve one unoccupied 10.240.x.0/24 internal network, records the actual prefix and keeps ownership labels/no published ports. Exhaustion is a hard failure; never remove unrelated networks or modify Docker's global address pools.",
+  "failure": "Current-image failure prevents all dependent suites. Retained 8 audit failure prevents SQL and retained 8 runtime, and an already-started default HTTPS suite can finish against the current audited images. Standalone component failure stays nonzero; cancellation/timeout never counts as success. Await every started child before tag cleanup.",
+  "unchanged": "Original runtime programs, current seven and retained 8 artifact scans, 40 positive documents/25 negative classes, source/image identity, trusted HTTPS, real SQL/migration/backup/recovery assertions, private fixtures, no external secrets, resource bounds, 600s gate and existing child deadlines. No skipped or synthetic success reports.",
+  "evidence": "真实进程通过私有IPC发出组件就绪；HTTPS确认制品PID已结束、组件阶段标记完成、扫描进程仍在，且扫描故意等HTTPS信号才能退出，证明非旧终态屏障。无消息/假字段/重复/异常回调/取消/超时/错PID或版本原件绑定必须失败；有消息后扫描失败也仍失败。隔离删除就绪等待条件必须使关键测试红，恢复原源码绿；完整真实gate仍必需。",
+  "history": "revision1/2在runtime-priority-20261119/revision2-originals.zip，revision3在runtime-component-phase-20261119/revision3-originals.zip保留。revision4的SHA-256为8fea39dd222cde2892855a5533b206ecf5805550c59f6757573de8a8eccf14e3。revision5保留全部原检查与600秒根时限；旧失败及单跑诊断不拼作新成功。"
+}

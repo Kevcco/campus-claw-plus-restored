@@ -1,0 +1,79 @@
+{
+  "status": "frozen-evaluation-candidate",
+  "at": "2026-11-18T10:35:30.441285+00:00",
+  "owner": "小张（AI辅助执行）",
+  "runtime_activation": false,
+  "engine": "tesseract-5.5.4-fast-8741641-osd6-script",
+  "image_id": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "parameters": {
+    "oem": 1,
+    "psm": 6,
+    "osd_psm": 0,
+    "osd_ms": 3000,
+    "language": "OSD Script Han -> chi_sim; otherwise chi_sim+eng",
+    "dpi": 200,
+    "orientation_low_confidence": 7,
+    "coordinate_frame": "inverse orthogonal rotation to original encoded raster",
+    "scale": 1,
+    "text_source": "engine TXT anchored to TSV words; no textual substitutions"
+  },
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 536870912,
+    "pids": 32,
+    "tmpfs_bytes": 67108864,
+    "page_ms": 15000,
+    "task_ms": 180000
+  },
+  "model_sha256": {
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "chi_sim.traineddata": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+    "osd.traineddata": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+  },
+  "scoring": "same independent v1 scorer and thresholds, no gold geometry in text matching",
+  "quality_plan": "v1 exposed corpus as regression; fresh v2 independent50 blind + original10 development negatives; both reported; no tuning after fresh blind run",
+  "holdout_authoring": {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "body_font_px": [
+      36,
+      38,
+      40
+    ],
+    "font_weights": [
+      400,
+      500,
+      600
+    ],
+    "heading_font_px": 51,
+    "heading_weight": 700,
+    "jpeg_quality": 92,
+    "jpeg_subsampling": 0,
+    "clear_zh": 20,
+    "clear_en": 20,
+    "rotated": 10,
+    "rotated_languages": {
+      "zh": 5,
+      "en": 5
+    },
+    "rotations": {
+      "90": 4,
+      "180": 3,
+      "270": 3
+    },
+    "boxes": 100,
+    "font_sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+  },
+  "files": {
+    "docs/contracts/ocr-quality/v2/engine/ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "docs/contracts/ocr-quality/v2/engine/ocr_orientation.py": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1",
+    "docs/contracts/ocr-quality/v2/engine/ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+    "docs/contracts/ocr-quality/v2/engine/ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+    "docs/contracts/ocr-quality/v2/engine/ocr_result.py": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da",
+    "scripts/ocr-quality.mjs": "c5a7f671a5ab6cdd570d908c7d6275109f5769e82391ad02538dec1cd70a0dd5",
+    "scripts/ocr-corpus.mjs": "206a065d4873b05cc223a2034833b49d92178e2bbb9e10ccced32a2414a636a9",
+    "docs/contracts/ocr-draft/OCRResult.schema.json": "c79778405ee8742a97e308fe9cd3c8603521430345303e221ac55d7dbc8ee7b5"
+  }
+}

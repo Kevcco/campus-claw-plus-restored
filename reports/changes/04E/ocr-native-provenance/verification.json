@@ -1,0 +1,21 @@
+{
+  "scope": "cryptographically verified PyPI publisher and exact local wheel; not native CVE audit",
+  "wheel_sha256": "ef452a7178744196d4ff97029f46b56a13817346fc7ee0473c75643512276b3a",
+  "publisher": {
+    "environment": "release",
+    "kind": "GitHub",
+    "repository": "pypdfium2-team/pypdfium2",
+    "workflow": "main.yaml"
+  },
+  "verified_command_exit_code": 0,
+  "verification_tool": "pypi-attestations==0.0.31",
+  "certificate_san": [
+    "https://github.com/pypdfium2-team/pypdfium2/.github/workflows/main.yaml@refs/heads/main"
+  ],
+  "retrieved_originals": {
+    "pypi.json": "348160ce678be851752a241c8725b4fbc1b54f1a04981da42666680b95387515",
+    "pypi-provenance.json": "7d09bdbf7d91714576590fffd7fea8e955245bdabfff274bd76fe2750d49901f",
+    "pypdfium2-5.15.2.tar.gz": "9d703f350885ba445d07c382ab0a7097e0928a1adf6467cc144f380ea2f12592"
+  },
+  "zip_sha256": "39554020cca06bb9cd5e66d74b592fbc529acbc0ea4b55e88f8d6b67f33cb654"
+}

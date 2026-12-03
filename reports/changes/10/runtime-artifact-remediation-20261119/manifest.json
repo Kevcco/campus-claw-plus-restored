@@ -1,0 +1,296 @@
+{
+  "scope": "Actual prototype/current dependency audits and full-filesystem repack; full gate pending",
+  "head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "dirty": true,
+  "missing_historical_raw": [
+    "warm-timeout/mysql raw JSON overwritten by later targeted audit; not substituted"
+  ],
+  "archive_sha256": "5f298eea4a334954b941ddf3d872cf08dfb28fb91c5f23d1f9af87423bab1810",
+  "files": [
+    {
+      "path": "canonical-audit-restored/results.json",
+      "bytes": 1997,
+      "sha256": "2f415df3fffec0b26009570f4183c3a07d3eb70b9050102aa086a4740733ac7a"
+    },
+    {
+      "path": "canonical-mysql-before-final-identity-assert/mysql.json",
+      "bytes": 1185194,
+      "sha256": "fba883d0f2f94f6b858f77c7ed486f140bf6d23d63655f416b286f2e6a37c6ac"
+    },
+    {
+      "path": "canonical-mysql-before-final-identity-assert/results.json",
+      "bytes": 10532,
+      "sha256": "c3297c6a27823d8885504ff02bdd69bc946bab478a81dabe2912585c1c07896f"
+    },
+    {
+      "path": "metadata-red/Dockerfile",
+      "bytes": 395,
+      "sha256": "53870b17a130cd010ae7cbbd550b94099f0e2710d27f32d86e83bd5825674978"
+    },
+    {
+      "path": "metadata-red/candidate-config.txt",
+      "bytes": 350,
+      "sha256": "ee8149e97446e0a3f8d07dcc4bfe6e94612e41e5e9267c9580ac6690e35ecb7a"
+    },
+    {
+      "path": "metadata-red/results.json",
+      "bytes": 633,
+      "sha256": "97c3f3ae29062a2ef638fa861317d2640ad5e24103ea7837ef0b1b0e80fe6ee2"
+    },
+    {
+      "path": "node-windows-download-failure/provenance.json",
+      "bytes": 569,
+      "sha256": "8ceb64ccfbe150f3b9d8123cb8124dd1681e1feb3ced8480fb0e14a7a4f2d2ea"
+    },
+    {
+      "path": "prototype-audit/audit.txt",
+      "bytes": 256,
+      "sha256": "9e6ded1ba069c9b40a8355b3791d38943ecd6043ddda99a08706ea04e0629eca"
+    },
+    {
+      "path": "prototype-audit/first-config-failure.json",
+      "bytes": 1163,
+      "sha256": "ea175a09384d13a2eee6e1d9c7ff3ef9c7d7be2382a0094b46e1387659a2767e"
+    },
+    {
+      "path": "prototype-audit/first-config-failure.txt",
+      "bytes": 117,
+      "sha256": "250e369d730a46c4d41df37449a5c58c169b4b1d2ab546951a8bed0285805a95"
+    },
+    {
+      "path": "prototype-audit/first-negative-tree-failure.json",
+      "bytes": 1720,
+      "sha256": "24fbe01cd2ba1f747ad5c79cf8e25b919df5a1b53de6bd25b70b31583db25d10"
+    },
+    {
+      "path": "prototype-audit/first-negative-tree-failure.txt",
+      "bytes": 558,
+      "sha256": "724c64197635a854e141fd2a50dcb21ae11e7f9b8d3b3b99cf1e0b4d5be1c8a5"
+    },
+    {
+      "path": "prototype-audit/missing-lock-prototype-error.txt",
+      "bytes": 907,
+      "sha256": "407ec63b8db3303cb87b22c103880e362d5ea1f5c08ce66c5c8b775b007a4fbf"
+    },
+    {
+      "path": "prototype-audit/negative-audit.txt",
+      "bytes": 728,
+      "sha256": "e4e06f5d64ece77c9816629146da015d2a85fbde6c845022a44216fef1233081"
+    },
+    {
+      "path": "prototype-audit/negative-lock-generation.txt",
+      "bytes": 18,
+      "sha256": "ce7bf91f54adc7390cff6bf1c2572fd00ce9cfbd0611637e273059c4710a80c9"
+    },
+    {
+      "path": "prototype-audit/negative-results.json",
+      "bytes": 1720,
+      "sha256": "d3c5b461f740673c4907afb7cca62d6bb0d6982f2158236e90ac099c8d591636"
+    },
+    {
+      "path": "prototype-audit/results.json",
+      "bytes": 1721,
+      "sha256": "fc23e66340668c465790c32a0296c5cd2c9e1c820310cecac72a3d0227fe8f2f"
+    },
+    {
+      "path": "prototype/Dockerfile",
+      "bytes": 395,
+      "sha256": "9bd60d7ab432cdf32e5f03b4571e1fd09faaef4e359d8d2e86237dde57cc64ec"
+    },
+    {
+      "path": "prototype/actual-version-and-drop.txt",
+      "bytes": 302,
+      "sha256": "9342114403d0de02451d18eeb806205ba558c5e505a9bae3e938f0d603a99d18"
+    },
+    {
+      "path": "prototype/candidate-config.txt",
+      "bytes": 350,
+      "sha256": "c3651ae055893d8700661589933faec069c1826238c431b1375bcf3793d7b467"
+    },
+    {
+      "path": "prototype/flat-scan-results.json",
+      "bytes": 359,
+      "sha256": "41baefbb88c6f2bd2c13523770f67689da9944265613ef6e857ea568a9b64770"
+    },
+    {
+      "path": "prototype/flat-scan.json",
+      "bytes": 1185198,
+      "sha256": "31117ccb862b08fd5b93594c5faf88bf4e1b63d8cba515fb4afa804dfb63df6e"
+    },
+    {
+      "path": "prototype/flat-scan.txt",
+      "bytes": 540,
+      "sha256": "6d5dddcc73da6093dbe5774a4d01d07cd7bf384cb4ddf3bb31fbabc2fac496c5"
+    },
+    {
+      "path": "prototype/reference-config.txt",
+      "bytes": 331,
+      "sha256": "1ffa44a9130b64f7bc1a6f888af9e8c388ee4872b03cd5150570396d3f5a3067"
+    },
+    {
+      "path": "prototype/results.json",
+      "bytes": 2350,
+      "sha256": "68e24812c756ac6674d80c3255777069509c999c832daec5aa9611486c8b3b5b"
+    },
+    {
+      "path": "source/.github/workflows/check.yml",
+      "bytes": 2087,
+      "sha256": "d9f250177c17ab4a6f5685bcd74886cddc4f11b7a400d168e8907bf7cca305ae"
+    },
+    {
+      "path": "source/deploy/identity/mysql/Dockerfile",
+      "bytes": 3620,
+      "sha256": "b0f35850624943c0f01c54c836d140e5692147b844a9a526d6419719d53e6413"
+    },
+    {
+      "path": "source/docs/contracts/mysql-runtime-filesystem.json",
+      "bytes": 2484,
+      "sha256": "f57cefb5b0fd44a946713f75187335d06bf8d8541433c293936c4e2786ee2f0b"
+    },
+    {
+      "path": "source/docs/contracts/npm-audit-runtime.json",
+      "bytes": 2090,
+      "sha256": "8fb501c244f02ac3e51959a3da5c127f82cbfea0732277db865a3353937673de"
+    },
+    {
+      "path": "source/output/verification/canonical-audit-negative.mjs",
+      "bytes": 2893,
+      "sha256": "e3115d410bc1cc24d595909b93bec3df9030b439fa5dc6b55bf01891ea1f2a7b"
+    },
+    {
+      "path": "source/output/verification/check-mysql-canonical-identities.mjs",
+      "bytes": 1448,
+      "sha256": "e9c98ab344f83470d41eb8171782e478887f131d5d724a2e9da1ccd6fad1abb6"
+    },
+    {
+      "path": "source/output/verification/mysql-flat-config-mutation.py",
+      "bytes": 1363,
+      "sha256": "f01779f1d61275dadb781c9f59911af112cb454ad9262015cd57c58d88b1543c"
+    },
+    {
+      "path": "source/output/verification/mysql-flat-prototype.py",
+      "bytes": 5617,
+      "sha256": "3533f2a50cdfd8d880035069038ac2751badce75ac6a6ecd2ffb458e86e2ee59"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 4865,
+      "sha256": "1d26ec11cd9a2820666b9a7b5e83253956ae4ef9ae38573fc46e2e0246d56068"
+    },
+    {
+      "path": "source/scripts/audit-dependencies.mjs",
+      "bytes": 9880,
+      "sha256": "a13a8715208dd4bda6ceee2559ceed6f0e9c2b1bb1047b07219fb1960a542b3c"
+    },
+    {
+      "path": "source/scripts/check-foundation.mjs",
+      "bytes": 2298,
+      "sha256": "b8214049be1b04516df69a5b229ed42586c9d824bb9e46e6f558d11f1a83119f"
+    },
+    {
+      "path": "source/scripts/toolchain.json",
+      "bytes": 795,
+      "sha256": "071d981326d5ab64917795716dcda1f9f14c3427df8238fb834276953d1114ed"
+    },
+    {
+      "path": "source/scripts/verify-mysql-image.mjs",
+      "bytes": 7904,
+      "sha256": "bd0a656d95b186d3b274ec21d43c6633ec1e9aff76f61d5438f715266fb71544"
+    },
+    {
+      "path": "tests/mysql-canonical-identity-proof.json",
+      "bytes": 415,
+      "sha256": "a2c591d34f419493ccd2b5e70f64592290f88e59e9e45caaf0dc70f28b08c521"
+    },
+    {
+      "path": "tests/mysql-flat-canonical-audit.txt",
+      "bytes": 503,
+      "sha256": "ebe6f39842a10da5fc1d92e079fc77148da4cefa3c1f160d85cfe78ca87a6e33"
+    },
+    {
+      "path": "tests/mysql-flat-config-red.txt",
+      "bytes": 130,
+      "sha256": "34a182328b50b19d1c7a99b7b9231423f9c47fe108dbddf99f5aa30c61c650e7"
+    },
+    {
+      "path": "tests/pinned-audit-canonical-negative-results.json",
+      "bytes": 1993,
+      "sha256": "d7125f9f37208ac5512eb54098de387566f3805f6bf77d33dd03d00b9e0fe76d"
+    },
+    {
+      "path": "tests/pinned-audit-canonical-negative.txt",
+      "bytes": 1097,
+      "sha256": "bd215645c92cd1f62966d3e2ebf6266ece7779a3445f86d93ab53f8fe2f2ce97"
+    },
+    {
+      "path": "tests/pinned-audit-canonical-positive-results.json",
+      "bytes": 1792,
+      "sha256": "6193b383e45b0d77a28651ad3a621202550a83e241d4096e30d0ed3a6954adb5"
+    },
+    {
+      "path": "tests/pinned-audit-canonical-positive.txt",
+      "bytes": 186,
+      "sha256": "674bfb37464b3a19adec5177437e796a0e0a92691ec9aa707ea2ec6520e46493"
+    },
+    {
+      "path": "tests/pinned-audit-canonical-restored.txt",
+      "bytes": 186,
+      "sha256": "674bfb37464b3a19adec5177437e796a0e0a92691ec9aa707ea2ec6520e46493"
+    },
+    {
+      "path": "tests/runtime-artifact-final-guards.txt",
+      "bytes": 3654,
+      "sha256": "9f94ea384e2af8d533dd9993f8eadbd1e58929ccb1527524ae6542b812c4deb6"
+    },
+    {
+      "path": "warm-timeout/application/admin.json",
+      "bytes": 6551,
+      "sha256": "851245cdef0eb26d123a1dd333e1e37a091f9b9de38dc41ca13313d5cfeabe63"
+    },
+    {
+      "path": "warm-timeout/application/backend.json",
+      "bytes": 7075,
+      "sha256": "3e349f76a31cfbed9a5e646bf951b0f87744bd661aaa9007b47d85f3587bc390"
+    },
+    {
+      "path": "warm-timeout/application/document-parser.json",
+      "bytes": 89588,
+      "sha256": "ac764841f018178ab362b4e3091403dac1c64bbd7f6eefdd860c416a3c2f8989"
+    },
+    {
+      "path": "warm-timeout/application/frontend.json",
+      "bytes": 162295,
+      "sha256": "197ac3ce33cd9a4f51ed8485108a7c62cfe82099cd1fc0a9b2621de7aa81387d"
+    },
+    {
+      "path": "warm-timeout/application/results.json",
+      "bytes": 16117,
+      "sha256": "3962c013901874ca301e9c6588dae5971e1b582f170d819131c7985eb4d05cba"
+    },
+    {
+      "path": "warm-timeout/cleanup.json",
+      "bytes": 2316,
+      "sha256": "f62ccd7f2744e9a80f38eab808eb08419fa66b2afc285dc3ee57eb10ee0c933b"
+    },
+    {
+      "path": "warm-timeout/console.txt",
+      "bytes": 9704,
+      "sha256": "86f56800b1c558b6a5ebcfcc2b0195deb82442bc44bc98ed24a0fa872ee49d1f"
+    },
+    {
+      "path": "warm-timeout/results.json",
+      "bytes": 704,
+      "sha256": "a29a7e96a09dd6e940b5cb526f0369f25f362fff73a2eaf95c13a495ffecb687"
+    },
+    {
+      "path": "warm-timeout/source.json",
+      "bytes": 161,
+      "sha256": "fa41f2f2c49799cb07b9884b4fa5204f387023e971cf85b53108e190fc0e350b"
+    },
+    {
+      "path": "warm-timeout/sql-results.json",
+      "bytes": 27414,
+      "sha256": "6265ba308fa648571c4b583a50760ad50678156789c736d3fcd1b7403aafc039"
+    }
+  ]
+}

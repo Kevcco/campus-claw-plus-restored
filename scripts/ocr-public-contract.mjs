@@ -5,7 +5,7 @@ import SwaggerParser from '@apidevtools/swagger-parser'
 import Ajv2020 from 'ajv/dist/2020.js'
 
 const directory=new URL('../docs/contracts/',import.meta.url)
-const files=['ocr-public/openapi.json','ocr-public/OCRPublic.schema.json','ocr-draft/OCRResult.schema.json','ocr-draft/OCRReview.schema.json','ocr-draft/OCRReviewReceipt.schema.json','schemas/ID.schema.json','schemas/Error.schema.json']
+const files=['ocr-public/openapi.json','ocr-public/OCRPublic.schema.json','ocr-draft/OCRResult.schema.json','ocr-v2/OCRSource.schema.json','ocr-draft/OCRReview.schema.json','ocr-draft/OCRReviewReceipt.schema.json','schemas/ID.schema.json','schemas/Error.schema.json']
 const canonical=p=>process.platform==='win32'?p.replaceAll('\\','/').replace(/^[A-Z]:/,v=>v.toLowerCase()):p
 const strip=value=>Array.isArray(value)?value.map(strip):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([k])=>!['$id','$schema'].includes(k)).map(([k,v])=>[k,strip(v)])):value
 

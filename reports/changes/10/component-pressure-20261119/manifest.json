@@ -1,0 +1,173 @@
+{
+  "owner": "小张",
+  "scope": "DO-SC-11/13与DI-SC-14原准备阶段资源观测；非完整gate、非唯一原因结论",
+  "exit_code": 0,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "66fa5b9af43f138d1d5ec63a25a0f3016d4e6594cf4a4280603d4ba4127cbe3b"
+  },
+  "started_at": "2026-11-19T01:15:28.146Z",
+  "finished_at": "2026-11-19T01:18:48.159Z",
+  "stages": [
+    {
+      "name": "original production audits",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 149736
+    },
+    {
+      "name": "original standalone component",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 189389
+    }
+  ],
+  "samples": 33,
+  "all_owned_cleanup": true,
+  "first_observer": "wrapper JSON error; original check terminal status unavailable; not treated as parser failure or success",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 208361,
+    "sha256": "6b994ce33fafbf5b8c8edc8cac09b49e6704abb190445c4f29d35630b3086830",
+    "entries": [
+      {
+        "path": "docs/contracts/runtime-preparation-schedule.json",
+        "bytes": 4574,
+        "sha256": "8fea39dd222cde2892855a5533b206ecf5805550c59f6757573de8a8eccf14e3"
+      },
+      {
+        "path": "output/application-image-verify/admin.json",
+        "bytes": 6551,
+        "sha256": "bdf5ac77ad1b926ab8e0d3f389dd230fe9c1a1bc8959d2be2ca7035e2101a43c"
+      },
+      {
+        "path": "output/application-image-verify/backend.json",
+        "bytes": 7075,
+        "sha256": "43b387c7a88ebdadccbc1d3f9546c1c1fea8c3ecdc4d07bb1da63ab188f9e738"
+      },
+      {
+        "path": "output/application-image-verify/document-parser.json",
+        "bytes": 89588,
+        "sha256": "163afd922e58787573cfe7954a68b1c9fc826282c6b7a10433e36ab6f63034cc"
+      },
+      {
+        "path": "output/application-image-verify/frontend.json",
+        "bytes": 162295,
+        "sha256": "f9fceb8089a89a3e9257602796fd6cc84fa8aa965ec44c4fd53644d85cae38d8"
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "bytes": 16031,
+        "sha256": "ebafc41514bb52deeb30a84ee7918f2223783e32126f1ab245d6a71ca08db838"
+      },
+      {
+        "path": "output/document-parser/scan/parser.json",
+        "bytes": 89417,
+        "sha256": "8b90c9359b54502228f435cfa88dfda48b099029b85054d74c270e246e40aceb"
+      },
+      {
+        "path": "output/document-parser/scan/results.json",
+        "bytes": 43125,
+        "sha256": "a184d99b386af283c277862a8d9decdcd1b252768f029165875cb5be6b43b481"
+      },
+      {
+        "path": "output/document-parser/scan/tests.json",
+        "bytes": 7164,
+        "sha256": "4be86820f245a38cda55dba121c84d80e737132a8e9eea47fa308f619c30e36b"
+      },
+      {
+        "path": "output/mysql-image-verify/mysql.json",
+        "bytes": 1185194,
+        "sha256": "eb6d722a19c8d57f0320e90cb1213c5d87e9898c9b2431f3af1a7d35e0d9e6ba"
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "bytes": 10757,
+        "sha256": "cf381ed963e6d70346cb017fe4f016291285980568ee48555c6c49049c92103a"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-2-driver.txt",
+        "bytes": 2769,
+        "sha256": "39c9b18dda7dd148e81c99ec0362ea1aa3189e3baa96463b24ca44e34d87ddca"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-2/report-start.json",
+        "bytes": 462,
+        "sha256": "85633395081532625beaf9a93918a1349b88c06a5850aa16a0bb90732738e069"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-2/results.json",
+        "bytes": 4584,
+        "sha256": "f6dd691ed51293a1dd7b2b80da92f311e23420d87d7b8b53c2e9dd095734c0d6"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-2/samples.jsonl",
+        "bytes": 145323,
+        "sha256": "f26a513bcb56b8882a26f80bb935e3db68fdde56c9bd276e017b141ef4a0dc83"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-2/summary.json",
+        "bytes": 6418,
+        "sha256": "1103ec4fad00867a80d369d2bf3df82a2745e9765a3c2576a2b93567622db74b"
+      },
+      {
+        "path": "output/verification/component-pressure-profile-driver.txt",
+        "bytes": 1322,
+        "sha256": "7dc07c6ed3fd8495c93350684ef6eda2e265f96628334070136d9eef78ded713"
+      },
+      {
+        "path": "output/verification/component-pressure-profile/dead-lock-cleanup.json",
+        "bytes": 226,
+        "sha256": "9504f1acaa22a9e8a4099a7e2195cdaae2d84a21424174c7401ed2878cf6a33a"
+      },
+      {
+        "path": "output/verification/component-pressure-profile/interrupted-cleanup.json",
+        "bytes": 1841,
+        "sha256": "4aaddeab496b22c08e0b1cf724a76a774c6b4695cc5e94eb69069256851182f6"
+      },
+      {
+        "path": "output/verification/component-pressure-profile/profile-original.mjs",
+        "bytes": 4618,
+        "sha256": "083dc78733a87813cd4c0076e2c44312ca97f2394b2b7803381d6eb46abf4cd8"
+      },
+      {
+        "path": "output/verification/component-pressure-profile/samples.jsonl",
+        "bytes": 25416,
+        "sha256": "7c4be763e76a112a36cf2bd365389f9c0bd71da5fd7a6e5db424b348c2cecd0b"
+      },
+      {
+        "path": "output/verification/profile-component-pressure.mjs",
+        "bytes": 4898,
+        "sha256": "8ed202d8d1e819352291544c4e4650fdb60c82b2be7a6a43786767c9ba1d6a7d"
+      },
+      {
+        "path": "output/verification/profile-null-inspect.json",
+        "bytes": 33,
+        "sha256": "5eb7b2ee17a5d5e17e15aa42651ca9d6f130021fe3f61fab355d329b48b8e987"
+      },
+      {
+        "path": "output/verification/profile-null-inspect.mjs",
+        "bytes": 965,
+        "sha256": "c3087b092ce46fd9d0e3f6dcd5a67cd9cec6d8253c1e189f5c76e9a3102ad514"
+      },
+      {
+        "path": "scripts/check-document-parser.mjs",
+        "bytes": 11694,
+        "sha256": "88cb7d56c19c09988f58b7d6ee3cf93bcc31ebb9c263c55dbf76145a9f48eae6"
+      },
+      {
+        "path": "scripts/independent-checks.mjs",
+        "bytes": 1202,
+        "sha256": "2eff74fd8cca7a41dd236a4ba6fb88f10e4356bb06ed44b58a2bd07a9fd5dbb7"
+      },
+      {
+        "path": "scripts/verify-image-audits.mjs",
+        "bytes": 4816,
+        "sha256": "7477fce046497752146ac00f2439da9b765ed4aeb2eb9961a0fa2a589772361c"
+      }
+    ]
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "exit_code": 0,
+  "scope": "one complete default HTTPS/Firefox/provider positive-control acceptance at query10/public11; original title miss preserved; not C3/full gate/active-sent-stop/OS kill/schema8 HTTPS restore",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "124d4fd434af2a1d20dff13efea2932b21a420dfbdaaf9991680b739b7e29f05"
+  },
+  "stages": [
+    {
+      "name": "audits",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 77918
+    },
+    {
+      "name": "runtime",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 319202
+    }
+  ],
+  "same_round_audits": {
+    "artifacts": 7,
+    "high_critical": 0,
+    "images": {
+      "mysql": {
+        "image": "sha256:ef878dc450b38695b2c126b896ae822f5b19a9916ddcf33d41004260c69136b4",
+        "pull_policy": "never"
+      },
+      "backend": {
+        "image": "sha256:9645ccdf7bcc42da8bc79d116359fed9cf28b6827b52ab485d753d6c5a54a44c",
+        "pull_policy": "never"
+      },
+      "admin": {
+        "image": "sha256:b649c64bba6bc3de03ed96a1c7f63ef090f2d2540924db85e75de074adb52545",
+        "pull_policy": "never"
+      },
+      "frontend": {
+        "image": "sha256:34eea7dd66151f04587476b594ee8b55db16ce85d6c3fb35a1f4adeee8ae3ad1",
+        "pull_policy": "never"
+      },
+      "document-parser": {
+        "image": "sha256:887fafc1aae380a37983b6940fe0aae4cca4650a2676b33fefe4c3c0c44b653f",
+        "pull_policy": "never"
+      },
+      "document-ocr": {
+        "image": "sha256:0d3afe75108e7ab645836cd18b241c494d0518bf437a70c28d3ae36c258c6a00",
+        "pull_policy": "never"
+      },
+      "model-gateway": {
+        "image": "sha256:318b740c78b057822d1ef38686cf8f8287c6d826b45cc10d3121d76f51771017",
+        "pull_policy": "never"
+      }
+    }
+  },
+  "actual_calls": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "af231511c17b4ad486181004e788f06d",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 4477.349,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 4476.495,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.065,
+        "connect_tls_ms": 0.391,
+        "send_ms": 5.986,
+        "headers_ms": 4335.444,
+        "body_ms": 111.425,
+        "response_bytes": 88552
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "6fe2cfc2910e457e8a4b27bf0db9783a",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1368.338,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1367.701,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.076,
+        "connect_tls_ms": 0.411,
+        "send_ms": 8.769,
+        "headers_ms": 853.006,
+        "body_ms": 481.606,
+        "response_bytes": 88399
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "099fdace1fe8484b9845771df4c3fe5c",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1843.301,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1842.777,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.08,
+        "connect_tls_ms": 0.404,
+        "send_ms": 7.232,
+        "headers_ms": 1421.461,
+        "body_ms": 390.355,
+        "response_bytes": 88428
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "73dcf66e10444ece8f828ebf8a359ac1",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 2556.644,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 2555.98,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.062,
+        "connect_tls_ms": 0.473,
+        "send_ms": 9.983,
+        "headers_ms": 2448.685,
+        "body_ms": 71.785,
+        "response_bytes": 88506
+      }
+    }
+  ],
+  "observations": {
+    "exit_code": 0,
+    "events": [
+      {
+        "ts": "2026-11-21T09:01:53.686605458Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "6ca65ca830a06e373a94afd9675e7649",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 1390.572,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "eligible",
+        "candidate_count": 1,
+        "literal_count": 1,
+        "selected_count": 1,
+        "top1_cosine": 0.6839806734423994,
+        "top10_cosine": 0,
+        "gap": 0.6839806734423994,
+        "admission_ms": 9.002,
+        "load_ms": 6.017,
+        "model_ms": 1370.481,
+        "rank_ms": 0.03,
+        "verify_ms": 5.012,
+        "index_ms": 11.059000000000001,
+        "search_ms": 1390.572
+      },
+      {
+        "ts": "2026-11-21T09:01:55.792236768Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "b23e6e1e3cdb3cde4a14e90a09da1e39",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 1860.79,
+        "mode": "hybrid",
+        "outcome": "success",
+        "decision": "eligible",
+        "candidate_count": 1,
+        "literal_count": 1,
+        "selected_count": 1,
+        "top1_cosine": 0.6827485273323569,
+        "top10_cosine": 0,
+        "gap": 0.6827485273323569,
+        "admission_ms": 5.337,
+        "load_ms": 5.076,
+        "model_ms": 1845.444,
+        "rank_ms": 0.032,
+        "verify_ms": 4.872,
+        "index_ms": 9.98,
+        "search_ms": 1860.79
+      },
+      {
+        "ts": "2026-11-21T09:02:01.538881142Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "d59369ce4bdd2ba66779e4f3c74ff4ac",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 2578.536,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "eligible",
+        "candidate_count": 1,
+        "literal_count": 1,
+        "selected_count": 1,
+        "top1_cosine": 0.6817465656265304,
+        "top10_cosine": 0,
+        "gap": 0.6817465656265304,
+        "admission_ms": 7.255,
+        "load_ms": 7.411,
+        "model_ms": 2559.014,
+        "rank_ms": 0.033,
+        "verify_ms": 4.794,
+        "index_ms": 12.238,
+        "search_ms": 2578.536
+      },
+      {
+        "ts": "2026-11-21T09:02:10.030984174Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "66a0c33a81b3773a647c5f89f5ab6e1f",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 18.053,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "empty_index",
+        "candidate_count": 0,
+        "literal_count": 0,
+        "selected_count": 0,
+        "top1_cosine": null,
+        "top10_cosine": null,
+        "gap": null,
+        "admission_ms": 7.904,
+        "load_ms": 5.449,
+        "model_ms": 0,
+        "rank_ms": 0,
+        "verify_ms": 4.695,
+        "index_ms": 10.144,
+        "search_ms": 18.053
+      },
+      {
+        "ts": "2026-11-21T09:02:16.151702904Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "5dde1d5c70e58b8023f24725b29d5001",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 503,
+        "duration_ms": 14.261,
+        "mode": "vector",
+        "outcome": "error",
+        "decision": "not_ranked",
+        "candidate_count": 1,
+        "literal_count": 0,
+        "selected_count": 0,
+        "top1_cosine": null,
+        "top10_cosine": null,
+        "gap": null,
+        "admission_ms": 7.186,
+        "load_ms": 6.251,
+        "model_ms": 0.816,
+        "rank_ms": 0,
+        "verify_ms": 0,
+        "index_ms": 6.251,
+        "search_ms": 14.261
+      }
+    ],
+    "successful_model_queries": 3,
+    "scope": "numeric observations only; technical success is not a retrieval-quality pass"
+  },
+  "contract_and_storage": {
+    "dual_path_responses": 19,
+    "vector_artifacts": 1,
+    "settled_build_intents": 1,
+    "uncertain_build_intents": 0
+  },
+  "cases": [
+    "真实默认页面上传、原生解析、持久正文及原件SHA一致",
+    "教师显式更新持久向量索引并真实就绪",
+    "教师vector/hybrid真实原文出处与键盘阅读",
+    "同班学生真实vector出处及禁止教师写操作",
+    "外班真实404和空索引零泄露且无模型发送",
+    "默认真实页面原生200%及恢复100%，无横向溢出",
+    "真实模型网关停机明确失败，用户显式关键词可用，网关探针恢复"
+  ],
+  "visual_review": {
+    "inspected": 15,
+    "screenshots": [
+      "parsed-original-360.png",
+      "parsed-original-1440.png",
+      "index-ready-360.png",
+      "index-ready-1440.png",
+      "teacher-vector-360.png",
+      "teacher-vector-1440.png",
+      "teacher-hybrid-360.png",
+      "teacher-hybrid-1440.png",
+      "student-vector-360.png",
+      "student-vector-1440.png",
+      "other-class-empty-360.png",
+      "other-class-empty-1440.png",
+      "native-200.png",
+      "model-down-explicit-keyword-360.png",
+      "model-down-explicit-keyword-1440.png"
+    ],
+    "states": "parsed/index/vector/hybrid/student/other-class/outage at360 and1440, actual native200% and restore; no horizontal overflow",
+    "native_zoom": {
+      "setting": "browser.content.full-zoom",
+      "value": 2,
+      "before_css_width": 1440,
+      "after_css_width": 720,
+      "css_zoom": 1,
+      "restored_css_width": 1440,
+      "profile_isolated": true
+    }
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2850,
+    "held": 77824,
+    "breached": false,
+    "available": 19919326
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2872,
+    "held": 77824,
+    "breached": false,
+    "available": 19919304
+  },
+  "unknown_attempts_preserved": 7,
+  "all_owned_resources_and_tags_cleaned": true,
+  "originals": {
+    "path": "reports/changes/04E/semantic-default-browser/v5-success-originals.zip",
+    "sha256": "74af199ded917c0750794c4eb2fea5229438cbf793a4d841e25dac3f9754eb0d",
+    "members": [
+      {
+        "path": "output/semantic-default-browser/results-v5.json",
+        "sha256": "9abd1bf66cea80c12029b65615878377b1a28bae1cbdc6df8efdcd0fe9ac8940",
+        "bytes": 477751
+      },
+      {
+        "path": "output/semantic-default-browser/attempt-v5.json",
+        "sha256": "60242813c67552dbf458854124c58d276fff3174e8b08317eaac241a7bbd8a64",
+        "bytes": 126
+      },
+      {
+        "path": "output/semantic-default-browser/claim-v5.json",
+        "sha256": "96d8e55443845282684746ca9fbc3f87209a0f0adda00187194a3c77de623103",
+        "bytes": 170
+      },
+      {
+        "path": "output/semantic-default-browser/audits-v5.txt",
+        "sha256": "0aa3d8074690507eb66bcab1a68206dfed4ff105b9ccb5d11f8333602d2048b7",
+        "bytes": 1935
+      },
+      {
+        "path": "output/semantic-default-browser/runtime-v5.txt",
+        "sha256": "caa4698f033df6ef210020e7cc89e707833e9f609e3f2f166c7b40ae30ad801c",
+        "bytes": 9408
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/backend.jsonl",
+        "sha256": "6c906f58e648bc61478d52c178cfc98ac3943b7fa3ac3c56acf5ecedf5de02db",
+        "bytes": 27825
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/contract-and-storage.json",
+        "sha256": "ce9a0bb9fda46e2579cef741717a90c0f01decc021b75a9a66a9a2567d1f7b5f",
+        "bytes": 119
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/driver.txt",
+        "sha256": "c1eebe433a8448c75c80079a744cab025f1cbba8cb1aaef056d66470799f1772",
+        "bytes": 443
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/gateway.jsonl",
+        "sha256": "081fa3194e5dac53ac94f0bb19f8f0ca71cf3ef673cdd83daa0b07aec39e654a",
+        "bytes": 10423
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/index-ready-1440.png",
+        "sha256": "a6fae351e489aec95f09503ffeac8c289ebc972c10d8710994f1776181bd776b",
+        "bytes": 50498
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/index-ready-360.png",
+        "sha256": "d111270a86ea538e9ce8899478af8d9ff78f2021f771f55c84499e39fac9952e",
+        "bytes": 42208
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/index-ready.aria.txt",
+        "sha256": "3cb9f1b3a1656f1e35c8be0038cbfc36327a9eb1fa319692f6f6eed7051408b1",
+        "bytes": 1431
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/model-down-explicit-keyword-1440.png",
+        "sha256": "85de66c7a0094d8a47445b7d7c5154d6bbb7db1d50392a1b51cd8875d9d90c9a",
+        "bytes": 57640
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/model-down-explicit-keyword-360.png",
+        "sha256": "2dafdcd598909a5b776d2b797fb6318ca03c46d3c7557e0abf6f8e55b1f81990",
+        "bytes": 45794
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/model-down-explicit-keyword.aria.txt",
+        "sha256": "86f80b9dba4267b28bd7fb04d7b19f2703128904d7fbc719287a93fdc047c200",
+        "bytes": 1665
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/native-200.png",
+        "sha256": "d0b91071b84d203ef726482e288a1122e2f2501a64659555325d80fe99922006",
+        "bytes": 43938
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/numeric-observations.json",
+        "sha256": "b24ee5f02a1f1593a4b28e648ee92c63281d51ab452cee51ea70dae0e54f3def",
+        "bytes": 3967
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/other-class-empty-1440.png",
+        "sha256": "fc98a526101365aa09c2d417b24216449f0b4e145dbc1358f4cf455509d0b07e",
+        "bytes": 44866
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/other-class-empty-360.png",
+        "sha256": "549b12a67dad39ca44e3b2cd1a8499bfef1ee04924bd3bf9a6fa0ea55f89cea0",
+        "bytes": 33085
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/other-class-empty.aria.txt",
+        "sha256": "97f920447482a6f5d657879c6bf140961680b27c2f65039dba9993e112dba0ab",
+        "bytes": 1132
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/parsed-original-1440.png",
+        "sha256": "a0cb6f587f2dd5f3c72375cc81b49a10bd4129590727e4c08979bc4cb5eb3717",
+        "bytes": 38792
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/parsed-original-360.png",
+        "sha256": "47f5c5b704e2987c70ac42589316cb313e8a4dd48db630978e8dc35e4405285a",
+        "bytes": 29854
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/parsed-original.aria.txt",
+        "sha256": "f8e935c05aab0eb44919c1cb4298a6fd027dca6b391470bf926f96665aae45b7",
+        "bytes": 863
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/receipts.json",
+        "sha256": "e02be86f97ce278148ac26b94cc393531d09a9e1fe3579b85bdde79317b5b33f",
+        "bytes": 3388
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/results.json",
+        "sha256": "6585b3a76fbd8c84f6a9cfa1e49362c9c2730ea146b162f874fdb4dee4351fe8",
+        "bytes": 22149
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/storage-snapshot.json",
+        "sha256": "5f4f12f1c994b928f9f541bc25699a4487217fe2fc1a3d6acdbbf479752b4f85",
+        "bytes": 90
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/student-vector-1440.png",
+        "sha256": "e5fb25a717cfa7788b6248f24555fea0ce98981771482907be3e46a4dd098155",
+        "bytes": 48955
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/student-vector-360.png",
+        "sha256": "1dc8ce674f28971d91069ef5de94467abfb278d5ede1e8c54ebd8675eb8acc39",
+        "bytes": 37355
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/student-vector.aria.txt",
+        "sha256": "b09132568c27493de797daf2d1aa3bfc444d2b76a3aa31cf40a6ac7a2e4547af",
+        "bytes": 1326
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-hybrid-1440.png",
+        "sha256": "8544109a219e3c380813b100e924f228ff29b345a613167a6762840a2e9a7bb3",
+        "bytes": 64103
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-hybrid-360.png",
+        "sha256": "df3ea113144f9ab44baf37de99ab4e7b2d296fec7caf0a7fc99e6052d84af103",
+        "bytes": 51430
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-hybrid.aria.txt",
+        "sha256": "b63a0471ad22f515264e3a4dcd11a0b1d41f3dc8604c4d20ad55b875a75079d9",
+        "bytes": 1803
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-vector-1440.png",
+        "sha256": "6a33a0a90f87fe6595fb190f648f8db9e0e75e716b154e63723b50402c84d57c",
+        "bytes": 63968
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-vector-360.png",
+        "sha256": "c11f008d35bd74832bbadaad74a429aee5026384efd060497a95a07a795ebea0",
+        "bytes": 51457
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-a9200bad027f/teacher-vector.aria.txt",
+        "sha256": "8fef4e9887c40dd3754cd53830a21a85fd7ef95b058e66a87a215f2c221c41d4",
+        "bytes": 1803
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "sha256": "2aaafcbb66fa356fe646e507b8e7d2e780534223a10bac5f3c5d2f212a0db118",
+        "bytes": 11987
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "sha256": "6e2375692bf67e614b41b737cdfdae7be8682001bbd12c55bc6d382290169478",
+        "bytes": 26906
+      },
+      {
+        "path": "output/identity-wiring/results.json",
+        "sha256": "795fe6c43f0f42201e3889193a69c5126655bb11fd0a5fd6f67fe75ce4877ea1",
+        "bytes": 470394
+      }
+    ]
+  },
+  "progress": "04E33/40 C2/C3 unchecked; prior original-title miss and all paid attempts/failures retained"
+}

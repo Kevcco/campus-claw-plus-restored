@@ -1,0 +1,38 @@
+{
+ "reviewer":"Codex; same author as frozen gold, not independent human review",
+ "scope":"All 160 formal cells, original contact sheets and frozen answers; disclosed font-repair/admission completion view. No grading prompt or gold changes.",
+ "method":"A critical-symbol pass requires all answer-bearing numbers, operators and units to retain their meaning. LaTeX/Unicode equivalents are accepted, lost outputs and schema-invalid text are failures. Feedback must be specific, supported by the original and consistent with the rubric; a correct score alone is insufficient.",
+ "readable_denominator":32,
+ "paths":{
+  "A":{
+   "critical_symbol_failures":[],
+   "feedback_failures":{"formal-07":"Credits an explicit second expression that the rubric requires separately but the student did not write.","formal-17":"Says both parts earn zero, then totals 50.","formal-19":"Rejects the explicitly allowed 12-page result despite the rubric awarding it 50.","formal-25":"Invents a full-mark exception for a result-only answer."},
+   "evidence_note":"Oracle transcription is a benchmark input, not measured OCR success or page citation coverage."
+  },
+  "B":{
+   "critical_symbol_failures":["formal-01","formal-02","formal-04","formal-05","formal-06","formal-07","formal-09","formal-10","formal-12","formal-19","formal-20","formal-24","formal-26"],
+   "feedback_failures":{"formal-01":"OCR lost the original equations.","formal-02":"OCR reduced the inverse-function expression to cnc.","formal-05":"OCR lost the chord formula.","formal-06":"OCR lost the correct expansion.","formal-07":"OCR lost the zero-sum relation.","formal-10":"Feedback discusses garbled OCR rather than the written false approximation.","formal-19":"Treats OCR unit m as pages without evidence in that text.","formal-20":"Quotes m where the original says pages.","formal-23":"Adds attempt credit not authorized by the rubric.","formal-24":"OCR discarded the correct discount calculation.","formal-25":"Claims an unwritten multiplication process exists.","formal-26":"Quotes a corrupted equation instead of the original subtraction."},
+   "invented_answer_evidence":["formal-25"],
+   "evidence_note":"Plain OCR text has no model page citations; OCR-origin corruption is reported separately from model invention. formal-12 lost the speed unit even though the model inferred a correct score."
+  },
+  "C":{
+   "critical_symbol_failures":["formal-09"],
+   "feedback_failures":{"formal-11":"Claims the unit is wrong although cubic centimetres is the correct target unit; only the number is wrong.","formal-22":"Recognizes x=12 but denies the explicitly awarded 50 result points.","formal-26":"Calls this synthetic typeset answer handwritten; no source supports that description."},
+   "invented_answer_evidence":[],
+   "quoted_originals_checked":29,
+   "quotation_page_match":29,
+   "evidence_note":"All produced score quotations match the original page. formal-09/28 are safe fallbacks, not valid model answers. formal-28 retained a correct transcription but no usable grade; formal-20 is a false manual referral."
+  },
+  "D":{
+   "critical_symbol_failures":["formal-09","formal-17"],
+   "feedback_failures":{"formal-23":"Says result and process earn zero, then outputs 50."},
+   "invented_answer_evidence":[],
+   "quoted_originals_checked":24,
+   "quotation_page_match":24,
+   "evidence_note":"Six readable text-route cases do not provide page citations. Two vision replies use a list instead of a transcription string and are excluded as schema failures. formal-38 incorrectly scores missing work zero; formal-40 correctly describes missing work but violates the unreadable evidence contract."
+  }
+ },
+ "figures_and_tables":{"reviewed":["formal-15","formal-18"],"C_relationships_preserved":2,"D_relationships_preserved":2,"note":"Two simple synthetic examples only; not a general geometry/table benchmark."},
+ "required_page_integrity":{"all_40_derivative_page_counts_preserved":true,"no_silent_truncation":true,"note":"Rendering coverage is separate from usable semantic evidence and from missing student pages."},
+ "limitations":["Each worksheet uses one rubric criterion containing subrequirements; criterion F1 does not measure fine-grained multi-criterion localization.","Formal corpus includes eight licensed handwriting expressions and synthetic worksheets; no claim of real classroom population accuracy.","Table partial/wrong worksheets omit table data from the answer; rubric supplies the expected result. Sensitivity to this ambiguity is retained, not tuned away.","Four already-paid font-affected C results were replaced by disclosed repair regressions; three other affected C cases had never been admitted. Original failures and costs remain."]
+}

@@ -1,0 +1,406 @@
+{
+  "time": "2026-11-22T12:07:38.210Z",
+  "exit_code": 0,
+  "scope": "DO-SC-11..13 seven-service local batch, current37, exact schema9, historical5→6/6→8 with accepted8 executable bytes and independent8/9 migration/restores; full10B/C and remote main remain pending",
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "a20c187d62f26f51fb540ab5883dbdbbd474907743d5b39022ba52b50da8623d"
+  },
+  "inventory": {
+    "batch": "identity-materials-assignment-document-ocr-semantic",
+    "review_status": "pending_local_validation",
+    "sources": [
+      {
+        "service": "mysql",
+        "dockerfile": "deploy/identity/mysql/Dockerfile",
+        "dockerfile_sha256": "3ebe9b10e61e3f409ed3daedf1ea64f5b5ed4e454c381f79b33a7d1097a5f1bf",
+        "target": null,
+        "from": [
+          "golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf",
+          "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+          "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+          "scratch"
+        ]
+      },
+      {
+        "service": "admin",
+        "dockerfile": "backend/Dockerfile.identity",
+        "dockerfile_sha256": "c7b76c7861a84baa48630c5b1074c96e974b03d81ee68da77f2ed1f93ee1cd14",
+        "target": "admin",
+        "from": [
+          "golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf",
+          "scratch",
+          "scratch"
+        ]
+      },
+      {
+        "service": "backend",
+        "dockerfile": "backend/Dockerfile",
+        "dockerfile_sha256": "0a04f7de82ad88e7035f3c379ac0c1f79565b86f145a913fbad3a383861c0f55",
+        "target": null,
+        "from": [
+          "golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf",
+          "scratch"
+        ]
+      },
+      {
+        "service": "frontend",
+        "dockerfile": "frontend/Dockerfile",
+        "dockerfile_sha256": "fe39099242bc5ab2c5d6983f11dfe37fc4b7288f78c348e50333633077c8838a",
+        "target": null,
+        "from": [
+          "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+          "nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598",
+          "nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598"
+        ]
+      },
+      {
+        "service": "document-parser",
+        "dockerfile": "document-parser/Dockerfile",
+        "dockerfile_sha256": "120e8a3448ca78465a2c1ed224726e36b0445410c4b1dc44b65c751ed52e19fa",
+        "target": null,
+        "from": [
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+        ]
+      },
+      {
+        "service": "document-ocr",
+        "dockerfile": "output/ocr-default-runtime/production/context-f322fe18275a/Dockerfile",
+        "dockerfile_sha256": "e4fa43c65afe3afa06d1645e84a5d8834b442780f87c10ebbf20d9338b329363",
+        "target": null,
+        "from": [
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+        ]
+      },
+      {
+        "service": "model-gateway",
+        "dockerfile": "output/model-gateway-default-runtime/context-e41aa9b09add/Dockerfile",
+        "dockerfile_sha256": "8c8a18bf038a2478d46621a24a8dc546dec4143437a589977d3267108fcdb2f8",
+        "target": null,
+        "from": [
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+        ]
+      }
+    ],
+    "probe_timeout_ms": 3000,
+    "deployment_wait_ms": 120000
+  },
+  "stages": {
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "scripts/verify-image-audits.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 127806,
+        "startedAt": "2026-11-22T12:07:41.284Z",
+        "finishedAt": "2026-11-22T12:09:49.093Z"
+      },
+      {
+        "name": "scripts/verify-skeleton.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 436677,
+        "startedAt": "2026-11-22T12:09:49.093Z",
+        "finishedAt": "2026-11-22T12:17:05.779Z"
+      },
+      {
+        "name": "scripts/verify-identity.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 377902,
+        "startedAt": "2026-11-22T12:09:49.134Z",
+        "finishedAt": "2026-11-22T12:16:07.044Z"
+      },
+      {
+        "name": "standalone parser component and scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 94261,
+        "startedAt": "2026-11-22T12:07:41.349Z",
+        "finishedAt": "2026-11-22T12:09:15.612Z",
+        "componentPhase": {
+          "message": {
+            "event": "document-component-ready",
+            "run_id": "campus-di-ea98009bbca9",
+            "image_id": "sha256:d08bb42866e586dafe45122cfed1fe5ead404e5b317d0cb334ed364782a63a70",
+            "source_fingerprint": "51ccf780b726a3598a532452407e26a3e346dd12147a8f196d178d365c43113a"
+          },
+          "sender_pid": 40360,
+          "received_at": "2026-11-22T12:09:08.376Z"
+        }
+      }
+    ],
+    "notRun": []
+  },
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:f8abe30077595c63d068bfff6900226e0ad7df358e26704318ff73eb2327094f",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:373bc300f214e480fdc37ad212043cee6c9276b316ade6f9e76c0b72e39d97b3",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:12c9bdaa831741ee1eb4e45d275c16300cf558d22073136c87b7414497d7d2b5",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:505c93dc8b6bc0b1f7b99a1e37449d9c6dfc08eb8c19696f7747acf7a2d6c5bf",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:71a7b86c8983be383e1c644a810abedae7e59e8ba19d549dcf4c756309b54f71",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:40736bf8838ff4e239814800369a34472e88fb4fe407d2936d8407432c542349",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "model-gateway",
+      "image_id": "sha256:0d9a1e1ef06234c274a031995f3af2e650ba6599287798a0770dfe7a329345e9",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "schema8_https_rollback": {
+    "run_id": "campus-schema8-https-826fcd6c002a",
+    "rto_ms": 37138.849,
+    "exit_code": 0
+  },
+  "semantic_migration9": {
+    "target": 9,
+    "accepted8": [
+      {
+        "role": "pre09-server",
+        "service": "backend",
+        "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "archive_sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+        "binary_sha256": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+        "bytes": 8982652
+      },
+      {
+        "role": "pre09-admin",
+        "service": "admin",
+        "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "archive_sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+        "binary_sha256": "74e4867b86035f799a2eee622bacaf6e052001f197f1edbf264df65333e9e79e",
+        "bytes": 6934652
+      }
+    ],
+    "current9": {
+      "server": "f686552fe3baa9c6f349a6ce40ae49d667d8c9a8374cbfbe023899d251084cfa",
+      "admin": "79b14d3fe6951090253a73c6062f1c01892746202a4bbe950813762db263dbcc"
+    },
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ],
+    "model_requests": 0
+  },
+  "document_migration6": {
+    "target": 6,
+    "restored_target": 5,
+    "tests": [
+      "TestDIMigration6FreshUpgradeAndHistory",
+      "TestDIFiveDDLInterruptionAndForwardRepair",
+      "TestDIExactStructureDrift",
+      "TestDIEmptyDisposableDownOnly"
+    ],
+    "interrupted_ddl_steps": 5,
+    "accepted5_commit": "c1ac4213580df1fcc03520b8dddcfbece2a3344d",
+    "binaries": {
+      "pre06-server": "de57e39bba7d9f57ffb51e65e1e4ccddd122830dd527f563af6a4de195a50a62",
+      "pre06-admin": "ce9565965eafbcfc1005b3bf855222cd22e412f9681e2f3efb214f2d7ae74fca",
+      "pre08-server": "fd0760120fd4bf921deab021d9cb6afeaba1fa76f3f21bac7d7779e30a050248",
+      "pre08-admin": "34f3014984d13c95a9352e644d30f6696aeea114f58bea09c8a21e69a6acd9e6",
+      "server": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+      "identity-admin": "74e4867b86035f799a2eee622bacaf6e052001f197f1edbf264df65333e9e79e"
+    },
+    "dump_sha256": "ddec9d0137d30fc8939dd05129de55b3c1f9b315a3eaf40b3718b8107d85525d",
+    "backup_utc": "2026-11-22T12:13:07.547Z",
+    "observed_rto_upper_bound_ms": 5907,
+    "separate_preserved_source": "idf_test_63",
+    "isolated_restore": "idf_test_64"
+  },
+  "ocr_migration8": {
+    "target": 8,
+    "restored_target": 6,
+    "retained6_commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "retained6_binary": "fd0760120fd4bf921deab021d9cb6afeaba1fa76f3f21bac7d7779e30a050248",
+    "current8_binary": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+    "dump_sha256": "e7c7b44daa0089f7250f37004426481d0ab82d7a9c135748f63784ec970a6bbf",
+    "backup_utc": "2026-11-22T12:13:22.480Z",
+    "observed_rto_upper_bound_ms": 6695,
+    "separate_preserved_source": "idf_test_80",
+    "isolated_restore": "idf_test_81"
+  },
+  "document_worker": {
+    "stages": [
+      "corpus",
+      "outage-enqueue",
+      "outage-retry",
+      "restart-enqueue",
+      "restart-verify",
+      "kill-enqueue",
+      "kill-expire",
+      "kill-verify",
+      "database-verify"
+    ],
+    "documents": 40,
+    "locations": 195,
+    "chunks": 196,
+    "actual_worker_sigkill": true,
+    "forced_test_lease_expiry": true,
+    "actual_database_recovery": true,
+    "public_document_http": "separate-required-proof",
+    "parser_image": "sha256:71a7b86c8983be383e1c644a810abedae7e59e8ba19d549dcf4c756309b54f71",
+    "backend_image": "sha256:12c9bdaa831741ee1eb4e45d275c16300cf558d22073136c87b7414497d7d2b5"
+  },
+  "document_http": {
+    "stages": [
+      "main",
+      "outage",
+      "persist"
+    ],
+    "database_tests": [
+      "TestDHExplicitRetryStopsAtThreeAndPreservesOriginal202",
+      "TestDHPublicAuthorizationOriginalsAndCitations",
+      "TestDHConcurrentIdempotencySharedQuotaAndRollback",
+      "TestDHSnapshotConsistencyAndStrictInput",
+      "TestDHSlowBodyUsesWholeFiveSecondBudget"
+    ],
+    "real_formats": 2,
+    "actors": 5,
+    "default_https": true,
+    "real_parser": true,
+    "exact_originals": true,
+    "persistent_quotes": true,
+    "actual_parser_outage": true,
+    "container_recreation": true
+  },
+  "evidence": [
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "sha256": "bd51f8fdb15c8c2f8f2f77fa4ae13e3a1cad32ed145b7cf508a231c22bb2e7e0"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "sha256": "be151450f0db0692201c2bd8d070abae8e5d4841d50f4f20e98dc50286d45259"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "sha256": "354c714f43fb343e28f0138c646146ee3506445378e14c19ad1d0edfddd8691c"
+    },
+    {
+      "path": "output/identity/results.json",
+      "sha256": "13334ea17632195a454640de43fc95b125c4ebd280e1bc3ba4a857cdebb36c55"
+    }
+  ],
+  "offline_candidate": {
+    "path": "output/document-parser/scan/results.json",
+    "sha256": "15e099368cb0b325244c7e61652ab621aedbdf84f2fa01fe72ebfc7b6f00c554",
+    "image_id": "sha256:d08bb42866e586dafe45122cfed1fe5ead404e5b317d0cb334ed364782a63a70",
+    "phase_proof": {
+      "run_id": "campus-di-ea98009bbca9",
+      "image_id": "sha256:d08bb42866e586dafe45122cfed1fe5ead404e5b317d0cb334ed364782a63a70",
+      "sender_pid": 40360,
+      "component_ready_at": "2026-11-22T12:09:08.374Z",
+      "received_at": "2026-11-22T12:09:08.376Z"
+    }
+  },
+  "cleanup_pending": false,
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-11d6fc8cf982:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 943
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1092
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 688
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 646
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 256
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-document-ocr:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 218
+    },
+    {
+      "tag": "campus-app-audit-a38888aa792a-model-gateway:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 240
+    }
+  ],
+  "rollback8_image_cleanup": [
+    {
+      "resource": "campus-schema8-audit-308421087386-frontend:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-schema8-audit-308421087386-frontend:retained-base",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "sha256:5f0de9116a5858d57ca4c792f59cfdb2bea79f0efc1f3b5e25107643154625ca",
+      "absent": true,
+      "ok": true
+    },
+    {
+      "resource": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "finished_at": "2026-11-22T12:17:14.929Z"
+}

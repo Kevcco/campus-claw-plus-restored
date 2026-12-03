@@ -1,0 +1,14 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-unit-fixture-input-reuse",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-14",
+    "DI-SC-25"
+  ],
+  "baseline_test_sha256": "f80b9f6dad51420290fb9eaa9c2e50a04544cf13c53fa6075b69c431902d121e",
+  "scope": "仅service-batches单元用例共享已完整验证的只读输入快照，各用例structuredClone后独立变异；测试结束再次从磁盘完整验证并与初始快照比较。生产loadBatchInputs/validateContextTree/运行扫描与门禁不变。",
+  "limits": "不删用例/断言/109成员哈希校验，不缓存生产读数，不改变原门禁时限；全组同一候选的输入只在组前/后验证，其间不得变化。",
+  "reason": "当前check中同一109成员OCR构建上下文在每个内存变异用例重复读取与哈希，导致单元组长期占用；保留真实组前后完整检查及全部内存负例。"
+}

@@ -21,10 +21,10 @@ import (
 	"time"
 )
 
-//go:embed sql/*.sql manifest.json document-structure.json ocr-structure.json
+//go:embed sql/*.sql manifest.json document-structure.json ocr-structure.json image-original-structure.json semantic-structure.json
 var files embed.FS
 var ErrState = errors.New("migration state requires inspection; no automatic repair")
-var names = []string{"identity_users_classes", "identity_sessions", "identity_auth_audit", "materials_retrieval", "assignment_tasks", "documents", "ocr_revisions"}
+var names = []string{"identity_users_classes", "identity_sessions", "identity_auth_audit", "materials_retrieval", "assignment_tasks", "documents", "ocr_revisions", "image_originals", "semantic_index"}
 
 type Executor struct {
 	DB       *sql.DB
@@ -33,8 +33,9 @@ type Executor struct {
 }
 type stepDriver struct {
 	database.Driver
-	db   *sql.DB
-	hook func(int, int) error
+	db     *sql.DB
+	hook   func(int, int) error
+	schema string
 }
 
 func manifest() (map[string]string, error) {
@@ -84,6 +85,9 @@ func (d *stepDriver) Run(r io.Reader) error {
 	if version == 0 {
 		return ErrState
 	} // Production CLI has no destructive down path.
+	if version == 9 {
+		return (Executor{DB: d.db, Database: d.schema, AfterDDL: d.hook}).completeSemanticDDL(context.Background())
+	}
 	step := 0
 	for _, statement := range strings.Split(string(b), ";") {
 		if strings.TrimSpace(statement) == "" {
@@ -132,7 +136,7 @@ func (e Executor) driver() (*migrate.Migrate, *stepDriver, error) {
 		conn.Close()
 		return nil, nil, ErrState
 	}
-	d := &stepDriver{base, e.DB, e.AfterDDL}
+	d := &stepDriver{Driver: base, db: e.DB, hook: e.AfterDDL, schema: e.Database}
 	src, err := iofs.New(files, "sql")
 	if err != nil {
 		return nil, nil, ErrState
@@ -248,8 +252,11 @@ func (e Executor) Check(ctx context.Context, want int) error {
 }
 
 // Repair is an explicit operator action on a stopped, backed-up deployment.
-// Only append-only CREATE statements are retried; incompatible existing tables
-// are never altered/dropped. No force command is exposed to operators.
+// Append-only CREATE statements are retried for versions1..7; version8 only
+// accepts the frozen atomic ALTER before7/after8 boundaries; version9 accepts
+// only the exact atomic source-key ALTER and contiguous ten-table prefix.
+// Incompatible
+// structures are never altered/dropped. No force command is exposed to operators.
 func (e Executor) Repair(ctx context.Context, version int) error {
 	if version < 1 || version > len(names) || verifyFiles() != nil {
 		return ErrState
@@ -285,6 +292,50 @@ func (e Executor) Repair(ctx context.Context, version int) error {
 	}
 	if !dirty && count != 0 {
 		return e.Check(ctx, version)
+	}
+	// Migration8 is a single atomic ALTER of an existing table. Its exact
+	// post-state cannot also pass the old7 definition, and replaying CREATE
+	// repair logic would incorrectly refuse a successfully applied dirty8.
+	if version == 8 {
+		if e.Structure(ctx, 8) != nil {
+			if e.Structure(ctx, 7) != nil {
+				return ErrState
+			}
+			b, _ := files.ReadFile("sql/000008_image_originals.up.sql")
+			if err = d.Run(bytes.NewReader(b)); err != nil {
+				return err
+			}
+		}
+		if e.Structure(ctx, 8) != nil {
+			return ErrState
+		}
+		if count == 0 {
+			if err = e.record(ctx, 8); err != nil {
+				return err
+			}
+		}
+		if err = m.Force(8); err != nil {
+			return ErrState
+		}
+		return e.Check(ctx, 8)
+	}
+	if version == 9 {
+		prefix, err := e.semanticPrefix(ctx)
+		if err != nil || (count != 0 && prefix != 11) {
+			return ErrState
+		}
+		if err = e.completeSemanticDDL(ctx); err != nil {
+			return err
+		}
+		if count == 0 {
+			if err = e.record(ctx, 9); err != nil {
+				return err
+			}
+		}
+		if err = m.Force(9); err != nil {
+			return ErrState
+		}
+		return e.Check(ctx, 9)
 	}
 	if version > 1 && e.Structure(ctx, version-1) != nil {
 		return ErrState

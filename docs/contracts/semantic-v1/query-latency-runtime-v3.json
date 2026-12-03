@@ -1,0 +1,41 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-query-v3-default-context",
+  "authorization": "docs/contracts/semantic-v1/query-latency-v3.json",
+  "reason": "模型源码改为query10秒后，按公共10输入SHA派生的新context须与Compose及服务登记原子一致；真实检查已拒绝旧5秒目录。",
+  "before": [
+    {
+      "path": "compose.yaml",
+      "sha256": "b0788d98172c3d887f5b4a91953f0542c7bd58d84b06249924d767c312558604"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "f5584971c110c03862ca253079f1620cad249caa287ae741eba1af3f578aa99a"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "18bfffe2ed0c145d1682c63a1ea3fe56bfad8cc76cdaf76eff58efb89dbed030"
+    }
+  ],
+  "after": [
+    {
+      "path": "compose.yaml",
+      "sha256": "803aa50c92b29c4f28f6cba859b4dc5c1934dec36798e7e050501006c6551dda"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "3310d039030dcb90dc62008b3b69c53ad3f7530fc17ece19f5fa6bb702fe73ba"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "5e1221a095cb7fb44e0f940d0e4b070eccb6b5c16962ff944db5eaffffaa1461"
+    }
+  ],
+  "old_context": "output/model-gateway-default-runtime/context-d4ea07f71df4",
+  "new_context": "output/model-gateway-default-runtime/context-6502a0d27339",
+  "digest": "6502a0d273395405ff05db18d0371b9ea36f8f1c7be90f4e4ca79f985aed09b0",
+  "public_files": 10,
+  "unchanged": "原目录保留、私有配置/账本/绑定卷不变；9/37/25/7和原600/180/300/600秒不变，不升级持有人或旧预览。",
+  "validation": "同一原validateSemanticService精确上下文、10成员白名单/逐文件SHA、独占新候选与准确同轮7制品验证；不放宽旧目录拒绝。"
+}

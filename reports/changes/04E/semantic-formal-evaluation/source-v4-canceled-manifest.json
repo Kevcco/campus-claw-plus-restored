@@ -1,0 +1,100 @@
+{
+  "exit_code": 1,
+  "scope": "Original386 artifacts revalidated; no additional provider send/fee or formal query",
+  "source_job": {
+    "state": "empty",
+    "index_version": null,
+    "profile_id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "job": {
+      "job_id": "4",
+      "state": "failed",
+      "processed": 386,
+      "total": 1000,
+      "failure_reason": "model_unavailable",
+      "can_retry": true
+    }
+  },
+  "call": {
+    "event": "request_complete",
+    "service": "model-gateway",
+    "request_id": "39ba2f69549043e39503bd2931aad862",
+    "operation": "embeddings",
+    "purpose": "document",
+    "status": 503,
+    "reason": "model_unavailable",
+    "duration_ms": 2018.864,
+    "prompt_tokens": null,
+    "total_tokens": null,
+    "provider_cost_usd": null,
+    "budget_units": null,
+    "attempt_state": "canceled",
+    "model_timings": {
+      "elapsed_ms": 2017.944,
+      "stage": "connect_tls",
+      "operation_budget_seconds": 8,
+      "dns_ms": 0.06
+    }
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 7234,
+    "held": 86016,
+    "breached": false,
+    "available": 19906750
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 7234,
+    "held": 86016,
+    "breached": false,
+    "available": 19906750
+  },
+  "unknown_retained": 9,
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 15907721,
+    "sha256": "8a76247a3c8790ceceff3d5d050e3ffe350f5fbc3063b910e8fde29ce053d7bf",
+    "not_public": true
+  },
+  "private_bytes_excluded": true,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:a37b9f386c0129dba234d00c5f41aa75889858c46e47c9cabaa74e3d178f295b",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:7c4b565660357586ce55240bbbc4186c9e4b6c9c94a53c42c3c5dc36c52f84d2",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:b337ff813c7283e5a0cac3481868ea02bf60ae46b1fbbc29995df5850a83cf44",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f1736010eaea8720f596b1bc15cd55bd8ac70e4276572b94933aa7d588265168",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:6593dcdec5951f74f80caba88135f95477614828c8546982b6f4e5bc0836fdc6",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:e78ec42d9d5fe359615cf422cf5409dca158ecab1a8c1c4ab7a6a8bf13df9e77",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:3e8fa6e0e2000c482a4f6ecb0b9569d2586e13e74d4d7629b840fd18f8d55987",
+      "ok": true
+    }
+  ],
+  "archive": "source-v4-canceled-originals.zip",
+  "archive_sha256": "200b38fc67f78bfc53a4078f9006b3f716d77c125140447cc49ed213ea231364"
+}

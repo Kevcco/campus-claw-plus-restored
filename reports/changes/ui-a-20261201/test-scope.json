@@ -1,0 +1,30 @@
+{
+  "requirement": "CJ-04 / CJ-SC-06",
+  "runtime_browser": "Firefox with trusted local CA; actual native 200 percent (1440 window, 720 CSS viewport, CSS zoom=1)",
+  "candidate_routes": [
+    "home",
+    "materials",
+    "assignments",
+    "assistant",
+    "assistant/settings",
+    "skills",
+    "tools",
+    "submission",
+    "account",
+    "review (student)"
+  ],
+  "widths": [
+    360,
+    1440,
+    1920
+  ],
+  "read_receipts": "Existing automatic feedback read markers may be written; submissions, grades, profile and conversations are not edited",
+  "paid_provider_calls": 0,
+  "source_freeze": "Final candidate-v5 includes the narrow-screen checkbox alignment fix",
+  "historical_failures": {
+    "gate-v1": "Old source binding rejected the changed presentation files; seven exact continuations and immutable snapshots now validated",
+    "gate-v2": "All four stages executed; runtime source-change guard rejected the mid-run final CSS refinement; not a final passing gate",
+    "long-layout-v2": "Over-limit class name was correctly rejected; replaced only the fixture with exact 128 characters and an explicit displayed-name assertion in v3"
+  },
+  "layout_review": "Desktop headings/forms/actions, material columns, skill card footers, tool detail panel and mobile checkbox/title alignment visually reviewed"
+}

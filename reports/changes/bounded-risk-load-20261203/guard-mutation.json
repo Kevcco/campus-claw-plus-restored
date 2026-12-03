@@ -1,0 +1,8 @@
+{
+  "mutation": "Isolated copy accepts positive request error counts; the real source is never edited.",
+  "red_exit_code": 1,
+  "green_exit_code": 0,
+  "red_output": ".F...\n======================================================================\nFAIL: test_load_pass_and_wrong_results_fail (test_verify_risk.RiskGuards.test_load_pass_and_wrong_results_fail)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\risk-verification\\guard-mutation\\test_verify_risk.py\", line 35, in test_load_pass_and_wrong_results_fail\n    with self.assertRaises(RuntimeError):validate_load(bad)\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\nAssertionError: RuntimeError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1)\n",
+  "green_output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n",
+  "docker_or_model_calls": 0
+}

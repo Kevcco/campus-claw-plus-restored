@@ -1,0 +1,18 @@
+# Optional classroom extension. Install additive tables and review quality first.
+services:
+  backend:
+    environment:
+      VISUAL_GRADING_ENABLED: "true"
+      VISUAL_GRADING_AUTO_APPROVED: "false"
+  model-gateway:
+    env_file:
+      - ${VISION_PRIVATE_DIR:?Provide the restricted vision runtime directory}/.env
+    environment:
+      VISION_ENABLED: "true"
+      VISION_APPROVED_PROFILE_SHA256: ${VISION_APPROVED_PROFILE_SHA256:?Approve the exact vision profile}
+  document-ocr:
+    build:
+      context: ${VISION_OCR_CONTEXT:?Run python scripts/prepare_visual_ocr.py first}
+      dockerfile: Dockerfile
+      args:
+        OCR_BASE: ${ASSIGNMENT_OCR_BASE:?Provide the audited native OCR base image}

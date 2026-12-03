@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runSequence, acquireLock } from './gate-runner.mjs'
+import {gateLimits} from './gate-limits.mjs'
 
 const [major, minor] = process.versions.node.split('.').map(Number)
 if (major < 22 || (major === 22 && minor < 19)) throw new Error('Gate requires Node >=22.19.0')
@@ -12,7 +13,7 @@ const cancel = () => controller.abort()
 process.on('SIGINT', cancel)
 process.on('SIGTERM', cancel)
 try {
-  const steps = [['check', 600000], ['audit', 180000], ['secret-scan', 300000], ['verify', 600000]]
+  const steps = Object.entries(gateLimits())
     .map(([name, timeoutMs]) => ({ name, timeoutMs, command: process.execPath,
       args: [process.env.npm_execpath, 'run', name] }))
   const result = await runSequence(steps, { signal: controller.signal,

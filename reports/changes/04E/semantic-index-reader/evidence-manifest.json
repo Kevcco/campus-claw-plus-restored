@@ -1,0 +1,189 @@
+{
+  "owner": "小张",
+  "exit_code": 0,
+  "scenarios": [
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "scope": "真实SQL已完成索引读取/持久配额与SearchService业务组件；向量为明确合成存储夹具，不是实际embedding或C3质量",
+  "real_sql_groups": 4,
+  "domain_groups": 16,
+  "guard_results": [
+    [
+      "normal",
+      0
+    ],
+    [
+      "quota-red",
+      1
+    ],
+    [
+      "quota-restored",
+      0
+    ],
+    [
+      "head-red",
+      1
+    ],
+    [
+      "head-restored",
+      0
+    ]
+  ],
+  "quota_concurrency": {
+    "requests": 35,
+    "admitted": 30,
+    "rate_limited": 5,
+    "restart_and_class_switch_reset": false
+  },
+  "model_calls": 0,
+  "source_unchanged": true,
+  "originals_sha256": "d9d4be383bf87a711bbb7b52455067d9175fa256598c73b92cebf61f7655452f",
+  "members": [
+    {
+      "member": "normal.txt",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/normal.txt",
+      "bytes": 2775,
+      "sha256": "218d8f17ebbdc336e8fc30f6fc0311b852fa0d8f21a939440bcfa02163abcb60"
+    },
+    {
+      "member": "normal-mysql-state.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "8badf6634442aef56b44c22e97d02e5f23d5e3948c2e28eb5ce0577d8a0e8aca"
+    },
+    {
+      "member": "quota-red.txt",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/quota-red.txt",
+      "bytes": 2841,
+      "sha256": "bb0016ccb7f6b87587083b28f88ae0cf5673285c464559f5348dac4af4e4279e"
+    },
+    {
+      "member": "quota-red-mysql-state.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/quota-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "97a5b632b86593dc29366e8a459e8e39d41550a19a3a68ae74f7d3b106ee0772"
+    },
+    {
+      "member": "quota-restored.txt",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/quota-restored.txt",
+      "bytes": 2775,
+      "sha256": "f053ce7e4c5cbf94604c2e875ec522c70c6d165ab9d9870ec21af8652fd201bc"
+    },
+    {
+      "member": "quota-restored-mysql-state.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/quota-restored-mysql-state.json",
+      "bytes": 263,
+      "sha256": "a8bb8fffc0989d3c683487f96eca5f254ec5743c59472b3ee077aeb828c8203d"
+    },
+    {
+      "member": "head-red.txt",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/head-red.txt",
+      "bytes": 2894,
+      "sha256": "4f553c62f88e71147ecdbf6156d8d5fe111b2c594fd788d7c0ff942497bd84b1"
+    },
+    {
+      "member": "head-red-mysql-state.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/head-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "b476091cdd133ed2e6312aaf6c75acce9d9271c7562a46efe9bd9c6078d2a9d0"
+    },
+    {
+      "member": "head-restored.txt",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/head-restored.txt",
+      "bytes": 2775,
+      "sha256": "608e267c152aa2a1b5873e6bfd421e4ffd84c2742b8e05d37f8ebaf58c664f41"
+    },
+    {
+      "member": "head-restored-mysql-state.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/head-restored-mysql-state.json",
+      "bytes": 261,
+      "sha256": "7ac0ae3493d8eeed0d1bd11c17eecd45b2dd5efec3405b077c5bdb1b27a4b659"
+    },
+    {
+      "member": "results.json",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/results.json",
+      "bytes": 59391,
+      "sha256": "e75ac0c7188e97d49ae7b585bd0b8e3ead647205ad7e4c6ad181e3ccebfca1b8"
+    },
+    {
+      "member": "go-unit-regression.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-search-units.txt",
+      "bytes": 4211,
+      "sha256": "5f8150be1daff962f0e07082a833ca7f32f68bf36a81e66fa92f1e435125a9e2"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/search.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/semantic/search.go",
+      "bytes": 4598,
+      "sha256": "20604399a54cb4f727e474281b74b17e090f664ea499cde1e0cd4b585d120d43"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/search_test.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/semantic/search_test.go",
+      "bytes": 6920,
+      "sha256": "8443761822aa85f8413aa11b227f9b17439085677ac5283ea527713a2ce07804"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/source.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/semantic/source.go",
+      "bytes": 8238,
+      "sha256": "bf27f9686597ba30ff2f2a916d53961974f7b8c38ef8a6d0fbf5d3e83ef57698"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/source_test.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/semantic/source_test.go",
+      "bytes": 4274,
+      "sha256": "0563ead567893b91de1acce9b8dab037a80fe7eed3c4716617f8b5dabcd40576"
+    },
+    {
+      "member": "executed-source/backend/internal/mysqlstore/semantic_sources.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/mysqlstore/semantic_sources.go",
+      "bytes": 8491,
+      "sha256": "8115ae630babfae2c2881c87a823c00d6e14acc2d79e1861a5f1da43ea93649b"
+    },
+    {
+      "member": "executed-source/backend/internal/mysqlstore/semantic_index.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/mysqlstore/semantic_index.go",
+      "bytes": 7400,
+      "sha256": "620329361919c743b2fd4c3bc9ebe63353ae5962704b0a310c8ba402a843cf6f"
+    },
+    {
+      "member": "executed-source/backend/internal/integration/ocrmigration/semantic_index_test.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/integration/ocrmigration/semantic_index_test.go",
+      "bytes": 10172,
+      "sha256": "010b0f601953b18a30ae31295b05cbb056736188bbf5b0998adcc8ea687de8ac"
+    },
+    {
+      "member": "executed-source/backend/internal/integration/ocrmigration/semantic_sources_test.go",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/internal/integration/ocrmigration/semantic_sources_test.go",
+      "bytes": 10134,
+      "sha256": "07b26e5723cdd48c43feb543fff7da65c80046311200823c06ab3aaff55b47e8"
+    },
+    {
+      "member": "executed-source/backend/go.mod",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/go.mod",
+      "bytes": 285,
+      "sha256": "e979b7555c1de0264c5d085b6a9b520f72c5b0b69ce43be9ed3f88a2129e3184"
+    },
+    {
+      "member": "executed-source/backend/go.sum",
+      "origin": "output/semantic-index/campus-semantic-index-6d1550c57be7/backend/go.sum",
+      "bytes": 6490,
+      "sha256": "49703f5fcdf3f4d6ae4b37ac4e37936fa50ee4b8f8c71c1e7602cf2d17b29344"
+    },
+    {
+      "member": "executed-harness/check-semantic-index.mjs",
+      "origin": "scripts/check-semantic-index.mjs",
+      "bytes": 6168,
+      "sha256": "50f827c7afcb622a7931329f3ce1b6ff654bd5d14cac5e257cbf7343403e272b"
+    }
+  ],
+  "remaining": [
+    "持久重建job/租约worker/实际embedding索引构建",
+    "长OCR资料输入与私有RPC字节上界对齐",
+    "公开HTTP/页面/默认9与七服务",
+    "新完整gate/公共源扫描/C3正式质量/权限/性能"
+  ]
+}

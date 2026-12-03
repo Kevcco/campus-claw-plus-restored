@@ -1,3 +1,5 @@
+import './classroom-journeys.test.mjs'
+import './p0-workspace.test.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -16,11 +18,11 @@ const cancel=a=>a.paths['/api/v1/tasks/{id}/cancel'].post
 const task=a=>a.paths['/api/v1/tasks/{id}'].get
 function rejects(mutate){const bad=copy(api);mutate(bad);assert.throws(()=>validateOperationBoundary(bad,register))}
 
-test('AT-SC-01 nine operations retain their migration5 prefix with exact appended DI migration6',()=>{
+test('AT-SC-01 nine operations retain their migration5 prefix with exact appended DI migrations6..9',()=>{
  validateOperationBoundary(api,register)
- assert.equal(register.operations.filter(o=>o.status==='current').length,28)
+ assert.equal(register.operations.filter(o=>o.status==='current').length,37)
  const phase=JSON.parse(readFileSync('docs/contracts/identity-phase.json','utf8'))
- assert.deepEqual(phase.migrations.map(m=>m.number),['000001','000002','000003','000004','000005','000006'])
+ assert.deepEqual(phase.migrations.map(m=>m.number),['000001','000002','000003','000004','000005','000006','000007','000008','000009'])
  assert.equal(phase.migrations[4].owner,'05')
  assert.equal(phase.migrations[5].owner,'04E')
  assert.equal(register.operations.filter(o=>o.owner==='05'&&o.status==='current').length,9)

@@ -1,0 +1,53 @@
+{
+  "mode": "same-source-separate-stages",
+  "all_checks_passed": true,
+  "full_gate_passed": false,
+  "reason": "Full gate v2 and v3 stopped on npm network/registry errors. Exact same dependency inputs separately passed both original npm audits. Passed source check retained; original secret-scan and verify executed separately with original limits. No failed run relabeled successful.",
+  "source_files": 1547,
+  "source_map_sha256": "d5eacf400476dfb6640c05e721bf4197cec7a93467202c4f4b703168f378f625",
+  "source_unchanged": true,
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 432253
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 3139
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 118771
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 561395
+    }
+  ],
+  "evidence": [
+    {
+      "file": "gate-v3/result.json",
+      "sha256": "07e98c5b0c20a9086929ccfd3e1613d626b58ca38331a88dcab9444c933d941a"
+    },
+    {
+      "file": "audit-success-exact-inputs.json",
+      "sha256": "b7a0ac0b24e03eecbee4be002c05e3adfeaad598ead70ce3233686a5451d18ec"
+    },
+    {
+      "file": "free-continuation-v1/result.json",
+      "sha256": "da2da3677d436b3019def53817568bad59beefd3eaea8597d441cc21d2d7817b"
+    }
+  ]
+}

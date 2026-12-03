@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS assistant_learning_notes (
+ user_id BIGINT UNSIGNED NOT NULL,
+ class_id BIGINT UNSIGNED NOT NULL,
+ topic VARCHAR(120) NOT NULL,
+ source VARCHAR(255) NOT NULL,
+ evidence VARCHAR(320) NOT NULL,
+ hidden BOOLEAN NOT NULL DEFAULT FALSE,
+ PRIMARY KEY(user_id,class_id,topic)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

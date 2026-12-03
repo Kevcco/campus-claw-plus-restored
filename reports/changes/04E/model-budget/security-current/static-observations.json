@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-18T16:34:38.139647+00:00",
+  "scope": "observed command exit codes in this chat, not a raw terminal transcript or full gate",
+  "commands": [
+    {
+      "command": "node scripts/check-foundation.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/check-ocr-v2.mjs",
+      "exit_code": 0,
+      "frozen_blind": 50,
+      "negative": 10,
+      "boxes": 100
+    },
+    {
+      "command": "npx openspec validate --all --strict",
+      "exit_code": 0,
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "command": "npm run secret-scan",
+      "exit_code": 0,
+      "staged_diff_bytes": 0
+    }
+  ]
+}

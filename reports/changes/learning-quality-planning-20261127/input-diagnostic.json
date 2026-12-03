@@ -1,0 +1,138 @@
+{
+  "scope": "local component input diagnostic, not public submission or grading quality",
+  "provider_calls": 0,
+  "budget_before": [
+    20000000,
+    104892,
+    581632,
+    0
+  ],
+  "cases": [
+    {
+      "name": "printed-chinese.png",
+      "sha256": "65ec1d37d340b976e9e95f09d54bf9b2f421248bf2789227d6cd5353339ec84c",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 1180,
+      "gold": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "printed-chinese.jpg",
+      "sha256": "eade498a63c0e2966bb07220f2054f8bb3cc6035a08f63288451cec83ffdae8f",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 1213,
+      "gold": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "rotated-90.png",
+      "sha256": "bd2e1b1b4ea17e54b7bc4bd8b998a4d815fcf1b3f2c58df598f7b6e4d36105c4",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 865,
+      "gold": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "blurred.png",
+      "sha256": "4ffb829a134bb772ae88b2d247e0f9535ac8b58de570494d203bc655286ea2dc",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 934,
+      "gold": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "incorrect-work.png",
+      "sha256": "2e89788f572c696f16750048fb08a3939d549a09d66d95329edab6984883b7f2",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 903,
+      "gold": "376 厘米 = 37.6 米\n376 ÷ 10 = 37.6",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "blank.png",
+      "sha256": "491b4ff6f1ca85c45d616e3613e80f3cc1ba45779c75ab7286edb30a808b4652",
+      "http": 422,
+      "status": "failed",
+      "reason": "corrupt",
+      "ms": 861,
+      "gold": "",
+      "extracted": "",
+      "cer_without_whitespace": null,
+      "exact_without_whitespace": true,
+      "pages": 0
+    },
+    {
+      "name": "scan.pdf",
+      "sha256": "0a197a108c2dcba4ebc9c292299a16ce5362f768da2ede3fb991fe7228f5ac7c",
+      "http": 422,
+      "status": "failed",
+      "reason": "unsupported_content",
+      "ms": 1704,
+      "gold": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    },
+    {
+      "name": "text-layer.pdf",
+      "sha256": "f9581657ae4247aebf75d8af5c7df363e1c738a84c0c9c613f16fac619eadc74",
+      "http": 200,
+      "status": "ready",
+      "reason": null,
+      "ms": 790,
+      "gold": "The answer is 42. Show each step clearly.",
+      "extracted": "The answer is 42. Show each step clearly.",
+      "cer_without_whitespace": 0.0,
+      "exact_without_whitespace": true,
+      "pages": 0
+    },
+    {
+      "name": "mixed-two-pages.pdf",
+      "sha256": "d129e460229317fbf54c2a2ac8f5df5e313c90b90d34f3ab8f16f8eb6095ff35",
+      "http": 422,
+      "status": "failed",
+      "reason": "unsupported_content",
+      "ms": 2148,
+      "gold": "The answer is 42. Show each step clearly.\n376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+      "extracted": "",
+      "cer_without_whitespace": 1.0,
+      "exact_without_whitespace": false,
+      "pages": 0
+    }
+  ],
+  "budget_after": [
+    20000000,
+    104892,
+    581632,
+    0
+  ],
+  "budget_unchanged": true,
+  "runner_sha256": "823f52a37cb923797938b8177cd5096c3087edcf8c9a74d7289d0b322f112e40",
+  "original_receipt_sha256": "103970e95b97b99fff09d24768795c8a089e83779a66392578a630171178b9d5"
+}

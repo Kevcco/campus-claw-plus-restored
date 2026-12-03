@@ -1,0 +1,187 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "user-authorized-query-wait-v3",
+  "change": "2026-11-13-materials-document-intelligence",
+  "authorization": "用户明确选择：模型10秒、公开11秒；正式p95目标保持6秒。保留当前供应商。",
+  "budgets_ms": {
+    "query_model": 10000,
+    "public_semantic_search": 11000,
+    "go_rpc_transport_ceiling": 11000,
+    "nginx_read": 11000,
+    "document_model": 8000,
+    "query_connect": 500,
+    "document_connect": 2000,
+    "public_other": 5000,
+    "public_mysql_health": 3000,
+    "private_probe": 500,
+    "public_request_read": 2000
+  },
+  "performance": {
+    "fixed_cpu": 4,
+    "fixed_memory_gib": 8,
+    "documents": 100,
+    "chunks": 1000,
+    "warmed_continuous_queries": 100,
+    "p95_upper_ms": 6000,
+    "formal_executions": 0
+  },
+  "unchanged": "供应商/模型/4096维/profile/排名/开发阈值、正式质量/权限/出处/配额、20CNY、document8秒/健康3秒/其他业务5秒、原600/180/300/600秒与15秒停机均保持。10/11秒是单请求硬等待上限，不是正式p95验收目标。",
+  "baseline_budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "available": 19919356,
+    "breached": false
+  },
+  "unknown_attempts_retained": 7,
+  "billing": "七笔unknown及原全部marker保持，不初始化/释放/归零，不自动重发。新付费验证必须冻结新的单次计划和独立attempt/job/数据库。",
+  "reason": "默认真实浏览器document4865ms结算4微CNY；首vector5017ms在headers阶段504/unknown，未收到响应头。不能据此推断供应商纯计算耗时。",
+  "history": "旧query-latency-v2及所有1.5/2秒、5/6秒失败/成功证据保持历史原义；本合同仅覆盖后续10/11秒候选，不借旧完整gate或开发题代正式验收。",
+  "baseline_gate": {
+    "path": "output/storage-runtime9/current-gate-v2/results.json",
+    "scope": "previous5/6-source only; not proof of new10/11 implementation"
+  },
+  "protected_inputs": [
+    {
+      "path": "docs/contracts/semantic-v1/query-latency-v2.json",
+      "sha256": "86ddd864daf444e2635034db2dfbbfdc0bf23868660d918bebd44254ce36e446"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/profile-v1.json",
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/migration.json",
+      "sha256": "8ba2c3a8adeb8ed75fc5452d4265afdf1a3a8e11d7ee1182bfef8bbc9ee3d499"
+    },
+    {
+      "path": "docs/contracts/endpoint-register.json",
+      "sha256": "6b4ea6fb6c2015a290163dd206b5e5070f2d98e77d9ed4ee906388bd0085426f"
+    },
+    {
+      "path": "docs/contracts/config-register.json",
+      "sha256": "ab6ed6e564067a10b291fa6791cc94178a21383d06ba1544eac59fd4a1f0e867"
+    },
+    {
+      "path": "backend/internal/migrations/target.go",
+      "sha256": "830b07d6d67f40c90381dcabfc9cd507d08479b0b91ea8ad419b9721c9728a31"
+    }
+  ],
+  "previous_inputs": [
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/proposal.md",
+      "sha256": "5e820bba477129b6555ce9e4d99ad8c142d985db3cf7e686eb2026c98fdf298c"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/design.md",
+      "sha256": "b5aceb37de3ad2a373ff47adc432b09d84f98f309f97597ce0b8bdc7142325e7"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/tasks.md",
+      "sha256": "a0fe521e76b13b4eea525eb186596d1300e3f68f55cbef2c7e8e3da2f6cc9998"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/acceptance.md",
+      "sha256": "7002feeeae8a28b2fe401f569343fea144a8ed458094c982c9d211e488d3c96a"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/specs/materials-document-intelligence/spec.md",
+      "sha256": "c8d7dd045194da9fccf3cde758b751b11d338746d21172f57d6170c43976dd87"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/runtime.json",
+      "sha256": "5cdfd0ecb04aa37c1e045acee5e478d82baab685aa9e5edcbeed6ba0ca1acf7c"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/architecture.json",
+      "sha256": "3518c19b46b4927ea5ec87bb6ed2f81c4852c6c21218649415956d38fc00f306"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.public.json",
+      "sha256": "bdec3d9ee72534a7bb07e1f9ac8108446d2a1fb4dc58f905d3b8c581913ed0ce"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.private.json",
+      "sha256": "bc9a9886d762fc0dfc99c5203166395f6b44acd4fd96eb392baa455326ed010e"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/contract-lock.json",
+      "sha256": "b315cbcce5c84feaac47fd66664d3451f49260c3f4e135b8eff84553f96b9fd8"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/README.md",
+      "sha256": "da86aa8a23c3ce4ec80ccf2e6d2cdf6e3ddd2a87191242ab8283b9dda3cd48c2"
+    },
+    {
+      "path": "docs/contracts/openapi.yaml",
+      "sha256": "1d698f1ac2dbcd2e2395ddfccdff8be554f0aa9fc7e60a4154ff62d19226d099"
+    },
+    {
+      "path": "docs/contracts/semantic-runtime-activation.json",
+      "sha256": "c827f5acbfd9feeb64a422faf09ff2826ff26d2bb06dff6859fe997a06d71c0b"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "bbf127e52e553374d39b2ac5b079b5f4286e08f956a20c4285118a50b1cf8881"
+    },
+    {
+      "path": "docs/contracts/public-source-secret-review.json",
+      "sha256": "90c6bf235cfad119eb79731659fdac51091dde17cede3fbb08ccc499d45daabb"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "sha256": "e816db11ccad195c1eec780f149ae62f87b34cada197e74a9836505af9457ec7"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "sha256": "11ca5aa1c4872453ccc4c3bd00ee4cd0ca14c4a1b9e46ef827a0f02ccfc26e3f"
+    },
+    {
+      "path": "model-service/test_query_wait.py",
+      "sha256": "2985a8b2888be70759f0e6a143df3c800b60352d1e20dd9fee1320907b492bc7"
+    },
+    {
+      "path": "model-service/test_gateway_core.py",
+      "sha256": "b2e31ee93109a0f04c9ec194591eeb9aaca5d6cb2730f81871e2f5069145f655"
+    },
+    {
+      "path": "backend/internal/semantic/search.go",
+      "sha256": "ce9747558f732e8b35dfd6177baad4a24f4572229be470433a6d29c8c521080f"
+    },
+    {
+      "path": "backend/internal/semantic/search_test.go",
+      "sha256": "baab8b8b043d6e99b440d1e73d8a9737a154c32f3e50842be227dfcc6aa67560"
+    },
+    {
+      "path": "backend/internal/semanticclient/client.go",
+      "sha256": "c06b62a81ff7853571a4e656b172637fbe32d29b5edf52af2c2283f7d636fc31"
+    },
+    {
+      "path": "backend/internal/semanticclient/client_test.go",
+      "sha256": "c398773c7dd2f2bcc0f8a729418b7b76c7d5db0d6d48167e3ee2c2374b4b5263"
+    },
+    {
+      "path": "backend/internal/semanticclient/query_wait_test.go",
+      "sha256": "4f12367865bed2b1725650fac8e45e37a44afc712049b5f85ca6a917e48d5a48"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic_test.go",
+      "sha256": "6d6f8137956cc77681ec5b6b3d60796ea8c37c5429604519a50cf9618ae27f4a"
+    },
+    {
+      "path": "deploy/identity/production-proxy.conf.template",
+      "sha256": "165bbb3542b16b8c8554aa9d1794ebaa09bf211b1ed9a3b611ab456b7e98b55b"
+    },
+    {
+      "path": "scripts/semantic-contract.test.mjs",
+      "sha256": "e06c8c34539f7677979e23fd4c9e599c29bfca0e163433025519b81d9f5cdc59"
+    },
+    {
+      "path": "scripts/check-embedding-component.mjs",
+      "sha256": "e259249f13ba92a56a1b7cfe4aaa50cc90c5659a11bfb4c889c0c875503ea8e4"
+    }
+  ],
+  "validation": "保留原62双系统模型组件/26网关与全部安全破坏恢复；增加真实本机TLS超过旧5秒和Go RPC超过旧8秒的成功，较短caller期限/滴流/unknown继续拒绝。精确同轮7镜像/新整轮门禁、真实浏览器、活动停机/OS kill、准确8 HTTPS恢复与C3另验，33/40不提前勾。"
+}

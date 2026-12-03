@@ -1,0 +1,73 @@
+{
+  "status": "original-local-four-stage-gate-pass",
+  "scope": "exact9/37current/25blank/7artifacts and query5/public6 source baseline; not later10/11 implementation or paid browser/C3 pass",
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 520392,
+      "log_sha256": "99e9647da365f93152642aeb6f396de9f3bd66a74707d01429e5581dc8263c70"
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 6845,
+      "log_sha256": "dca23e587ed9a1135fa16c7d3832d3da7c7de5223989307a5eaa5ab14232b083"
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 126273,
+      "log_sha256": "ead0b389e37cb53cbce0f08ad2ba5e712d777e6923742a1466ae1829b5bc9b11"
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 572599,
+      "log_sha256": "71b057e4de869331d95ad215e42371791b53f81ad89d3317ca557cb820042779"
+    }
+  ],
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "71c08567c29be2dcc054a4cbb1c313306b9c7e3e039127a3c5e0d3c074a35ebf"
+  },
+  "source_unchanged": true,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "unknown_attempts_retained": 7,
+  "same_round_artifacts": 7,
+  "high_critical": 0,
+  "actual9_sql_and_separate8_9_restores": true,
+  "exact8_https_restore": false,
+  "tasks": "33/40",
+  "archive": {
+    "file": "gate-originals.zip",
+    "bytes": 141840,
+    "sha256": "dec529e9a818d3884dfce0490d75c80a854382eccaf133c488bcd6e58a42f33f",
+    "members": 25
+  },
+  "metadata_note": "Archive/summary appended after gate; no claim that this new metadata was inside its source snapshot. Final source scan follows later authorized10/11 changes."
+}

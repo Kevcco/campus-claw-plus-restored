@@ -50,3 +50,23 @@ test('DI-SC-11 invalid routes/parameters and student writes fail before business
  const f=fixture([]);await f.login();for(const q of ['', '题'.repeat(2001),'a\x00','\ud800'])await assert.rejects(f.client.documents.search(q),AuthError);assert.throws(()=>f.client.documents.detail('https://other.invalid'));assert.equal(f.calls.length,2)
  let resolve;const late=fixture([()=>new Promise(r=>{resolve=r})]);await late.login();const pending=late.client.documents.detail(document().id);late.client.clear();resolve(json(detail()));await assert.rejects(pending,AuthError)
 })
+
+
+test('DI-SC-02/17/18 images retain immutable v1 metadata and explicit OCR eligibility', async () => {
+ for (const format of ['png', 'jpeg']) {
+  const image = document({format, status:'needs_ocr', attempts:0, page_count:1})
+  assert.equal(parseDetail({document:image,body:null,locations:[]},image.id).document.format,format)
+  for (const patch of [{status:'ready'},{status:'queued'},{attempts:1},{page_count:null},{page_count:2},{failure_reason:'corrupt'}]) assert.throws(()=>parseDocument({...image,...patch}))
+  assert.throws(()=>parseDetail({document:image,body:'unreviewed text',locations:[]},image.id))
+ }
+ for (const [name, bytes] of [['class.PNG',[137,80,78,71,13,10,26,10]],['class.jpg',[255,216,255]],['class.JPEG',[255,216,255]]]) {
+  const file = new File([Uint8Array.from(bytes)],name)
+  assert.equal((await validateUpload({title:'class',file})).file,file)
+  await assert.rejects(validateUpload({title:'class',file:new File(['wrong signature'],name)}))
+ }
+ for (const name of ['class.gif','class.svg','class.webp','class.docm']) await assert.rejects(validateUpload({title:'class',file:new File(['x'],name)}))
+ const headers={'Content-Type':'image/jpeg','Content-Disposition':`attachment; filename="document-${document().id}.jpg"`,'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}
+ const f=fixture([new Response(Uint8Array.of(0,255,65),{headers})]);await f.login()
+ assert.deepEqual([...new Uint8Array(await (await f.client.documents.download(document().id)).arrayBuffer())],[0,255,65])
+ assert.match(f.calls[2].headers.Accept,/image\/png,image\/jpeg/)
+})

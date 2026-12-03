@@ -43,6 +43,9 @@ func documentRoute(path string) (kind, id, methods string) {
 	return
 }
 func documentUpload(r *http.Request) (documents.Upload, error) {
+	return documentUploadWithImages(r, false)
+}
+func documentUploadWithImages(r *http.Request, images bool) (documents.Upload, error) {
 	if len(r.Header.Values("Content-Type")) != 1 {
 		return documents.Upload{}, identity.ErrInvalid
 	}
@@ -94,6 +97,9 @@ func documentUpload(r *http.Request) (documents.Upload, error) {
 	}
 	if !seen["title"] || !seen["file"] {
 		return documents.Upload{}, identity.ErrInvalid
+	}
+	if images {
+		return documents.PrepareUploadWithImages(title, filename, file)
 	}
 	return documents.PrepareUpload(title, filename, file)
 }
@@ -208,7 +214,7 @@ func DocumentsHandler(logger *slog.Logger, auth materialAuthenticator, service *
 				fail(identity.ErrInvalid)
 				return
 			}
-			u, e := documentUpload(r)
+			u, e := documentUploadWithImages(r, service.ImageOriginals)
 			if e != nil {
 				fail(e)
 				return
@@ -233,16 +239,28 @@ func DocumentsHandler(logger *slog.Logger, auth materialAuthenticator, service *
 			}
 			if kind == "download" {
 				media := "application/pdf"
+				extension := detail.Document.Format
 				if detail.Document.Format == "docx" {
 					media = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 				}
+				if service.ImageOriginals && detail.Document.Format == "png" {
+					media = "image/png"
+				}
+				if service.ImageOriginals && detail.Document.Format == "jpeg" {
+					media = "image/jpeg"
+					extension = "jpg"
+				}
 				w.Header().Set("Content-Type", media)
-				w.Header().Set("Content-Disposition", `attachment; filename="document-`+id+`.`+detail.Document.Format+`"`)
+				w.Header().Set("Content-Disposition", `attachment; filename="document-`+id+`.`+extension+`"`)
 				w.Header().Set("X-Content-Type-Options", "nosniff")
 				w.Write(detail.Raw)
 				return
 			}
 			if kind == "retry" {
+				if service.ImageOriginals && documents.IsImage(detail.Document.Format) {
+					fail(identity.ErrConflict)
+					return
+				}
 				out, e := service.Repo.RetryDocument(ctx, p, id)
 				if e != nil {
 					fail(e)

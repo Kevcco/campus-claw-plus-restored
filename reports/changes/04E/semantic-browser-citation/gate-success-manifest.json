@@ -1,0 +1,220 @@
+{
+  "status": "current-query10-public11-original-four-stage-gate-pass",
+  "exit_code": 0,
+  "scope": "actual complete original four-stage gate on query10/public11 and numeric observations/corrected browser harness; one real provider/browser positive-control proof retained separately",
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 487885,
+      "log_sha256": "a9a88c86c77522dbc630537bb086b0ee44e47fe395619fd838f8e0161b9b10d6"
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 6738,
+      "log_sha256": "d1ffbe1667a57603686d25e189173657117b94ba996a6a4f0a6d4e33c419bc36"
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 116275,
+      "log_sha256": "cd16f1d5f32f69aae2cfd445663033e71f01c8c7f86d1893b30c4e7dce95be1b"
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 433775,
+      "log_sha256": "a08d6b865baa6a0335b9dc3e4e7fd6ce547341ab303b731a5a419e262b00235b"
+    }
+  ],
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "c8fd4d74f62401fe83adaf6987478d68567b6901818f5311d3d4e3ddc22c6b77"
+  },
+  "source_unchanged": true,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2872,
+    "held": 77824,
+    "breached": false,
+    "available": 19919304
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2872,
+    "held": 77824,
+    "breached": false,
+    "available": 19919304
+  },
+  "unknown_attempts_retained": 7,
+  "same_round_artifacts": 7,
+  "high_critical": 0,
+  "actual9_sql_and_separate8_9_restores": {
+    "target": 9,
+    "accepted8": [
+      {
+        "role": "pre09-server",
+        "service": "backend",
+        "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "archive_sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+        "binary_sha256": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+        "bytes": 8982652
+      },
+      {
+        "role": "pre09-admin",
+        "service": "admin",
+        "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "archive_sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+        "binary_sha256": "74e4867b86035f799a2eee622bacaf6e052001f197f1edbf264df65333e9e79e",
+        "bytes": 6934652
+      }
+    ],
+    "current9": {
+      "server": "524327da2a9c0f6961d4ca0acf8899297fea70c290cd47e4a8c7e6c5f7873169",
+      "admin": "d56761f114bb74f34e6cb9c28203a99c30d572b072f10cf52b542b163b3f5807"
+    },
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ],
+    "model_requests": 0
+  },
+  "exact8_https_restore": "pending; SQL/executable matrix does not substitute HTTPS rollback",
+  "tasks": "04E33/40 C2/C3 unchecked; active-sent-stop, OS kill, exact8 HTTPS restore, formal C3 pending",
+  "archive": {
+    "file": "gate-originals.zip",
+    "bytes": 140559,
+    "sha256": "b5cbbf194639de09cd7dff1f740af373f9d97ae806855a5de7083813940e8148",
+    "members": [
+      {
+        "path": "output/semantic-browser-citation/current-gate-v1/audit.txt",
+        "bytes": 179,
+        "sha256": "d1ffbe1667a57603686d25e189173657117b94ba996a6a4f0a6d4e33c419bc36"
+      },
+      {
+        "path": "output/semantic-browser-citation/current-gate-v1/check.txt",
+        "bytes": 60390,
+        "sha256": "a9a88c86c77522dbc630537bb086b0ee44e47fe395619fd838f8e0161b9b10d6"
+      },
+      {
+        "path": "output/semantic-browser-citation/current-gate-v1/results.json",
+        "bytes": 1927,
+        "sha256": "d1765d0dd4f75f7330cf59fc4f75d6a592da3551a9d6906599b35c7d3898dfee"
+      },
+      {
+        "path": "output/semantic-browser-citation/current-gate-v1/secret-scan.txt",
+        "bytes": 1042,
+        "sha256": "cd16f1d5f32f69aae2cfd445663033e71f01c8c7f86d1893b30c4e7dce95be1b"
+      },
+      {
+        "path": "output/semantic-browser-citation/current-gate-v1/verify.txt",
+        "bytes": 13948,
+        "sha256": "a08d6b865baa6a0335b9dc3e4e7fd6ce547341ab303b731a5a419e262b00235b"
+      },
+      {
+        "path": "output/service-batches/results.json",
+        "bytes": 13014,
+        "sha256": "e22e4216d4d7c9f9d05bdc5ed2f0afb772013330dfa1f8b2563deeaf1e07802f"
+      },
+      {
+        "path": "output/identity/results.json",
+        "bytes": 112517,
+        "sha256": "e2011b784fbb1d6fbffe8f6a188973a70a659e97b90c2e6377448183d9376dd9"
+      },
+      {
+        "path": "output/identity-wiring/results.json",
+        "bytes": 406006,
+        "sha256": "43c31e781ce9f61214e9452ee59bcfba51b7b9898467822a2c9a2df51e1190da"
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "bytes": 12002,
+        "sha256": "efff99d80ec5e30780dcb4ab90d0647bdc60f2ee9f79ad09353677b832d11623"
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "bytes": 26803,
+        "sha256": "e707a872caa1f1bcdc3dd137de454e7879691a0c14aff31e8a01039843c2768a"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/results.json",
+        "bytes": 67041,
+        "sha256": "3138f6ea81c32ce84f1e1b31145ee6758e62132db2c2ef6ed8f914411afa3f9c"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/01-go.txt",
+        "bytes": 203,
+        "sha256": "116339741a27753a063916d8846a80345833b0759fde7a8123a76450b2a9a98c"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/02-go.txt",
+        "bytes": 2806,
+        "sha256": "3f2bca07abfa2dbcb80300184752d96e00428d5d33c20d16977296653791af55"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/03-go.txt",
+        "bytes": 294,
+        "sha256": "22955ef8f4e4077a9ae5f64d6d5e4b49e14a08c02529217daed00103fcb5ec16"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/04-go.txt",
+        "bytes": 236,
+        "sha256": "fcf0998ed1a6c8924452b3cb693124079f7afb6c521184d22823f1c58af18c85"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/05-go.txt",
+        "bytes": 221,
+        "sha256": "bee5f2d469cb068252fdc4f9712a17ab05288b2e944f13cd37f1646faba8acb1"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/06-go.txt",
+        "bytes": 221,
+        "sha256": "40e3774fbc26efc4ac902c55cb1634e30d67c3c1a0c209a6ff27170947b9bc97"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/07-go.txt",
+        "bytes": 228,
+        "sha256": "569c0aed29a4f992ade515ee7a341a35e57103a4e9a7565294063b8ebf988581"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/08-go.txt",
+        "bytes": 238,
+        "sha256": "3aca0c3ad748df59004b65804aac386eff8866dff75de07a47d566c2f601c343"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/09-go.txt",
+        "bytes": 221,
+        "sha256": "06946826e4e7e26a75a029c300dba2f19ba5a83ac1e80ba97fa64c2d838ab4ca"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/10-go.txt",
+        "bytes": 229,
+        "sha256": "c54884fb55897dbaa9a167d6481c06fdf4951996b39c652af964ed5bd51a1da9"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/11-go.txt",
+        "bytes": 239,
+        "sha256": "63be05102b95b74a6a846d029e40e4a6d399009b2beb25510d6070b070da1fa2"
+      },
+      {
+        "path": "output/semantic-migration/campus-semantic-migration-26b082bccae3/12-go.txt",
+        "bytes": 237,
+        "sha256": "208b1c9c2104a4117e36027abca654ce0f9b94e6283d3f3af059dfc4508273e2"
+      }
+    ]
+  },
+  "metadata_note": "Subsequent changes at this point append evidence and progress only. This source fingerprint proves exactly the tested candidate; final evidence/source secret scan is separate."
+}

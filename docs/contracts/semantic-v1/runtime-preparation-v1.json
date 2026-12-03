@@ -1,0 +1,14 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-local-C2-implementation",
+  "date": "2026-11-20",
+  "runtime_activation": false,
+  "scenarios": ["DI-SC-23", "DI-SC-24"],
+  "command": "node scripts/prepare-model-gateway.mjs；无参数、路径/额度/卷/目标覆盖或自动付费调用。失败固定文案、非零，不回显配置/异常实际值。",
+  "order": "先严格读取既有忽略输入的embedding三个字段和CNY20，不读取chat值；核既有系统私有ready绑定为普通单链接闭合JSON、实际project预算卷nonce标签/driver/options/identity及真实余额。派生八字段投影，不初始化/complete/adopt或修改额度。",
+  "projection": "固定campusclaw-model-runtime-binding-v1；仅三标签campus.gateway.application=campus-claw-plus、campus.gateway.purpose=runtime-binding-v1、campus.gateway.binding-sha256=固定字段顺序JSON投影SHA256，不将实际nonce/identity放新命令参数/标签/日志。新空卷才root设0700/UID65532，非root经stdin写唯一0600 binding.json；已有卷必须精确标签/driver/options、唯一文件与投影相同，部分/损坏/额外内容不覆盖。运行时只读挂载，不是第二预算。",
+  "ledger_marker": "重核实际预算卷标签后，仅以非root/网络none固定helper显式O_EXCL准备runtime-binding-v1.json，全部原账本及余额不变。前后真实余额必须相同，未知费用绝不释放。helper无initialize/reset/delete入口；已存在marker不同或损坏拒绝。",
+  "private_output": "固定output/model-gateway/runtime；Unix0700、Windows当前用户/SYSTEM/Administrators且不继承的ACL。原子私有gateway.env七键、backend.env仅URL/token，文件0600/普通单链接；复用已存在合法64hex token，不向其他服务传模型key或预算身份。输入变更仅更新派生配置，不触碰账本；首次未准备成功不得启动服务。",
+  "cleanup": "仅删除本次准确名字/标签helper容器；不清理预算或投影卷，不覆盖损坏状态，不重置SQLite或实际收费/unknown。新元数据保留故障诊断。",
+  "acceptance": "临时合成SQLite/专属测试卷验证投影重复不变、nonce错配/部分文件/额外内容/未知动作拒绝；真实项目首次准备另核前后完整余额及重复执行token/文件不变。无模型调用，默认8/35/17/六制品保持。"
+}

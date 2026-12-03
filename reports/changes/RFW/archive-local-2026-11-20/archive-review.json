@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-20",
+  "status": "archived-local",
+  "scope": "reviewer repair workflow only; no new remote approval/CI/deployment/business implementation",
+  "change": "2026-11-05-reviewer-fix-workflow",
+  "schema": "spec-driven",
+  "archive": "openspec/changes/archive/2026-11-05-reviewer-fix-workflow",
+  "main_spec": "openspec/specs/reviewer-fix-workflow/spec.md",
+  "tasks_complete": 8,
+  "tasks_total": 8,
+  "requirements": 2,
+  "scenarios": 5,
+  "original_artifacts": [
+    {
+      "path": "proposal.md",
+      "sha256": "aed5158f570498d6f2f565810b2d987835249a9f016767634ea85fad974bdb72"
+    },
+    {
+      "path": "design.md",
+      "sha256": "9f0cd838598fa3e0b3f5d6e66e9e013572c9844864030045180a8cc45ecb9070"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "41880df12b0a938c1848f14aa6800d2e75d09c0e8674e75649f9a113582bf5e9"
+    },
+    {
+      "path": "specs/reviewer-fix-workflow/spec.md",
+      "sha256": "142aa6722ef61bec95c8e83b7f423b37985ef7184e294425068683254cbf1fa4"
+    }
+  ],
+  "historical_merges": [
+    {
+      "pr": 6,
+      "sha": "13bc04fa9de55d2ae4b2f746f925ab5802bd4d62",
+      "tree_verified": true,
+      "ancestor_of_head": true
+    },
+    {
+      "pr": 9,
+      "sha": "55f0e8364e150ff4c42f9af1facc8763e4274fa2",
+      "tree_verified": true,
+      "ancestor_of_head": true
+    },
+    {
+      "pr": 8,
+      "sha": "b7c3f36c5e4dcc439feea210d126fbc2c0a75499",
+      "ancestor_of_head": true
+    },
+    {
+      "pr": 11,
+      "sha": "14760f59afd2818ca8f2957afb66cc9cc5773186",
+      "ancestor_of_head": true
+    }
+  ],
+  "historical_evidence": "reports/changes/proposal-closeout-2026-11-18/historical-verification.json",
+  "historical_ci_sources": [
+    "reports/changes/10/A/g3-verification-2026-11-07.json",
+    "reports/changes/01/main-integration-2026-11-07.json"
+  ],
+  "runtime_files_unchanged": 471,
+  "runtime_manifest_sha256": "a39708efa45d63beeb206dc1078e1a279aa56ea62779113a5a4407872eb8fe1e",
+  "contracts_passed": 49,
+  "strict_items_passed": 13,
+  "local_links_checked": 8,
+  "files": [
+    {
+      "path": "contracts.txt",
+      "sha256": "c22247881953a9c330364ebec2006bdc1c4cdb0955b09d1f4608e4700f62c49c"
+    },
+    {
+      "path": "specs.txt",
+      "sha256": "ed70c06cde78e7bdeb28e63d1b7c12aa6950996c6492be9ca371db47950f13ab"
+    },
+    {
+      "path": "foundation.txt",
+      "sha256": "144aee2f09b9f05f933b7dd5e6326fdd559ee37c7d512c4289725f4b64fe01eb"
+    },
+    {
+      "path": "secret-scan.txt",
+      "sha256": "f7a03cd0caf7aef6f9ed7bbc1a3884b40189d26244dafd1cfa62b9a4cc5b1c3d"
+    },
+    {
+      "path": "root-scan-summary.json",
+      "sha256": "633bc51904998fd6ff2138774657708f2ee60398b8bc09655d61fc01cc3945da"
+    }
+  ],
+  "secret_scan_exit_code": 0,
+  "root_public_scan": {
+    "files": 4216,
+    "bytes": 266738507,
+    "directory": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\public-secret-scan\\campus-public-scan-34e2374251eb"
+  }
+}

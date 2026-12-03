@@ -1,0 +1,45 @@
+{
+  "scope": "Exact continuation for deployed CJ-SC-07 role copy and review-filter navigation; historical snapshots and original assertions retained",
+  "review": "Seven role-copy files and one deployed review-filter navigation fix; evidence implementation does not modify these eight files.",
+  "evidence": "reports/changes/role-copy-20261201/README.md",
+  "inputs": {
+    "frontend/src/assignments/Pages.tsx": {
+      "previous_candidate_sha256": "b689c054e188ce851c130523998cf81492bce9d025cd54e7977c7dbe8aa094c7",
+      "current_sha256": "8fae3fd4372847a81985ad6600dbe2d1e86723a9da72e6c2f17511e0ef41eecc"
+    },
+    "frontend/src/pages/App.tsx": {
+      "previous_candidate_sha256": "29b047acd6c1a6cedfe7f639a3883679a33108d7e765b8fcf2c8b51e7109392b",
+      "current_sha256": "8bc24a16047c34fe4ccbece593568ae9110330740d3bdcb079ddc821bb36685b"
+    },
+    "frontend/src/components/WorkspaceOverview.tsx": {
+      "previous_candidate_sha256": "5c3afc17ae87b7ba1a69912b188e2f6c0170d68ab351d3164a8c88c3153df079",
+      "current_sha256": "705a6376f0852a90e0e4cf90cd6dbfd9d8e9cf851d4da3535a34b9dcad12908a"
+    },
+    "frontend/src/pages/WorkspaceHome.tsx": {
+      "previous_candidate_sha256": "e9d0b9ac7088c06092ced46891293d15295effb9e8467521c56a5d21fb42e793",
+      "current_sha256": "81f378e07848b4da67f1d093d67d69aae3fcc5ccd30a334f0449efe772640c99"
+    },
+    "frontend/src/materials/CatalogPage.tsx": {
+      "previous_candidate_sha256": "b3a7edf4b778b46a599b4ef245fc812e047845e63934fc527f7006368afd6a2a",
+      "current_sha256": "9583bc2978c9957cc10c87889cca997ecf82435eacf9d562ffa11b9081298f70"
+    },
+    "frontend/src/materials/Pages.tsx": {
+      "previous_candidate_sha256": "c3bac3f0ad6a48d890935ded9878837b9ceec0c8f05c230937ea2fa0f43bb70d",
+      "current_sha256": "4bdf3abca8b2c705a160eaff4ffeb9174b7633dccf2bf64538c2228f39f8929e"
+    },
+    "frontend/src/components/ui.tsx": {
+      "previous_candidate_sha256": "968cd32b2ce5010d688a22ab2be0de250289e9bc7190b7277c24c64e664885c5",
+      "current_sha256": "1c65a1b441b1a066fe45631881f535d2f0df9c6308488755d83e81cd959f6a14",
+      "historical_projection": true,
+      "snapshot": "reports/changes/rag-quality-20261201/before/ui.tsx.txt",
+      "review": "Previously deployed filter reset fixes pathname+search+hash comparison; HEAD snapshot exactly matches frozen lifecycle SHA."
+    },
+    "frontend/src/documents/Pages.tsx": {
+      "previous_candidate_sha256": "011dbcc5a566244f3d07c4e6cbe657d7a4dd2fa4fbf99fe4ab1caa6d64531b35",
+      "current_sha256": "b1505d9c1bd7922a7499e7e64c8eeb1fa616dd91d399aab7ed7166b07dabcb96",
+      "historical_projection": true,
+      "snapshot": "reports/changes/rag-quality-20261201/before/documents-Pages.tsx.txt",
+      "review": "Reverse only roleCopy import and return label to recover exact frozen lifecycle SHA; no old source content or SHA changed."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "refusal-development-experiment-v2",
+  "cohort": "development-only",
+  "family": "existing.65/.08 gate + query explicit numeric constraints must occur in topN evidence",
+  "normalization": "digits,zero-to-ninety cardinal English,hyphenated simple fractions and percent->rational; no inferred arithmetic or new model",
+  "candidates_topN": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "selection": "correct_empty>=9,true_answer>=8,Recall5>=.64;highestF1,Recall5,MRR10,fewerfalseanswers,smallestN",
+  "formal_inputs": 0,
+  "paid_calls": 0,
+  "based_on": "development-only v1 coverage failed feasible0; plain cosine rejects too many answers"
+}

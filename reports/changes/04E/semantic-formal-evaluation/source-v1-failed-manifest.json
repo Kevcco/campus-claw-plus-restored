@@ -1,0 +1,85 @@
+{
+  "exit_code": 1,
+  "scope": "Actual source index attempt; no formal vector/hybrid questions sent",
+  "source_job": {
+    "state": "empty",
+    "index_version": null,
+    "profile_id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "job": {
+      "job_id": "2",
+      "state": "failed",
+      "processed": 12,
+      "total": 1000,
+      "failure_reason": "model_unavailable",
+      "can_retry": true
+    }
+  },
+  "actual_calls": 13,
+  "settled_document_calls": 12,
+  "actual_provider_sends": 12,
+  "failed_before_reservation_and_send": {
+    "stage": "dns",
+    "elapsed_ms": 2003.113,
+    "state": "absent",
+    "additional_fee": 0,
+    "additional_held": 0
+  },
+  "tokens": 1428,
+  "native_provider_usd_sum": "0.00001428",
+  "new_charged_micro_cny": 147,
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 3041,
+    "held": 81920,
+    "breached": false,
+    "available": 19915039
+  },
+  "unknown_attempts_retained": 8,
+  "formal_queries_sent": 0,
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 3189248,
+    "sha256": "d5fe293a3276b3fc04bcd5f23c38e8c8af2acb491a4901fd516c1e886369e5ae",
+    "not_public": true
+  },
+  "private_checkpoint_bytes_excluded": true,
+  "source_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:a37b9f386c0129dba234d00c5f41aa75889858c46e47c9cabaa74e3d178f295b",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:7c4b565660357586ce55240bbbc4186c9e4b6c9c94a53c42c3c5dc36c52f84d2",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:b337ff813c7283e5a0cac3481868ea02bf60ae46b1fbbc29995df5850a83cf44",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f1736010eaea8720f596b1bc15cd55bd8ac70e4276572b94933aa7d588265168",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:6593dcdec5951f74f80caba88135f95477614828c8546982b6f4e5bc0836fdc6",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:e78ec42d9d5fe359615cf422cf5409dca158ecab1a8c1c4ab7a6a8bf13df9e77",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f6a8c009422bb80eaca6e1ab165c18c9fedcb92dfe2553f5ddf679a6d21e709b",
+      "ok": true
+    }
+  ],
+  "archive": "source-v1-failed-originals.zip",
+  "archive_sha256": "673ad3393348552a3e2d21033c7058e189df31da0e67c3defb589b9bbac9ce5f",
+  "parent_secondary_error": "The generic retained8 helper minimum30 was inappropriate for19 partial semantic responses and masked the primary failed source job; original19 actual rows independently dual-validated0, retained8 assertion unchanged."
+}

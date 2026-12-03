@@ -1,0 +1,56 @@
+{
+  "source": "a05208cbd05580ab9327455e3708761c5ed97d3ebce30d00e5d11cdbed4df1c1",
+  "started": "2026-11-22T16:25:22.876Z",
+  "finished": "2026-11-22T16:40:35.737Z",
+  "exit_code": 1,
+  "stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 305320,
+      "startedAt": "2026-11-22T16:25:30.029Z",
+      "finishedAt": "2026-11-22T16:30:35.356Z"
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exitCode": 124,
+      "reason": "timeout",
+      "signal": null,
+      "durationMs": 590755,
+      "startedAt": "2026-11-22T16:30:35.356Z",
+      "finishedAt": "2026-11-22T16:40:26.121Z"
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exitCode": 1,
+      "reason": "failed",
+      "signal": null,
+      "durationMs": 317501,
+      "startedAt": "2026-11-22T16:30:35.471Z",
+      "finishedAt": "2026-11-22T16:35:52.977Z"
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exitCode": 1,
+      "reason": "failed",
+      "signal": null,
+      "durationMs": 189390,
+      "startedAt": "2026-11-22T16:25:30.100Z",
+      "finishedAt": "2026-11-22T16:28:39.495Z"
+    }
+  ],
+  "parser_core_ms": 180255,
+  "identity_sql_limit_seconds": 240,
+  "default_https_exit_code": 0,
+  "rollback8_completed": false,
+  "cleanup": {
+    "isolated_compose_projects": 2,
+    "removed_private_directories": true,
+    "build_tags_checked": 7,
+    "seven_image_tag_cleanup_retried": 3,
+    "rollback8_image_resources_checked": 5,
+    "exit_code": 0
+  }
+}

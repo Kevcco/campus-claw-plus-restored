@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "classroom_url": "https://localhost:32821/app",
+  "classroom_healthy_services": 8,
+  "legacy_preview_healthy_services": 8,
+  "previous_demo_healthy_services": 58,
+  "all_prior_demos_restored": true,
+  "cleanup_pending": false,
+  "default_visual_approved": false,
+  "teacher_selected_vision_available": true,
+  "public_health": {
+    "dependencies": {
+      "mysql": "up"
+    },
+    "status": "ok"
+  },
+  "budget_micro_cny": [
+    20000000,
+    927008,
+    646752,
+    0
+  ],
+  "gate": "gate-v3-success.json",
+  "post_gate_changes": [
+    "scripts/check_visual_classroom_browser.py"
+  ],
+  "post_gate_change_scope": "Firefox option assertion harness only, rerun passed; application and frozen model source unchanged",
+  "quality_evaluation_complete": true,
+  "quality_default_enablement_passed": false,
+  "local_tasks_complete": 16,
+  "remote_actions": false
+}

@@ -74,10 +74,16 @@ func (c *Client) Healthy(ctx context.Context) bool {
 	return strictjson.Decode(raw, &p) == nil && p.Status == "ok"
 }
 func (c *Client) Recognize(ctx context.Context, input []byte) ([]byte, string) {
+	return c.recognize(ctx, input, "/internal/ocr")
+}
+func (c *Client) RecognizeAssignmentLine(ctx context.Context, input []byte) ([]byte, string) {
+	return c.recognize(ctx, input, "/internal/assignment-line")
+}
+func (c *Client) recognize(ctx context.Context, input []byte, path string) ([]byte, string) {
 	if len(input) == 0 || len(input) > 10485760 || inputMedia(input) == "" {
 		return nil, "unsupported_content"
 	}
-	code, raw, e := c.call(ctx, "POST", "/internal/ocr", input)
+	code, raw, e := c.call(ctx, "POST", path, input)
 	if e != nil {
 		if errors.Is(ctx.Err(), context.Canceled) {
 			return nil, "worker_interrupted"

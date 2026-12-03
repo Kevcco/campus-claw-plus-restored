@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process'
 import { randomBytes, createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { storageRuntimeTarget } from './storage-runtime-target.mjs'
+import { runMySQLProbeWrites } from './mysql-probe-writes.mjs'
 
 // DI-SC-02/07/09/17/25: exact candidate DDL only, not embedded migration8.
 // Controlled mutation exists only in the SQL sent to this disposable database.
@@ -20,13 +22,13 @@ const sourcePaths = [candidate, 'scripts/check-ocr-image-storage.mjs', ...Array.
 })]
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const profile = JSON.parse(readFileSync('docs/contracts/ocr-image-originals/profile.json'))
-assert.equal(profile.runtime_activation, false)
-assert.equal(profile.production_target, 6)
+assert.equal(profile.runtime_activation, true)
+assert.equal(profile.production_target, 8)
 assert.equal(profile.candidate_target, 8)
 assert.deepEqual(profile.frozen_files, [{ path: candidate, sha256: sha(readFileSync(candidate)) }])
 const report = { run_id: id, time: new Date().toISOString(), exit_code: 1, controlled_mutation: mutate,
   scope: 'isolated exact SQL candidate8 against published tables1..7; no migration executor/backup/runtime or holder deployment claim',
-  sources: sourcePaths.map(path => ({ path, sha256: sha(readFileSync(path)) })) }
+  sources: [...sourcePaths, 'scripts/mysql-probe-writes.mjs'].map(path => ({ path, sha256: sha(readFileSync(path)) })) }
 function docker(args, input, timeout = 30000) {
   return spawnSync('docker', args, { input, encoding: 'utf8', timeout, maxBuffer: 4 << 20,
     env: { ...process.env, MYSQL_PWD: password } })
@@ -37,17 +39,19 @@ function run(label, args, input, timeout = 180000) {
   assert.equal(r.status, 0, label + ': ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-1000))
   return r.stdout.trim()
 }
-function sql(label, text, rejectCode) {
+function sql(label, text) {
   const r = docker(['exec', '-i', '-e', 'MYSQL_PWD', id, 'mysql', '--protocol=TCP', '-h127.0.0.1', '-uroot', '--batch', '--raw', '--skip-column-names', '--default-character-set=utf8mb4', 'ocr_images_probe'], text)
   const actual = Number(r.stderr?.match(/ERROR (\d+) /)?.[1]) || null
-  results.push({ label, exit_code: r.status, expected_error: rejectCode ?? null, actual_error: actual })
-  if (rejectCode) { assert.notEqual(r.status, 0, label + ' must reject'); assert.equal(actual, rejectCode, label) }
-  else assert.equal(r.status, 0, label + ': ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-1000))
-  console.log(label + ': ' + (rejectCode ? 'rejected as required' : 'passed'))
+  results.push({ label, exit_code: r.status, expected_error: null, actual_error: actual })
+  assert.equal(r.status, 0, label + ': ' + (r.stderr ?? '').replaceAll(password, '<redacted>').slice(-1000))
+  console.log(label + ': passed')
   return r.stdout.trim()
 }
+const writes = cases => runMySQLProbeWrites(docker, id, 'ocr_images_probe', cases, (label, status, expected, actual) => {
+  results.push({ label, exit_code: status, expected_error: expected ?? null, actual_error: actual })
+})
 try {
-  assert.match(readFileSync('backend/internal/migrations/target.go', 'utf8'), /const Target = 6\b/)
+  report.runtime_target = storageRuntimeTarget()
   writeFileSync(envfile, 'MYSQL_ROOT_PASSWORD=' + password + '\n', { mode: 0o600 })
   run('build pinned MySQL', ['build', '-t', image, 'deploy/identity/mysql'])
   report.image_id = run('exact image', ['image', 'inspect', '--format', '{{.Id}}', image])
@@ -61,7 +65,7 @@ try {
   assert.ok(ready)
   run('create only probe schema', ['exec', '-i', '-e', 'MYSQL_PWD', id, 'mysql', '--protocol=TCP', '-h127.0.0.1', '-uroot'], 'CREATE DATABASE ocr_images_probe CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin')
   report.mysql_version = sql('actual version', 'SELECT VERSION()'); assert.match(report.mysql_version, /^8\.4\.13/)
-  for (const path of sourcePaths.slice(2)) sql('baseline ' + path.split('/').at(-1), readFileSync(path, 'utf8'))
+  writes(sourcePaths.slice(2).map(path => ['baseline ' + path.split('/').at(-1), readFileSync(path, 'utf8')]))
   sql('two classes and synthetic user', "INSERT INTO users(id,username,password_hash,role) VALUES(1,'image_probe','not-a-login-hash','teacher'); INSERT INTO classes(id,stable_key,name) VALUES(1,'one','one'),(2,'two','two');")
   const insert = (id, format, status, attempts, pages, body = 'NULL') => `INSERT INTO documents(id,class_id,created_by,title,format,version,status,original_bytes,original_digest,size_bytes,body,page_count,attempts,created_at,updated_at) VALUES(${id},1,1,'自制课程','${format}',1,'${status}',X'0061FF',UNHEX(SHA2(X'0061FF',256)),3,${body},${pages},${attempts},UTC_TIMESTAMP(3),UTC_TIMESTAMP(3))`
   sql('old ready PDF, Word and scanned PDF', insert(1,'pdf','ready',1,2,"'旧PDF'") + ';' + insert(2,'docx','ready',1,'NULL',"'旧Word'") + ';' + insert(3,'pdf','needs_ocr',1,4))
@@ -70,6 +74,11 @@ try {
   let ddl = readFileSync(candidate, 'utf8')
   if (mutate) { assert.ok(ddl.includes("status='needs_ocr' AND attempts=0")); ddl = ddl.replace("status='needs_ocr' AND attempts=0", "status='needs_ocr' AND attempts=1") }
   sql('candidate single atomic ALTER', ddl)
+  if (!mutate) {
+    const ddl = sql('capture source-bound image table snapshot', 'SHOW CREATE TABLE documents')
+    report.document_structure = ddl.slice(ddl.indexOf('\t') + 1)
+    assert.ok(report.document_structure.startsWith('CREATE TABLE `documents`'))
+  }
   assert.equal(snapshot(), before)
   sql('PNG/JPEG needs_ocr admission without fake parse attempt', insert(10,'png','needs_ocr',0,1) + ';' + insert(11,'jpeg','needs_ocr',0,1))
   const rejections = [
@@ -87,7 +96,7 @@ try {
     ['old Word ready requires body', 'UPDATE documents SET body=NULL WHERE id=2', 3819],
     ['original source cross-class FK', "INSERT INTO document_ocr_revisions VALUES(10,2,1,1,'ocr','probe',JSON_ARRAY(JSON_OBJECT('page',1)),UTC_TIMESTAMP(3))", 1452],
   ]
-  for (const [label, text, code] of rejections) sql(label, text, code)
+  writes(rejections)
   sql('existing OCR composite FK accepts image original', "INSERT INTO document_ocr_revisions VALUES(10,1,1,1,'ocr','probe',JSON_ARRAY(JSON_OBJECT('page',1)),UTC_TIMESTAMP(3)); INSERT INTO document_ocr_heads VALUES(10,1,1,NULL)")
   assert.equal(snapshot(), before)
   assert.equal(sql('four original CHECK constraints retained', "SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema=DATABASE() AND table_name='documents' AND constraint_type='CHECK' AND enforced='YES'"), '4')

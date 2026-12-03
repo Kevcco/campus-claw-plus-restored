@@ -1,0 +1,84 @@
+{
+  "owner": "小张",
+  "date": "2026-11-19",
+  "status": "owner-frozen-preparation-only",
+  "revision": 4,
+  "revision_reason": "在模型/问题集冻结前，首次真实下载发现Python总结章不足两个section；保留全部53章，将该章独立成篇，预先指定Python13章分三篇，仍100正式/6开发资料，不删失败或按得分选样。保留原准备失败及有界TLS重试。 53章全部准备成功后，固定以无模型/无题目输入的均匀分位选择，从4967内容段形成每篇10段、共1000段的正式课程摘录，供规约要求的1000段资源验收；完整来源和原候选保留。 人工审查发现网页折叠代码的summary/button标签混入候选v1，仍未出题/调用模型。修订排除控件而保留真实代码，保留v1原字节，另出候选v2，不以语义得分修改样本。",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-22",
+    "DI-SC-24"
+  ],
+  "entry": "docs/contracts/local-development-scope.json#/local_B_evidence",
+  "scope": "只准备真实许可课程资料和可审查的出处；不调用任何模型，不接线公开接口，不改变35 current/17 active/Target8。100题盲测、20题开发、相关集合/理由和真实keyword基线冻结前，不关闭C1.1。",
+  "sources": [
+    {
+      "id": "python",
+      "book": "Think Python, 3rd edition",
+      "author": "Allen B. Downey",
+      "origin": "https://allendowney.github.io",
+      "path": "/ThinkPython/",
+      "chapters": 19,
+      "development_chapter": 9,
+      "document_parts": {
+        "13": 3,
+        "19": 1
+      }
+    },
+    {
+      "id": "stats",
+      "book": "Think Stats, 3rd edition",
+      "author": "Allen B. Downey",
+      "origin": "https://allendowney.github.io",
+      "path": "/ThinkStats/",
+      "chapters": 14,
+      "development_chapter": 8
+    },
+    {
+      "id": "bayes",
+      "book": "Think Bayes, 2nd edition",
+      "author": "Allen B. Downey",
+      "origin": "https://allendowney.github.io",
+      "path": "/ThinkBayes2/",
+      "chapters": 20,
+      "development_chapter": 6
+    }
+  ],
+  "license": {
+    "text": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "code": "书页明确MIT代码许可时保留该许可；其余按该页文本许可，不推定额外授权。",
+    "use": "本项目非商业课程检索验收；逐文件署名、原始章节及许可URL，说明纯文本/分段/DOCX转换；不复制图片、不暗示作者背书。",
+    "verification": "实际下载页面必须含作者署名和确切文本许可链接，否则非零拒绝；逐章保存原始HTML及SHA，后续只对冻结快照分集，不追随线上更新。",
+    "excluded": {
+      "source": "OpenStax",
+      "reason": "2026-11-19实际页面明确限制未经书面许可用于LLM/AI；不将该材料纳入模型验收。",
+      "evidence": "https://openstax.org/books/university-physics-volume-1/pages/1-2-units-and-standards"
+    }
+  },
+  "network": "仅显式下载上述53个固定HTTPS章节；TLS正常验证、禁代理/重定向、每响应2MiB/30秒、最多2个并发；公开幂等GET最多3次尝试并记录实际次数，不对模型调用套用此重试。允许从既有公开准备目录逐URL/长度/SHA/许可核对复用原始快照，不冒称重新下载。不发送任何认证信息，不读取用户模型配置。网页代码和指令始终只当资料，不执行。",
+  "adaptation": "只取bd-article内章节section的正文、列表和代码文字；排除脚本/样式/导航/图像/营销与页面脚注，保留来源锚点。自然段内HTML空白折叠；代码保留换行。按180..600码点打包，必要时在空白边界分段，不改词或标点，不跨章节section；短尾段可以保留，禁止通过重复或填充凑数量。 明确排除summary/button控件文字，保留details内部的真正代码及正文。",
+  "documents": "包含chapter引言及普通section正文；每章按最接近各分位正文长度的section边界分为两份署名DOCX，Python13章预定三份、19章一份；不足指定篇数拒绝。三个预先指定开发章节的6份资料完全独立；其他50章产生100份正式资料。正式内容片段须至少1000，不把标题/署名段计入该数量；不足则本准备失败，不减验收数量。",
+  "split": "开发章节在任何模型调用之前确定，不因得分/失败换样。开发题只决定阈值；100盲测问题和标注不得进入索引、模型请求的文档批次或开发调参。",
+  "output": "仅新建workspace/output/semantic-source/<run>，拒绝覆盖/链接/越界；本准备产物尚非已冻结验收集。随后审查正文、出处/分集/问题和真实keyword基线，再明确冻结并纳入公共源树。",
+  "runtime_activation": false,
+  "paid_model_calls": false,
+  "excerpt_selection": {
+    "source_pool_sha256": "df4f933bf7045919431f1287441796f266fb544d06a3e706eb984f886eb708f2",
+    "formal_documents": 100,
+    "content_chunks_per_document": 10,
+    "formal_content_chunks": 1000,
+    "eligible_minimum_codepoints": 180,
+    "rule": "每份正式资料的来源顺序候选段，按10个等距分位中点选最近未选段；相等距离优先原文前段，全局排除完全相同内容摘要。随后恢复原文顺序。完全不读取问题、答案、向量或得分；任何篇不足10个唯一合格段则失败。",
+    "docx": "每篇10个真正含课程内容的段落；第一段在内容前附标题/作者/许可/来源及改动说明，各段附原小节标题，无额外填充段。每段<2000码点，真实旧解析器应一段对应一个持久chunk。原53章及4967段原池保留，明确这些是摘录，不冒称全文。",
+    "development": "6份独立开发资料在清理网页控件后保留290个真实内容段，旧300段候选完整保留；不参与正式1000段计分，开发问题20条仍待单独冻结。"
+  },
+  "cleaned_source_counts": {
+    "formal_pool_content_chunks": 4798,
+    "unique_formal_pool_passages": 4724,
+    "formal_excerpt_passages": 1000,
+    "development_passages": 290
+  }
+}

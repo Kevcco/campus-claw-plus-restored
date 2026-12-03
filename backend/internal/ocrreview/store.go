@@ -8,6 +8,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"strings"
 	"time"
 	"unicode"
@@ -16,6 +17,8 @@ import (
 	"github.com/go-sql-driver/mysql"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/materials"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/sourceepoch"
+	"strconv"
 )
 
 type Page struct {
@@ -50,8 +53,9 @@ type Citation struct {
 	Quote      string `json:"quote"`
 }
 type Store struct {
-	DB   *sql.DB
-	Hook func(string) error
+	DB            *sql.DB
+	Hook          func(string) error
+	SemanticIndex bool // Explicit schema9 only; default8 never touches epochs.
 }
 
 func content(pages []Page) (string, error) {
@@ -116,6 +120,9 @@ func (s *Store) transact(ctx context.Context, fn func(context.Context, *sql.Tx) 
 	if e = fn(ctx, tx); e != nil {
 		return failure(ctx, e)
 	}
+	if err := publicaudit.RecordWrite(ctx, tx); err != nil {
+		return identity.ErrUnavailable
+	}
 	return failure(ctx, tx.Commit())
 }
 
@@ -162,6 +169,15 @@ func (s *Store) Save(ctx context.Context, p identity.Principal, id, key string, 
 	digest := sha256.Sum256(append([]byte(id+"\x00"), raw...))
 	pageJSON, _ := json.Marshal(input.Pages)
 	err = s.transact(ctx, func(ctx context.Context, tx *sql.Tx) error {
+		class, parseErr := strconv.ParseUint(p.ClassID, 10, 64)
+		if parseErr != nil || class == 0 {
+			return identity.ErrUnauthenticated
+		}
+		if s.SemanticIndex {
+			if e := sourceepoch.Lock(ctx, tx, class); e != nil {
+				return e
+			}
+		}
 		var current int
 		var oldPages []byte
 		if e := tx.QueryRowContext(ctx, "SELECT h.latest_revision,r.pages FROM document_ocr_heads h JOIN document_ocr_revisions r ON r.document_id=h.document_id AND r.class_id=h.class_id AND r.revision=h.latest_revision WHERE h.document_id=? AND h.class_id=? FOR UPDATE", id, p.ClassID).Scan(&current, &oldPages); e != nil {
@@ -220,6 +236,11 @@ func (s *Store) Save(ctx context.Context, p identity.Principal, id, key string, 
 		}
 		if _, e = tx.ExecContext(ctx, "UPDATE document_ocr_heads SET latest_revision=?,published_revision=? WHERE document_id=? AND class_id=?", next, next, id, p.ClassID); e != nil {
 			return e
+		}
+		if s.SemanticIndex {
+			if e = sourceepoch.Advance(ctx, tx, class); e != nil {
+				return e
+			}
 		}
 		snapshot, _ = json.Marshal(Receipt{id, next, "ready"})
 		if _, e = tx.ExecContext(ctx, "INSERT INTO document_ocr_review_keys(user_id,class_id,idem_key,document_id,revision,payload_digest,response_bytes) VALUES(?,?,?,?,?,?,?)", p.UserID, p.ClassID, key, id, next, digest[:], snapshot); e != nil {

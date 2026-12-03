@@ -1,0 +1,44 @@
+{
+  "scope": "20 new development positives; not blind quality or production acceptance",
+  "input_lock_sha256": "d80686e124d1d0776c1e9bbcc14d2e55599405341f71bd6f86c3618ddfb2e095",
+  "candidates": {
+    "baseline": {
+      "directory": "output\\ocr-development-expanded\\baseline-engine",
+      "engine": "tesseract-5.5.4-fast-8741641",
+      "files": {
+        "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+        "ocr_pdf.py": "de0f333f4d611f1cbe36b7043d0f7cfa5545b4eb0c564da0b200894a7769dbef",
+        "ocr_process.py": "0bb0052a74a29057530211f2405764fb2c2f086614b86906e3f2df1e9183149c",
+        "ocr_result.py": "e24753c081ad5b33fbf6fa8172f26654e3f633313c699721cee450795726bb95"
+      }
+    },
+    "script": {
+      "directory": "output/ocr-script-development/engine",
+      "engine": "tesseract-5.5.4-fast-8741641-osd6-script",
+      "files": {
+        "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+        "ocr_orientation.py": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1",
+        "ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+        "ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+        "ocr_result.py": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da"
+      }
+    },
+    "scaled": {
+      "directory": "output/ocr-scaled-development/engine",
+      "engine": "tesseract-5.5.4-fast-8741641-osd6-scale15",
+      "files": {
+        "ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+        "ocr_orientation.py": "ac1b65033f303efe81cdd18c07be680db627d598330b085ea661fedcec227295",
+        "ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+        "ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+        "ocr_result.py": "a4eb3dd1a5b4c5a5b06bffd2d339697719bf12ab1c162d6b12628032b6845c2e",
+        "scaled_raster.py": "f6a38953c4886ae1933c534a5a7bc52171b5f6cfb1df2074d993854749b69109"
+      }
+    }
+  },
+  "image_id": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "models": {
+    "chi_sim.traineddata": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  }
+}

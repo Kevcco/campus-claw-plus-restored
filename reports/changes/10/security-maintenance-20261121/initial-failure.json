@@ -1,0 +1,118 @@
+{
+  "scope": "default browser v1 blocked at fresh image audit before runtime and before any project model call",
+  "exit_code": 1,
+  "model_calls": 0,
+  "browser_runtime_started": false,
+  "single_use_marker_preserved": true,
+  "findings": [
+    {
+      "VulnerabilityID": "CVE-2026-11979",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11979"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6653",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6653"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-74860",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-74860"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86138",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86138"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86140",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86140"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86142",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86142"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86143",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86143"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86144",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.9.13-14.el9_8.5",
+      "FixedVersion": "2.9.13-18.el9_9.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86144"
+    }
+  ],
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "originals": "output/libxml-maintenance-20261121",
+  "files": [
+    {
+      "path": "output/libxml-maintenance-20261121/mysql-image-verify-results.json",
+      "sha256": "8d03ea2aede06a2cbe4529e66685355840637150ff440a5431132e7738ed0a3f"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/mysql-image-verify-mysql.json",
+      "sha256": "58e8a35338e7b8e3f0dca5c70ad2440e3c485ff6f806bd4406721e15489a691e"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/semantic-default-browser-results-v1.json",
+      "sha256": "1d4d052efe061cfb6de98e49a8f666072bc12fa080176538b69811d17f9fd396"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/semantic-default-browser-attempt-v1.json",
+      "sha256": "977708523239b2bbd00d4453aa13e278d638030a1d8aef4b9f9e51a0d1c1e111"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/semantic-default-browser-audits.txt",
+      "sha256": "5e9548946a2ec2b8ee639b10b7a4a7a428ab0db4b257784752d2d8d6df176e94"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/signatures.json",
+      "sha256": "59be8e62a57d73d47a7533cd9e2fd57a3d6cb8ffdd0dee67c206133075cd97d6"
+    }
+  ]
+}

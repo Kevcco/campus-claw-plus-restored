@@ -1,0 +1,145 @@
+{
+  "status": "owner-frozen-local-runtime-candidate",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "runtime_activation": false,
+  "baseline": {
+    "target": 8,
+    "current_operations": 35,
+    "active_blank_keys": 17,
+    "production_artifacts": 6
+  },
+  "activation": "C2实际实现时原子同步server/admin精确Target9、根OpenAPI/单源引用、endpoint/config登记与空样例、默认Compose和第七制品model-gateway及全部原门禁；不在只有候选合同/Schema/SQL探针时提前接线。不升级持有人库或既有预览，不提交/访问远端。",
+  "planned_config": {
+    "MODEL_GATEWAY_URL": {
+      "consumers": [
+        "backend"
+      ],
+      "validation": "精确http://model-gateway:8093，无userinfo/query/fragment/其他端口、路径或重定向"
+    },
+    "MODEL_GATEWAY_TOKEN": {
+      "consumers": [
+        "backend",
+        "model-gateway"
+      ],
+      "validation": "32随机字节的小写64位hex；恒定时间Bearer比较，不出日志/前端"
+    },
+    "MODEL_SERVICE_EMBEDDING_BASE_URL": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确https://openrouter.ai/api/v1"
+    },
+    "MODEL_SERVICE_EMBEDDING_API_KEY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "16..4096个ASCII可打印非空白字符，只经私有env文件载入；启动失败不回显值"
+    },
+    "MODEL_SERVICE_EMBEDDING_MODEL": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确qwen/qwen3-embedding-8b"
+    },
+    "MODEL_SERVICE_BUDGET_CURRENCY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确CNY"
+    },
+    "MODEL_SERVICE_BUDGET_TOTAL_LIMIT": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "十进制20；必须与既有外部账本上限相同，不能改值初始化新余额"
+    },
+    "MODEL_BUDGET_EXPECTED_IDENTITY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "仅由既有系统用户私有绑定经拥有者检查导出到私有运行env；与同一外部账本identity逐事务相同，不接受客户端值或自动adopt"
+    }
+  },
+  "configuration_flow": "保留output/model-service/.env既有八字段且不打印/复制到公开证据；固定准备器只读取embedding三个字段与两个budget字段，不载入chat三个字段，核对固定origin/model/CNY20以及系统私有绑定/卷nonce，再以限制ACL写入新私有gateway env；MODEL_GATEWAY_TOKEN独立生成并仅backend/gateway持有。根配置登记新增八个键且.env.example全部空值。backend不读取或继承模型/预算秘密，admin/MySQL/parser/OCR/frontend均不取得新秘密。缺失/空白/未知/非法配置使所属进程启动非零，不影响不依赖模型的旧读取与health；准备器不得initialize/reset/adopt账本。",
+  "service": {
+    "name": "model-gateway",
+    "origin": "http://model-gateway:8093",
+    "private_openapi": "docs/contracts/semantic-v1/openapi.private.json",
+    "user": "65532:65532",
+    "read_only": true,
+    "memory_bytes": 134217728,
+    "cpus": 1,
+    "pids_limit": 32,
+    "tmpfs_bytes": 16777216,
+    "cap_drop": "ALL",
+    "no_new_privileges": true,
+    "host_ports": [],
+    "networks": "仅backend/gateway独占internal semantic_model，以及仅gateway连接的模型出站网络；无data/proxy/宿主端口/数据库/其他容器秘密。backend继续无公网；gateway无MySQL权限。",
+    "mount": "仅固定external volume campusclaw-model-budget-v1到/ledger可写、私有只读gateway配置；不挂整个仓库、用户目录、Docker socket或chat配置。Ledger缺失/损坏/nonce或identity错配启动拒绝，不自动新建。",
+    "concurrency": "最多2个query请求和1个document请求并行，独立有界准入且满额429/busy；每RPC独立Client诊断状态，账本共享且逐事务校验。无后台自动付费重试，不暴露calibration_batch。",
+    "probe": "内部Bearer GET /internal/health，500ms总预算，Compose timeout1秒，只验证本地绑定/SQLite/profile；不调用模型。backend启动不depends_on gateway健康，公开health只真实MySQL Ping。",
+    "shutdown": "SIGTERM停止准入、取消请求并关闭当前连接，等待有界非daemon线程；begin_send后的不明账单继续held，原15秒宽限内退出。"
+  },
+  "outbound": {
+    "provider": "仅https://openrouter.ai:443/api/v1/embeddings，模型qwen/qwen3-embedding-8b与nebius/bf16，不允许fallback；原生公网A/AAAA校验、IP固定、严格CA/SAN/SNI/Host，禁环境代理/重定向/用户URL。",
+    "dns": "固定Google DoH https://dns.google/resolve，对端8.8.8.8且保留dns.google严格TLS，精确openrouter.ai/A与edns_client_subnet=0.0.0.0/0；仅有效公网结果按TTL最多60秒缓存，不提供通用DNS代理。",
+    "data": "向OpenRouter及其Nebius处理方发送本班有权检索资料的title+LF+quote，或固定query instruction+规范化q；不发送账号、学生答案、班级ID、访问令牌、密钥或金标准。训练路由data_collection=deny不等同供应商账户零保留；仅保留必要本地费用和运行标识。模型结果绝不授予班级权限。",
+    "budget": "沿用既有同一20CNY外部账本与系统私有identity/nonce绑定；全部已收费/unknown保留。请求单价0.01USD/百万Token、原生最大40960Token/输入、每输入4096微CNY预留。可信原生cost超请求单价或用户单价先记实际再永久阻断，按receipt-price-v1.json；不明费用继续全额held，禁止自动释放。SQL恢复、重建和Compose重启不改变账本。"
+  },
+  "private_rpc": {
+    "input": "JSON拒绝未知/重复键，最多1048576字节，UTF8每query输入<=12288字节、显式document<=17185字节（source-input-v2）、总<=131072，禁止孤立代理码点及除LF/TAB之外控制符。query恰好一个带固定instruction的合法规范化q；document1..16个精确title+LF+quote，不截断。attempt32hex由可信调用者持久化且唯一。",
+    "output": "每向量精确16384字节小端f32的canonical base64、SHA256、完整唯一index0..N-1，4096个finite坐标且L2平方范数误差<=1e-5。只在原生可信费用结算后返回成功；接收端复核全部字段、计数、attempt/profile、费用和每段输入对应。",
+    "budgets_ms": {
+      "query": 10000,
+      "document": 20000,
+      "ledger_failure_cleanup": 100,
+      "public_semantic_total": 11000,
+      "other_public": 5000,
+      "public_mysql_health": 3000
+    },
+    "error_mapping": {
+      "400": [
+        "invalid_request"
+      ],
+      "401": [
+        "unauthenticated"
+      ],
+      "409": [
+        "attempt_exists"
+      ],
+      "429": [
+        "busy"
+      ],
+      "503": [
+        "model_unavailable",
+        "budget_unavailable",
+        "budget_exhausted",
+        "billing_unconfirmed",
+        "billing_limit_breached"
+      ],
+      "504": [
+        "model_timeout"
+      ]
+    },
+    "public_mapping": "内部401/409/429都表示调用链依赖异常，公开503且不暴露内部原因；真实用户配额31次才公开429。内部504或公共截止为504；其余失败503。非法公开参数先400，旧会话401、动作无权403、外班资源404保持原顺序。"
+  },
+  "observability": "JSON仅记录服务端request_id/job_id、阶段固定枚举、mode、耗时、tokens、实际整数微元、已结算/unknown计数及profile/version摘要；不记q/title/quote/输入向量/原生响应/钥/私有绑定identity/nonce/路径。故障、限流、费用不足有明确观测；监控不可发额外付费探测。",
+  "remaining_runtime_evidence": [
+    "准确第七制品构建/全依赖许可与零HIGH/CRITICAL实扫",
+    "prepared9真实迁移/dirty/repair/隔离恢复8",
+    "真实HTTP和页面/双班200对抗",
+    "正式100题质量与4vCPU/8GiB性能/费用",
+    "原完整gate及最终公开源扫描",
+    "后置远端收口"
+  ],
+  "runtime_binding": "runtime-binding-v1.json：固定私有只读/run/model-budget/binding.json与外部卷/ledger/runtime-binding-v1.json；宿主先实际核卷标签nonce/ready/identity，再显式O_EXCL准备marker。网关逐事务前后核两个文件及启动绑定；不自动初始化/修复，未准备marker必须启动拒绝。当前只实现隔离组件，真实宿主准备器/默认接线仍待。",
+  "gateway_implementation": "gateway-implementation-v1.json；新增源码组件尚不启用默认第七服务。固定expected文件由专属仅含绑定投影的只读元数据卷提供，保持严格权限校验。"
+}

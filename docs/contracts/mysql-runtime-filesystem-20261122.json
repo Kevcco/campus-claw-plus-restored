@@ -1,0 +1,90 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-expected-maintenance-filesystem",
+  "date": "2026-11-22",
+  "source_base": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "runtime_config": {
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "GOSU_VERSION=1.19",
+      "MYSQL_MAJOR=8.4",
+      "MYSQL_VERSION=8.4.13-1.el9",
+      "MYSQL_SHELL_VERSION=8.4.10-1.el9"
+    ],
+    "User": null,
+    "WorkingDir": "/",
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "mysqld"
+    ],
+    "ExposedPorts": {
+      "3306/tcp": {},
+      "33060/tcp": {}
+    },
+    "Volumes": {
+      "/var/lib/mysql": {}
+    },
+    "StopSignal": null,
+    "Healthcheck": null,
+    "OnBuild": null,
+    "Shell": null,
+    "Labels": null
+  },
+  "final_filesystem_layers": 1,
+  "expected_inventory": {
+    "identities": 120,
+    "before_sha256": "989ff3900641677c16b10d0e9561131af0e7b639edaf3b451f30abad81a48b0e",
+    "after_sha256": "5c8fafe1a1241edb41f3fe8bf498b0b62c47f480369439e81c6ac60d89e66051",
+    "allowed_changes": [
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "curl",
+          "7.76.1",
+          "40.el9_8.9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "curl",
+          "7.76.1",
+          "44.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libcurl",
+          "7.76.1",
+          "40.el9_8.9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libcurl",
+          "7.76.1",
+          "44.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  },
+  "rule": "全部有效文件/属性/许可证/元数据与runtime stage相同；只允许五RPM与Go版本的明确更新。旧完整文件系统合同及其历史实测保留，不把旧hash/0漏洞写成新制品证明。",
+  "security_contract": "docs/contracts/mysql-security-maintenance-20261120.json",
+  "previous_contract": {
+    "path": "docs/contracts/mysql-runtime-filesystem-20261121.json",
+    "sha256": "2d072ec390b54cce8812c521d27cc8cb206d997d810d024f42a36e3da11e94d8"
+  },
+  "reason": "Only one exact libxml2 package release changes; all 120 identities retained and original runtime config/single complete filesystem layer remain exact."
+}

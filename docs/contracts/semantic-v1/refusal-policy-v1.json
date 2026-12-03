@@ -1,0 +1,90 @@
+{
+  "status": "owner-frozen-development-selected-refusal-policy-v1-awaiting-production-tests-and-new-formal-cohort",
+  "owner": "小张",
+  "date": "2026-11-22",
+  "authority": "用户明确同意仅开发集改进拒答、重新冻结检索配置、新未见正式题复验；保留模型/供应商/全部质量目标/p95<=6秒/总20CNY。",
+  "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+  "identity": {
+    "version": "semantic-number-evidence-v1",
+    "base_profile_id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "number_evidence": {
+      "passages": 10,
+      "comparison": "all-explicit-query-number-values-in-vector-top10-evidence",
+      "normalization": "exact-rational-decimals-digits-simple-fractions-percent-English-cardinals-zero-to-ninety-nine-and-fraction-words-v1",
+      "unsupported": "disable-vector-branch; preserve-existing-full-query-literal-hybrid-branch"
+    },
+    "query_vector_cache": false
+  },
+  "identity_canonical": "{\"base_profile_id\":\"c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c\",\"number_evidence\":{\"comparison\":\"all-explicit-query-number-values-in-vector-top10-evidence\",\"normalization\":\"exact-rational-decimals-digits-simple-fractions-percent-English-cardinals-zero-to-ninety-nine-and-fraction-words-v1\",\"passages\":10,\"unsupported\":\"disable-vector-branch; preserve-existing-full-query-literal-hybrid-branch\"},\"query_vector_cache\":false,\"version\":\"semantic-number-evidence-v1\"}",
+  "development": {
+    "cohort": "development",
+    "documents": 6,
+    "chunks": 338,
+    "questions": 20,
+    "provider_calls": 0,
+    "formal_inputs_read": 0,
+    "selection": "先满足correct_empty>=9/10、true_answer>=8/10、Recall5>=0.64，再F1/Recall/MRR/少误答/较少证据段排序。",
+    "rejected": "v1词项覆盖36组均无可行项；原77组中直接提高cosine到0.8使true_answer降为3，不选择。",
+    "v2_candidates": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "selected_passages": 10,
+    "selected_metrics": {
+      "correct_empty": 9,
+      "true_answer": 9,
+      "false_answer": 1,
+      "recall_at_5": 0.64,
+      "mrr_at_10": 0.85,
+      "answerability_f1": 0.9
+    },
+    "normalization_correction": "最终双语言实现须补复合数词/分数/百分数/数字边界保护并在同一开发20题复核，不把边界修正作为另读正式题的理由。"
+  },
+  "compatibility": {
+    "base_embedding_profile_unchanged": true,
+    "source_key_input_digest_unchanged": true,
+    "manifest_adds": "retrieval_policy_id",
+    "old_new_heads": "双方按完整manifest摘要拒绝不匹配；必须显式新建job发布新head，不在旧head上静默换规则。",
+    "reuse": "仅完整验证既有profile/source/input/vector/settled证明后复用1000artifact；不再向供应商发送document。",
+    "sql": "保留schema9与全部已发布SQL不变。"
+  },
+  "formal": {
+    "new_unseen_questions": 100,
+    "answerable": 80,
+    "paraphrase": 50,
+    "exact": 30,
+    "no_answer": 20,
+    "queries": 200,
+    "warmups": 6,
+    "automatic_retry": false,
+    "old_v12": "全部失败/费用/标记保留，不用旧正式题选择新规则。",
+    "targets": {
+      "recall5": 0.85,
+      "mrr10": 0.75,
+      "paraphrase_gain": 0.1,
+      "exact_recall5": 0.9,
+      "correct_empty": 18,
+      "p95_ms": 6000
+    }
+  },
+  "unchanged": {
+    "model": "qwen/qwen3-embedding-8b",
+    "provider": "nebius/bf16",
+    "dimensions": 4096,
+    "document_ms": 20000,
+    "query_model_ms": 10000,
+    "public_query_ms": 11000,
+    "health_ms": 3000,
+    "budget_micro_cny": 20000000,
+    "unknowns": 13,
+    "root_gate_ms": [
+      600000,
+      180000,
+      300000,
+      600000
+    ]
+  },
+  "progress": "36/40；C3.1不勾、不归档；技术项旧通过不冒称新策略正式质量或最终gate通过。"
+}

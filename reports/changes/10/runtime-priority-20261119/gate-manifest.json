@@ -1,0 +1,121 @@
+{
+  "scope": "Actual full gate check542306/audit8273/secrets38353 exit0; verify558564 exit1 because standalone core180367 timeout; production/runtime children0, five tag cleanup0; no full pass",
+  "source_fingerprint": "1a70564adb52c9531e527ce7f9c9624697d0304d0219013ac2c9b87d2eb6f1bc",
+  "excluded_stale": [
+    "output/document-parser/scan/tests.json from22:44",
+    "output/document-parser/scan/parser.json from22:44; new scan not executed"
+  ],
+  "archive_sha256": "b878103166ccdd593dfddade5ec5ea8950602cf0b2b88b24a194d9925cf7cee5",
+  "files": [
+    {
+      "path": "output/application-image-verify/admin.json",
+      "bytes": 6551,
+      "sha256": "9024c436839363705981b5ddda93c0d24e78c597c95536c4449e8eb5d6d54cb9"
+    },
+    {
+      "path": "output/application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "6b0b8ba4f4e069037c77b408a7b75d4b3eae4712291b9ccc77a8e711d7b2d282"
+    },
+    {
+      "path": "output/application-image-verify/document-parser.json",
+      "bytes": 89588,
+      "sha256": "66701d0e61a4d4d5b60d558755df57d11b57976227f4d24aa065eb4afb213943"
+    },
+    {
+      "path": "output/application-image-verify/frontend.json",
+      "bytes": 162294,
+      "sha256": "b969e6a8e1ddbaef927e8bd1969ed2150201a610eb937a13800453faeb351aad"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "bytes": 16266,
+      "sha256": "ef497c01874e4095987ac7a1ea12d87b6543302f6471e60bab94886b669334ce"
+    },
+    {
+      "path": "output/document-parser/scan/results.json",
+      "bytes": 33105,
+      "sha256": "eb44bafec421580e2ff0be497cf2e3d75fa791c1fca33a58080997590f0598cc"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "bytes": 266920,
+      "sha256": "65fa6e93dfdcfe465cf76ebf7d4c0527ff983690c6a636e4ffa8bf6ee7d1fab0"
+    },
+    {
+      "path": "output/identity/results.json",
+      "bytes": 27494,
+      "sha256": "b32a0a5b8afe5e667d09e64c4a9568d221f170f5a547992670b58908f830e4f7"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "bytes": 1768,
+      "sha256": "e2d2df22c283d54c5d78065c02fa99ff38126c32655469df30589974e9dffd02"
+    },
+    {
+      "path": "output/mysql-image-verify/mysql.json",
+      "bytes": 1185193,
+      "sha256": "07f7ee51352e9706fe7570959b70cde8d857af7d2d27c07d1bc405e5fdde3330"
+    },
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "bytes": 10655,
+      "sha256": "8eaf0cbf4f82df0eacbe6d4bfa70f48307567eba0b13ef5df7676e0f03beab84"
+    },
+    {
+      "path": "output/npm-audit/results.json",
+      "bytes": 1997,
+      "sha256": "5fe8f874ce9d21a2d726c38c0dcda509b4ace4aaf3618ab9dd0d4579d2a91246"
+    },
+    {
+      "path": "output/service-batches/results.json",
+      "bytes": 4850,
+      "sha256": "462466412d4c66bdb3dddfa44f005e8d93947e85388f42cff6abf72e51c5df46"
+    },
+    {
+      "path": "output/verification/gate-results.json",
+      "bytes": 646,
+      "sha256": "d8d647a3b6e86596a45c5a6a3c01619f624bf1796dcac509640cf68e8c0f16c6"
+    },
+    {
+      "path": "output/verification/replay-priority-runtime.mjs",
+      "bytes": 1347,
+      "sha256": "f88066a6f7c7a39aad6ea8f7459158487bb6010eb4ac36059a033429efcf2837"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/gate.txt",
+      "bytes": 52598,
+      "sha256": "592a3a24b2c07f2c95ed83c4358d6173f00aca2391a21222a5c164a7e02cf5e8"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/live-runtime-slots.json",
+      "bytes": 341,
+      "sha256": "8b8cd3e87b5b66498df34fcfc98963c5178518ff6d90525e4e96e8a2d0e5d113"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/live-stage-overlap.json",
+      "bytes": 413,
+      "sha256": "42d5fb8d083eb5fef2fa9c15600e09f374d9f3f050c37f72871d0d103735d03e"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/partial-runtime-replay.json",
+      "bytes": 3484,
+      "sha256": "fe67ec5f97e1e9814ea22bdbca67fb08f8d2bfd367c5077c82d9fa957044c155"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/remote-status.json",
+      "bytes": 217,
+      "sha256": "d4b6cfb9eac69850fdad73a779241bd24cb76cd0a6f561428b1ee81ef0a9c0a0"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/source-after.json",
+      "bytes": 161,
+      "sha256": "876065700680a71d82a5394a09ca7ed9c2b02db431abf4f28bd02d6446087fa8"
+    },
+    {
+      "path": "output/verification/runtime-priority-gate/source.json",
+      "bytes": 161,
+      "sha256": "876065700680a71d82a5394a09ca7ed9c2b02db431abf4f28bd02d6446087fa8"
+    }
+  ]
+}

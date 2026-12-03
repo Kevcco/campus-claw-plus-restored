@@ -1,0 +1,120 @@
+{
+  "scope": "Actual full gate four stages0, original thresholds/600s retained; not CI/main or whole proposals complete",
+  "source_fingerprint": "8d681963711d298be32940de6d7214110979281f401f9087457a108215f5c7f3",
+  "durations_ms": {
+    "check": 494344,
+    "audit": 6349,
+    "secret-scan": 30028,
+    "verify": 595056
+  },
+  "https_scan_overlap_ms": 15361,
+  "peak_stages": 2,
+  "archive_sha256": "14d1348766600a84dde86527e8fae46da51c08347e20be806e6d6fee23801bd7",
+  "files": [
+    {
+      "path": "output/application-image-verify/admin.json",
+      "bytes": 6551,
+      "sha256": "0a97dbd1bace20414827497c6c020cc187b6f4c50e528795bce26cd4ff58286d"
+    },
+    {
+      "path": "output/application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "afca71b73675d0712180947b20ab57f0ae13a06d93642a747605a1827463c9c7"
+    },
+    {
+      "path": "output/application-image-verify/document-parser.json",
+      "bytes": 89588,
+      "sha256": "44f8940d6df157a3d15ed2beb16ce43285e9f6e868113ab4b428a49a8cd3a55c"
+    },
+    {
+      "path": "output/application-image-verify/frontend.json",
+      "bytes": 162295,
+      "sha256": "5109c72dfb3bb820be37d2271f45d2e97bc8b25c51dce60a6ebbb03b2751197a"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "bytes": 15946,
+      "sha256": "c9ff45643137cad4a6d185ca8a90a911abf5ab8af553c65bcffda5fe40a17ebd"
+    },
+    {
+      "path": "output/document-parser/scan/parser.json",
+      "bytes": 89417,
+      "sha256": "78645793c5047f1535474b55c273af13a2ae19ec3b190f62edb5fe1658dfb426"
+    },
+    {
+      "path": "output/document-parser/scan/results.json",
+      "bytes": 43142,
+      "sha256": "90e6d2faa1cbd5cfb993a84321206b04e7dc960fa82e187d877814d0601cedd6"
+    },
+    {
+      "path": "output/document-parser/scan/tests.json",
+      "bytes": 7160,
+      "sha256": "9cd5e53c389284a71e37a1ea1cd0c3c30d8ceee40407abcf2f60539fcf10ee7b"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "bytes": 266153,
+      "sha256": "7d80f77d3d6e369cae8044d8ed2be49e3cd15bf6f2b3ee2b5faeafbb7e02308d"
+    },
+    {
+      "path": "output/identity/results.json",
+      "bytes": 27619,
+      "sha256": "59ab31b05217c521f6f981a42648936278290f4fe3d336ff81d7c01f99725fbe"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "bytes": 1768,
+      "sha256": "b59b18a88e37344d4668ac428a33f166e78d55c0bf05c01fd329dfc5a4f6c498"
+    },
+    {
+      "path": "output/mysql-image-verify/mysql.json",
+      "bytes": 1185194,
+      "sha256": "c2966e53b4fb6452b6e9b7bf4d9163ae4475132ce88ced0dbb88d7bd876bd6f5"
+    },
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "bytes": 10923,
+      "sha256": "688f23292b64ad7109e415e42c053e73bb01f305b19cad0b4699e81eace8c10a"
+    },
+    {
+      "path": "output/npm-audit/results.json",
+      "bytes": 1997,
+      "sha256": "4d5c2e5aae32c4a812512022dac5f68a080342030000d89cec3a4c79ab2f151e"
+    },
+    {
+      "path": "output/service-batches/results.json",
+      "bytes": 9591,
+      "sha256": "d63a82f74145f5bf2588e344e3f413364f520c451bc529d34c72d728735fffee"
+    },
+    {
+      "path": "output/verification/component-phase-gate/gate.txt",
+      "bytes": 53691,
+      "sha256": "0cddc7d0a7ec5266ed755a3be93754e44ddcea5d7b94014bdc3815e43132dab3"
+    },
+    {
+      "path": "output/verification/component-phase-gate/live-phase-sample.json",
+      "bytes": 402,
+      "sha256": "1276db43e827c4bc382fec96066a9780d325873a9a23b63bd35c64d9e6e2827b"
+    },
+    {
+      "path": "output/verification/component-phase-gate/source-after.json",
+      "bytes": 161,
+      "sha256": "d5a13804e81ae59460dc4cd91cf5dd99c4272567bcca1ac5cb25a950b53693c5"
+    },
+    {
+      "path": "output/verification/component-phase-gate/source.json",
+      "bytes": 161,
+      "sha256": "d5a13804e81ae59460dc4cd91cf5dd99c4272567bcca1ac5cb25a950b53693c5"
+    },
+    {
+      "path": "output/verification/component-phase-gate/validated-summary.json",
+      "bytes": 3015,
+      "sha256": "4683eac829310e917292a78c9e7742cf399b1f0f23129920b6d74a8050c6b46f"
+    },
+    {
+      "path": "output/verification/gate-results.json",
+      "bytes": 646,
+      "sha256": "d134e3a1d0456e445c87a2af100da9beb1a0c40de237b449b91915ce27860f5f"
+    }
+  ]
+}

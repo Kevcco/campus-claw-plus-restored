@@ -1,0 +1,520 @@
+{
+  "owner": "小张",
+  "date": "2026-11-20",
+  "frozen_at": "2026-11-20T10:08:38.441020+00:00",
+  "status": "owner-frozen-local-source-activation",
+  "change": "2026-11-13-materials-document-intelligence",
+  "authorization": "docs/contracts/local-development-scope.json",
+  "scope": "只切本工作树源码，使用新独占本机候选验收；不提交/暂存/远端，不升级持有人库或既有预览",
+  "runtime_activation": true,
+  "validation_status": "pending-real-model-default-https-restore-and-original-full-gate",
+  "baseline": {
+    "target": 8,
+    "current_operations": 35,
+    "active_blank_keys": 17,
+    "artifacts": 6,
+    "files": {
+      "compose.yaml": "a332c44b6e5baf77108c2ae6ee79c9572f16de9ef4c56e3bfb5728cae8e61308",
+      ".env.example": "6afbe63d1a2109323dec9548f9694ea5282f411052b11f5bf2cb3dadd4eec45a",
+      "docs/contracts/config-register.json": "0f967a6728242e930a2a98352b874a15ecc8c3e2e1809df241ef211c77efadb2",
+      "docs/contracts/endpoint-register.json": "fe7e247aca37dcc9df72b4df953b7879d14c0929256fa17551a5b422fe6d733f",
+      "docs/contracts/openapi.yaml": "c2d451ccd49d7c06cc2df811aaf16b0dbc4bbb8eadbf189dde681c513a678b99",
+      "docs/contracts/document-integration.json": "5879c23662d69fb4eb6561a04aabf18532d31e47c10186501f726b6b04bec233",
+      "deploy/service-batches.json": "24c2ff6ec468d3fde052ee9470110317a065371eaa639a935c2ce9bc7618ab06",
+      "backend/internal/migrations/target.go": "2e4513e31567c9075f9db852c20110854c78665463792cf84af5c6e63e45308b"
+    }
+  },
+  "current": {
+    "target": 9,
+    "current_operations": 37,
+    "active_blank_keys": 25,
+    "artifacts": 7
+  },
+  "keyword_operation_baseline": {
+    "operationId": "document_get_document_search",
+    "summary": "本班PDF/Word关键词搜索",
+    "x-contract-status": "current",
+    "x-owner-change": "04E",
+    "x-spec-change": "openspec/changes/2026-11-13-materials-document-intelligence",
+    "security": [
+      {
+        "BearerAuth": []
+      }
+    ],
+    "x-budget-ms": 5000,
+    "x-authorization": {
+      "roles": [
+        "teacher",
+        "student"
+      ],
+      "class_scope": "server_session",
+      "student_visibility": "ready originals or valid same-snapshot published OCR review for scanned PDF/PNG/JPEG",
+      "cross_class": 404,
+      "order": [
+        "authentication",
+        "action",
+        "resource",
+        "business"
+      ],
+      "rejected_business_side_effects": false
+    },
+    "x-request-rules": {
+      "unknown_query": "reject",
+      "duplicate_parameters": "reject",
+      "unknown_body": "reject",
+      "get_body": "reject"
+    },
+    "parameters": [
+      {
+        "name": "q",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "$ref": "./schemas/KeywordSearchParameters.schema.json#/properties/q"
+        },
+        "x-normalization": {
+          "trim": "Unicode_White_Space",
+          "min_codepoints": 1,
+          "max_codepoints": 2000,
+          "control_characters": "reject",
+          "before_schema": true
+        },
+        "description": "URL解码后先按Unicode White_Space TrimSpace，再按共享Schema校验规范化q；原值允许边界空白，去空白后须1..2000码点且无控制字符。"
+      },
+      {
+        "name": "mode",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "keyword"
+          ],
+          "default": "keyword"
+        }
+      },
+      {
+        "name": "top_k",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 4
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "候选；只有实现、授权、真实验收及原子激活后才可调用。202仅持久受理，不代表解析或OCR已完成。",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            },
+            "description": "不缓存授权资料"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/DocumentSearchResponse.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "mode": "keyword",
+                  "items": [
+                    {
+                      "document_id": "1",
+                      "chunk_id": "2",
+                      "document_version": 1,
+                      "title": "课程资料",
+                      "location": {
+                        "kind": "pdf_page",
+                        "unit": 2,
+                        "char_start": 10,
+                        "char_end": 19
+                      },
+                      "quote": "第二页：向量检索。",
+                      "url": "/api/v1/documents/1"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "VALIDATION_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "description": "禁止缓存身份相关资料和错误",
+            "schema": {
+              "const": "no-store"
+            }
+          }
+        },
+        "x-error-code": "VALIDATION_ERROR",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/Error.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "请求未完成",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "UNAUTHENTICATED",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "description": "禁止缓存身份相关资料和错误",
+            "schema": {
+              "const": "no-store"
+            }
+          }
+        },
+        "x-error-code": "UNAUTHENTICATED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/Error.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "请求未完成",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "FORBIDDEN",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "description": "禁止缓存身份相关资料和错误",
+            "schema": {
+              "const": "no-store"
+            }
+          }
+        },
+        "x-error-code": "FORBIDDEN",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/Error.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "请求未完成",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      },
+      "503": {
+        "description": "DEPENDENCY_UNAVAILABLE",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "description": "禁止缓存身份相关资料和错误",
+            "schema": {
+              "const": "no-store"
+            }
+          }
+        },
+        "x-error-code": "DEPENDENCY_UNAVAILABLE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/Error.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "error": {
+                    "code": "DEPENDENCY_UNAVAILABLE",
+                    "message": "请求未完成",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      },
+      "504": {
+        "description": "UPSTREAM_TIMEOUT",
+        "headers": {
+          "X-Request-ID": {
+            "description": "服务端生成并与JSON日志关联",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            }
+          },
+          "Cache-Control": {
+            "description": "禁止缓存身份相关资料和错误",
+            "schema": {
+              "const": "no-store"
+            }
+          }
+        },
+        "x-error-code": "UPSTREAM_TIMEOUT",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/Error.schema.json"
+            },
+            "examples": {
+              "contract": {
+                "value": {
+                  "error": {
+                    "code": "UPSTREAM_TIMEOUT",
+                    "message": "请求未完成",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "x-citation": {
+      "authorization": "filter_before_search_and_recheck_persisted_source",
+      "location": "unicode_codepoint_half_open",
+      "source_version": "exact",
+      "quote": "exact_persisted_substring",
+      "cross_location_chunks": false,
+      "dependency_failure": "503_or_504_never_empty"
+    }
+  },
+  "baseline_outbound": [
+    {
+      "url": "http://mcp:8090/mcp",
+      "enabled": false,
+      "required_approvals": [
+        "03",
+        "07C"
+      ],
+      "constraints": [
+        "精确scheme/服务/端口/path",
+        "无userinfo/query/fragment/redirect",
+        "解析目标为本项目网络服务"
+      ],
+      "removal": "不再使用受控MCP服务时移除"
+    },
+    {
+      "url": "http://document-parser:8091",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "精确origin及GET /health、POST /v1/parse",
+        "仅backend/parser独占internal网络，无宿主端口/数据库或模型秘密/互联网",
+        "无userinfo/query/fragment/redirect/环境代理，禁止用户URL"
+      ],
+      "removal": "停用私有解析服务时移除本精确例外"
+    },
+    {
+      "url": "http://document-ocr:8092",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "精确origin及GET /health、POST /internal/ocr",
+        "仅backend/OCR独占internal网络，无宿主端口/数据库或模型服务秘密/互联网",
+        "无userinfo/query/fragment/redirect/环境代理，禁止用户URL"
+      ],
+      "removal": "停用私有OCR服务时移除此精确例外"
+    }
+  ],
+  "component_contracts": {
+    "docs/contracts/semantic-v1/openapi.public.json": "868675a96ae2ff129259d3a953743389632e9da3591946abde3d7b10f518fd6a",
+    "docs/contracts/semantic-v1/SemanticPublic.schema.json": "df7bb3f80f0bcd904add85cad71ad59f1aac836c5ffbf8ca4fdd14b159625bde",
+    "docs/contracts/semantic-v1/profile-v1.json": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+    "docs/contracts/semantic-v1/runtime.json": "90b22b97ae9d7b9f6170e1eb57e9ec9e35417258c6fe3b0e80bcf91d1c427a8e"
+  },
+  "preconditions": {
+    "semantic-http": "55f0a44dcf8fe763d91e8ae7e21a50965e765b626992b8524fecfa9228fca35a",
+    "semantic-runtime": "51ae5cd5c61d6b4fdab36d8f3ce90794440b9934d587facb117a19c5d1d7483b",
+    "semantic-frontend-component": "b41f455a7ef7e79a5abf8c8d9ee37fb9afbab2886ca49c69a75c3ad9cc6bf880",
+    "model-gateway-runtime-v2": "da3efea2e187346c2529bdca8a0a94b7ef46070d29346d17770cbbcf2ffb9786",
+    "model-gateway-active-body": "b1811d2a5d4cfa2c002fab788f13b82fa2c8e9e7c45bfb540741998a788dabff",
+    "semantic-migration9": "15275af50b8ac77b270924bcf5e7721b5343bdc0278e19b8c7e79b29c5c71a3f"
+  },
+  "model_configuration": {
+    "MODEL_GATEWAY_URL": {
+      "consumers": [
+        "backend"
+      ],
+      "validation": "精确http://model-gateway:8093，无userinfo/query/fragment/其他端口、路径或重定向"
+    },
+    "MODEL_GATEWAY_TOKEN": {
+      "consumers": [
+        "backend",
+        "model-gateway"
+      ],
+      "validation": "32随机字节的小写64位hex；恒定时间Bearer比较，不出日志/前端"
+    },
+    "MODEL_SERVICE_EMBEDDING_BASE_URL": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确https://openrouter.ai/api/v1"
+    },
+    "MODEL_SERVICE_EMBEDDING_API_KEY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "16..4096个ASCII可打印非空白字符，只经私有env文件载入；启动失败不回显值"
+    },
+    "MODEL_SERVICE_EMBEDDING_MODEL": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确qwen/qwen3-embedding-8b"
+    },
+    "MODEL_SERVICE_BUDGET_CURRENCY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "精确CNY"
+    },
+    "MODEL_SERVICE_BUDGET_TOTAL_LIMIT": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "十进制20；必须与既有外部账本上限相同，不能改值初始化新余额"
+    },
+    "MODEL_BUDGET_EXPECTED_IDENTITY": {
+      "consumers": [
+        "model-gateway"
+      ],
+      "validation": "仅由既有系统用户私有绑定经拥有者检查导出到私有运行env；与同一外部账本identity逐事务相同，不接受客户端值或自动adopt"
+    }
+  },
+  "private_files": {
+    "backend": "${IDENTITY_STATE_DIR}/model-backend.env",
+    "model-gateway": "${IDENTITY_STATE_DIR}/model-gateway.env",
+    "preparation": "从既有固定output/model-gateway/runtime两文件由显式本机候选准备器复制到新候选目录；不修改旧目录/源配置，不重新初始化或adopt账本。CI只用自有测试卷/伪密钥，不挂项目真预算或调用模型。"
+  },
+  "database": {
+    "target": 9,
+    "startup": "server/admin精确9，服务无DDL；旧8保留独立可运行源码和准确已审制品，源9不做有数据down",
+    "baseline_retention": "reports/changes/10/security-maintenance-20261120/schema8-retention.json",
+    "old_sql": "旧SQL1..8逐字不变，独立恢复8及源9保留"
+  },
+  "network": {
+    "semantic_model": {
+      "internal": true,
+      "members": [
+        "backend",
+        "model-gateway"
+      ]
+    },
+    "semantic_egress": {
+      "internal": false,
+      "members": [
+        "model-gateway"
+      ]
+    },
+    "constraints": "backend无公网，网关无data/proxy/MySQL权限；无宿主端口或外部调用者URL。原parser/OCR网络和所有旧权限保持。"
+  },
+  "budget": "同一既有CNY20账本/私有绑定，原charged2788/held65536微元及四笔unknown保留；备份/重建/退出不重置或释放；无自动付费重试。",
+  "health": "每请求真实MySQL Ping/3秒原200/503载荷，不绑定网关健康；网关私有500ms探针不发模型。",
+  "gate": "保留原全部check/audit/secret/verify场景及600/180/300/600秒；严格旧合同投影前先验证完整新合同，准确同轮七制品0HIGH/CRITICAL，真实模型/API页面/停机kill/备份独立恢复与C3另留真实证据。",
+  "remaining": [
+    "真实模型索引/查询与费用/时限",
+    "默认HTTPS/API页面及完整网络",
+    "已发送模型/PID1停机和真实kill恢复",
+    "准确已审9到独立8的HTTPS恢复",
+    "原完整gate/最终公共源扫描及C3质量/200越权/性能",
+    "远端及五提案整体收口"
+  ]
+}

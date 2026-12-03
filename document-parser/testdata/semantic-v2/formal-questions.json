@@ -1,0 +1,1649 @@
+{
+  "format_version": 1,
+  "id": "semantic-v2-formal-1",
+  "owner": "小张",
+  "status": "owner-frozen-formal-only",
+  "cohort": "formal",
+  "created_utc": "2026-11-19T12:59:05.663174+00:00",
+  "corpus_archive_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-22",
+    "DI-SC-23"
+  ],
+  "annotation_policy": "Owner authored and source-reviewed before project model/ranking execution. Paraphrase gold comprises direct substantive answer support, including additional directly corroborating explanations or demonstrations; headings, topic-only mentions, question-only exercises and different experimental outcomes are excluded. Three stems were clarified for the two-bowl likelihood, original gamma-Poisson model and pregnancy mean before any score. Exact tasks are literal phrase lookups: every actual case-sensitive occurrence in all1000 formal paragraphs is gold, with its original source section and reason; no paraphrase is silently substituted. No-answer labels identify missing information or changed assumptions in this frozen excerpt collection, not a claim about all knowledge. No gold enters model document inputs.",
+  "partition_policy": "One paraphrase per each of50 formal source chapters, plus30 exact literal lookups and20 nearby no-answer tasks. Formal chapters are disjoint from Python9, Stats8 and Bayes6 development chapters. Only the separate20 development questions may calibrate thresholds; this formal set is evaluated once after parameters are sealed and is never a tuning input.",
+  "questions": [
+    {
+      "id": "formal-p01",
+      "kind": "paraphrase",
+      "query": "What is the difference between the GSS fields polviews and partyid?",
+      "answer_summary": "polviews records political views on a liberal-to-conservative scale; partyid records political-party affiliation.",
+      "relevant": [
+        {
+          "document_key": "bayes-c01-a",
+          "chunk_key": "bayes-c01-a:p5",
+          "quote_sha256": "42f7622af606f35006d3b8a32fba7029c7dd3c76a5b37e4e4a7fd229262b3aed",
+          "reason": "Direct supporting passage: polviews records political views on a liberal-to-conservative scale; partyid records political-party affiliation."
+        },
+        {
+          "document_key": "bayes-c01-a",
+          "chunk_key": "bayes-c01-a:p3",
+          "quote_sha256": "4bbcd716fd7f1dff1289fa50b868214a395064c205db851179250a4681fcfb49",
+          "reason": "The GSS variable list explicitly defines both political views and party affiliation."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p02",
+      "kind": "paraphrase",
+      "query": "Which two restrictions on the candidate explanations simplify a diachronic Bayesian update?",
+      "answer_summary": "The hypotheses are mutually exclusive (only one can be true) and collectively exhaustive (one must be true).",
+      "relevant": [
+        {
+          "document_key": "bayes-c02-a",
+          "chunk_key": "bayes-c02-a:p5",
+          "quote_sha256": "c76b2a9ac8945822faa786d18cfb7159227ad2d341e448d122881e6253653811",
+          "reason": "Direct supporting passage: The hypotheses are mutually exclusive (only one can be true) and collectively exhaustive (one must be true)."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p03",
+      "kind": "paraphrase",
+      "query": "What likelihood multiplier is applied to each bowls prior weight when the two-bowl Pmf is updated for a vanilla cookie?",
+      "answer_summary": "Multiply Bowl 1 weight by three quarters and Bowl 2 weight by one half for vanilla-cookie evidence.",
+      "relevant": [
+        {
+          "document_key": "bayes-c03-a",
+          "chunk_key": "bayes-c03-a:p5",
+          "quote_sha256": "ecbfe6190117e4b8cda18fba3cfc5cfffbc7f5081442e89ea0e1f1f44689d121",
+          "reason": "Direct supporting passage: Multiply Bowl 1 weight by three quarters and Bowl 2 weight by one half for vanilla-cookie evidence."
+        },
+        {
+          "document_key": "bayes-c02-a",
+          "chunk_key": "bayes-c02-a:p7",
+          "quote_sha256": "9f3c8b0bc50cb823c66ad0d745d4b6439ffa9a56c0d13292935da9440c3af042",
+          "reason": "The two-bowl table gives each prior, vanilla likelihood and their product."
+        },
+        {
+          "document_key": "bayes-c02-a",
+          "chunk_key": "bayes-c02-a:p8",
+          "quote_sha256": "e8e0429c5d14b6416c7fecf21fff675aa6f5b85011d58f9b54c501535d9bf786",
+          "reason": "The completed two-bowl table explicitly displays vanilla likelihoods 0.75 and 0.50 beside the prior weights."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p04",
+      "kind": "paraphrase",
+      "query": "For the coin experiment, what total probability is assigned to outcomes at least as extreme as 140 heads by combining both tails?",
+      "answer_summary": "Each tail has probability about 3.3 percent; together outcomes as extreme as 140 heads have probability about 6.6 percent.",
+      "relevant": [
+        {
+          "document_key": "bayes-c04-a",
+          "chunk_key": "bayes-c04-a:p5",
+          "quote_sha256": "1ba7015e5fbf9aa1256790107031f7da522c26ebd97004ad915d33947356b653",
+          "reason": "Direct supporting passage: Each tail has probability about 3.3 percent; together outcomes as extreme as 140 heads have probability about 6.6 percent."
+        },
+        {
+          "document_key": "bayes-c04-a",
+          "chunk_key": "bayes-c04-a:p4",
+          "quote_sha256": "fb5fdc835376f82f01df37514b87ee8a73539a5918149b1d4c1971fed2c5f159",
+          "reason": "Computes the upper-tail probability for 140 heads, the matching tail used in the combined extreme-outcome calculation."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p05",
+      "kind": "paraphrase",
+      "query": "Which three locomotive labels are fed into the experiment that varies the upper bound of the train-count prior?",
+      "answer_summary": "The three observed train labels are 30, 60 and 90, reused while the prior upper bound changes.",
+      "relevant": [
+        {
+          "document_key": "bayes-c05-a",
+          "chunk_key": "bayes-c05-a:p5",
+          "quote_sha256": "23037fa4980a0f76cea83e68d8772a7beae01b1adecb6c81ee54f4529006cb5e",
+          "reason": "Direct supporting passage: The three observed train labels are 30, 60 and 90, reused while the prior upper bound changes."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p06",
+      "kind": "paraphrase",
+      "query": "How does the array calculation keep only the best three results from each row of four dice?",
+      "answer_summary": "Sort each row, take columns from index one onward to discard the smallest result, then sum the remaining three.",
+      "relevant": [
+        {
+          "document_key": "bayes-c07-a",
+          "chunk_key": "bayes-c07-a:p5",
+          "quote_sha256": "ca7ac5802b23e0cdeda8ca72ce5ad2bc3ed4cacedb604f4aea7129fd6df196d2",
+          "reason": "Direct supporting passage: Sort each row, take columns from index one onward to discard the smallest result, then sum the remaining three."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p07",
+      "kind": "paraphrase",
+      "query": "After computing Poisson likelihoods for four goals, how is the prior converted into a posterior?",
+      "answer_summary": "Multiply the prior weights by the Poisson likelihoods of four goals and normalize the resulting weights.",
+      "relevant": [
+        {
+          "document_key": "bayes-c08-a",
+          "chunk_key": "bayes-c08-a:p6",
+          "quote_sha256": "20743bdb219fe319540906bf8b4db0632c917a9e436ff626fe79e4248eb774f2",
+          "reason": "Direct supporting passage: Multiply the prior weights by the Poisson likelihoods of four goals and normalize the resulting weights."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p08",
+      "kind": "paraphrase",
+      "query": "What distribution and parameter values represent the error in the first Price Is Right showcase estimate?",
+      "answer_summary": "Use a normal error distribution with mean zero and standard deviation std_diff1.",
+      "relevant": [
+        {
+          "document_key": "bayes-c09-a",
+          "chunk_key": "bayes-c09-a:p5",
+          "quote_sha256": "7c79ef81f38cf27e2c4d8e691af28cb90f3a21d95d4c9551458164fe5147dfc0",
+          "reason": "Direct supporting passage: Use a normal error distribution with mean zero and standard deviation std_diff1."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p09",
+      "kind": "paraphrase",
+      "query": "Why is defining a biased coin using the observed flips an unfair way to compare it with a fair coin?",
+      "answer_summary": "Using the observed data to define biased favors a hypothesis chosen after seeing the outcome; biased should be defined in advance.",
+      "relevant": [
+        {
+          "document_key": "bayes-c10-a",
+          "chunk_key": "bayes-c10-a:p3",
+          "quote_sha256": "bd02a9c90669761c5938c335b8d78322faba12f25dff3b80b32f8677c6496664",
+          "reason": "Direct supporting passage: Using the observed data to define biased favors a hypothesis chosen after seeing the outcome; biased should be defined in advance."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p10",
+      "kind": "paraphrase",
+      "query": "In the joint table of the heights of A and B, what do the columns, rows and cell entries represent?",
+      "answer_summary": "Columns are possible heights of A, rows are possible heights of B, and cells are joint probabilities.",
+      "relevant": [
+        {
+          "document_key": "bayes-c11-a",
+          "chunk_key": "bayes-c11-a:p7",
+          "quote_sha256": "150741e04971deb6ed42c7aae460685bfec2f63d20cd9b87446fdd8fdb74825d",
+          "reason": "Direct supporting passage: Columns are possible heights of A, rows are possible heights of B, and cells are joint probabilities."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p11",
+      "kind": "paraphrase",
+      "query": "What pattern of differences within and between penguin species makes a measurement useful for classifying them?",
+      "answer_summary": "Measurements work best when species differ substantially while variation within each species is small.",
+      "relevant": [
+        {
+          "document_key": "bayes-c12-a",
+          "chunk_key": "bayes-c12-a:p2",
+          "quote_sha256": "5d942aa2b92e541f86a27724422f6ba78443efaad87821ef97964ba9f88d69ae",
+          "reason": "Direct supporting passage: Measurements work best when species differ substantially while variation within each species is small."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p12",
+      "kind": "paraphrase",
+      "query": "What changes in the center and spread of the treated group are suggested by the posterior picture?",
+      "answer_summary": "The treated group has a higher mean and a lower standard deviation; the mean difference is nearly ten points.",
+      "relevant": [
+        {
+          "document_key": "bayes-c13-a",
+          "chunk_key": "bayes-c13-a:p5",
+          "quote_sha256": "cafd85852ad5a7808c8d5af233e7cd76080fb6d3b4fff659cdf1c2d29d1abc64",
+          "reason": "Direct supporting passage: The treated group has a higher mean and a lower standard deviation; the mean difference is nearly ten points."
+        },
+        {
+          "document_key": "bayes-c13-a",
+          "chunk_key": "bayes-c13-a:p7",
+          "quote_sha256": "8bb0dd48de6f0a6b429b820be0ebf36e80e3940213f24088ebe645f54fd0a756",
+          "reason": "Quantifies the positive treated-minus-control mean difference at nearly ten points."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p13",
+      "kind": "paraphrase",
+      "query": "Why is a dog shelter stay that has not yet ended described as censored rather than deliberately concealed?",
+      "answer_summary": "The missing future departure has not happened yet; the value is unknown because of incomplete follow-up, not deliberate concealment.",
+      "relevant": [
+        {
+          "document_key": "bayes-c14-a",
+          "chunk_key": "bayes-c14-a:p6",
+          "quote_sha256": "dc27a95c2e77b65055860519da307734051acbf0357bf03cd327f279de54da44",
+          "reason": "Direct supporting passage: The missing future departure has not happened yet; the value is unknown because of incomplete follow-up, not deliberate concealment."
+        },
+        {
+          "document_key": "stats-c13-a",
+          "chunk_key": "stats-c13-a:p8",
+          "quote_sha256": "8e2ae07818d03bd836b6d6cb1bb3eb401d3e063c5606e4d43960feb712cd8519",
+          "reason": "Explains the same incomplete-follow-up meaning of censored: the missing value lies in an unknown future rather than being deliberately hidden."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p14",
+      "kind": "paraphrase",
+      "query": "In the worked bear-likelihood example with N equal to 100, what detection probability is assumed and which missing count must be computed?",
+      "answer_summary": "The example assumes detection probability p equal to 0.2 and computes k00, the number of unobserved bears, from N.",
+      "relevant": [
+        {
+          "document_key": "bayes-c15-a",
+          "chunk_key": "bayes-c15-a:p5",
+          "quote_sha256": "e4f315113104a75f95426ac25054edc73228eaa0ffe2fcd68d36660baf298bec",
+          "reason": "Direct supporting passage: The example assumes detection probability p equal to 0.2 and computes k00, the number of unobserved bears, from N."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p15",
+      "kind": "paraphrase",
+      "query": "In the linear representation of log odds, what do the intercept and slope mean?",
+      "answer_summary": "The intercept is the log odds at x equal to zero; the slope is the log of the likelihood ratio.",
+      "relevant": [
+        {
+          "document_key": "bayes-c16-a",
+          "chunk_key": "bayes-c16-a:p3",
+          "quote_sha256": "2523bbb06f2cc7a6eec30abeb331b41c16f73236654e44c41b1a5b0ce5fc9947",
+          "reason": "Direct supporting passage: The intercept is the log odds at x equal to zero; the slope is the log of the likelihood ratio."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p16",
+      "kind": "paraphrase",
+      "query": "Why does the joint prior have 64821 entries when the three parameter grids have 51, 41 and 31 choices?",
+      "answer_summary": "The joint grid enumerates every combination, so its size is the product 51 times 41 times 31, or 64821.",
+      "relevant": [
+        {
+          "document_key": "bayes-c17-a",
+          "chunk_key": "bayes-c17-a:p5",
+          "quote_sha256": "4dc5050dab9ddc1faa3c5949e856d34c8d74de5795cf44c6df376b985ed3915c",
+          "reason": "Direct supporting passage: The joint grid enumerates every combination, so its size is the product 51 times 41 times 31, or 64821."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p17",
+      "kind": "paraphrase",
+      "query": "Why can the constant factor be omitted from the gamma prior density during this posterior calculation?",
+      "answer_summary": "The posterior will be normalized anyway, so a common prior normalizing factor is unnecessary.",
+      "relevant": [
+        {
+          "document_key": "bayes-c18-a",
+          "chunk_key": "bayes-c18-a:p5",
+          "quote_sha256": "b725410e4c1cbb944a61bd8621dfffb73d26e6ab36c39695bcdc308cb8d97bd0",
+          "reason": "Direct supporting passage: The posterior will be normalized anyway, so a common prior normalizing factor is unnecessary."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p18",
+      "kind": "paraphrase",
+      "query": "Which sampling algorithm does PyMC3 use in the demonstrated gamma-Poisson inference example?",
+      "answer_summary": "The demonstrated PyMC3 example uses the No U-Turn Sampler, also called NUTS.",
+      "relevant": [
+        {
+          "document_key": "bayes-c19-a",
+          "chunk_key": "bayes-c19-a:p7",
+          "quote_sha256": "3091cb598f588a255c03a8766fee5e8daaaa7a1ed739b89ddaafa081bfe584ae",
+          "reason": "Direct supporting passage: The demonstrated PyMC3 example uses the No U-Turn Sampler, also called NUTS."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p19",
+      "kind": "paraphrase",
+      "query": "In the illustrative tumor-growth data, what median time to double the volume corresponds to 0.45 doublings per year?",
+      "answer_summary": "The illustrative median volume doubling time is 811 days, corresponding to 0.45 doublings per year.",
+      "relevant": [
+        {
+          "document_key": "bayes-c20-a",
+          "chunk_key": "bayes-c20-a:p3",
+          "quote_sha256": "b64ab74a809173e6782c396964bed0b4934d64835b563976e7949ad86fda5527",
+          "reason": "Direct supporting passage: The illustrative median volume doubling time is 811 days, corresponding to 0.45 doublings per year."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p20",
+      "kind": "paraphrase",
+      "query": "What does the caret under the invalid abs 42 statement indicate in the syntax error display?",
+      "answer_summary": "The caret shows the position at which Python discovered the syntax error.",
+      "relevant": [
+        {
+          "document_key": "python-c01-a",
+          "chunk_key": "python-c01-a:p5",
+          "quote_sha256": "3455970b44cfd9601d1af68d796aa4f7d8b232894a649b5a0a0b18ed6c847b2b",
+          "reason": "Direct supporting passage: The caret shows the position at which Python discovered the syntax error."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p21",
+      "kind": "paraphrase",
+      "query": "How can the mathematical constant pi be made available from the collection of functions in math?",
+      "answer_summary": "Import math to make its variables and functions available, then access the constant as math.pi.",
+      "relevant": [
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p5",
+          "quote_sha256": "ff3fd0860141ff1eded33dc56779f755ce79d479c74c13c27a72874d9f30d2f9",
+          "reason": "Direct supporting passage: Import math to make its variables and functions available, then access the constant as math.pi."
+        },
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p7",
+          "quote_sha256": "019d76a2fd7400ca2b4011347e67bff1ccfc2e2c12d56f5ac587c85c2ad8fb83",
+          "reason": "Shows import math and explains that importing exposes the modules variables and functions."
+        },
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p8",
+          "quote_sha256": "92979946793f63307ed0ceaefa055b89524a9d0cfb37eea1661c0e117d8d2006",
+          "reason": "Demonstrates access to the imported constant using math.pi in a print statement."
+        },
+        {
+          "document_key": "python-c04-b",
+          "chunk_key": "python-c04-b:p10",
+          "quote_sha256": "a3f406c646184ade22d5dd1b6c1238962b4065f45902d2146026ab6a10f486be",
+          "reason": "The actual turtle program imports math and accesses math.pi to calculate a circumference."
+        },
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p8",
+          "quote_sha256": "d45a67d82d51a9963da1beb6ac29994972815317f29a9501caab6069bc0f6126",
+          "reason": "Explicitly states that importing math enabled use of the modules variables and functions."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p22",
+      "kind": "paraphrase",
+      "query": "How does first_two_lines compose the four-Spam helper to produce two output lines?",
+      "answer_summary": "first_two_lines invokes repeat(spam, 4) twice, composing the four-Spam output into two lines.",
+      "relevant": [
+        {
+          "document_key": "python-c03-a",
+          "chunk_key": "python-c03-a:p5",
+          "quote_sha256": "8117df64a049d0cffa77fb08b4ac722d2da342b1a3db3cccc22621b5be87527a",
+          "reason": "Direct supporting passage: first_two_lines invokes repeat(spam, 4) twice, composing the four-Spam output into two lines."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p23",
+      "kind": "paraphrase",
+      "query": "How should the turning angle change with the requested number of sides when drawing a regular polygon?",
+      "answer_summary": "For n sides, turn through 360 divided by n degrees after each forward segment.",
+      "relevant": [
+        {
+          "document_key": "python-c04-a",
+          "chunk_key": "python-c04-a:p5",
+          "quote_sha256": "9a696fe315655255c74e37c3df69aa09d1cabab6f573f411395eea2cce909d80",
+          "reason": "Direct supporting passage: For n sides, turn through 360 divided by n degrees after each forward segment."
+        },
+        {
+          "document_key": "python-c04-b",
+          "chunk_key": "python-c04-b:p10",
+          "quote_sha256": "a3f406c646184ade22d5dd1b6c1238962b4065f45902d2146026ab6a10f486be",
+          "reason": "The complete turtle program defines polygon with angle 360/n and repeats the turn after each segment."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p24",
+      "kind": "paraphrase",
+      "query": "How does the remainder from dividing an integer by two choose between the even and odd branches?",
+      "answer_summary": "A remainder of zero when dividing by two selects the even branch; a remainder of one selects odd.",
+      "relevant": [
+        {
+          "document_key": "python-c05-a",
+          "chunk_key": "python-c05-a:p5",
+          "quote_sha256": "6d36f2cb0d972c636a252369b98e79f7a4b3e81cf14785ca4a4ac069104b2a93",
+          "reason": "Direct supporting passage: A remainder of zero when dividing by two selects the even branch; a remainder of one selects odd."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p25",
+      "kind": "paraphrase",
+      "query": "Why can the final return in absolute_value_extra_return never be reached?",
+      "answer_summary": "Both the negative and nonnegative branches return already, so execution cannot reach the extra final return.",
+      "relevant": [
+        {
+          "document_key": "python-c06-a",
+          "chunk_key": "python-c06-a:p5",
+          "quote_sha256": "bb7bf37ec774709665562f678de6a4920b954ec152cc1f4362ec9a64b0808f98",
+          "reason": "Direct supporting passage: Both the negative and nonnegative branches return already, so execution cannot reach the extra final return."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p26",
+      "kind": "paraphrase",
+      "query": "When a word is read from a line of words.txt, how are the newline and surrounding spaces removed?",
+      "answer_summary": "Apply line.strip() to remove whitespace, including newline, spaces and tabs, at both ends.",
+      "relevant": [
+        {
+          "document_key": "python-c07-a",
+          "chunk_key": "python-c07-a:p5",
+          "quote_sha256": "88f44edd6d0fafd3e4e021c617bead749b16a0d58285c11338895134b369aed3",
+          "reason": "Direct supporting passage: Apply line.strip() to remove whitespace, including newline, spaces and tabs, at both ends."
+        },
+        {
+          "document_key": "python-c07-a",
+          "chunk_key": "python-c07-a:p7",
+          "quote_sha256": "15bca9031ce924c6e71d3ab7c6bd18ba3d59085ecc841fa4b31733af09e44cbf",
+          "reason": "The actual words.txt counting loop applies line.strip() before using each word."
+        },
+        {
+          "document_key": "python-c18-a",
+          "chunk_key": "python-c18-a:p9",
+          "quote_sha256": "d2535be3f86dfa37262ad31179ffe8b157580431f9f128fe3f4ac4859757d6e1",
+          "reason": "The later words.txt example again uses line.strip() while constructing the word list."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p27",
+      "kind": "paraphrase",
+      "query": "How does compare_word decide whether its argument belongs before, after or at banana in alphabetical order?",
+      "answer_summary": "Compare the argument with banana using less than and greater than; the remaining equal case is banana itself.",
+      "relevant": [
+        {
+          "document_key": "python-c08-a",
+          "chunk_key": "python-c08-a:p5",
+          "quote_sha256": "605c844f3e857c59cb4a4b3979bb951f894e508d6191156edcce8ac0a534f5a1",
+          "reason": "Direct supporting passage: Compare the argument with banana using less than and greater than; the remaining equal case is banana itself."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p28",
+      "kind": "paraphrase",
+      "query": "What faster lookup structure is built by putting every word from word_list into the keys?",
+      "answer_summary": "A dictionary is built with words as keys, enabling the faster membership lookup.",
+      "relevant": [
+        {
+          "document_key": "python-c10-a",
+          "chunk_key": "python-c10-a:p5",
+          "quote_sha256": "fbcc049883a1445994da14297fd115cb075c1ca5164c35d35de7eeab914529a7",
+          "reason": "Direct supporting passage: A dictionary is built with words as keys, enabling the faster membership lookup."
+        },
+        {
+          "document_key": "python-c10-b",
+          "chunk_key": "python-c10-b:p6",
+          "quote_sha256": "a0c4174cadb1d17fb81048d20975d0df9f43ec981b3e549b2ba9e14681149e82",
+          "reason": "Explicitly recalls storing words as dictionary keys to obtain efficient in-operator membership."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p29",
+      "kind": "paraphrase",
+      "query": "Why is tuple assignment useful for exchanging the contents of two variables compared with conventional assignments?",
+      "answer_summary": "Tuple assignment can swap the values without the explicit temporary variable needed by conventional assignments.",
+      "relevant": [
+        {
+          "document_key": "python-c11-a",
+          "chunk_key": "python-c11-a:p5",
+          "quote_sha256": "ab6b01a47b2dd4a971bf5c2540be01d4c73b1429f8584d9af630b03ace0a8a47",
+          "reason": "Direct supporting passage: Tuple assignment can swap the values without the explicit temporary variable needed by conventional assignments."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p30",
+      "kind": "paraphrase",
+      "query": "Why does using second_element as the sorting key arrange word items by their frequencies?",
+      "answer_summary": "second_element returns t[1], so the sorting key is the frequency rather than the word.",
+      "relevant": [
+        {
+          "document_key": "python-c12-a",
+          "chunk_key": "python-c12-a:p5",
+          "quote_sha256": "842e6e4f2eb8a84a7f270c2e519eab5fe2d809ea2b8ed08435309b6d6f27aff8",
+          "reason": "Direct supporting passage: second_element returns t[1], so the sorting key is the frequency rather than the word."
+        },
+        {
+          "document_key": "python-c12-a",
+          "chunk_key": "python-c12-a:p6",
+          "quote_sha256": "8be624274a6d98ce62e7a1d482ed24e9589909380dd030b806a7c484afdfb2c3",
+          "reason": "The full print_most_common implementation uses key=second_element and prints sorted word frequencies."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p31",
+      "kind": "paraphrase",
+      "query": "How can the same path-building code choose the correct directory separator on different operating systems?",
+      "answer_summary": "Use os.path.join; it chooses a forward or backward separator appropriate to the operating system.",
+      "relevant": [
+        {
+          "document_key": "python-c13-a",
+          "chunk_key": "python-c13-a:p5",
+          "quote_sha256": "76094a0fd5a32290e0c26262243ba118867d5b06d66c411a4c4cc901296d0f00",
+          "reason": "Direct supporting passage: Use os.path.join; it chooses a forward or backward separator appropriate to the operating system."
+        },
+        {
+          "document_key": "python-c13-b",
+          "chunk_key": "python-c13-b:p10",
+          "quote_sha256": "adc0d0604f86977ac3f853ab6544a99d9a394f141761eed8c54f6f239777aeab",
+          "reason": "The directory walker demonstrates os.path.join(dirname, name), the path-building operation named in the explanation."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p32",
+      "kind": "paraphrase",
+      "query": "What changes does increment_time make directly to the supplied time object?",
+      "answer_summary": "It adds the supplied hours, minutes and seconds to the same objects hour, minute and second attributes in place.",
+      "relevant": [
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p5",
+          "quote_sha256": "296dbd833cf73a534bf89f499cc523f220e3681cd2ea2554e3d7cdf202db534e",
+          "reason": "Direct supporting passage: It adds the supplied hours, minutes and seconds to the same objects hour, minute and second attributes in place."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p33",
+      "kind": "paraphrase",
+      "query": "How do indentation and the parameter name self distinguish the Time method definition from the earlier function?",
+      "answer_summary": "The method definition is indented in the class, and its object parameter is named self.",
+      "relevant": [
+        {
+          "document_key": "python-c15-a",
+          "chunk_key": "python-c15-a:p5",
+          "quote_sha256": "94752091d49ff34b5a53642fae0701912c64b8f99780d38ca9a9717c9af3ea8c",
+          "reason": "Direct supporting passage: The method definition is indented in the class, and its object parameter is named self."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p34",
+      "kind": "paraphrase",
+      "query": "Which turtle operation moves to a position without drawing and which draws the connecting segment?",
+      "answer_summary": "jumpto moves to a position without drawing; moveto moves there while drawing the connecting segment.",
+      "relevant": [
+        {
+          "document_key": "python-c16-a",
+          "chunk_key": "python-c16-a:p5",
+          "quote_sha256": "65a241965a2f7cddc622093952f31ad3adbf4930b1d1a8bda686574d792e5251",
+          "reason": "Direct supporting passage: jumpto moves to a position without drawing; moveto moves there while drawing the connecting segment."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p35",
+      "kind": "paraphrase",
+      "query": "If a class has no greater-than special method, how can Python still evaluate the greater-than comparison?",
+      "answer_summary": "If __gt__ is absent, Python invokes __lt__ with the argument order reversed.",
+      "relevant": [
+        {
+          "document_key": "python-c17-a",
+          "chunk_key": "python-c17-a:p5",
+          "quote_sha256": "250158d8bc030ce74f1ba9cdea22e48010810b86aca47c76ccd7116a1b29271e",
+          "reason": "Direct supporting passage: If __gt__ is absent, Python invokes __lt__ with the argument order reversed."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p36",
+      "kind": "paraphrase",
+      "query": "What happens to the letter counts when the Counter for bans is added to the Counter for banana?",
+      "answer_summary": "Adding the two Counters gives a:4, n:3, b:2 and s:1 by combining letter counts.",
+      "relevant": [
+        {
+          "document_key": "python-c18-a",
+          "chunk_key": "python-c18-a:p5",
+          "quote_sha256": "7f7e69a1c368f88688f1ad588c4a8d2bdcd0fbeffb00f1b43f655710f2bd9af0",
+          "reason": "Direct supporting passage: Adding the two Counters gives a:4, n:3, b:2 and s:1 by combining letter counts."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p37",
+      "kind": "paraphrase",
+      "query": "Which six debugging activities does the final chapter recommend remembering for larger programs?",
+      "answer_summary": "The six activities are reading, running, ruminating, rubber-ducking, retreating and resting.",
+      "relevant": [
+        {
+          "document_key": "python-c19-a",
+          "chunk_key": "python-c19-a:p5",
+          "quote_sha256": "9f09828149f3b6b2d481059331990b4cf7e106b21f5505def2786b1da6a73d4f",
+          "reason": "Direct supporting passage: The six activities are reading, running, ruminating, rubber-ducking, retreating and resting."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p38",
+      "kind": "paraphrase",
+      "query": "Why are personal unpublished reports about whether first babies arrive late considered anecdotes?",
+      "answer_summary": "They are personal unpublished reports, or informally collected individual cases without systematic sampling.",
+      "relevant": [
+        {
+          "document_key": "stats-c01-a",
+          "chunk_key": "stats-c01-a:p2",
+          "quote_sha256": "359e69ad9bc33cb24706066c1e923311ec22bbda12351e6e659f1e4460aa37bd",
+          "reason": "Direct supporting passage: They are personal unpublished reports, or informally collected individual cases without systematic sampling."
+        },
+        {
+          "document_key": "stats-c01-b",
+          "chunk_key": "stats-c01-b:p8",
+          "quote_sha256": "60615927eb09d4bdb010e18065ab4b07c7167101682596919519dcbfb4039e1b",
+          "reason": "The glossary defines anecdotal evidence as informal individual cases without systematic sampling."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p39",
+      "kind": "paraphrase",
+      "query": "Inside the expression passed to the pregnancy DataFrame query, what does outcome refer to?",
+      "answer_summary": "outcome refers to the DataFrames outcome column; the expression can use operators and operands as well.",
+      "relevant": [
+        {
+          "document_key": "stats-c02-a",
+          "chunk_key": "stats-c02-a:p5",
+          "quote_sha256": "03275ab4a7bdc17dcb635ef13614c52b4ba563a42276f1ab7e6d7b6fa3aab6b8",
+          "reason": "Direct supporting passage: outcome refers to the DataFrames outcome column; the expression can use operators and operands as well."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p40",
+      "kind": "paraphrase",
+      "query": "How can an average be reconstructed from the quantities and their probabilities in a Pmf?",
+      "answer_summary": "Multiply each quantity by its probability and add the products to obtain the Pmf mean.",
+      "relevant": [
+        {
+          "document_key": "stats-c03-a",
+          "chunk_key": "stats-c03-a:p5",
+          "quote_sha256": "ee123650a15432b73c693d829d31cf7faa35089885ea7e80560a27da16588d0b",
+          "reason": "Direct supporting passage: Multiply each quantity by its probability and add the products to obtain the Pmf mean."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p41",
+      "kind": "paraphrase",
+      "query": "What finish time and age-division placing are reported for the runner just above 8.01 miles per hour?",
+      "answer_summary": "The runner finished in 46:25 and placed eighteenth out of 171 people in that age division.",
+      "relevant": [
+        {
+          "document_key": "stats-c04-a",
+          "chunk_key": "stats-c04-a:p5",
+          "quote_sha256": "4013f8070f875f8ed130e4cf94ec971bcf3aaac406bf9ed5d2f70068db32f540",
+          "reason": "Direct supporting passage: The runner finished in 46:25 and placed eighteenth out of 171 people in that age division."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p42",
+      "kind": "paraphrase",
+      "query": "What average scoring rate and per-second assumption are used to simulate a sixty-minute hockey game?",
+      "answer_summary": "Assume six total goals on average in 3600 seconds, with a constant goal-scoring probability in each second.",
+      "relevant": [
+        {
+          "document_key": "stats-c05-a",
+          "chunk_key": "stats-c05-a:p5",
+          "quote_sha256": "4575f3613c19ac4fd68ab76102c0772ecea9f9e8d790fcefae86ba5fb4c6e3c1",
+          "reason": "Direct supporting passage: Assume six total goals on average in 3600 seconds, with a constant goal-scoring probability in each second."
+        },
+        {
+          "document_key": "stats-c05-a",
+          "chunk_key": "stats-c05-a:p8",
+          "quote_sha256": "f8c2909056fb06e846cbb4bbad7bd52e033e1c7ec7dc27cea0101b66174a017a",
+          "reason": "Converts six goals over 3600 seconds into the constant per-second probability m/3600."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p43",
+      "kind": "paraphrase",
+      "query": "At which location is the normal density largest, and what is the bell-shaped function output called?",
+      "answer_summary": "The output is probability density; it is highest at the mean of the normal distribution.",
+      "relevant": [
+        {
+          "document_key": "stats-c06-a",
+          "chunk_key": "stats-c06-a:p5",
+          "quote_sha256": "d10a28b5d7793007b881770b5572f2d7f5aafb2157f286af1d67a844cd9d23ac",
+          "reason": "Direct supporting passage: The output is probability density; it is highest at the mean of the normal distribution."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p44",
+      "kind": "paraphrase",
+      "query": "Which visualization is introduced to reveal more detail about a relationship than the broad impression from a scatter plot?",
+      "answer_summary": "A decile plot groups by deciles and summarizes the other variable, revealing more than a general scatter-plot impression.",
+      "relevant": [
+        {
+          "document_key": "stats-c07-a",
+          "chunk_key": "stats-c07-a:p5",
+          "quote_sha256": "d442073ece6cbddb1554a5eb3e885ac0e9caced7b5d081952e8a1de392d181db",
+          "reason": "Direct supporting passage: A decile plot groups by deciles and summarizes the other variable, revealing more than a general scatter-plot impression."
+        },
+        {
+          "document_key": "stats-c07-a",
+          "chunk_key": "stats-c07-a:p6",
+          "quote_sha256": "e9b1755287736391a18759af87bf423c34749c125405734747d67a96719c1c2c",
+          "reason": "Describes the decile plot itself, including medians and the tenth-to-ninetieth-percentile region."
+        },
+        {
+          "document_key": "stats-c07-b",
+          "chunk_key": "stats-c07-b:p6",
+          "quote_sha256": "d4d07d7324bf4e1c43bf28cca6d7df314fd9c32b096f749914d44fe69dfd433c",
+          "reason": "The glossary defines a decile plot as ten groups based on one variable summarizing another."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p45",
+      "kind": "paraphrase",
+      "query": "What difference in average pregnancy duration between first and later births is tested against random variation?",
+      "answer_summary": "First births are slightly longer on average than later births; the apparent mean difference is about 0.078 weeks.",
+      "relevant": [
+        {
+          "document_key": "stats-c09-a",
+          "chunk_key": "stats-c09-a:p5",
+          "quote_sha256": "ca7a0683633c2bed17b050629016dd1d6e0afe153331901bd4f53d9d41cbccfd",
+          "reason": "Direct supporting passage: First births are slightly longer on average than later births; the apparent mean difference is about 0.078 weeks."
+        },
+        {
+          "document_key": "stats-c14-b",
+          "chunk_key": "stats-c14-b:p1",
+          "quote_sha256": "563577b2b61a0d89c300f2b76133cd961d6fa77a233c966219070fb43862ce77",
+          "reason": "Reports the same first-versus-other pregnancy mean difference as approximately 0.078 weeks."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p46",
+      "kind": "paraphrase",
+      "query": "How does the predict helper turn fitted slope and intercept into a value on the regression line?",
+      "answer_summary": "predict computes result.intercept plus result.slope multiplied by each x.",
+      "relevant": [
+        {
+          "document_key": "stats-c10-a",
+          "chunk_key": "stats-c10-a:p5",
+          "quote_sha256": "fe9c454d0b35f78fbafe3a0f3d1e62b77b92d72dd57c9a90d167ed15b44e4c85",
+          "reason": "Direct supporting passage: predict computes result.intercept plus result.slope multiplied by each x."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p47",
+      "kind": "paraphrase",
+      "query": "Why does adding culmen depth improve the penguin regression less than hoped?",
+      "answer_summary": "Culmen depth is correlated with the other two measurements, making its extra improvement small.",
+      "relevant": [
+        {
+          "document_key": "stats-c11-a",
+          "chunk_key": "stats-c11-a:p6",
+          "quote_sha256": "1fe8d563734b95490dbbb1572359640b72edd6789ccb3b332265e83effc09324",
+          "reason": "Direct supporting passage: Culmen depth is correlated with the other two measurements, making its extra improvement small."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p48",
+      "kind": "paraphrase",
+      "query": "Which StatsModels operation separates the nuclear power series into seasonal components, and what model and period are used?",
+      "answer_summary": "Use seasonal_decompose with the additive model and period twelve.",
+      "relevant": [
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p5",
+          "quote_sha256": "2262721907dd3a0a27711cfc6a328af1ba9bf461fdabd7f70ba893b98142ca52",
+          "reason": "Direct supporting passage: Use seasonal_decompose with the additive model and period twelve."
+        },
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p6",
+          "quote_sha256": "5681b0e901b3b7a318f4f2eb235aa7b29c1762b65bea5382eb821e5724c5061b",
+          "reason": "The actual prediction preparation repeats additive seasonal_decompose with period twelve."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p49",
+      "kind": "paraphrase",
+      "query": "How are the marriage dates encoded in months, and why are dates in recent survey cycles only approximate?",
+      "answer_summary": "The encoding counts months since December 1899, with one representing January 1900; recent surveys report some dates only to the nearest year.",
+      "relevant": [
+        {
+          "document_key": "stats-c13-a",
+          "chunk_key": "stats-c13-a:p5",
+          "quote_sha256": "2b68eecdaf4ee68788ef37a7c9db16765155f227457cad258e23730afa71c396",
+          "reason": "Direct supporting passage: The encoding counts months since December 1899, with one representing January 1900; recent surveys report some dates only to the nearest year."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-p50",
+      "kind": "paraphrase",
+      "query": "When forming a normal model for the sum of 73 male penguin weights, how are its mean and variance obtained?",
+      "answer_summary": "For the independent sum, multiply both the individual normal mean and variance by n, here seventy-three.",
+      "relevant": [
+        {
+          "document_key": "stats-c14-a",
+          "chunk_key": "stats-c14-a:p5",
+          "quote_sha256": "1dcf7846966c17082890ed3ec81cdf1a1427b0d6f7a6a1a2a88e8a86e7d236d7",
+          "reason": "Direct supporting passage: For the independent sum, multiply both the individual normal mean and variance by n, here seventy-three."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e01",
+      "kind": "exact",
+      "query": "invalid syntax",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'invalid syntax'.",
+      "relevant": [
+        {
+          "document_key": "python-c01-a",
+          "chunk_key": "python-c01-a:p5",
+          "quote_sha256": "3455970b44cfd9601d1af68d796aa4f7d8b232894a649b5a0a0b18ed6c847b2b",
+          "reason": "Exact case-sensitive lookup for 'invalid syntax': this original paragraph contains that literal phrase in source section '1.3. Arithmetic functions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p4",
+          "quote_sha256": "1131bc602f8a90fbf8611a191ed0bfdec107a3d0caf17f9f181a0cb5330d8ab6",
+          "reason": "Exact case-sensitive lookup for 'invalid syntax': this original paragraph contains that literal phrase in source section '2.3. Variable names'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p4",
+          "quote_sha256": "68d7a874d4d47b00dce5f17cf3102202fcba8592960ac28085d1b0f490d54dee",
+          "reason": "Exact case-sensitive lookup for 'invalid syntax': this original paragraph contains that literal phrase in source section '2.9. Debugging'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e02",
+      "kind": "exact",
+      "query": "math module",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'math module'.",
+      "relevant": [
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p5",
+          "quote_sha256": "ff3fd0860141ff1eded33dc56779f755ce79d479c74c13c27a72874d9f30d2f9",
+          "reason": "Exact case-sensitive lookup for 'math module': this original paragraph contains that literal phrase in source section '2.4. The import statement'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p8",
+          "quote_sha256": "d45a67d82d51a9963da1beb6ac29994972815317f29a9501caab6069bc0f6126",
+          "reason": "Exact case-sensitive lookup for 'math module': this original paragraph contains that literal phrase in source section '2.11. Exercises'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p10",
+          "quote_sha256": "377fec839407ba4fc5b12b80dbbe41dc5332d761fdf32d4ada74833697a6f82c",
+          "reason": "Exact case-sensitive lookup for 'math module': this original paragraph contains that literal phrase in source section '2.11. Exercises'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e03",
+      "kind": "exact",
+      "query": "first_two_lines",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'first_two_lines'.",
+      "relevant": [
+        {
+          "document_key": "python-c03-a",
+          "chunk_key": "python-c03-a:p5",
+          "quote_sha256": "8117df64a049d0cffa77fb08b4ac722d2da342b1a3db3cccc22621b5be87527a",
+          "reason": "Exact case-sensitive lookup for 'first_two_lines': this original paragraph contains that literal phrase in source section '3.3. Calling functions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c03-a",
+          "chunk_key": "python-c03-a:p6",
+          "quote_sha256": "42146630e12c5079cad0560b37ac1a5c7cbc2f7f3f3ebc224239541bb277485c",
+          "reason": "Exact case-sensitive lookup for 'first_two_lines': this original paragraph contains that literal phrase in source section '3.3. Calling functions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e04",
+      "kind": "exact",
+      "query": "regular polygons",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'regular polygons'.",
+      "relevant": [
+        {
+          "document_key": "python-c04-a",
+          "chunk_key": "python-c04-a:p5",
+          "quote_sha256": "9a696fe315655255c74e37c3df69aa09d1cabab6f573f411395eea2cce909d80",
+          "reason": "Exact case-sensitive lookup for 'regular polygons': this original paragraph contains that literal phrase in source section '4.3. Encapsulation and generalization'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e05",
+      "kind": "exact",
+      "query": "remainder",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'remainder'.",
+      "relevant": [
+        {
+          "document_key": "python-c05-a",
+          "chunk_key": "python-c05-a:p5",
+          "quote_sha256": "6d36f2cb0d972c636a252369b98e79f7a4b3e81cf14785ca4a4ac069104b2a93",
+          "reason": "Exact case-sensitive lookup for 'remainder': this original paragraph contains that literal phrase in source section '5.5. The else clause'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c06-b",
+          "chunk_key": "python-c06-b:p10",
+          "quote_sha256": "5755cc0eb1de385c856a429a3dd0658913484c0f41ba0a4c1e5c515e9da0d393",
+          "reason": "Exact case-sensitive lookup for 'remainder': this original paragraph contains that literal phrase in source section '6.12. Exercises'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c11-a",
+          "chunk_key": "python-c11-a:p6",
+          "quote_sha256": "c2da59861d34343475098a4a1049fd77203d352def01ead57102e7a3a008bdc4",
+          "reason": "Exact case-sensitive lookup for 'remainder': this original paragraph contains that literal phrase in source section '11.4. Tuples as return values'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e06",
+      "kind": "exact",
+      "query": "dead code",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'dead code'.",
+      "relevant": [
+        {
+          "document_key": "python-c06-a",
+          "chunk_key": "python-c06-a:p5",
+          "quote_sha256": "bb7bf37ec774709665562f678de6a4920b954ec152cc1f4362ec9a64b0808f98",
+          "reason": "Exact case-sensitive lookup for 'dead code': this original paragraph contains that literal phrase in source section '6.3. Return values and conditionals'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e07",
+      "kind": "exact",
+      "query": "whitespace characters",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'whitespace characters'.",
+      "relevant": [
+        {
+          "document_key": "python-c07-a",
+          "chunk_key": "python-c07-a:p5",
+          "quote_sha256": "88f44edd6d0fafd3e4e021c617bead749b16a0d58285c11338895134b369aed3",
+          "reason": "Exact case-sensitive lookup for 'whitespace characters': this original paragraph contains that literal phrase in source section '7.2. Reading the word list'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c13-c",
+          "chunk_key": "python-c13-c:p1",
+          "quote_sha256": "3b5233d473b73a26ee307a0ccd5caf64ea24c53d30a4e5c376f753d7f67c49ca",
+          "reason": "Exact case-sensitive lookup for 'whitespace characters': this original paragraph contains that literal phrase in source section '13.8. Debugging'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e08",
+      "kind": "exact",
+      "query": "alphabetical order",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'alphabetical order'.",
+      "relevant": [
+        {
+          "document_key": "python-c08-a",
+          "chunk_key": "python-c08-a:p5",
+          "quote_sha256": "605c844f3e857c59cb4a4b3979bb951f894e508d6191156edcce8ac0a534f5a1",
+          "reason": "Exact case-sensitive lookup for 'alphabetical order': this original paragraph contains that literal phrase in source section '8.4. String comparison'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e09",
+      "kind": "exact",
+      "query": "word_dict",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'word_dict'.",
+      "relevant": [
+        {
+          "document_key": "python-c10-a",
+          "chunk_key": "python-c10-a:p5",
+          "quote_sha256": "fbcc049883a1445994da14297fd115cb075c1ca5164c35d35de7eeab914529a7",
+          "reason": "Exact case-sensitive lookup for 'word_dict': this original paragraph contains that literal phrase in source section '10.3. The in operator'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e10",
+      "kind": "exact",
+      "query": "temporary variable",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'temporary variable'.",
+      "relevant": [
+        {
+          "document_key": "python-c11-a",
+          "chunk_key": "python-c11-a:p5",
+          "quote_sha256": "ab6b01a47b2dd4a971bf5c2540be01d4c73b1429f8584d9af630b03ace0a8a47",
+          "reason": "Exact case-sensitive lookup for 'temporary variable': this original paragraph contains that literal phrase in source section '11.3. Tuple assignment'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e11",
+      "kind": "exact",
+      "query": "key=second_element",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'key=second_element'.",
+      "relevant": [
+        {
+          "document_key": "python-c12-a",
+          "chunk_key": "python-c12-a:p5",
+          "quote_sha256": "842e6e4f2eb8a84a7f270c2e519eab5fe2d809ea2b8ed08435309b6d6f27aff8",
+          "reason": "Exact case-sensitive lookup for 'key=second_element': this original paragraph contains that literal phrase in source section '12.3. Word frequencies'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c12-a",
+          "chunk_key": "python-c12-a:p6",
+          "quote_sha256": "8be624274a6d98ce62e7a1d482ed24e9589909380dd030b806a7c484afdfb2c3",
+          "reason": "Exact case-sensitive lookup for 'key=second_element': this original paragraph contains that literal phrase in source section '12.4. Optional parameters'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e12",
+      "kind": "exact",
+      "query": "os.path.join",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'os.path.join'.",
+      "relevant": [
+        {
+          "document_key": "python-c13-a",
+          "chunk_key": "python-c13-a:p5",
+          "quote_sha256": "76094a0fd5a32290e0c26262243ba118867d5b06d66c411a4c4cc901296d0f00",
+          "reason": "Exact case-sensitive lookup for 'os.path.join': this original paragraph contains that literal phrase in source section '13.1. Filenames and paths'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c13-b",
+          "chunk_key": "python-c13-b:p10",
+          "quote_sha256": "adc0d0604f86977ac3f853ab6544a99d9a394f141761eed8c54f6f239777aeab",
+          "reason": "Exact case-sensitive lookup for 'os.path.join': this original paragraph contains that literal phrase in source section '13.7. Walking directories'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e13",
+      "kind": "exact",
+      "query": "increment_time",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'increment_time'.",
+      "relevant": [
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p5",
+          "quote_sha256": "296dbd833cf73a534bf89f499cc523f220e3681cd2ea2554e3d7cdf202db534e",
+          "reason": "Exact case-sensitive lookup for 'increment_time': this original paragraph contains that literal phrase in source section '14.4. Objects are mutable'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p8",
+          "quote_sha256": "825f782701913847de80f3be6d769b16e8d888d93500bb9ca5959b08347dff13",
+          "reason": "Exact case-sensitive lookup for 'increment_time': this original paragraph contains that literal phrase in source section '14.7. Prototype and patch'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p10",
+          "quote_sha256": "f390d66c790bd5ad1efbd991b4023124c394f88bbe3b5c71329cee0425ad4c1f",
+          "reason": "Exact case-sensitive lookup for 'increment_time': this original paragraph contains that literal phrase in source section '14.7. Prototype and patch'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "python-c14-b",
+          "chunk_key": "python-c14-b:p1",
+          "quote_sha256": "948485f1151c9bab03828fbe8581e7823dc0b9678545ecd59d7559ac88984546",
+          "reason": "Exact case-sensitive lookup for 'increment_time': this original paragraph contains that literal phrase in source section '14.8. Design-first development'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e14",
+      "kind": "exact",
+      "query": "parameter is self",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'parameter is self'.",
+      "relevant": [
+        {
+          "document_key": "python-c15-a",
+          "chunk_key": "python-c15-a:p5",
+          "quote_sha256": "94752091d49ff34b5a53642fae0701912c64b8f99780d38ca9a9717c9af3ea8c",
+          "reason": "Exact case-sensitive lookup for 'parameter is self': this original paragraph contains that literal phrase in source section '15.2. Another method'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e15",
+      "kind": "exact",
+      "query": "without drawing a line",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'without drawing a line'.",
+      "relevant": [
+        {
+          "document_key": "python-c16-a",
+          "chunk_key": "python-c16-a:p5",
+          "quote_sha256": "65a241965a2f7cddc622093952f31ad3adbf4930b1d1a8bda686574d792e5251",
+          "reason": "Exact case-sensitive lookup for 'without drawing a line': this original paragraph contains that literal phrase in source section '16.2. Creating a Line'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e16",
+      "kind": "exact",
+      "query": "__gt__",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase '__gt__'.",
+      "relevant": [
+        {
+          "document_key": "python-c17-a",
+          "chunk_key": "python-c17-a:p5",
+          "quote_sha256": "250158d8bc030ce74f1ba9cdea22e48010810b86aca47c76ccd7116a1b29271e",
+          "reason": "Exact case-sensitive lookup for '__gt__': this original paragraph contains that literal phrase in source section '17.4. Comparing cards'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e17",
+      "kind": "exact",
+      "query": "Counter('bans')",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase \"Counter('bans')\".",
+      "relevant": [
+        {
+          "document_key": "python-c18-a",
+          "chunk_key": "python-c18-a:p5",
+          "quote_sha256": "7f7e69a1c368f88688f1ad588c4a8d2bdcd0fbeffb00f1b43f655710f2bd9af0",
+          "reason": "Exact case-sensitive lookup for \"Counter('bans')\": this original paragraph contains that literal phrase in source section '18.2. Counters'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e18",
+      "kind": "exact",
+      "query": "Six R",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'Six R'.",
+      "relevant": [
+        {
+          "document_key": "python-c19-a",
+          "chunk_key": "python-c19-a:p5",
+          "quote_sha256": "9f09828149f3b6b2d481059331990b4cf7e106b21f5505def2786b1da6a73d4f",
+          "reason": "Exact case-sensitive lookup for 'Six R': this original paragraph contains that literal phrase in source section '19. Final thoughts'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e19",
+      "kind": "exact",
+      "query": "Collectively exhaustive",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'Collectively exhaustive'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c02-a",
+          "chunk_key": "bayes-c02-a:p5",
+          "quote_sha256": "c76b2a9ac8945822faa786d18cfb7159227ad2d341e448d122881e6253653811",
+          "reason": "Exact case-sensitive lookup for 'Collectively exhaustive': this original paragraph contains that literal phrase in source section '2.2. Diachronic Bayes'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e20",
+      "kind": "exact",
+      "query": "Posterior mean",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'Posterior mean'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c05-a",
+          "chunk_key": "bayes-c05-a:p5",
+          "quote_sha256": "23037fa4980a0f76cea83e68d8772a7beae01b1adecb6c81ee54f4529006cb5e",
+          "reason": "Exact case-sensitive lookup for 'Posterior mean': this original paragraph contains that literal phrase in source section '5.2. Sensitivity to the Prior'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "bayes-c10-b",
+          "chunk_key": "bayes-c10-b:p1",
+          "quote_sha256": "8b6d63091f52be75f62096c3a99f43b0537363b7a49af20ea47ca70a353ff995",
+          "reason": "Exact case-sensitive lookup for 'Posterior mean': this original paragraph contains that literal phrase in source section '10.10. The Strategy'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e21",
+      "kind": "exact",
+      "query": "frozen",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'frozen'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c08-a",
+          "chunk_key": "bayes-c08-a:p2",
+          "quote_sha256": "5ba385aa692df0e545ae44ff2ebdcf3432f69adb921fdfc6cd07a63b7f07a577",
+          "reason": "Exact case-sensitive lookup for 'frozen': this original paragraph contains that literal phrase in source section '8.2. The Poisson Distribution'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e22",
+      "kind": "exact",
+      "query": "cheating",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'cheating'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c10-a",
+          "chunk_key": "bayes-c10-a:p3",
+          "quote_sha256": "bd02a9c90669761c5938c335b8d78322faba12f25dff3b80b32f8677c6496664",
+          "reason": "Exact case-sensitive lookup for 'cheating': this original paragraph contains that literal phrase in source section '10.2. Evidence'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e23",
+      "kind": "exact",
+      "query": "censored",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'censored'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c14-a",
+          "chunk_key": "bayes-c14-a:p6",
+          "quote_sha256": "dc27a95c2e77b65055860519da307734051acbf0357bf03cd327f279de54da44",
+          "reason": "Exact case-sensitive lookup for 'censored': this original paragraph contains that literal phrase in source section '14.3. Incomplete Data'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c13-a",
+          "chunk_key": "stats-c13-a:p8",
+          "quote_sha256": "8e2ae07818d03bd836b6d6cb1bb3eb401d3e063c5606e4d43960feb712cd8519",
+          "reason": "Exact case-sensitive lookup for 'censored': this original paragraph contains that literal phrase in source section '13.5. Estimating Hazard Functions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c13-b",
+          "chunk_key": "stats-c13-b:p1",
+          "quote_sha256": "c4e3ee21a6a9ee6ded837b6e296e153463ee4e3c5331bf351b871528ed1ec0f8",
+          "reason": "Exact case-sensitive lookup for 'censored': this original paragraph contains that literal phrase in source section '13.6. Estimating Survival Functions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c13-b",
+          "chunk_key": "stats-c13-b:p8",
+          "quote_sha256": "9237c40f9fcaa337d9a7bb5980965fdbad60ab267324db9219e8773eeafe85a2",
+          "reason": "Exact case-sensitive lookup for 'censored': this original paragraph contains that literal phrase in source section '13.10. Glossary'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e24",
+      "kind": "exact",
+      "query": "likelihood ratio",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'likelihood ratio'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c16-a",
+          "chunk_key": "bayes-c16-a:p2",
+          "quote_sha256": "f90854f52a54a719c09dd3a090e398b26c5aecede33a3cf01dafc26ff0ddb7e1",
+          "reason": "Exact case-sensitive lookup for 'likelihood ratio': this original paragraph contains that literal phrase in source section '16.1. Log Odds'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "bayes-c16-a",
+          "chunk_key": "bayes-c16-a:p3",
+          "quote_sha256": "2523bbb06f2cc7a6eec30abeb331b41c16f73236654e44c41b1a5b0ce5fc9947",
+          "reason": "Exact case-sensitive lookup for 'likelihood ratio': this original paragraph contains that literal phrase in source section '16.1. Log Odds'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "bayes-c16-a",
+          "chunk_key": "bayes-c16-a:p10",
+          "quote_sha256": "6c2ff94ef3a491a6b7d4962df22de794356986d0b3d67d11428a5b2e3b37365a",
+          "reason": "Exact case-sensitive lookup for 'likelihood ratio': this original paragraph contains that literal phrase in source section '16.7. Transforming Distributions'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e25",
+      "kind": "exact",
+      "query": "64,821",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase '64,821'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c17-a",
+          "chunk_key": "bayes-c17-a:p5",
+          "quote_sha256": "4dc5050dab9ddc1faa3c5949e856d34c8d74de5795cf44c6df376b985ed3915c",
+          "reason": "Exact case-sensitive lookup for '64,821': this original paragraph contains that literal phrase in source section '17.4. Priors'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e26",
+      "kind": "exact",
+      "query": "No U-Turn Sampler",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'No U-Turn Sampler'.",
+      "relevant": [
+        {
+          "document_key": "bayes-c19-a",
+          "chunk_key": "bayes-c19-a:p7",
+          "quote_sha256": "3091cb598f588a255c03a8766fee5e8daaaa7a1ed739b89ddaafa081bfe584ae",
+          "reason": "Exact case-sensitive lookup for 'No U-Turn Sampler': this original paragraph contains that literal phrase in source section 'When Do We Get to Inference?'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e27",
+      "kind": "exact",
+      "query": "anecdotal evidence",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'anecdotal evidence'.",
+      "relevant": [
+        {
+          "document_key": "stats-c01-a",
+          "chunk_key": "stats-c01-a:p2",
+          "quote_sha256": "359e69ad9bc33cb24706066c1e923311ec22bbda12351e6e659f1e4460aa37bd",
+          "reason": "Exact case-sensitive lookup for 'anecdotal evidence': this original paragraph contains that literal phrase in source section '1.1. Evidence'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c01-b",
+          "chunk_key": "stats-c01-b:p8",
+          "quote_sha256": "60615927eb09d4bdb010e18065ab4b07c7167101682596919519dcbfb4039e1b",
+          "reason": "Exact case-sensitive lookup for 'anecdotal evidence': this original paragraph contains that literal phrase in source section '1.8. Glossary'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e28",
+      "kind": "exact",
+      "query": "decile plot",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'decile plot'.",
+      "relevant": [
+        {
+          "document_key": "stats-c07-a",
+          "chunk_key": "stats-c07-a:p5",
+          "quote_sha256": "d442073ece6cbddb1554a5eb3e885ac0e9caced7b5d081952e8a1de392d181db",
+          "reason": "Exact case-sensitive lookup for 'decile plot': this original paragraph contains that literal phrase in source section '7.2. Decile Plots'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c07-a",
+          "chunk_key": "stats-c07-a:p6",
+          "quote_sha256": "e9b1755287736391a18759af87bf423c34749c125405734747d67a96719c1c2c",
+          "reason": "Exact case-sensitive lookup for 'decile plot': this original paragraph contains that literal phrase in source section '7.2. Decile Plots'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c07-b",
+          "chunk_key": "stats-c07-b:p6",
+          "quote_sha256": "d4d07d7324bf4e1c43bf28cca6d7df314fd9c32b096f749914d44fe69dfd433c",
+          "reason": "Exact case-sensitive lookup for 'decile plot': this original paragraph contains that literal phrase in source section '7.7. Glossary'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e29",
+      "kind": "exact",
+      "query": "seasonal_decompose",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'seasonal_decompose'.",
+      "relevant": [
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p5",
+          "quote_sha256": "2262721907dd3a0a27711cfc6a328af1ba9bf461fdabd7f70ba893b98142ca52",
+          "reason": "Exact case-sensitive lookup for 'seasonal_decompose': this original paragraph contains that literal phrase in source section '12.2. Decomposition'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        },
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p6",
+          "quote_sha256": "5681b0e901b3b7a318f4f2eb235aa7b29c1762b65bea5382eb821e5724c5061b",
+          "reason": "Exact case-sensitive lookup for 'seasonal_decompose': this original paragraph contains that literal phrase in source section '12.3. Prediction'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-e30",
+      "kind": "exact",
+      "query": "century-months",
+      "answer_summary": "Locate all frozen course passages containing the exact case-sensitive phrase 'century-months'.",
+      "relevant": [
+        {
+          "document_key": "stats-c13-a",
+          "chunk_key": "stats-c13-a:p5",
+          "quote_sha256": "2b68eecdaf4ee68788ef37a7c9db16765155f227457cad258e23730afa71c396",
+          "reason": "Exact case-sensitive lookup for 'century-months': this original paragraph contains that literal phrase in source section '13.3. Marriage Data'. The task asks for occurrences, so differently worded passages are not gold for this literal lookup."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "formal-n01",
+      "kind": "no_answer",
+      "query": "What is the official wall-clock complexity guarantee for Python dictionary membership when all custom keys have the same hash?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The lessons compare lookup approaches, but do not supply an official collision-adversary complexity guarantee for arbitrary custom hash implementations."
+    },
+    {
+      "id": "formal-n02",
+      "kind": "no_answer",
+      "query": "Which bytecode instructions does Python 3.14 emit for the first_two_lines function?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The source describes calls and definitions; no Python3.14 bytecode disassembly of that function is present."
+    },
+    {
+      "id": "formal-n03",
+      "kind": "no_answer",
+      "query": "Which garbage-collector generation will receive a Time object after increment_time is called?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The Time examples discuss attributes and mutation, not collector-generation assignment or its implementation."
+    },
+    {
+      "id": "formal-n04",
+      "kind": "no_answer",
+      "query": "What numerical tolerance does os.path.join use when resolving Windows symbolic links?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The path example joins names with a platform-appropriate separator; it gives neither a symbolic-link resolver nor a numerical tolerance."
+    },
+    {
+      "id": "formal-n05",
+      "kind": "no_answer",
+      "query": "What exact runtime memory footprint in bytes is measured for the Counter built from banana on a 64-bit interpreter?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The Counter example reports letter counts, not interpreter-specific memory measurements."
+    },
+    {
+      "id": "formal-n06",
+      "kind": "no_answer",
+      "query": "What tuple-assignment result is guaranteed when the right side is an asynchronous iterator with network side effects?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The tuple lesson covers ordinary finite unpacking and swapping; no asynchronous iterator or network-side-effect contract is specified."
+    },
+    {
+      "id": "formal-n07",
+      "kind": "no_answer",
+      "query": "What exact voltage should the physical turtle robot motors use when polygon draws seven sides?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The turtle drawing functions are software drawing examples; no physical robot or electrical specification is included."
+    },
+    {
+      "id": "formal-n08",
+      "kind": "no_answer",
+      "query": "What posterior train-count mean is reported for a prior upper bound of ten million after labels 17, 83 and 114?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The stored sensitivity experiment uses different bounds and labels; no result for this changed dataset and prior is present."
+    },
+    {
+      "id": "formal-n09",
+      "kind": "no_answer",
+      "query": "What is the Bayes table after Monty chooses a door with a host policy based on a private biased coin of unknown bias?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The supplied Monty Hall analysis uses stated likelihoods; no joint model or bias parameter for this new host policy is provided."
+    },
+    {
+      "id": "formal-n10",
+      "kind": "no_answer",
+      "query": "What is the twenty-goal posterior for Croatia after replacing the stated Poisson model with a zero-inflated negative-binomial model?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The stored World Cup calculation uses a Poisson likelihood. The new likelihood, extra parameters and numerical posterior are not supplied."
+    },
+    {
+      "id": "formal-n11",
+      "kind": "no_answer",
+      "query": "What treatment effect would the reported posterior have if every measurement were secretly rounded by a different unknown instrument?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The treatment model has explicit normal-data assumptions; no instrument-specific rounding model or corresponding posterior is provided."
+    },
+    {
+      "id": "formal-n12",
+      "kind": "no_answer",
+      "query": "What survival probability is reported for shelter dogs if adoption depends jointly on coat color and an unrecorded frailty variable?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The excerpted shelter model does not include those covariates or a frailty distribution, so the changed numerical result is not determined."
+    },
+    {
+      "id": "formal-n13",
+      "kind": "no_answer",
+      "query": "How many unobserved bears are inferred when each animal has an individually unknown, time-varying capture probability?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The stated capture models use specified shared parameters; no individual time-varying probability model or its posterior is provided."
+    },
+    {
+      "id": "formal-n14",
+      "kind": "no_answer",
+      "query": "What optimal NUTS step size does the course prove for every possible probabilistic model?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The text names the sampler and gives examples; it does not prove a universal model-independent optimal step size."
+    },
+    {
+      "id": "formal-n15",
+      "kind": "no_answer",
+      "query": "What exact tumor doubling time is predicted for a new individual solely from their genome sequence?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The course has an illustrative population growth model, not a genome-conditioned individual prediction model or data."
+    },
+    {
+      "id": "formal-n16",
+      "kind": "no_answer",
+      "query": "What are the coefficients of the penguin regression after replacing all missing observations with a newly collected 2026 field survey?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "No such survey observations, missing-value replacement or fitted coefficients exist in the frozen sources."
+    },
+    {
+      "id": "formal-n17",
+      "kind": "no_answer",
+      "query": "What is the nuclear power forecast after an unobserved plant shutdown that happens after the data end?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The decomposition examples have historical series and assumptions, but no observation or specified intervention for this future shutdown."
+    },
+    {
+      "id": "formal-n18",
+      "kind": "no_answer",
+      "query": "What exact marriage date corresponds to a respondent whose only reported value is the survey year and no month?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The text explains that recent dates are approximate; the missing exact month and date are not recoverable from the supplied year-only encoding."
+    },
+    {
+      "id": "formal-n19",
+      "kind": "no_answer",
+      "query": "What numerical familywise error correction is reported for a million correlated pregnancy-length hypotheses?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The significance examples do not provide this million-test dependence structure or a resulting familywise correction."
+    },
+    {
+      "id": "formal-n20",
+      "kind": "no_answer",
+      "query": "What is the normal-model variance of the total penguin weight when each pair has an unreported covariance?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The normal-sum example supplies an independent-sum construction. The requested dependent-sum value needs covariances absent from this collection."
+    }
+  ]
+}

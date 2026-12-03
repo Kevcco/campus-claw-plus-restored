@@ -1,0 +1,83 @@
+{
+  "exit_code": 0,
+  "image_id": "sha256:73918361f10cd76ea23ad87a13935ef2e3fdc6e9d7b6dd1f0603eaee7a4919fc",
+  "groups": 5,
+  "results": [
+    {
+      "mode": "idle",
+      "container": "campus-parser-stop-6d018b9a4b4e",
+      "exit_code": 0,
+      "stop_duration_ms": 284,
+      "process_exit": 0,
+      "oom": false,
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "active",
+      "container": "campus-parser-stop-526e57d78614",
+      "exit_code": 0,
+      "stop_duration_ms": 240,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 503,
+        "payload": {
+          "status": "failed",
+          "failure_reason": "worker_interrupted"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "closed-stdout",
+      "container": "campus-parser-stop-af7031caa8af",
+      "exit_code": 0,
+      "stop_duration_ms": 250,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 503,
+        "payload": {
+          "status": "failed",
+          "failure_reason": "worker_interrupted"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "slow-header",
+      "container": "campus-parser-stop-6930c7cbdcf0",
+      "exit_code": 0,
+      "stop_duration_ms": 4813,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 400,
+        "payload": {
+          "error": "invalid_request"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "slow-body",
+      "container": "campus-parser-stop-36279a232ff3",
+      "exit_code": 0,
+      "stop_duration_ms": 4836,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 400,
+        "payload": {
+          "error": "invalid_request"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    }
+  ],
+  "scope": "actual PID1 shutdown, controlled real worker cancellation and slow sockets; not OCR quality or full gate"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "frozen-evaluation",
+  "runtime_activation": false,
+  "frozen_at": "2026-11-18T09:13:29.533462+00:00",
+  "authority": "用户2026-11-18要求完成04E；小张统一负责，当前AI辅助冻结评测实现；不冒称他人批准",
+  "engine": "tesseract-5.5.4-fast-8741641",
+  "image_id": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "parameters": {
+    "oem": 1,
+    "psm": 1,
+    "language": "chi_sim+eng",
+    "dpi": 200
+  },
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 536870912,
+    "pids": 32,
+    "tmpfs_bytes": 67108864,
+    "page_ms": 15000,
+    "task_ms": 180000
+  },
+  "alignment": "NFC and Unicode White_Space collapse; global Levenshtein; diagonal/deletion/insertion tie order; union all words intersecting aligned source span; no gold geometry in matching",
+  "files": {
+    "scripts/ocr-quality.mjs": "c5a7f671a5ab6cdd570d908c7d6275109f5769e82391ad02538dec1cd70a0dd5",
+    "scripts/ocr-corpus.mjs": "206a065d4873b05cc223a2034833b49d92178e2bbb9e10ccced32a2414a636a9",
+    "document-parser/testdata/ocr-v1/manifest.json": "ac75dcf41ed40834a108ac488601a0df7b3145da84d6318a97682ec66592514b",
+    "document-parser/testdata/ocr-v1/corpus-lock.json": "ae436a5bf28a59cea31d7691f15abd698aafc1a04a037ded72a4875da0386144",
+    "docs/contracts/ocr-draft/OCRResult.schema.json": "c79778405ee8742a97e308fe9cd3c8603521430345303e221ac55d7dbc8ee7b5",
+    "document-parser/ocr_process.py": "0bb0052a74a29057530211f2405764fb2c2f086614b86906e3f2df1e9183149c",
+    "document-parser/ocr_pdf.py": "de0f333f4d611f1cbe36b7043d0f7cfa5545b4eb0c564da0b200894a7769dbef",
+    "document-parser/ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "document-parser/ocr_result.py": "e24753c081ad5b33fbf6fa8172f26654e3f633313c699721cee450795726bb95"
+  },
+  "quality_measured": false
+}

@@ -1,0 +1,246 @@
+{
+  "time": "2026-11-18T13:19:14.576Z",
+  "exit_code": 0,
+  "scope": "DO-SC-11..13 five-service batch with private document worker; assignment executor unbound, six authorized Document HTTP operations current; no independent reviewer or full10B/C claim",
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "8eaf51940aa7c1303727814a83665746c1a0e47e12d2bb8dd4a5159ecd97bcdf"
+  },
+  "inventory": {
+    "batch": "identity-materials-assignment-tasks-private-document-worker",
+    "review_status": "pending_ge_review",
+    "sources": [
+      {
+        "service": "mysql",
+        "dockerfile": "deploy/identity/mysql/Dockerfile",
+        "dockerfile_sha256": "055eb6378eb40d305b7a28ea9d4a735bfd5e0137a806e330799965074e999c5a",
+        "target": null,
+        "from": [
+          "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb",
+          "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902"
+        ]
+      },
+      {
+        "service": "admin",
+        "dockerfile": "backend/Dockerfile.identity",
+        "dockerfile_sha256": "a78bf59efa36cd4ae91cefcbd1406a569b04f0930948604b4c547fdc993c2c82",
+        "target": "admin",
+        "from": [
+          "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb",
+          "scratch",
+          "scratch"
+        ]
+      },
+      {
+        "service": "backend",
+        "dockerfile": "backend/Dockerfile",
+        "dockerfile_sha256": "d2acdc74c62d5b4ac69116513207e76091c8deab136ce234567577ff4c760fd2",
+        "target": null,
+        "from": [
+          "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb",
+          "scratch"
+        ]
+      },
+      {
+        "service": "frontend",
+        "dockerfile": "frontend/Dockerfile",
+        "dockerfile_sha256": "686bd61570c17b2813aaab82313f1f8675cb984f9b20f71e03a687856e7594ac",
+        "target": null,
+        "from": [
+          "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+          "nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311"
+        ]
+      },
+      {
+        "service": "document-parser",
+        "dockerfile": "document-parser/Dockerfile",
+        "dockerfile_sha256": "120e8a3448ca78465a2c1ed224726e36b0445410c4b1dc44b65c751ed52e19fa",
+        "target": null,
+        "from": [
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+          "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+        ]
+      }
+    ],
+    "probe_timeout_ms": 3000,
+    "deployment_wait_ms": 120000
+  },
+  "stages": {
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "scripts/verify-image-audits.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 100165
+      },
+      {
+        "name": "scripts/verify-skeleton.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 294406
+      },
+      {
+        "name": "scripts/verify-identity.mjs",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 168391
+      }
+    ],
+    "notRun": []
+  },
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:25ee2b41c8c93eaf6104e8a1a2971c6563d970d40d8f4fc5d5436c175d880bb0",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:dbd1711c51b974e0c7c974870da2756cb6876863dbd9fd2aed135622373a53e5",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:7aeed8c7211f9040129800525a9eb2bca77478ceae65dcb1bfe915048a571343",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:56535795b927878cf0bd2b634df658c119e56c7d0a25bb4413f31a47c09d9b9f",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:1ef374306f51859e58b198989f55044d4ad6211c8c8f568cd730cdba7495e263",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "document_migration6": {
+    "target": 6,
+    "restored_target": 5,
+    "tests": [
+      "TestDIMigration6FreshUpgradeAndHistory",
+      "TestDIFiveDDLInterruptionAndForwardRepair",
+      "TestDIExactStructureDrift",
+      "TestDIEmptyDisposableDownOnly"
+    ],
+    "interrupted_ddl_steps": 5,
+    "accepted5_commit": "c1ac4213580df1fcc03520b8dddcfbece2a3344d",
+    "binaries": {
+      "pre06-server": "55704b6ad8564f01cbd704460c446e81576435947be0959d55a87e5890206d59",
+      "pre06-admin": "07605b774b31eb62a8ac7ad5855969632315dfe1e9d1c354ec6dca500cfc36d9",
+      "server": "6506800067cc7c3a4dbba9b90c2b3e5b32bcf740866a11af842964d41aba14c2",
+      "identity-admin": "331961096cba7495da5909a2ac862c7364e13ab9e53f90e72ee30341ec07d2d1"
+    },
+    "dump_sha256": "b5f64828b7a5f93320bfd1a9e216c2adafca2ab7e3a752f0c162ceaf80c60be0",
+    "backup_utc": "2026-11-18T13:23:30.889Z",
+    "observed_rto_upper_bound_ms": 9469,
+    "separate_preserved_source": "idf_test_63",
+    "isolated_restore": "idf_test_64"
+  },
+  "document_worker": {
+    "stages": [
+      "corpus",
+      "outage-enqueue",
+      "outage-retry",
+      "restart-enqueue",
+      "restart-verify",
+      "kill-enqueue",
+      "kill-expire",
+      "kill-verify",
+      "database-verify"
+    ],
+    "documents": 40,
+    "locations": 195,
+    "chunks": 196,
+    "actual_worker_sigkill": true,
+    "forced_test_lease_expiry": true,
+    "actual_database_recovery": true,
+    "public_document_http": "separate-required-proof",
+    "parser_image": "sha256:1ef374306f51859e58b198989f55044d4ad6211c8c8f568cd730cdba7495e263",
+    "backend_image": "sha256:7aeed8c7211f9040129800525a9eb2bca77478ceae65dcb1bfe915048a571343"
+  },
+  "document_http": {
+    "stages": [
+      "main",
+      "outage",
+      "persist"
+    ],
+    "database_tests": [
+      "TestDHExplicitRetryStopsAtThreeAndPreservesOriginal202",
+      "TestDHPublicAuthorizationOriginalsAndCitations",
+      "TestDHConcurrentIdempotencySharedQuotaAndRollback",
+      "TestDHSnapshotConsistencyAndStrictInput",
+      "TestDHSlowBodyUsesWholeFiveSecondBudget"
+    ],
+    "real_formats": 2,
+    "actors": 5,
+    "default_https": true,
+    "real_parser": true,
+    "exact_originals": true,
+    "persistent_quotes": true,
+    "actual_parser_outage": true,
+    "container_recreation": true
+  },
+  "evidence": [
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "sha256": "33b4178c36fd9cc358c9973a65aa2769fe5c3a1e716efb2a3de814bfbb1b2e4a"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "sha256": "ec0e314edeef69692fef10b7116da38e978cadb73f257143bb93b6acb9920109"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "sha256": "edf722bccf1e8630a5138841294595b9d9a8d80092f7a9fb9aad11a891401d2c"
+    },
+    {
+      "path": "output/identity/results.json",
+      "sha256": "af43bb40d966b636797677957872063e524ac60ccd0c3ecf7431f827975f6bb3"
+    }
+  ],
+  "offline_candidate": {
+    "path": "output/document-parser/scan/results.json",
+    "sha256": "79a961fb5a9fffa92b68644be31c1afed3d5b186ec01889124c20b1ceca65549",
+    "image_id": "sha256:e5642bc3694159817459b8adf53e1072ce8d557a7a7fe8aa097e586f7a61981f"
+  },
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-a8c6b97cb7ba:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-app-audit-857b9f7c01f9-backend:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-app-audit-857b9f7c01f9-admin:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-app-audit-857b9f7c01f9-frontend:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-app-audit-857b9f7c01f9-document-parser:verification",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "finished_at": "2026-11-18T13:27:21.128Z"
+}

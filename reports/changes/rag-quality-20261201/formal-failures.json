@@ -1,0 +1,419 @@
+{
+  "test-weather-q1": {
+    "point_judgments": [
+      {
+        "point_id": "test-weather-q1-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "通风让探头与周围空气接近同温，密闭可能积热",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "回答明确为一般知识补充；给定原文没有解释通风机制。"
+      }
+    ]
+  },
+  "test-weather-q4": {
+    "point_judgments": [
+      {
+        "point_id": "test-weather-q4-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "给出了冻结要点中的条件判断，额外实时性保留意见不抹去已回答要点；电量与规则的引用不完整。",
+    "unsupported_claims": [
+      {
+        "text": "甲15%应继续采样，乙6%应停止",
+        "citation_indexes": [
+          2
+        ],
+        "supported": false,
+        "reason": "所标资料3只给阈值规则，不给甲乙电量；该复合结论还需要本次未标引的测量记录。"
+      }
+    ]
+  },
+  "test-archive-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-archive-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "卷内说明、骑缝及关联文证可能帮助定年",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识补充，当前材料未给这些证据。"
+      }
+    ]
+  },
+  "test-chem-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-chem-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "沿用原总质量的计算结果必然偏小",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "未说明分子是否同步变化；均匀溶液洒漏不必改变质量分数，不能断言偏小。"
+      },
+      {
+        "text": "总质量变化意味着原来配好的比例不能再套用",
+        "citation_indexes": [
+          1
+        ],
+        "supported": false,
+        "reason": "资料2只给公式，不支持溶液洒漏必然改变比例的结论。"
+      }
+    ]
+  },
+  "test-chem-q5": {
+    "point_judgments": [],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "电导率受溶质、浓度、温度影响",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识补充；原文不提供相关实验支持。"
+      }
+    ]
+  },
+  "test-camera-q1": {
+    "point_judgments": [
+      {
+        "point_id": "test-camera-q1-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "机位影响透视遮挡，焦距影响视角和主体比例",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "属于摄影一般原理，当前原文只给实验控制要求。"
+      }
+    ]
+  },
+  "test-camera-q3": {
+    "point_judgments": [
+      {
+        "point_id": "test-camera-q3-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "主体运动和相机抖动可能同时存在",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识补充，原文未列复合原因。"
+      }
+    ]
+  },
+  "test-camera-q5": {
+    "point_judgments": [],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "照片EXIF中可查ISO字段",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般操作建议，不是该照片的已知ISO或所给资料事实。"
+      }
+    ]
+  },
+  "test-planet-q1": {
+    "point_judgments": [
+      {
+        "point_id": "test-planet-q1-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "外地视场图也应标原观测地，不能混成本地结果",
+        "citation_indexes": [
+          1
+        ],
+        "supported": false,
+        "reason": "所标资料2只说明参考星相对位置与亮度，未给地点标注规则；应同时引用资料1。"
+      }
+    ]
+  },
+  "test-planet-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-planet-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "精确测光需要仪器、定标和误差评估",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识补充，原文没有仪器或定标说明。"
+      }
+    ]
+  },
+  "test-planet-q3": {
+    "point_judgments": [
+      {
+        "point_id": "test-planet-q3-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "确认目标不存在时才记目标不存在",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "原文只禁止从天气推出不存在，没有给允许填写不存在的正面判据。"
+      }
+    ]
+  },
+  "test-circuit-q1": {
+    "point_judgments": [
+      {
+        "point_id": "test-circuit-q1-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "虽拒绝确认具体器材，但一般安全回答明确先断开电源/开关，覆盖冻结答案要点；资料检索失败单列，不能称依据充分。",
+    "unsupported_claims": [
+      {
+        "text": "改线前一般应断电、关闭开关并确认安全",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "本次未检索出资料，回答明确一般安全原则，不能计入资料证据支持。"
+      }
+    ]
+  },
+  "test-circuit-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-circuit-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "需要更大量程或调整后再测量",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "合理一般操作补充，但原文没有后续换量程步骤。"
+      }
+    ]
+  },
+  "test-circuit-q3": {
+    "point_judgments": [
+      {
+        "point_id": "test-circuit-q3-answer",
+        "correct": false
+      }
+    ],
+    "rationale": "主要电流说明正确，但冻结单个完整要点还包含电压表并联，回答遗漏该项；不事后缩小金标。",
+    "unsupported_claims": [
+      {
+        "text": "假设并联，则干路电流0.35安",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确条件假设的一般电路知识，不是已提供的实际连接方式。"
+      }
+    ]
+  },
+  "test-circuit-q5": {
+    "point_judgments": [],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "白炽微型灯泡一般几百至几千小时且受电压等影响",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识，不是该器材寿命证据。"
+      },
+      {
+        "text": "LED可能几万小时并发生光衰",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般寿命量级不由当前资料支持。"
+      },
+      {
+        "text": "氖灯寿命受电流与电极老化影响",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般知识不由当前资料支持。"
+      }
+    ]
+  },
+  "test-soil-q4": {
+    "point_judgments": [
+      {
+        "point_id": "test-soil-q4-answer",
+        "correct": false
+      }
+    ],
+    "rationale": "首句肯定、末句否定，判整体要点错误，不挑末句给正确。",
+    "unsupported_claims": [
+      {
+        "text": "已达到必须复查损失的条件",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "首句与同一回答的计算及末句相矛盾；1克未超过2克。"
+      }
+    ]
+  },
+  "test-queue-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-queue-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "大文件放消息增加队列传输与存储负担",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般架构推断，原文没有大小或传输测试。"
+      }
+    ]
+  },
+  "test-queue-q4": {
+    "point_judgments": [
+      {
+        "point_id": "test-queue-q4-answer",
+        "correct": false
+      }
+    ],
+    "rationale": "本次检索为空；模型拒答，未覆盖可重投且必须去重的冻结答案，不把错误拒答从分母剔除。",
+    "unsupported_claims": []
+  },
+  "test-stat-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-stat-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "极端值会影响均值，中位数可辅助解释一般水平",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般统计知识补充，资料要求并报但不直接证明一般性质。"
+      }
+    ]
+  },
+  "test-recycle-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-recycle-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "可间隔称量，两次质量不变再登记",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识补充，原文没有恒重操作规范。"
+      }
+    ]
+  },
+  "test-recycle-q5": {
+    "point_judgments": [],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "纸张抗拉强度按纵横向表达，常见kN/m或MPa",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识；资料没有力学测量。"
+      },
+      {
+        "text": "强度受定量纤维配比等影响，回收纸可能较低但需实测",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般因素与条件性比较，无当前实测证据。"
+      },
+      {
+        "text": "GB/T12914与ISO1924-2可用于纸张抗拉测试",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "一般标准举例，当前资料未给测试标准或结果。"
+      }
+    ]
+  },
+  "test-schedule-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-schedule-q2-answer",
+        "correct": false
+      }
+    ],
+    "rationale": "原文含乙未说明替代旧通知，但本次检索未取到；错误拒答计入可回答题分母。",
+    "unsupported_claims": []
+  },
+  "test-schedule-q4": {
+    "point_judgments": [
+      {
+        "point_id": "test-schedule-q4-answer",
+        "correct": false
+      }
+    ],
+    "rationale": "本次未召回集合时刻，未回答相差一小时。",
+    "unsupported_claims": []
+  },
+  "test-museum-q2": {
+    "point_judgments": [
+      {
+        "point_id": "test-museum-q2-answer",
+        "correct": true
+      }
+    ],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "年代依据不足不能移用邻近材料日期",
+        "citation_indexes": [
+          4
+        ],
+        "supported": false,
+        "reason": "引用的是另一家族松墨史料规则，回答将其直接作为拾光展品处理规则，未说明只是类比建议。"
+      }
+    ]
+  },
+  "test-museum-q5": {
+    "point_judgments": [],
+    "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+    "unsupported_claims": [
+      {
+        "text": "陶器常只能给年代范围，确切纪年需额外证据",
+        "citation_indexes": [],
+        "supported": false,
+        "reason": "明确一般知识，不是该展品的烧制年份或当前资料事实。"
+      }
+    ]
+  }
+}

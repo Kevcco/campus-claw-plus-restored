@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "scope": "Documentation synchronized with the deployed classroom trial fixes; no new runtime or paid-model evaluation in this documentation pass.",
+  "previous_validation": "reports/changes/trial-experience-20261203/course-validation-before-doc-sync.json",
+  "render": {
+    "source": "report.md",
+    "source_sha256": "a5371f9d4b76fbcab1cad38885d1cd15bb74b5ddb5b3d8c9d19b08bf4b09fe77",
+    "pages": 2,
+    "six_sections_present": true,
+    "rendered_images": [
+      "output/course-report-preview/page-1.png",
+      "output/course-report-preview/page-2.png"
+    ],
+    "pdf_sha256": "f60e1b16a2476d5348809de0864db4de7e60de0182bb31a12678538c86585f1d"
+  },
+  "visual_review": "Both rendered A4 pages inspected; all six sections present, no clipping.",
+  "runtime_evidence": {
+    "gate": "reports/changes/trial-experience-20261203/final-gate.json",
+    "deployment": "reports/changes/trial-experience-20261203/deployment.json",
+    "browser": "reports/changes/trial-experience-20261203/deployed-browser.json"
+  },
+  "risk_evidence": {
+    "path": "reports/course/risk-results.json",
+    "measured_requests": 36146,
+    "rerun_this_pass": false
+  },
+  "remaining": [
+    "group number and verified member contributions",
+    "actual video recording and cloud download link",
+    "course submission",
+    "remote synchronization after owner experience"
+  ]
+}

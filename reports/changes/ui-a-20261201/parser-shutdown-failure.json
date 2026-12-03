@@ -1,0 +1,77 @@
+{
+  "exit_code": 1,
+  "image_id": "sha256:590d9360256f6d020440c409a366816ab169164ae747683036ec745b47a0c3b3",
+  "groups": 5,
+  "results": [
+    {
+      "mode": "idle",
+      "container": "campus-parser-stop-77f12d7df2d2",
+      "exit_code": 0,
+      "stop_duration_ms": 282,
+      "process_exit": 0,
+      "oom": false,
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "active",
+      "container": "campus-parser-stop-296c3aaffe54",
+      "exit_code": 0,
+      "stop_duration_ms": 217,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 503,
+        "payload": {
+          "status": "failed",
+          "failure_reason": "worker_interrupted"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "closed-stdout",
+      "container": "campus-parser-stop-5b3b85119034",
+      "exit_code": 0,
+      "stop_duration_ms": 242,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 503,
+        "payload": {
+          "status": "failed",
+          "failure_reason": "worker_interrupted"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "slow-header",
+      "container": "campus-parser-stop-0fa251800f29",
+      "exit_code": 1,
+      "stop_duration_ms": 4788,
+      "process_exit": 0,
+      "oom": false,
+      "error": "In-flight request did not terminate with its required response\n\n137 !== 0\n",
+      "cleanup_exit": 0
+    },
+    {
+      "mode": "slow-body",
+      "container": "campus-parser-stop-e14ca46fdfc7",
+      "exit_code": 0,
+      "stop_duration_ms": 5061,
+      "process_exit": 0,
+      "oom": false,
+      "response": {
+        "status": 400,
+        "payload": {
+          "error": "invalid_request"
+        },
+        "safe_response": true
+      },
+      "cleanup_exit": 0
+    }
+  ],
+  "scope": "actual PID1 shutdown, controlled real worker cancellation and slow sockets; not OCR quality or full gate"
+}

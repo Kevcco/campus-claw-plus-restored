@@ -1,0 +1,43 @@
+{
+  "exit_code": 1,
+  "same_source": true,
+  "mode": "segmented_same_source",
+  "not_a_single_full_gate_pass": true,
+  "check_source": "gate-v1/result.json",
+  "audit_source": "audit-retry.log",
+  "continuation_seconds": 286.698,
+  "gate": {
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 459062
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "durationMs": 7885,
+        "reason": "passed",
+        "source": "audit-retry.log; command wall time"
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 94016
+      },
+      {
+        "name": "verify",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 189358
+      }
+    ],
+    "notRun": [],
+    "exitCode": 1
+  }
+}

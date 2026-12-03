@@ -1,0 +1,49 @@
+{
+  "scope": "Two fresh development embeddings only; not retrieval, quality or p95 admission",
+  "maximum_attempts": 2,
+  "reservation_ceiling_units": 8192,
+  "responses": [
+    {
+      "status": 400,
+      "duration_ms": 16.811,
+      "reason": "invalid_request",
+      "usage": null,
+      "vectors": 0,
+      "attempt_state": "absent"
+    },
+    {
+      "status": 400,
+      "duration_ms": 13.248,
+      "reason": "invalid_request",
+      "usage": null,
+      "vectors": 0,
+      "attempt_state": "absent"
+    }
+  ],
+  "provider_calls_retried": 0,
+  "before": [
+    20000000,
+    1989719,
+    646752,
+    0
+  ],
+  "deployed_source_sha256": {
+    "gateway_core.py": "e23dfa83d256d955a70ee2432b355722b7dcc0b92ea68ebd57cdff2647667f12",
+    "gateway_http.py": "328ee7de07474b0a3d6bbb9b31be801d436cd7219ecad57c0cf810973577ea5a",
+    "embeddings.py": "2a82ec7eaeed9ac00654bed26fd81903ceca7b725e3e6edcf2ea68623373651e"
+  },
+  "provider": {
+    "endpoint": "nebius/bf16",
+    "metadata_sha256": "60d5c83a0cf792e536e8a8a36c43011320e048e3e6b58a0b80a72249d476847c",
+    "prompt_usd_per_token": "1E-8"
+  },
+  "completed": true,
+  "after": [
+    20000000,
+    1989719,
+    646752,
+    0
+  ],
+  "budget_boundary_held": true,
+  "unambiguous_log_window": false
+}

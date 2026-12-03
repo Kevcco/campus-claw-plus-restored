@@ -1,0 +1,329 @@
+{
+  "reports": {
+    "keyword": {
+      "schema": "rag-quality-report-v1",
+      "dataset_sha256": "7faab2efc0f008b92246761d5b12cb9d069f7faad489861be5a4a8e157749804",
+      "run_sha256": "9e41da0017b0e89f8a1a1d1099d1d8a1e794690c9d9003d2b38b10a0a870bd46",
+      "batch_id": "rag-20261201-formal-v2",
+      "configuration_sha256": "52539790021f6ad8678cbd71bb4b8ce3444ed4259185b6cd4e26b7c44e70c79a",
+      "mode": "keyword",
+      "split": "formal",
+      "query_cache": false,
+      "samples": 100,
+      "formal": true,
+      "quality_complete": false,
+      "proposal_absolute_thresholds_passed": false,
+      "automatic_release_allowed": false,
+      "review_methods": [],
+      "retrieval": {
+        "recall_at_5": 0.25,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.25,
+        "scored_answerable": 80,
+        "total_answerable": 80,
+        "service_effective_recall_at_5": 0.25
+      },
+      "availability": {
+        "successful": 100,
+        "failed": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "timeout_rate": 0.0
+      },
+      "latency": {
+        "p50_ms": 11.487,
+        "p95_ms": 35.097,
+        "maximum_ms": 42.648,
+        "denominator": 100
+      },
+      "answers": {
+        "scored": 0,
+        "correct_points": 0,
+        "judged_points": 0,
+        "point_correctness": null,
+        "supported_claims": 0,
+        "claims": 0,
+        "evidence_support": null,
+        "citation_support": null,
+        "cited_claims": 0,
+        "correct_refusals": 0,
+        "refusal_total": 20
+      },
+      "citations": {
+        "checked": 20,
+        "exact_matches": 20,
+        "wrong": 0,
+        "unsupported_claims": 0,
+        "leaks": 0
+      },
+      "cost": {
+        "charged_units": 0,
+        "held_units": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "missing_usage": 0
+      }
+    },
+    "vector": {
+      "schema": "rag-quality-report-v1",
+      "dataset_sha256": "7faab2efc0f008b92246761d5b12cb9d069f7faad489861be5a4a8e157749804",
+      "run_sha256": "ff27ba0c3ac83178a0414fb6041a09e655338ec559b82bb327280b7a1227d411",
+      "batch_id": "rag-20261201-formal-v2",
+      "configuration_sha256": "52539790021f6ad8678cbd71bb4b8ce3444ed4259185b6cd4e26b7c44e70c79a",
+      "mode": "vector",
+      "split": "formal",
+      "query_cache": false,
+      "samples": 100,
+      "formal": true,
+      "quality_complete": false,
+      "proposal_absolute_thresholds_passed": false,
+      "automatic_release_allowed": false,
+      "review_methods": [],
+      "retrieval": {
+        "recall_at_5": 0.9240506329113924,
+        "mrr_at_10": 0.8924050632911392,
+        "ndcg_at_10": 0.8986873286276371,
+        "scored_answerable": 79,
+        "total_answerable": 80,
+        "service_effective_recall_at_5": 0.9125
+      },
+      "availability": {
+        "successful": 99,
+        "failed": 1,
+        "timeouts": 1,
+        "success_rate": 0.99,
+        "timeout_rate": 0.01
+      },
+      "latency": {
+        "p50_ms": 1781.691,
+        "p95_ms": 6089.463,
+        "maximum_ms": 10135.767,
+        "denominator": 100
+      },
+      "answers": {
+        "scored": 0,
+        "correct_points": 0,
+        "judged_points": 0,
+        "point_correctness": null,
+        "supported_claims": 0,
+        "claims": 0,
+        "evidence_support": null,
+        "citation_support": null,
+        "cited_claims": 0,
+        "correct_refusals": 0,
+        "refusal_total": 20
+      },
+      "citations": {
+        "checked": 820,
+        "exact_matches": 820,
+        "wrong": 0,
+        "unsupported_claims": 0,
+        "leaks": 0
+      },
+      "cost": {
+        "charged_units": 394,
+        "held_units": 4096,
+        "input_tokens": 3522,
+        "output_tokens": 0,
+        "missing_usage": 1
+      }
+    },
+    "hybrid": {
+      "schema": "rag-quality-report-v1",
+      "dataset_sha256": "7faab2efc0f008b92246761d5b12cb9d069f7faad489861be5a4a8e157749804",
+      "run_sha256": "53701aecf63a8ae3ff0cd08a213358d65235f274d28ea9a6e55ed99626338f93",
+      "batch_id": "rag-20261201-formal-v2",
+      "configuration_sha256": "52539790021f6ad8678cbd71bb4b8ce3444ed4259185b6cd4e26b7c44e70c79a",
+      "mode": "hybrid",
+      "split": "formal",
+      "query_cache": false,
+      "samples": 100,
+      "formal": true,
+      "quality_complete": true,
+      "proposal_absolute_thresholds_passed": false,
+      "automatic_release_allowed": false,
+      "review_methods": [
+        "codex-reviewed"
+      ],
+      "retrieval": {
+        "recall_at_5": 0.95,
+        "mrr_at_10": 0.91875,
+        "ndcg_at_10": 0.9249537370197917,
+        "scored_answerable": 80,
+        "total_answerable": 80,
+        "service_effective_recall_at_5": 0.95
+      },
+      "availability": {
+        "successful": 100,
+        "failed": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "timeout_rate": 0.0
+      },
+      "latency": {
+        "p50_ms": 1809.924,
+        "p95_ms": 4834.931,
+        "maximum_ms": 9380.749,
+        "denominator": 100
+      },
+      "answers": {
+        "scored": 100,
+        "correct_points": 75,
+        "judged_points": 80,
+        "point_correctness": 0.9375,
+        "supported_claims": 163,
+        "claims": 190,
+        "evidence_support": 0.8578947368421053,
+        "citation_support": 0.9760479041916168,
+        "cited_claims": 167,
+        "correct_refusals": 20,
+        "refusal_total": 20
+      },
+      "citations": {
+        "checked": 832,
+        "exact_matches": 832,
+        "wrong": 0,
+        "unsupported_claims": 4,
+        "leaks": 0
+      },
+      "cost": {
+        "charged_units": 398,
+        "held_units": 0,
+        "input_tokens": 3556,
+        "output_tokens": 0,
+        "missing_usage": 0
+      }
+    }
+  },
+  "comparisons": {
+    "keyword-to-hybrid": {
+      "effective_recall": {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.7,
+        "lower95": 0.6,
+        "upper95": 0.8,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "mrr": {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.66875,
+        "lower95": 0.56875,
+        "upper95": 0.7625,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "duration_ms": {
+        "metric": "duration_ms",
+        "population": "all",
+        "pairs": 100,
+        "mean_delta": 2257.19478,
+        "lower95": 2011.0181599999999,
+        "upper95": 2552.73949,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    },
+    "vector-to-hybrid": {
+      "effective_recall": {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.0375,
+        "lower95": 0.0,
+        "upper95": 0.0875,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "mrr": {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.0375,
+        "lower95": 0.0,
+        "upper95": 0.0875,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "duration_ms": {
+        "metric": "duration_ms",
+        "population": "all",
+        "pairs": 100,
+        "mean_delta": -181.0166,
+        "lower95": -562.76163,
+        "upper95": 194.85491,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    },
+    "baseline-to-candidate": {
+      "effective_recall": {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.0,
+        "lower95": 0.0,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "mrr": {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 80,
+        "mean_delta": 0.0,
+        "lower95": 0.0,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      "duration_ms": {
+        "metric": "duration_ms",
+        "population": "all",
+        "pairs": 100,
+        "mean_delta": 0.0,
+        "lower95": 0.0,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    }
+  },
+  "selected": "unchanged-baseline",
+  "admission": false,
+  "review_method": "Codex manual review, same corpus author; no independent blind assessor",
+  "claim_unit": "Distinct checkable fact groups; imperative suggestions and rhetorical questions excluded, explicit general factual additions included conservatively as unsupported by this corpus",
+  "wrong_points": [
+    "test-circuit-q3",
+    "test-soil-q4",
+    "test-queue-q4",
+    "test-schedule-q2",
+    "test-schedule-q4"
+  ],
+  "generation_cost": {
+    "samples": 100,
+    "charged_units": 276957,
+    "held_units": 0,
+    "input_tokens": 48755,
+    "output_tokens": 10891,
+    "scope": "Exact attempt reconciliation; excludes the two concurrent classroom answers; no identity or nonce exported"
+  },
+  "budget": [
+    20000000,
+    2283469,
+    659040,
+    0
+  ],
+  "limits": [
+    "Synthetic newly frozen corpus; one author/reviewer, not independent blind review",
+    "Keyword and vector are retrieval-only; their quality_complete=false does not assert an unperformed answer test",
+    "Hybrid answer assessment used stored top-five sources and the generator directly, not live assistant semantic retrieval",
+    "The retained baseline is the candidate, so zero paired gain is an identity comparison, not an extra independent model run",
+    "Explicit general factual additions count conservatively as unsupported by the provided corpus; this does not imply all are factually wrong",
+    "Formal failure questions were not used for tuning; no formal retries"
+  ]
+}

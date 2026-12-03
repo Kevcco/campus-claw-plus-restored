@@ -1,0 +1,95 @@
+{
+  "status": "failed-current-whole-gate-check-only",
+  "original_result": {
+    "scope": "current-source original four-stage gate including10/11, v6/v7 lifecycle and exact safe8 HTTPS restoration; no paid model calls",
+    "started": "2026-11-21T11:20:37.439Z",
+    "exit_code": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 486632,
+        "log_sha256": "f4c53baad9d869f6a1cd406a2e4812f253f196fc846e65a72120b79404e5bd03"
+      }
+    ],
+    "source_before": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "e83f6f3fc221b3745f96cec9056925b8406ad0f444073791bd2774d8dd666364"
+    },
+    "budget_before": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 2894,
+      "held": 81920,
+      "breached": false,
+      "available": 19915186
+    },
+    "source_after": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "e83f6f3fc221b3745f96cec9056925b8406ad0f444073791bd2774d8dd666364"
+    },
+    "source_unchanged": true,
+    "budget_after": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 2894,
+      "held": 81920,
+      "breached": false,
+      "available": 19915186
+    },
+    "finished": "2026-11-21T11:28:55.375Z"
+  },
+  "failure": "check-semantic-ranking.mjs:28 prepared Python child status null, before native rank comparison; exact child error was not logged by original extractor, so cause is not asserted. Original10s/root600s bounds preserved.",
+  "not_run": [
+    "audit",
+    "secret-scan",
+    "verify"
+  ],
+  "targeted_recheck": {
+    "exit_code": 0,
+    "duration_scope": "independent unchanged original check-semantic-ranking, approximately4s;9 Go tests/40 sealed development rows and gap red/restored. Does not replace failed whole gate."
+  },
+  "archive": {
+    "file": "gate-v1-failed-originals.zip",
+    "sha256": "693a2c2474feec7797430375465da1ab9fc47fa4fdd48e4f89c351ccf5c8393a",
+    "members": [
+      {
+        "path": "gate-results.json",
+        "sha256": "d6d15a0a0b502d5cd6dbbe3e37522bfe761aea8acd7b766d703ddcd44bdbeacd"
+      },
+      {
+        "path": "check.txt",
+        "sha256": "f4c53baad9d869f6a1cd406a2e4812f253f196fc846e65a72120b79404e5bd03"
+      },
+      {
+        "path": "ranking-targeted-recheck.txt",
+        "sha256": "08f8411862f559d9380f256b790f1919912dd227792bad25629dfef2c38c04ef"
+      },
+      {
+        "path": "ranking-recheck/results.json",
+        "sha256": "e2634c5f3acac63e542a8bbc5084b23e0087aacc38306ee3a6692c999d0b6985"
+      },
+      {
+        "path": "ranking-recheck/extract.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "ranking-recheck/normal.txt",
+        "sha256": "4994eb1149d8ec83b7d9185e5a983bd8a7e32b6cc8129638ec4ecffcfcdc41ac"
+      },
+      {
+        "path": "ranking-recheck/gap-red.txt",
+        "sha256": "3a4a8cfb7abaeb98b179342f0d73293a48de23ab7cf120b71942534e5fd45dbe"
+      },
+      {
+        "path": "ranking-recheck/gap-restored.txt",
+        "sha256": "6ad5cdc86b21d90eab9b48aad78185fbb578b4498c241e29394b62ca8d40e45e"
+      }
+    ]
+  },
+  "next": "Run new complete original four-stage gate, same caps and tests; source app461 unchanged and real budget2894/81920 unchanged; no paid model calls."
+}

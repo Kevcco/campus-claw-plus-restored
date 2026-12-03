@@ -1,0 +1,68 @@
+{
+  "scope": "Local phone-image defect regression, not a new formal quality evaluation",
+  "success": true,
+  "budget_before": [
+    20000000,
+    927008,
+    646752,
+    0
+  ],
+  "budget_after": [
+    20000000,
+    949014,
+    646752,
+    0
+  ],
+  "new_charged_micro_cny": 22006,
+  "unknown_hold_unchanged": true,
+  "cases": [
+    {
+      "format": "phone.jpg",
+      "seconds_after_submission": 11.034,
+      "status": "suggestion",
+      "pages": 1,
+      "usage": {
+        "input_tokens": 2178,
+        "output_tokens": 431
+      },
+      "score": 10000,
+      "teacher_publish_student_readback": true
+    },
+    {
+      "format": "phone.png",
+      "seconds_after_submission": 11.619,
+      "status": "suggestion",
+      "pages": 1,
+      "usage": {
+        "input_tokens": 2152,
+        "output_tokens": 431
+      },
+      "score": 10000,
+      "teacher_publish_student_readback": true
+    },
+    {
+      "format": "phone.pdf",
+      "seconds_after_submission": 12.503,
+      "status": "suggestion",
+      "pages": 1,
+      "usage": {
+        "input_tokens": 2561,
+        "output_tokens": 441
+      },
+      "score": 10000,
+      "teacher_publish_student_readback": true
+    },
+    {
+      "format": "blank.png",
+      "seconds_after_submission": 4.768,
+      "status": "manual_review",
+      "pages": 1,
+      "usage": {
+        "input_tokens": 1195,
+        "output_tokens": 89
+      },
+      "score": null,
+      "teacher_publish_student_readback": true
+    }
+  ]
+}
