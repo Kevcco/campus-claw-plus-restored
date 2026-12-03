@@ -26,6 +26,10 @@ jobs:
             frontend/package-lock.json
       - run: npm ci
       - run: npm run setup
+      - name: Prepare and check exact historical recovery inputs
+        run: |
+          python -B scripts/prepare-rollback8-inputs.py
+          python -B scripts/test_prepare_rollback8_inputs.py
       - name: Run the same complete gate as local development
         run: |
           echo 'HTTP_PORT=18080' > .env

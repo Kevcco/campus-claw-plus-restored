@@ -1,5 +1,6 @@
 import { verifyBatchEnvFiles } from './service-batch-env-files.mjs'
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { runRuntimeBatch } from './runtime-batch-runner.mjs'
 import { runtimeSteps, evidencePaths, loadBatchInputs, validateBatch, validateRuntimeEvidence, sha256, retainedImageTags } from './service-batches.mjs'
 import { validateDocumentMigrationEvidence,validateOCRMigrationEvidence } from './document-migration-evidence.mjs'
@@ -22,6 +23,9 @@ process.on('SIGINT', cancel)
 process.on('SIGTERM', cancel)
 let output = { time: new Date(started).toISOString(), exit_code: 1, scope: 'DO-SC-11..13 seven-service local batch, current37, exact schema9, historical5→6/6→8 with accepted8 executable bytes and independent8/9 migration/restores; full10B/C and remote main remain pending' }
 try {
+  // A fresh clone has no ignored historical archives. Rehydrate their exact
+  // public bytes before the original artifact/runtime checks, without Docker.
+  process.stdout.write(execFileSync('python', ['-B', 'scripts/prepare-rollback8-inputs.py'], {timeout: 60000}))
   const before = await runtimeSourceParallel()
   output.source = before
   const inventory = validateBatch(loadBatchInputs())

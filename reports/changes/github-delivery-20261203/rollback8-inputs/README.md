@@ -8,6 +8,6 @@
 - `source-recipe.json`：原始 ZIP 的文件头、中央目录和 4,039 个成员的字节摘要。3,849 个成员从仓库中已提交的准确 Git blob 读取，190 个旧成员从 `source-differences.zip` 读取。不是重新编译旧制品。
 - `public-source-inputs.json` 和三个 inspect JSON：原样保留的公开清单，仍由既有合同校验。
 
-运行 `npm run setup:rollback-inputs` 会在原合同指定的忽略目录重建输入。已有文件逐个检查，任何不一致立即拒绝，绝不覆盖；准备过程不启动容器、不联网、不读取本机课堂数据。原有扫描和 HTTPS 恢复检查继续执行，不用历史结果替代本轮实测。
+运行 `python -B scripts/prepare-rollback8-inputs.py` 会在原合同指定的忽略目录重建输入，`npm run verify` 也会自动执行。已有文件逐个检查，任何不一致立即拒绝，绝不覆盖；准备过程不启动容器、不联网、不读取本机课堂数据。原有扫描和 HTTPS 恢复检查继续执行，不用历史结果替代本轮实测。
 
 `python -B scripts/test_prepare_rollback8_inputs.py` 验证完整重建与重复执行、已有内容不覆盖、损坏输入拒绝。重建后的源码 ZIP 为 262,518,217 字节，SHA256 为 `5a19ac321c3b058fa391eb9709556340036cfd77df1b3d76993b7866824f6d8b`。

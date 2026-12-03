@@ -42,7 +42,7 @@ python scripts/campus.py check
 
 `check` 在受限的独立容器内检查高并发、越权、事务与幂等，结束后清理测试资源；不调用付费模型。开发者也可运行 `npm run verify:risk`。完整工程门禁为 `npm run gate`，包含代码检查、依赖审计、密钥扫描与容器集成验证，不能用风险专项代替。
 
-开发者运行完整门禁前，使用包含历史的 Git 克隆，安装 Node.js 22、Python 3.11+ 和 Docker，再执行 `npm ci`、`npm run setup`。准备命令会重建旧版本恢复测试的公开输入并核对原始 SHA256；不会连接已有课堂数据库。浅克隆先执行 `git fetch --unshallow`。这些旧制品仅用于隔离恢复测试，不用于新安装。
+开发者运行完整门禁前，使用包含历史的 Git 克隆，安装 Node.js 22、Python 3.11+ 和 Docker，再执行 `npm ci`、`npm run setup`。验证入口会重建旧版本恢复测试的公开输入并核对原始 SHA256；准备过程不会连接已有课堂数据库。浅克隆先执行 `git fetch --unshallow`。这些旧制品仅用于隔离恢复测试，不用于新安装。
 
 ## 当前状态与限制
 
