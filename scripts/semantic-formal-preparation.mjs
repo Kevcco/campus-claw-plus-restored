@@ -37,10 +37,10 @@ export function validateFormalPreparationParent(parent=process.ppid){
 }
 export const continuationContractPath='docs/contracts/semantic-v1/formal-corpus-continuation-v1.json'
 export function loadCorpusContinuation(read=readFileSync){
- loadFormalPlan(read);const c=JSON.parse(readFileSync(continuationContractPath))
+ loadFormalPlan(read);const c=JSON.parse(read(continuationContractPath))
  assert.equal(c.status,'owner-frozen-zero-model-corpus-continuation-v1');assert.equal(c.model_provider_calls,0);assert.equal(c.real_provider_config_loaded,false);assert.equal(c.new_keyword_queries,0);assert.equal(c.runtime_child_ms,590000)
- for(const ref of c.predecessor)assert.equal(formalSHA(readFileSync(ref.path)),ref.sha256,'Corpus-only predecessor changed: '+ref.path)
- const old=JSON.parse(readFileSync(c.previous_keyword_directory+'/results.json'));for(const[k,v]of Object.entries(c.required_keyword_status))assert.equal(old[k],v)
+ for(const ref of c.predecessor)assert.equal(formalSHA(read(ref.path)),ref.sha256,'Corpus-only predecessor changed: '+ref.path)
+ const old=JSON.parse(read(c.previous_keyword_directory+'/results.json'));for(const[k,v]of Object.entries(c.required_keyword_status))assert.equal(old[k],v)
  return c
 }
 export function validateCorpusContinuationParent(parent=process.ppid){
