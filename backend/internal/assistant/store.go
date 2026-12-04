@@ -53,11 +53,14 @@ var coursesMigration string
 //go:embed 012_personal_materials.sql
 var personalMaterialsMigration string
 
+//go:embed 013_learning_labels.sql
+var learningLabelsMigration string
+
 type Store struct{ DB *sql.DB }
 
 // Install runs only from an explicit offline command against a provisioned database.
 func (s Store) Install(ctx context.Context) error {
-	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration+";"+personalMaterialsMigration, ";") {
+	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration+";"+personalMaterialsMigration+";"+learningLabelsMigration, ";") {
 		if strings.TrimSpace(statement) == "" {
 			continue
 		}
@@ -120,7 +123,8 @@ FROM assistant_conversations c JOIN assistant_turns t ON t.conversation_id=c.id 
 	if err = rows.Close(); err != nil {
 		return err
 	}
-	rows, err = s.DB.QueryContext(ctx, `SELECT id,user_id,class_id,name,body,upload_digest FROM assistant_personal_materials LIMIT 0`)
+	rows, err = s.DB.QueryContext(ctx, `SELECT p.id,p.user_id,p.class_id,p.name,p.body,p.upload_digest,s.assignment_id,s.class_id,s.subject,t.assignment_id,t.class_id,t.assignment_version,t.rubric_version,t.criterion_id,t.topic
+FROM assistant_personal_materials p LEFT JOIN learning_assignment_subjects s ON FALSE LEFT JOIN learning_criterion_topics t ON FALSE LIMIT 0`)
 	if err != nil {
 		return err
 	}
@@ -183,6 +187,10 @@ func scanTurn(row *sql.Row) (out Turn, err error) {
 }
 
 func (s Store) Begin(ctx context.Context, p identity.Principal, id, key, content string, capacity bool, refs ...classscope.Reference) (Turn, bool, error) {
+	return s.BeginWithMistake(ctx, p, id, key, content, capacity, nil, refs...)
+}
+
+func (s Store) BeginWithMistake(ctx context.Context, p identity.Principal, id, key, content string, capacity bool, source *MistakeSource, refs ...classscope.Reference) (Turn, bool, error) {
 	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
 	if err != nil {
 		return Turn{}, false, err
@@ -199,6 +207,13 @@ func (s Store) Begin(ctx context.Context, p identity.Principal, id, key, content
 			return Turn{}, false, err
 		}
 		digest = sha256.Sum256([]byte(content + "\x00" + string(encoded)))
+	}
+	if source != nil {
+		encoded, err := json.Marshal(source)
+		if err != nil {
+			return Turn{}, false, err
+		}
+		digest = sha256.Sum256(append(digest[:], encoded...))
 	}
 	var equal bool
 	var turnID string

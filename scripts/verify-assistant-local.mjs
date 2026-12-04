@@ -173,6 +173,8 @@ try {
       classroom_course_links:['class_id','kind','content_id','node_id','version'],
       assistant_context_presets:['id','user_id','class_id','name','node_id','sources','skill_ids','version','active'],
       assistant_personal_materials:['id','user_id','class_id','name','body','upload_digest'],
+      learning_assignment_subjects:['assignment_id','class_id','subject'],
+      learning_criterion_topics:['assignment_id','class_id','assignment_version','rubric_version','criterion_id','topic'],
       teacher_instruction_drafts:['id','user_id','class_id','request_id','request_digest','kind','goal','sources','title','body','exercise','criteria','deadline','version','state','attempt_id','converted','assignment_id','publish_request','publish_version','created_at','updated_at'],
       teacher_instruction_attempts:['id','draft_id','request_id','expected_version','state','deadline_at','created_at'],
       assistant_external_connections:['user_id','class_id','connection_id','version','name','endpoint','credential','auth_mode','state','enabled','catalogue','catalogue_digest','selected_tools'],

@@ -110,6 +110,9 @@ func testReviewRechecks(t *testing.T, base assistant.Store) {
 		t.Fatal(e)
 	}
 	assignment := a.ID
+	t.Run("teacher metadata persists and rejects forbidden or stale changes", func(t *testing.T) {
+		testLearningLabels(t, base, auth, assignment)
+	})
 	accepted, e := repo.SubmitAssignment(ctx, auth["803"], assignment, strings.Repeat("r", 32), assignments.SubmitInput{Answer: "x/x=1，x可以为0", Version: assignments.Version{Value: 1}}, func() error { return nil })
 	if e != nil {
 		t.Fatal(e)

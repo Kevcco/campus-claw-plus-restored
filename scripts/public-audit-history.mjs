@@ -15,9 +15,19 @@ inputs['backend/internal/migrations/assignments.go'] = {
   after_sha256: '59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2',
 }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+const insightsCandidates = JSON.parse(readFileSync('reports/changes/learning-insights-20261204/historical-current-bindings.json')).inputs
+export function readBeforeLearningInsights(path, read = readFileSync) {
+  const current = read(path)
+  const entry = insightsCandidates[path]
+  if (!entry) return current
+  assert.equal(digest(current), entry.current_sha256, (entry.current_error ?? 'Changed learning insights candidate: ')+path)
+  const previous = read(entry.snapshot)
+  assert.equal(digest(previous), entry.previous_sha256, (entry.snapshot_error ?? 'Changed pre-learning-insights snapshot: ')+path)
+  return previous
+}
 const materialSelectionCandidates = JSON.parse(readFileSync('reports/changes/assistant-material-selection-review-20261204/historical-current-bindings.json')).inputs
 export function readBeforeMaterialSelection(path, read = readFileSync) {
-  const current = read(path), entry = materialSelectionCandidates[path]
+  const current = readBeforeLearningInsights(path, read), entry = materialSelectionCandidates[path]
   if (!entry) return current
   assert.equal(digest(current), entry.current_sha256, 'Changed classroom candidate: '+path)
   const before = read(entry.snapshot)
