@@ -23,6 +23,7 @@ type EvidenceSource struct {
 	Version     string                     `json:"version"`
 	Citation    *materials.Citation        `json:"citation"`
 	Document    *classscope.DocumentSource `json:"document,omitempty"`
+	SourceID    string                     `json:"source_id,omitempty"`
 	Unavailable bool                       `json:"unavailable"`
 }
 type AnswerCorrection struct {
@@ -52,6 +53,10 @@ func evidenceValid(sources []EvidenceSource) bool {
 		if s.Kind != "course_document" && s.Document != nil {
 			return false
 		}
+		selectedText := s.Kind == "selected_text" || s.Kind == "personal_note"
+		if selectedText && !materials.ValidID(s.SourceID) || !selectedText && s.SourceID != "" {
+			return false
+		}
 		if s.Kind == "class_material" {
 			c := s.Citation
 			if c == nil || !materials.ValidID(c.MaterialID) || !materials.ValidID(c.ChunkID) || c.MaterialVersion < 1 || c.Ordinal < 0 || c.CharStart < 0 || c.CharEnd-c.CharStart != utf8.RuneCountInString(c.Quote) || c.Quote != s.Text || c.Title != s.Name || c.URL != "/api/v1/materials/"+c.MaterialID || s.Version != fmt.Sprint(c.MaterialVersion) {
@@ -66,7 +71,7 @@ func evidenceValid(sources []EvidenceSource) bool {
 			if e != nil || len(b) != 32 {
 				return false
 			}
-		} else if s.Kind == "personal_file" {
+		} else if s.Kind == "personal_file" || selectedText {
 			b, e := hex.DecodeString(s.Version)
 			if e != nil || len(b) != 32 || s.Citation != nil {
 				return false
@@ -94,6 +99,11 @@ func (s Store) RecordEvidence(ctx context.Context, p identity.Principal, turn Tu
 		return readError(e)
 	}
 	for _, source := range sources {
+		if source.SourceID != "" {
+			if e = checkSelectedText(ctx, tx, p, source); e != nil {
+				return e
+			}
+		}
 		if source.Document != nil {
 			if e = classscope.CheckDocument(ctx, tx, p.ClassID, *source.Document); e != nil {
 				return e
@@ -154,6 +164,15 @@ func (s Store) Evidence(ctx context.Context, p identity.Principal, conversation,
 		return nil, identity.ErrUnavailable
 	}
 	for i, source := range out.Sources {
+		if source.SourceID != "" {
+			err := checkSelectedText(ctx, s.DB, p, source)
+			if err != nil {
+				if !errors.Is(err, identity.ErrNotFound) && !errors.Is(err, identity.ErrConflict) {
+					return nil, err
+				}
+				out.Sources[i] = EvidenceSource{Label: source.Label, Kind: source.Kind, Name: "资料已不可访问", Unavailable: true}
+			}
+		}
 		if source.Document != nil {
 			tx, err := s.DB.BeginTx(ctx, nil)
 			if err != nil {

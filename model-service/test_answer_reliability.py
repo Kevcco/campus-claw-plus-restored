@@ -5,6 +5,25 @@ from generation import Provider, Profile
 from personal_models import payload
 
 class AnswerReliabilityTests(unittest.TestCase):
+    def test_selected_sources_are_user_data_on_both_model_paths(self):
+        provider = Provider('', Profile('deepseek-flash', 20000, 128, 1, 1, 1))
+        classroom = '[资料1] 教师发布的课堂笔记\n蒸腾作用取决于气孔状态。'
+        private = '[资料2] 我自己的笔记.md\n实验小组观察到叶片表面有水珠。'
+        workspace = {'role': 'student', 'personal_prompt': '', 'skills': [],
+                     'class_excerpts': [classroom], 'files': {'个人笔记 资料2': private}}
+        request = {'attempt_id': 'a' * 32, 'purpose': 'personal-tutor', 'question': '如何比较？',
+                   'sources': [json.dumps(workspace, ensure_ascii=False)]}
+        platform = json.loads(provider.payload(request))
+        personal, _ = payload({'purpose': 'chat', 'model': 'custom-chat'}, request)
+        self.assertEqual(platform['messages'], personal['messages'])
+        system, user = platform['messages']
+        self.assertEqual((system['role'], user['role']), ('system', 'user'))
+        self.assertNotIn(classroom, system['content'])
+        self.assertNotIn(private, system['content'])
+        context = json.loads(user['content'])['learning_context']
+        self.assertEqual(context['class_excerpts'], [classroom])
+        self.assertEqual(context['files'], {'个人笔记 资料2': private})
+
     def test_recheck_purposes_share_trusted_rules_on_both_model_paths(self):
         provider=Provider('',Profile('deepseek-flash',20000,128,1,1,1))
         for purpose in ('review-recheck-question','review-recheck-assess'):

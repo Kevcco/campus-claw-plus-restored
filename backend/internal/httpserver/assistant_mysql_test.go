@@ -434,6 +434,7 @@ VALUES(?,?,?,1,0,0,?,?)`, source.id, source.id, source.id, len([]rune(source.bod
 	t.Run("PMC account credentials routing revocation and usage", func(t *testing.T) { testPersonalModels(t, repo) })
 	t.Run("external credentials consent execution and memory isolation", func(t *testing.T) { testAgentWorkspace(t, repo, auth) })
 	t.Run("EL-01 EL-02 saved evidence and private teacher correction", func(t *testing.T) { testAnswerEvidence(t, repo, auth) })
+	t.Run("explicit sources ownership excerpts and model inputs", func(t *testing.T) { testSelectedSources(t, repo, auth) })
 	t.Run("OWR retired APIs reject without mutation or model dispatch", func(t *testing.T) { testRetiredWorkspaces(t, repo) })
 	t.Run("RR private questions immutable answers and versioned evidence", func(t *testing.T) { testReviewRechecks(t, repo) })
 }

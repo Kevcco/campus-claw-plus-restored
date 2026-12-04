@@ -17,8 +17,12 @@ import { HistoryPanel } from './HistoryPanel'
 import { AgentActivity,AgentConsents } from './AgentActivity'
 import { notesForTurn } from './memory-receipts'
 import { useMemoryReceipts } from './useMemoryReceipts'
+import { MaterialPicker } from './MaterialPicker'
+import type { CatalogClient } from '../materials/catalog'
+import { sameMaterial } from '../materials/personal-materials'
+import type { MaterialChoice, MaterialReference } from '../materials/personal-materials'
 
-type ReadStream = (id: string, body: { client_message_id: string; content: string; personal?: boolean },
+type ReadStream = (id: string, body: { client_message_id: string; content: string; personal?: boolean; sources?: MaterialReference[] },
   consume: (response: Response, signal: AbortSignal) => Promise<void>, caller?: AbortSignal) => Promise<void>
 type Display = { code?:string; skills?:SkillSelection[]|null;local: string; turn?: string; question: string; text: string; citations: Citation[]; status: TurnStatus | 'interrupted' | 'starting' }
 const statusText: Record<Display['status'], string> = {
@@ -31,8 +35,8 @@ const restored = () => {
   return validId(conversation) && (!turn || validId(turn)) ? { conversation, turn } : undefined
 }
 
-export function AssistantPage({ client, stream, openCitation, role = 'student' }: {
-  role?: ClassroomRole; client: LearningClient; stream: ReadStream; openCitation: (citation: Citation) => void
+export function AssistantPage({ client, catalog, stream, openCitation, role = 'student' }: {
+  role?: ClassroomRole; client: LearningClient; catalog: CatalogClient; stream: ReadStream; openCitation: (citation: Citation) => void
 }) {
   const [turns, setTurns] = useState<Display[]>([])
   const root = useRef<HTMLDivElement>(null)
@@ -43,6 +47,7 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
   const [error, setError] = useState(''), [notice, setNotice] = useState('')
   const [sessions,setSessions] = useState<Array<{id:string;title:string}>>([])
   const [files,setFiles] = useState<string[]>([])
+  const [sources, setSources] = useState<MaterialChoice[]>([]), [picking, setPicking] = useState(false)
   const [moreSessions,setMoreSessions] = useState(false), [moreTurns,setMoreTurns] = useState(false)
   const [running, setRunning] = useState(false), [checking, setChecking] = useState(false)
   const [stopping, setStopping] = useState(false)
@@ -93,6 +98,7 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
     try {
       const saved=await client.workspace.history(id,signal,before)
       if (signal.aborted) return
+      if (conversation.current !== id) setSources([])
       conversation.current=id
       const rows=saved.turns.reverse().map(r=>({code:r.error_code,local:r.id,turn:r.id,question:r.question || '旧版未保存问题原文',text:r.answer,status:r.status,citations:[],skills:r.skills}))
       if (before && transcript.current) prependScroll.current = { top: transcript.current.scrollTop, height: transcript.current.scrollHeight }
@@ -105,7 +111,7 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
   function fresh() {
     if(operation.current)return
     conversation.current=undefined;currentTurn.current=undefined
-    setTurns([]);setFiles([]);setQuestion('');setMoreTurns(false);setNotice('');setError('')
+    setTurns([]);setFiles([]);setSources([]);setQuestion('');setMoreTurns(false);setNotice('');setError('')
     history.replaceState(history.state,'',location.pathname)
   }
   async function attach(file?:File) {
@@ -144,7 +150,8 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
     setTurns(rows => [...rows, row]); setQuestion('')
     try {
       const id = await ensureConversation(signal)
-      await stream(id, { client_message_id: local, content, personal:true }, (response, bounded) => consumeAssistant(response, bounded, id, frame => {
+      const references = sources.map(({ kind, id }) => ({ kind, id }))
+      await stream(id, { client_message_id: local, content, personal:true, ...(references.length ? { sources: references } : {}) }, (response, bounded) => consumeAssistant(response, bounded, id, frame => {
         signal.throwIfAborted()
         if (frame.kind === 'meta') {
           currentTurn.current = frame.turn
@@ -160,9 +167,11 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
       await client.workspace.history(id,signal).then(saved=>{if(!signal.aborted){const selected=saved.turns.find(t=>t.id===currentTurn.current);if(selected)update(local,previous=>({...previous,skills:selected.skills}))}}).catch(()=>{})
     } catch (e) {
       if (!signal.aborted) {
-        update(local, previous => ({ ...previous, status: 'interrupted' }))
+        const rejected = !currentTurn.current && e instanceof AuthError && [400, 403, 404].includes(e.status)
+        update(local, previous => ({ ...previous, status: rejected ? 'failed' : 'interrupted' }))
         if (!currentTurn.current) setQuestion(content)
-        setError(currentTurn.current ? message(e) : '生成状态尚未确认。请核对问题后决定是否发送新消息。')
+        setError(rejected && sources.length ? '问题未发送。请重新核对所选资料是否可用，或移除后再发送。' :
+          currentTurn.current || rejected ? message(e) : '生成状态尚未确认。请核对问题后决定是否发送新消息。')
       }
     } finally { operation.current = false; if (!signal.aborted) {setRunning(false);void list(signal)} }
   }
@@ -233,15 +242,22 @@ export function AssistantPage({ client, stream, openCitation, role = 'student' }
         {error && <p className="learning-error" role="alert">{error}</p>}
         <form onSubmit={submit}>
           {files.length>0 && <p>本会话文件 · {files.join('、')}</p>}
+          {sources.length > 0 && <ul className="chosen-materials" aria-label="提问使用的资料">{sources.map(item =>
+            <li key={item.kind + item.id}><span>{item.kind === 'personal' ? '我的笔记' : '本班资料'} · {item.name}</span>
+              <button type="button" disabled={running || checking} aria-label={'移除 ' + item.name}
+                onClick={() => setSources(old => old.filter(other => !sameMaterial(other, item)))}>×</button></li>)}</ul>}
           <label htmlFor="assistant-question" className="visually-hidden">发消息</label>
           <textarea rows={2} id="assistant-question" value={question} placeholder={role === 'teacher' ? '描述教学需求，或接着上一条讨论…' : '输入问题，或接着上一条追问…'} maxLength={2000} required onChange={e => setQuestion(e.target.value)} />
           <div className="composer-actions">
+            <button type="button" disabled={running || checking} aria-haspopup="dialog" onClick={() => setPicking(true)}>添加已有资料</button>
             <label className="attach-file">附上文件<input type="file" accept=".txt,.pdf,.docx,.png,.jpg,.jpeg" disabled={running||checking||files.length>=6} onChange={e=>{const file=e.target.files?.[0];e.target.value='';void attach(file)}}/></label>
             <small>TXT、PDF、DOCX、PNG、JPG · 每份 4 MB，最多 6 份</small>
             <button className="primary" disabled={running || checking}>{running ? '正在回答…' : '发送问题'}</button>
             {running && <button type="button" disabled={!turns.at(-1)?.turn || stopping} onClick={() => void stop()}>停止生成</button>}
           </div>
         </form>
+        {picking && <MaterialPicker catalog={catalog} personal={client.workspace.personalMaterials}
+          selected={sources} teacher={role === 'teacher'} cancel={() => setPicking(false)} finish={items => { setSources(items); setPicking(false) }}/>}
       </section>
     </div>
 

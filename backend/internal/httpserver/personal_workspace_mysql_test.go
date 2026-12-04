@@ -2,6 +2,7 @@ package httpserver_test
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -81,6 +82,53 @@ func testPersonalWorkspace(t *testing.T, repo assistant.Store, auth assistantAut
 	}
 	const base = "/api/v1/learning-workspace/"
 	const conv = "/api/v1/conversations"
+	t.Run("private notes persist and remain scoped to the uploader", func(t *testing.T) {
+		const path = base + "personal-materials"
+		const text = "课堂笔记：加法满足交换律。"
+		file := map[string]string{"name": "我的笔记.md", "data": base64.StdEncoding.EncodeToString([]byte(text))}
+		created := call("peer", "POST", path, file, 200)
+		var saved assistant.PersonalMaterial
+		if json.Unmarshal([]byte(created), &saved) != nil || saved.ID == "" || saved.Name != file["name"] || saved.Text != "" {
+			t.Fatal("unexpected upload response", created)
+		}
+		if retry := call("peer", "POST", path, file, 200); retry != created {
+			t.Fatal("retry created another private note")
+		}
+		page := call("peer", "GET", path, nil, 200)
+		if !strings.Contains(page, saved.Name) || strings.Contains(page, text) {
+			t.Fatal("expected private note metadata only")
+		}
+		if detail := call("peer", "GET", path+"/"+saved.ID, nil, 200); !strings.Contains(detail, text) {
+			t.Fatal("uploader could not read private file contents")
+		}
+		for _, actor := range []string{"owner", "class-teacher", "outsider"} {
+			if strings.Contains(call(actor, "GET", path, nil, 200), saved.Name) {
+				t.Fatal("private name leaked in list", actor)
+			}
+			var absent, denied struct {
+				Error json.RawMessage `json:"error"`
+			}
+			missing := call(actor, "GET", path+"/9223372036854775807", nil, 404)
+			private := call(actor, "GET", path+"/"+saved.ID, nil, 404)
+			if json.Unmarshal([]byte(missing), &absent) != nil || json.Unmarshal([]byte(private), &denied) != nil ||
+				len(absent.Error) == 0 || string(absent.Error) != string(denied.Error) {
+				t.Fatal("private file existence leaked", actor)
+			}
+		}
+		var teacherNote assistant.PersonalMaterial
+		receipt := call("class-teacher", "POST", path, file, 200)
+		if json.Unmarshal([]byte(receipt), &teacherNote) != nil || teacherNote.ID == "" || teacherNote.ID == saved.ID {
+			t.Fatal("identical uploads by different owners must remain separate")
+		}
+		call("peer", "GET", path+"/"+teacherNote.ID, nil, 404)
+		if older := call("peer", "GET", path+"?before="+saved.ID, nil, 200); strings.Contains(older, saved.Name) {
+			t.Fatal("cursor returned records outside its range")
+		}
+		call("peer", "POST", path, map[string]string{"name": "bad.md", "data": "/w=="}, 400)
+		call("peer", "POST", path, map[string]string{"name": "bad.pdf", "data": file["data"]}, 400)
+		call("peer", "POST", path, map[string]string{"name": "blank.txt", "data": "IA=="}, 400)
+		call("peer", "POST", path, map[string]string{"name": "bad.md", "data": file["data"], "class_id": "2"}, 400)
+	})
 	create := func() string {
 		var v struct {
 			ID string `json:"conversation_id"`

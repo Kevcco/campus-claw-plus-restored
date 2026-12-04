@@ -7,7 +7,7 @@ import type { OCRClient } from '../ocr/client.ts'
 import type { Citation as OCRCitation } from '../ocr/contracts.ts'
 import type { SemanticClient } from '../semantic/client.ts'
 
-export type CatalogClient = Pick<ReturnType<typeof createAuthClient>, 'materials' | 'documents'> & { ocr?: Pick<OCRClient, 'search'>; semantic?: SemanticClient }
+export type CatalogClient = Pick<ReturnType<typeof createAuthClient>, 'materials' | 'documents'> & { ocr?: Pick<OCRClient, 'search'> & Partial<Pick<OCRClient, 'status'>>; semantic?: SemanticClient }
 type Source = 'text' | 'document'
 export type Row = { source: 'text'; item: Material } | { source: 'document'; item: Document }
 export type Match = { source: 'text'; citation: Citation } | { source: 'document'; citation: DocumentCitation } | { source: 'ocr'; citation: OCRCitation }

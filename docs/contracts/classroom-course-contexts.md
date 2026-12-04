@@ -22,3 +22,5 @@
 文档及已发布OCR片段使用 `course_document` 证据，保存文档 ID、标题/正文/版本摘要、字符范围和当时原文。读回重新校验当前授权和原版本；撤回或变化时隐藏原文并标记不可用，不能拿新内容冒充旧引用。课程改名或删除不会改写原内容或已保存引用。
 
 三张增量表为组织节点、归类和本人预设（`classroom_course_nodes`、`classroom_course_links`、`assistant_context_presets`）；原材料/文档/作业 ID、成绩、设置、会话不重写。安装可重复，独立恢复逐字段比较。后续新增表必须更新本合同及恢复清单。
+
+可跨会话复用的私人笔记由 `assistant_personal_materials` 按用户及班级保存。`assistant-install` 负责建表，恢复清单逐项比较笔记 ID、用户、班级、文件名、正文和用于识别重复上传的摘要。

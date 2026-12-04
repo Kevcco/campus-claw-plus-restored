@@ -5,6 +5,7 @@ import (
 	"errors"
 	"time"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/classscope"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/materials"
 )
@@ -110,7 +111,7 @@ type Searcher interface {
 type Repository interface {
 	Create(context.Context, identity.Principal) (string, error)
 	Owns(context.Context, identity.Principal, string) error
-	Begin(context.Context, identity.Principal, string, string, string, bool) (Turn, bool, error)
+	Begin(context.Context, identity.Principal, string, string, string, bool, ...classscope.Reference) (Turn, bool, error)
 	Get(context.Context, identity.Principal, string, string) (Turn, error)
 	Append(context.Context, identity.Principal, Turn, int, string) (bool, error)
 	End(context.Context, string, string) (Turn, error)

@@ -6,6 +6,7 @@ import { journeysClient } from './journeys.ts'
 import { rechecksClient } from './rechecks.ts'
 import { parseEvidence } from './evidence.ts'
 import type { AnswerCorrection } from './evidence.ts'
+import { personalMaterialsClient } from '../materials/personal-materials.ts'
 
 export type SkillPackage = { id: string; version: number; equipped_version: number; description: string; example: string; output: string; resources: Array<{path:string;text:string}>;required_tools?:string[] }
 export type Preference = { name: string; value: string; enabled: boolean; package?: SkillPackage }
@@ -43,6 +44,7 @@ export function workspaceClient(request: SessionJSONRequest) {
     request('/api/v1/learning-workspace/' + path, { method, signal, body, success: 200, maximum: 10 * 1024 * 1024 })
   const cursor = (before?: string) => before && validId(before) ? '?before=' + before : ''
   return {
+    personalMaterials: personalMaterialsClient(request),
     rechecks: rechecksClient(request),
     async evidenceReview(conversation:string,turn:string,signal?:AbortSignal){
       if(!validId(conversation)||!validId(turn))throw invalid()

@@ -81,6 +81,8 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	s := h.workspace.Store
 	var out any
 	switch {
+	case parts[0] == "personal-materials":
+		out, err = h.workspace.personalMaterialsAPI(ctx, r, p, parts, before)
 	case parts[0] == "courses" || parts[0] == "teaching":
 		err = identity.ErrNotFound
 	case parts[0] == "rechecks":
@@ -234,10 +236,10 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(out)
 }
 
-func (ws Workspace) upload(ctx context.Context, r *http.Request, p identity.Principal, id string) (any, error) {
+func readWorkspaceFile(r *http.Request) (string, []byte, error) {
 	media, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil || media != "application/json" {
-		return nil, identity.ErrInvalid
+		return "", nil, identity.ErrInvalid
 	}
 	const maxFile = 4 << 20
 	raw, err := io.ReadAll(io.LimitReader(r.Body, 6<<20))
@@ -246,32 +248,40 @@ func (ws Workspace) upload(ctx context.Context, r *http.Request, p identity.Prin
 		Data string `json:"data"`
 	}
 	if err != nil || len(raw) >= 6<<20 || strictjson.Decode(raw, &file) != nil || !materials.Text(file.Name, 1, 160) || strings.ContainsAny(file.Name, "/\\") {
-		return nil, identity.ErrInvalid
+		return "", nil, identity.ErrInvalid
 	}
 	data, err := base64.StdEncoding.Strict().DecodeString(file.Data)
 	if err != nil || len(data) == 0 || len(data) > maxFile {
-		return nil, identity.ErrInvalid
+		return "", nil, identity.ErrInvalid
+	}
+	return file.Name, data, nil
+}
+
+func (ws Workspace) upload(ctx context.Context, r *http.Request, p identity.Principal, id string) (any, error) {
+	name, data, err := readWorkspaceFile(r)
+	if err != nil {
+		return nil, err
 	}
 	var original []byte
 	var body string
-	ext := strings.ToLower(filepath.Ext(file.Name))
+	ext := strings.ToLower(filepath.Ext(name))
 	if ws.VisualRender != nil && (ext == ".pdf" || ext == ".png" || ext == ".jpg" || ext == ".jpeg") {
 		// Validate the original with the existing upload boundary. An empty OCR
 		// result remains an honest unreadable attachment, available for vision.
-		body, err = ws.extractAssignmentFile(ctx, file.Name, data)
+		body, err = ws.extractAssignmentFile(ctx, name, data)
 		if err == nil {
 			original = data
 		}
 	} else {
-		body, err = ws.extractFile(ctx, file.Name, data)
+		body, err = ws.extractFile(ctx, name, data)
 	}
 	if err != nil {
 		return nil, err
 	}
-	if err = ws.Store.AttachOriginal(ctx, p, id, file.Name, body, original); err != nil {
+	if err = ws.Store.AttachOriginal(ctx, p, id, name, body, original); err != nil {
 		return nil, err
 	}
-	return assistant.Attachment{Name: file.Name}, nil
+	return assistant.Attachment{Name: name}, nil
 }
 
 func (ws Workspace) extractFile(ctx context.Context, name string, data []byte) (string, error) {
@@ -325,36 +335,6 @@ func (ws Workspace) ocr(ctx context.Context, data []byte) (string, error) {
 	return source.Body, err
 }
 
-// Select a bounded passage from the whole attachment, including its later pages.
-func filePassage(text, question string) string {
-	const width = 650
-	content := []rune(text)
-	if len(content) <= width {
-		return text
-	}
-	q := []rune(strings.ToLower(question))
-	terms := map[string]bool{}
-	for i := 1; i < len(q) && len(terms) < 48; i++ {
-		if (unicode.IsLetter(q[i-1]) || unicode.IsDigit(q[i-1])) && (unicode.IsLetter(q[i]) || unicode.IsDigit(q[i])) {
-			terms[string(q[i-1:i+1])] = true
-		}
-	}
-	best, start := -1, 0
-	for pos := 0; pos < len(content); pos += width - 80 {
-		chunk := strings.ToLower(string(content[pos:min(pos+width, len(content))]))
-		score := 0
-		for term := range terms {
-			if strings.Contains(chunk, term) {
-				score++
-			}
-		}
-		if score > best {
-			best, start = score, pos
-		}
-	}
-	return string(content[start:min(start+width, len(content))])
-}
-
 func excerpt(text string, n int) string {
 	r := []rune(text)
 	if len(r) > n {
@@ -363,7 +343,7 @@ func excerpt(text string, n int) string {
 	return text
 }
 
-func (ws Workspace) context(ctx context.Context, p identity.Principal, id string, turn assistant.Turn, question string, citations []materials.Citation) ([]string, error) {
+func (ws Workspace) context(ctx context.Context, p identity.Principal, id string, turn assistant.Turn, question string, citations []materials.Citation, selectedSources []assistant.EvidenceSource) ([]string, error) {
 	scope := classscope.From(ctx)
 	if scope != nil {
 		if _, e := (&mysqlstore.Store{DB: ws.Store.DB}).ResolveContext(ctx, p, scope.Selection); e != nil {
@@ -409,9 +389,9 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 			recent = append(recent, pair{excerpt(row.Question, 180), excerpt(row.Answer, 320)})
 		}
 	}
-	if scope != nil {
+	if scope != nil || len(selectedSources) > 0 {
 		recent = nil
-	} // Prior answers can cite a different preset's sources.
+	} // Prior answers may cite material outside the explicitly selected scope.
 	skills := []string{}
 	selected, err := ws.Store.EquippedSkills(ctx, p, profile, question)
 	if err != nil {
@@ -443,6 +423,16 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 
 	evidence := []assistant.EvidenceSource{}
 	quotes := []string{}
+	fileText := map[string]string{}
+	for _, source := range selectedSources {
+		evidence = append(evidence, source)
+		passage := "[" + source.Label + "] " + source.Name + "\n" + source.Text
+		if source.Kind == "personal_note" {
+			fileText["个人笔记 "+source.Label] = passage
+		} else {
+			quotes = append(quotes, passage)
+		}
+	}
 	for _, citation := range citations {
 		chars := []rune(citation.Quote)
 		if len(chars) > 350 {
@@ -454,7 +444,6 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 		evidence = append(evidence, assistant.EvidenceSource{Label: label, Kind: "class_material", Name: citation.Title, Text: citation.Quote, Version: fmt.Sprint(citation.MaterialVersion), Citation: &citation})
 		quotes = append(quotes, "["+label+"] "+citation.Quote)
 	}
-	fileText := map[string]string{}
 	if scope != nil {
 		for _, source := range scope.Documents {
 			label := fmt.Sprintf("资料%d", len(evidence)+1)
@@ -464,7 +453,7 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 		}
 	}
 	for i, f := range files {
-		passage := filePassage(f.Text, question)
+		passage, _ := assistant.Passage(f.Text, question)
 		if strings.TrimSpace(passage) == "" {
 			continue
 		}
@@ -475,6 +464,9 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 	}
 	var toolResult string
 	var notes []assistant.LearningNote
+	if err = ws.Store.RecordEvidence(ctx, p, turn, evidence); err != nil {
+		return nil, err
+	}
 	if ws.Planner != nil {
 		toolResult, notes, err = ws.adapt(ctx, p, turn, question, profile, &selected)
 		if err != nil {
@@ -511,9 +503,6 @@ func (ws Workspace) context(ctx context.Context, p identity.Principal, id string
 		return nil, err
 	}
 	if err = ws.Store.RecordSkills(ctx, p, id, turn.ID, profile.Version, selected); err != nil {
-		return nil, err
-	}
-	if err = ws.Store.RecordEvidence(ctx, p, turn, evidence); err != nil {
 		return nil, err
 	}
 	return []string{string(raw)}, nil

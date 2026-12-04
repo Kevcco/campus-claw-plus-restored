@@ -38,6 +38,9 @@ const events = post.responses[200].content['text/event-stream']['x-event-data']
 const normal = (operation, status) => operation.responses[status].content['application/json'].schema
 const checks = [
   ['message', post.requestBody.content['application/json'].schema, {client_message_id:'message-fixture-1',content:'问题'}, {client_message_id:'message-fixture-1',content:'\n'}],
+  ['message', post.requestBody.content['application/json'].schema,
+    {client_message_id:'message-fixture-2',content:'笔记里的例子',personal:true,sources:[{kind:'personal',id:'1'},{kind:'text',id:'1'}]},
+    {client_message_id:'message-fixture-2',content:'笔记里的例子',personal:false,sources:[{kind:'personal',id:'1'}]}],
   ['created', normal(paths[base].post,201), {conversation_id:'1'}, {conversation_id:'0'}],
   ['turn', normal(get,200), {turn_id:'2',conversation_id:'1',status:'completed',text:'正文',last_seq:1,version:3,error:null,updated_at:'2026-11-23T05:00:00.000Z'},
     {turn_id:'2',conversation_id:'1',status:'partial',text:'正文',last_seq:1,version:3,error:null,updated_at:'2026-11-23T05:00:00.000Z'}],
@@ -62,4 +65,4 @@ for (const [name,resolved,valid,invalid] of checks) {
     assert.equal(validator(invalid),false,name)
   }
 }
-console.log('07A: ten positive and ten negative fixtures agree in both schemas')
+console.log(`07A: ${checks.length} positive and ${checks.length} negative fixtures agree in both schemas`)
