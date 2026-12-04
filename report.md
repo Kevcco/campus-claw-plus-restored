@@ -68,6 +68,8 @@ CampusClawPlus 供教师和学生使用：学生交作业，AI 给出批改建�
 
 ## 5 门禁与演示
 
+`.github/workflows/check.yml` 在拉取请求和推送到 `main` 时触发。Ubuntu 上的 `check` 作业安装依赖后执行 `make gate`，由 `Makefile` 调用 `npm run gate`，再由 `scripts/gate.mjs` 依次运行 `check`、`audit`、`secret-scan`、`verify`。任一阶段失败，作业失败。`main` 的分支保护要求 PR 分支包含最新主干、必需的 `check` 作业通过，并获得至少一位有写权限的审查者批准，管理员也受约束。PR #4 的初次检查失败，修订并同步主干后通过，随后合入 `229f026e`。 [失败记录](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47252686125) · [合并前通过记录](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47288703916)
+
 原课堂最近一次完整检查使用 `npm run gate`：check、audit、secret-scan、verify 全部退出0，耗时658.648、13.109、146.922、691.324秒；依据为 `reports/changes/trial-experience-20261203/final-gate.json`，前两轮失败保留。上节三风险数据来自独立安装批次，不能代替整站门禁。自动选择批改方式仍关闭，新正式AI质量评测尚未完成。
 
 三分钟录屏按 `reports/course/demo-plan.md`：简短介绍，实际运行命令并快进等待，再展示学生提交、教师核对发布和学生查看反馈。页面入口 `https://localhost:32821/app`，更新后按 Ctrl + F5。视频尚未上传，课堂派第11课尚未提交。
