@@ -79,12 +79,24 @@ func (s *Store) recheckTx(ctx context.Context, p identity.Principal, write bool,
 }
 func recheckSourceCurrent(ctx context.Context, tx *sql.Tx, p identity.Principal, submission string, publication uint64) (bool, error) {
 	var current uint64
-	e := tx.QueryRowContext(ctx, `SELECT h.version FROM submissions s JOIN classroom_publication_heads h ON h.submission_id=s.id WHERE s.id=? AND s.student_id=? AND s.class_id=? FOR SHARE`, submission, p.UserID, p.ClassID).Scan(&current)
+	e := tx.QueryRowContext(ctx, `SELECT h.version FROM submissions s
+ JOIN classroom_publication_heads h ON h.submission_id=s.id
+ JOIN submission_publications pub ON pub.submission_id=s.id AND pub.version=h.version
+ WHERE s.id=? AND s.student_id=? AND s.class_id=? FOR SHARE`, submission, p.UserID, p.ClassID).Scan(&current)
 	if errors.Is(e, sql.ErrNoRows) {
 		return false, nil
 	}
 	return current == publication, e
 }
+
+// CheckMistakeHelp authorizes a help request against the current published version.
+func (s *Store) CheckMistakeHelp(ctx context.Context, p identity.Principal, submission string, publication uint64, criterion string) error {
+	return s.recheckTx(ctx, p, false, func(c context.Context, tx *sql.Tx) error {
+		_, err := recheckFeedback(c, tx, p, submission, publication, criterion)
+		return err
+	})
+}
+
 func recheckFeedback(ctx context.Context, tx *sql.Tx, p identity.Principal, submission string, publication uint64, criterion string) (sources []string, err error) {
 	subject, e := loadGradeSubject(ctx, tx, p, submission, false)
 	if e != nil {

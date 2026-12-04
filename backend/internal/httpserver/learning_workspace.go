@@ -71,7 +71,7 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	tail := strings.TrimPrefix(r.URL.Path, "/api/v1/learning-workspace/")
 	parts := strings.Split(tail, "/")
 	before := "0"
-	if r.URL.RawQuery != "" {
+	if r.URL.RawQuery != "" && tail != "insights" {
 		before = r.URL.Query().Get("before")
 		if r.Method != "GET" || !materials.ValidID(before) || r.URL.RawQuery != "before="+before || tail == "profile" {
 			writeIdentityError(w, identity.ErrInvalid)
@@ -81,8 +81,12 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	s := h.workspace.Store
 	var out any
 	switch {
+	case tail == "insights" && r.Method == http.MethodGet && h.workspace.Reviews:
+		out, err = h.workspace.learningInsights(ctx, r, p)
 	case parts[0] == "personal-materials":
 		out, err = h.workspace.personalMaterialsAPI(ctx, r, p, parts, before)
+	case parts[0] == "assignment-labels" && r.URL.RawQuery == "":
+		out, err = h.workspace.assignmentLabelsAPI(ctx, r, p, parts)
 	case parts[0] == "courses" || parts[0] == "teaching":
 		err = identity.ErrNotFound
 	case parts[0] == "rechecks":

@@ -294,7 +294,7 @@ export function App() {
   return <Shell path={path} principal={view.principal} display={classroom.value}>
     {classroom.failed&&<p role="status">班级名称暂时无法读取。<button onClick={classroom.retry}>重新读取</button></p>}
     {learningEnabled&&path==='/app/activity'?<TeachingActivity key={pageKey+':activity'} client={auth.learning} principal={view.principal}/>:learningEnabled&&path==='/app/review'?<ReviewPage key={pageKey+':review'} client={auth.learning} assignments={auth.assignments} principal={view.principal}/>:learningEnabled && path === '/app/assistant/settings' ? <PersonalSettings key={pageKey+path} client={auth.learning} role={view.principal.role} section="profile"/> : learningEnabled && (path === '/app/skills' || path === '/app/tools') ? <PersonalSettings key={pageKey+path} client={auth.learning} role={view.principal.role} section={path==='/app/skills'?'skills':'tools'}/> : learningEnabled && path === '/app/assistant' ? <AssistantPage key={pageKey + ':assistant'} client={auth.learning} role={view.principal.role}
-      catalog={catalog} stream={auth.readAssistantStream} openCitation={source => {
+      assignments={auth.assignments} catalog={catalog} stream={auth.readAssistantStream} openCitation={source => {
         citation.current = source
         documentCitation.current = undefined
         ocrCitation.current = undefined
@@ -302,7 +302,7 @@ export function App() {
         navigate('/app/materials/' + source.material_id)
       }} /> : assignment ? <div key={pageKey + ':assignment:' + path}>
       {assignment.kind === 'list' ? <AssignmentList client={auth.assignments} principal={view.principal} className={classroom.value?.current_class.name}/> :
-        assignment.kind === 'new' ? <AssignmentCreate client={auth.assignments} principal={view.principal} className={classroom.value?.current_class.name} /> :
+        assignment.kind === 'new' ? <AssignmentCreate client={auth.assignments} principal={view.principal} className={classroom.value?.current_class.name} labels={learningEnabled ? auth.learning?.workspace.assignmentLabels : undefined}/> :
         assignment.kind === 'assignment' ? <AssignmentView client={auth.assignments} principal={view.principal} id={assignment.id} learning={learningEnabled ? auth.learning : undefined} /> :
         assignment.kind === 'submission' ? <SubmissionView client={auth.assignments} principal={view.principal} id={assignment.id} learning={learningEnabled ? auth.learning : undefined} /> : null}
     </div> : ocr ? <OCRPage client={auth.extension} documentId={ocr.id} teacher={view.principal.role === 'teacher'} contextKey={pageKey} revision={ocr.revision} citation={ocrCitation.current?.document_id === ocr.id && ocrCitation.current.revision === ocr.revision ? ocrCitation.current : undefined} downloadOriginal={signal => downloadOCROriginal(ocr.id, signal)} /> : doc?.kind === 'detail' ? <DocumentView key={pageKey + ':document:' + doc.id} client={auth.documents} principal={view.principal} id={doc.id!} citation={documentCitation.current?.document_id === doc.id ? documentCitation.current : undefined} /> :

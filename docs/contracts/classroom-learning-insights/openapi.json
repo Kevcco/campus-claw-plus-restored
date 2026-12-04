@@ -1,0 +1,707 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "课堂错题、学情和学科",
+    "version": "1.0.0",
+    "description": "权限来自当前会话。错题按提交、当前已发布版本和扣分评分项识别。标签空字符串表示待归类。分科学生数按人去重，作业数按作业去重。"
+  },
+  "security": [
+    {
+      "sessionBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "sessionBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Counts": {
+        "type": "object",
+        "properties": {
+          "mistakes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "corrected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "needs_practice": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncertain": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unreviewed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "mistakes",
+          "corrected",
+          "passed",
+          "needs_practice",
+          "uncertain",
+          "unreviewed"
+        ],
+        "additionalProperties": false
+      },
+      "SubjectSummary": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "students": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assignments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mistakes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "corrected": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "subject",
+          "students",
+          "assignments",
+          "mistakes",
+          "corrected"
+        ],
+        "additionalProperties": false
+      },
+      "TopicSummary": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "mistakes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "corrected": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "subject",
+          "topic",
+          "mistakes",
+          "corrected"
+        ],
+        "additionalProperties": false
+      },
+      "Item": {
+        "type": "object",
+        "properties": {
+          "submission_id": {
+            "$ref": "../schemas/ID.schema.json"
+          },
+          "assignment_id": {
+            "$ref": "../schemas/ID.schema.json"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publication_version": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "criterion_id": {
+            "$ref": "../schemas/ID.schema.json"
+          },
+          "description": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_score": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "published_at": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "该版本、该评分项最近一次已评阅复测的时间。"
+          },
+          "corrected": {
+            "type": "boolean"
+          },
+          "recheck_result": {
+            "enum": [
+              "",
+              "passed",
+              "needs_practice",
+              "uncertain"
+            ]
+          },
+          "rechecked_at": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "该版本、该评分项最近一次已评阅复测的时间。"
+          },
+          "corrected_at": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "该版本、该评分项最近一次已评阅复测的时间。"
+          }
+        },
+        "required": [
+          "submission_id",
+          "assignment_id",
+          "title",
+          "publication_version",
+          "criterion_id",
+          "description",
+          "score",
+          "max_score",
+          "subject",
+          "topic",
+          "published_at",
+          "corrected",
+          "recheck_result",
+          "rechecked_at",
+          "corrected_at"
+        ],
+        "additionalProperties": false
+      },
+      "Insights": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "days": {
+            "enum": [
+              "7",
+              "30",
+              "all"
+            ]
+          },
+          "totals": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectSummary"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicSummary"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "as_of",
+          "days",
+          "totals",
+          "subjects",
+          "topics",
+          "page",
+          "total",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/learning-workspace/insights": {
+      "parameters": [
+        {
+          "name": "days",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "7",
+              "30",
+              "all"
+            ],
+            "default": "7",
+            "description": "按反馈发布时间从服务端当前时刻回溯；all 包含缺少发布时间的旧记录。"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "maximum": 1000000
+          }
+        },
+        {
+          "name": "subject",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "topic",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "pending",
+              "corrected",
+              "passed",
+              "needs_practice",
+              "uncertain",
+              "unreviewed"
+            ]
+          }
+        },
+        {
+          "name": "detail",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "all",
+              "mistakes"
+            ],
+            "default": "mistakes"
+          }
+        }
+      ],
+      "get": {
+        "summary": "读取本人或教师当前班级的学情及明细",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Insights"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "需要登录"
+          },
+          "403": {
+            "description": "角色没有权限"
+          },
+          "404": {
+            "description": "记录不可访问或不存在"
+          },
+          "503": {
+            "description": "无法读取或写入数据"
+          }
+        },
+        "description": "学生读取本人的已发布评分项，教师读取当前班级。totals、subjects、topics 采用整个时间窗口；subject、topic、state、detail 用于明细 items 和 total。未传学科或知识点表示全部，显式传空值可筛选待归类。每页 20 项。"
+      }
+    },
+    "/api/v1/learning-workspace/assignment-labels/{assignment_id}": {
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "../schemas/ID.schema.json"
+          }
+        }
+      ],
+      "get": {
+        "summary": "读取作业学科",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "subject"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "需要登录"
+          },
+          "403": {
+            "description": "角色没有权限"
+          },
+          "404": {
+            "description": "记录不可访问或不存在"
+          },
+          "503": {
+            "description": "无法读取或写入数据"
+          }
+        }
+      },
+      "put": {
+        "summary": "补标或更正作业学科",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "subject"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "需要登录"
+          },
+          "403": {
+            "description": "角色没有权限"
+          },
+          "404": {
+            "description": "记录不可访问或不存在"
+          },
+          "503": {
+            "description": "无法读取或写入数据"
+          },
+          "409": {
+            "description": "标签已被修改，重新读取后再保存"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "previous": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "not": {
+                      "const": "待归类"
+                    },
+                    "pattern": "^(?:$|[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?)$"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "not": {
+                      "const": "待归类"
+                    },
+                    "pattern": "^(?:$|[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?)$"
+                  }
+                },
+                "required": [
+                  "previous",
+                  "subject"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "description": "仅作业发布教师可修改。previous 为上次读到的值。传空字符串可移除标注；相同目标值可以幂等重试。"
+      }
+    },
+    "/api/v1/learning-workspace/assignment-labels/{assignment_id}/rubrics/{rubric_version}": {
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "../schemas/ID.schema.json"
+          }
+        },
+        {
+          "name": "rubric_version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "读取指定版本评分项的知识点",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "criterion_id": {
+                            "$ref": "../schemas/ID.schema.json"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "topic": {
+                            "type": "string",
+                            "maxLength": 60
+                          }
+                        },
+                        "required": [
+                          "criterion_id",
+                          "description",
+                          "topic"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "需要登录"
+          },
+          "403": {
+            "description": "角色没有权限"
+          },
+          "404": {
+            "description": "记录不可访问或不存在"
+          },
+          "503": {
+            "description": "无法读取或写入数据"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/assignment-labels/{assignment_id}/rubrics/{rubric_version}/{criterion_id}": {
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "../schemas/ID.schema.json"
+          }
+        },
+        {
+          "name": "rubric_version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "name": "criterion_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "../schemas/ID.schema.json"
+          }
+        }
+      ],
+      "put": {
+        "summary": "维护指定评分项知识点",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "required": [
+                    "topic"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "需要登录"
+          },
+          "403": {
+            "description": "角色没有权限"
+          },
+          "404": {
+            "description": "记录不可访问或不存在"
+          },
+          "503": {
+            "description": "无法读取或写入数据"
+          },
+          "409": {
+            "description": "标签已被修改，重新读取后再保存"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "previous": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "not": {
+                      "const": "待归类"
+                    },
+                    "pattern": "^(?:$|[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?)$"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "not": {
+                      "const": "待归类"
+                    },
+                    "pattern": "^(?:$|[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?)$"
+                  }
+                },
+                "required": [
+                  "previous",
+                  "topic"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "description": "仅作业发布教师可修改。previous 为上次读到的值。传空字符串可移除标注；相同目标值可以幂等重试。"
+      }
+    }
+  }
+}

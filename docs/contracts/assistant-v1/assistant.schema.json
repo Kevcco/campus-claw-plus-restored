@@ -7,7 +7,7 @@
     },
     "message": {
       "type": "object",
-      "if": { "required": ["sources"] },
+      "if": { "anyOf": [{ "required": ["sources"] }, { "required": ["mistake_source"] }] },
       "then": { "required": ["personal"], "properties": { "personal": { "const": true } } },
       "required": [
         "client_message_id",
@@ -16,6 +16,15 @@
       "additionalProperties": false,
       "properties": {
         "personal": { "type": "boolean" },
+        "mistake_source": {
+          "type": "object", "additionalProperties": false,
+          "required": ["submission_id", "publication_version", "criterion_id"],
+          "properties": {
+            "submission_id": { "$ref": "#/$defs/id" },
+            "publication_version": { "type": "integer", "minimum": 2 },
+            "criterion_id": { "$ref": "#/$defs/id" }
+          }
+        },
         "sources": {
           "description": "本轮显式选用的资料。省略或空数组沿用默认检索。",
           "type": "array",

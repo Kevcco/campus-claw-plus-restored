@@ -34,11 +34,12 @@ type assistantHTTP struct {
 }
 
 type messageInput struct {
-	ID       string                 `json:"client_message_id"`
-	Content  string                 `json:"content"`
-	Personal bool                   `json:"personal,omitempty"`
-	Context  *classscope.Selection  `json:"context,omitempty"`
-	Sources  []classscope.Reference `json:"sources,omitempty"`
+	ID       string                   `json:"client_message_id"`
+	Content  string                   `json:"content"`
+	Personal bool                     `json:"personal,omitempty"`
+	Context  *classscope.Selection    `json:"context,omitempty"`
+	Sources  []classscope.Reference   `json:"sources,omitempty"`
+	Mistake  *assistant.MistakeSource `json:"mistake_source,omitempty"`
 }
 
 type assistantRoute struct {
@@ -184,6 +185,9 @@ func readAssistantMessage(r *http.Request) (messageInput, error) {
 		return input, identity.ErrInvalid
 	}
 	text := input.Content
+	if m := input.Mistake; m != nil && (!input.Personal || !materials.ValidID(m.SubmissionID) || !materials.ValidID(m.CriterionID) || m.Publication < 2) {
+		return input, identity.ErrInvalid
+	}
 	if input.Personal {
 		text = strings.NewReplacer("\n", " ", "\t", " ").Replace(text)
 	}
@@ -206,6 +210,18 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 		writeIdentityError(w, identity.ErrUnavailable)
 		return
 	}
+	checkMistake := func(ctx context.Context) error {
+		if input.Mistake == nil {
+			return nil
+		}
+		m := input.Mistake
+		db := mysqlstore.Store{DB: h.workspace.Store.DB}
+		return db.CheckMistakeHelp(ctx, p, m.SubmissionID, m.Publication, m.CriterionID)
+	}
+	if err = checkMistake(start); err != nil {
+		writeIdentityError(w, err)
+		return
+	}
 	var selected []assistant.EvidenceSource
 	if len(input.Sources) > 0 {
 		selected, err = h.workspace.Store.SelectedSources(start, p, id, input.Content, input.Sources, h.workspace.Recognize != nil)
@@ -221,7 +237,13 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 		defer func() { <-h.slots }()
 	default:
 	}
-	turn, fresh, err := h.store.Begin(start, p, id, input.ID, input.Content, capacity, input.Sources...)
+	var turn assistant.Turn
+	var fresh bool
+	if input.Mistake != nil {
+		turn, fresh, err = h.workspace.Store.BeginWithMistake(start, p, id, input.ID, input.Content, capacity, input.Mistake, input.Sources...)
+	} else {
+		turn, fresh, err = h.store.Begin(start, p, id, input.ID, input.Content, capacity, input.Sources...)
+	}
 	if errors.Is(err, assistant.ErrCapacity) {
 		writeIdentityCode(w, 429, "RATE_LIMITED", "生成服务繁忙")
 		return
@@ -270,12 +292,18 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 	}
 	if input.Personal && h.workspace.Planner != nil {
 		prepared := &personalStream{open: func(c context.Context) (assistant.Stream, error) {
+			if err := checkMistake(c); err != nil {
+				return nil, err
+			}
 			sources, e := h.workspace.context(c, p, id, turn, input.Content, citations, selected)
 			if e != nil {
 				return nil, e
 			}
 			pages, e := h.workspace.visualPages(c, p, id)
 			if e != nil {
+				return nil, e
+			}
+			if e = checkMistake(c); e != nil {
 				return nil, e
 			}
 			if e = h.workspace.Store.StartStep(c, p, turn, assistant.AgentStep{Number: 19, Kind: "model", Name: "生成回答"}); e != nil {
@@ -308,6 +336,9 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 		var pages []assistant.VisionPage
 		if input.Personal {
 			pages, err = h.workspace.visualPages(streamCtx, p, id)
+		}
+		if err == nil {
+			err = checkMistake(streamCtx)
 		}
 		if err == nil {
 			stream, err = h.model.Open(identity.WithModelPrincipal(streamCtx, p), assistant.Input{Attempt: turn.Attempt, Purpose: purpose, Question: input.Content, Sources: quotes, Pages: pages})
