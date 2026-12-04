@@ -15,6 +15,8 @@ import type { CatalogClient, Match, Row } from './catalog'
 import { ocrPath } from '../ocr/contracts'
 import { IndexPanel } from '../semantic/IndexPanel'
 import type { SearchMode, SemanticMode } from '../semantic/contracts'
+import type { PersonalMaterialsClient } from './personal-materials'
+import { PersonalNotes } from './PersonalNotes'
 
 type View =
   | { kind: 'list'; catalog: ReturnType<typeof initialCatalog> }
@@ -25,7 +27,24 @@ const initialView = (): View => ({ kind: 'list', catalog: initialCatalog() })
 const formatSize = (bytes: number) => bytes < 1024 ? bytes + ' B' : (bytes / 1024).toFixed(1) + ' KiB'
 const formatDate = classroomTime
 
-export function CatalogPage({ client, principal, onOpen }: { client: CatalogClient; principal: Principal; onOpen: (match?: Match) => void }) {
+type CatalogProps = { client: CatalogClient; principal: Principal; onOpen: (match?: Match) => void; personal?: PersonalMaterialsClient }
+
+export function CatalogPage({ personal, ...props }: CatalogProps) {
+  const [mine, setMine] = useState(false)
+  return <div className="materials-page">
+    <header className="material-title-row">
+      <h1>{roleCopy(props.principal.role).materials}</h1>
+      {!mine && props.principal.role === 'teacher' && <Link to="/app/materials/upload" className="material-upload-link">上传资料</Link>}
+    </header>
+    {personal && <div role="group" aria-label="资料范围" className="material-scopes">
+      <button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>本班资料</button>
+      <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>我的笔记</button>
+    </div>}
+    {mine && personal ? <PersonalNotes client={personal}/> : <ClassCatalog {...props}/>}
+  </div>
+}
+
+function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<SearchMode>('keyword')
   const [view, setView] = useState<View>(initialView)
@@ -120,11 +139,7 @@ export function CatalogPage({ client, principal, onOpen }: { client: CatalogClie
   const matches = view.kind === 'semantic' ? view.items : view.kind === 'search' ? searchRows(view.results) : []
   const empty = !busy && !invalid && !failures.length && !rows.length && !matches.length
 
-  return <div className="materials-page">
-    <header className="material-title-row">
-      <div><h1>{roleCopy(principal.role).materials}</h1></div>
-      {teacher && <Link to="/app/materials/upload" className="material-upload-link">上传资料</Link>}
-    </header>
+  return <>
     {teacher && client.semantic && <details className="search-management"><summary><Icon name="settings"/>搜索管理</summary><IndexPanel client={client.semantic} /></details>}
     <form className="material-search" onSubmit={submit} noValidate>
       <div className="material-search-field">
@@ -165,7 +180,7 @@ export function CatalogPage({ client, principal, onOpen }: { client: CatalogClie
       </div>}
     </section>
 
-  </div>
+  </>
 }
 
 function CatalogRow({ row, onOpen }: { row: Row; onOpen: () => void }) {

@@ -7,11 +7,13 @@ import (
 	"database/sql"
 	_ "embed"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/classscope"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
 
@@ -48,11 +50,14 @@ var rechecksMigration string
 //go:embed 011_course_contexts.sql
 var coursesMigration string
 
+//go:embed 012_personal_materials.sql
+var personalMaterialsMigration string
+
 type Store struct{ DB *sql.DB }
 
 // Install runs only from an explicit offline command against a provisioned database.
 func (s Store) Install(ctx context.Context) error {
-	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration, ";") {
+	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration+";"+personalMaterialsMigration, ";") {
 		if strings.TrimSpace(statement) == "" {
 			continue
 		}
@@ -109,6 +114,13 @@ FROM assistant_conversations c JOIN assistant_turns t ON t.conversation_id=c.id 
 		return err
 	}
 	rows, err = s.DB.QueryContext(ctx, `SELECT n.class_id,n.parent_id,n.active,n.version,l.kind,l.content_id,l.node_id,l.version,p.user_id,p.node_id,p.sources,p.skill_ids,p.version FROM classroom_course_nodes n LEFT JOIN classroom_course_links l ON FALSE LEFT JOIN assistant_context_presets p ON FALSE LIMIT 0`)
+	if err != nil {
+		return err
+	}
+	if err = rows.Close(); err != nil {
+		return err
+	}
+	rows, err = s.DB.QueryContext(ctx, `SELECT id,user_id,class_id,name,body,upload_digest FROM assistant_personal_materials LIMIT 0`)
 	if err != nil {
 		return err
 	}
@@ -170,7 +182,7 @@ func scanTurn(row *sql.Row) (out Turn, err error) {
 	return out, readError(err)
 }
 
-func (s Store) Begin(ctx context.Context, p identity.Principal, id, key, content string, capacity bool) (Turn, bool, error) {
+func (s Store) Begin(ctx context.Context, p identity.Principal, id, key, content string, capacity bool, refs ...classscope.Reference) (Turn, bool, error) {
 	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
 	if err != nil {
 		return Turn{}, false, err
@@ -181,6 +193,13 @@ func (s Store) Begin(ctx context.Context, p identity.Principal, id, key, content
 		return Turn{}, false, readError(err)
 	}
 	digest := sha256.Sum256([]byte(content))
+	if len(refs) > 0 {
+		encoded, err := json.Marshal(refs)
+		if err != nil {
+			return Turn{}, false, err
+		}
+		digest = sha256.Sum256([]byte(content + "\x00" + string(encoded)))
+	}
 	var equal bool
 	var turnID string
 	err = tx.QueryRowContext(ctx, "SELECT id,message_digest=? FROM assistant_turns WHERE conversation_id=? AND client_message_id=?", digest[:], id, key).Scan(&turnID, &equal)

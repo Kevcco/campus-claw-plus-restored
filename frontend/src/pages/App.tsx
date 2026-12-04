@@ -294,7 +294,7 @@ export function App() {
   return <Shell path={path} principal={view.principal} display={classroom.value}>
     {classroom.failed&&<p role="status">班级名称暂时无法读取。<button onClick={classroom.retry}>重新读取</button></p>}
     {learningEnabled&&path==='/app/activity'?<TeachingActivity key={pageKey+':activity'} client={auth.learning} principal={view.principal}/>:learningEnabled&&path==='/app/review'?<ReviewPage key={pageKey+':review'} client={auth.learning} assignments={auth.assignments} principal={view.principal}/>:learningEnabled && path === '/app/assistant/settings' ? <PersonalSettings key={pageKey+path} client={auth.learning} role={view.principal.role} section="profile"/> : learningEnabled && (path === '/app/skills' || path === '/app/tools') ? <PersonalSettings key={pageKey+path} client={auth.learning} role={view.principal.role} section={path==='/app/skills'?'skills':'tools'}/> : learningEnabled && path === '/app/assistant' ? <AssistantPage key={pageKey + ':assistant'} client={auth.learning} role={view.principal.role}
-      stream={auth.readAssistantStream} openCitation={source => {
+      catalog={catalog} stream={auth.readAssistantStream} openCitation={source => {
         citation.current = source
         documentCitation.current = undefined
         ocrCitation.current = undefined
@@ -306,7 +306,7 @@ export function App() {
         assignment.kind === 'assignment' ? <AssignmentView client={auth.assignments} principal={view.principal} id={assignment.id} learning={learningEnabled ? auth.learning : undefined} /> :
         assignment.kind === 'submission' ? <SubmissionView client={auth.assignments} principal={view.principal} id={assignment.id} learning={learningEnabled ? auth.learning : undefined} /> : null}
     </div> : ocr ? <OCRPage client={auth.extension} documentId={ocr.id} teacher={view.principal.role === 'teacher'} contextKey={pageKey} revision={ocr.revision} citation={ocrCitation.current?.document_id === ocr.id && ocrCitation.current.revision === ocr.revision ? ocrCitation.current : undefined} downloadOriginal={signal => downloadOCROriginal(ocr.id, signal)} /> : doc?.kind === 'detail' ? <DocumentView key={pageKey + ':document:' + doc.id} client={auth.documents} principal={view.principal} id={doc.id!} citation={documentCitation.current?.document_id === doc.id ? documentCitation.current : undefined} /> :
-      material?.kind === 'list' ? <CatalogPage key={pageKey + ':list'} client={catalog} principal={view.principal} onOpen={match => {
+      material?.kind === 'list' ? <CatalogPage key={pageKey + ':list'} client={catalog} principal={view.principal} personal={learningEnabled ? auth.learning.workspace.personalMaterials : undefined} onOpen={match => {
         citation.current = match?.source === 'text' ? match.citation : undefined
         documentCitation.current = match?.source === 'document' ? match.citation : undefined
         ocrCitation.current = match?.source === 'ocr' ? match.citation : undefined

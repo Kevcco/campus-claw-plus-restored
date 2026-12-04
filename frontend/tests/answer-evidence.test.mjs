@@ -27,6 +27,21 @@ test('EL-01 personal attachments require immutable content version and no public
  v.sources[0].citation=citation;assert.throws(()=>parseEvidence(v))
 })
 
+test('Explicit class text and personal notes require their own source identity while visible', () => {
+  for (const kind of ['selected_text', 'personal_note']) {
+    const value = record()
+    const selected = { ...source, kind, source_id: '2', version: hash, citation: null }
+    value.sources = [selected]
+    assert.equal(parseEvidence(value).sources[0].source_id, '2')
+    value.sources = [{ ...selected, source_id: undefined }]
+    assert.throws(() => parseEvidence(value))
+    value.sources = [{ ...selected, unavailable: true, text: '', version: '' }]
+    assert.throws(() => parseEvidence(value))
+    delete value.sources[0].source_id
+    assert.ok(parseEvidence(value).sources[0].unavailable)
+  }
+})
+
 test('EL-01 numbered references exclude code and do not invent support',()=>{
  assert.deepEqual([...citedLabels('根据[资料1]与[资料3]，但代码`[资料2]`不算引用。')],['资料1','资料3'])
  assert.deepEqual([...citedLabels('```\n[资料4]\n```')],[])

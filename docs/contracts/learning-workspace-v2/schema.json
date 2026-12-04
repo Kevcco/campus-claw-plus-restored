@@ -1,6 +1,38 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "PersonalMaterialID": { "$ref": "../schemas/ID.schema.json" },
+    "PersonalMaterialName": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "PersonalMaterialUpload": {
+      "type": "object", "additionalProperties": false, "required": ["name", "data"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PersonalMaterialName" },
+        "data": { "type": "string", "minLength": 4, "maxLength": 5592408, "contentEncoding": "base64" }
+      },
+      "description": "仅收 UTF-8 的 .txt 或 .md，解码后最多 4 MiB，规范化后正文 1–100000 个码点。"
+    },
+    "PersonalMaterial": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/PersonalMaterialID" },
+        "name": { "$ref": "#/$defs/PersonalMaterialName" }
+      }
+    },
+    "PersonalMaterialDetail": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/PersonalMaterialID" },
+        "name": { "$ref": "#/$defs/PersonalMaterialName" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 100000 }
+      }
+    },
+    "PersonalMaterialPage": {
+      "type": "object", "additionalProperties": false, "required": ["items"],
+      "properties": {
+        "items": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/PersonalMaterial" } },
+        "next_before": { "$ref": "#/$defs/PersonalMaterialID" }
+      }
+    },
     "Profile": {
       "type": "object",
       "additionalProperties": false,

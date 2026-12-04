@@ -34,10 +34,11 @@ type assistantHTTP struct {
 }
 
 type messageInput struct {
-	ID       string                `json:"client_message_id"`
-	Content  string                `json:"content"`
-	Personal bool                  `json:"personal,omitempty"`
-	Context  *classscope.Selection `json:"context,omitempty"`
+	ID       string                 `json:"client_message_id"`
+	Content  string                 `json:"content"`
+	Personal bool                   `json:"personal,omitempty"`
+	Context  *classscope.Selection  `json:"context,omitempty"`
+	Sources  []classscope.Reference `json:"sources,omitempty"`
 }
 
 type assistantRoute struct {
@@ -189,7 +190,7 @@ func readAssistantMessage(r *http.Request) (messageInput, error) {
 	if !materials.ValidKey(input.ID) || !materials.Text(text, 1, 2000) || strings.TrimSpace(text) == "" {
 		return input, identity.ErrInvalid
 	}
-	if input.Context != nil {
+	if input.Context != nil || input.Sources != nil && !input.Personal || !assistant.ValidSourceReferences(input.Sources) {
 		return input, identity.ErrInvalid
 	}
 	return input, nil
@@ -205,6 +206,14 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 		writeIdentityError(w, identity.ErrUnavailable)
 		return
 	}
+	var selected []assistant.EvidenceSource
+	if len(input.Sources) > 0 {
+		selected, err = h.workspace.Store.SelectedSources(start, p, id, input.Content, input.Sources, h.workspace.Recognize != nil)
+		if err != nil {
+			writeIdentityError(w, err)
+			return
+		}
+	}
 	capacity := false
 	select {
 	case h.slots <- struct{}{}:
@@ -212,7 +221,7 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 		defer func() { <-h.slots }()
 	default:
 	}
-	turn, fresh, err := h.store.Begin(start, p, id, input.ID, input.Content, capacity)
+	turn, fresh, err := h.store.Begin(start, p, id, input.ID, input.Content, capacity, input.Sources...)
 	if errors.Is(err, assistant.ErrCapacity) {
 		writeIdentityCode(w, 429, "RATE_LIMITED", "生成服务繁忙")
 		return
@@ -240,7 +249,11 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 	if input.Personal {
 		searchText = strings.Join(strings.Fields(searchText), " ")
 	}
-	citations, quotes, err := h.sources(start, p, searchText)
+	citations := []materials.Citation{}
+	var quotes []string
+	if len(selected) == 0 {
+		citations, quotes, err = h.sources(start, p, searchText)
+	}
 	if err != nil {
 		h.end(r.Context(), turn.ID, "GENERATION_FAILED")
 		writeIdentityError(w, err)
@@ -257,7 +270,7 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 	}
 	if input.Personal && h.workspace.Planner != nil {
 		prepared := &personalStream{open: func(c context.Context) (assistant.Stream, error) {
-			sources, e := h.workspace.context(c, p, id, turn, input.Content, citations)
+			sources, e := h.workspace.context(c, p, id, turn, input.Content, citations, selected)
 			if e != nil {
 				return nil, e
 			}
@@ -283,7 +296,7 @@ func (h *assistantHTTP) start(w http.ResponseWriter, r *http.Request, start cont
 	purpose := "materials_question"
 	if input.Personal {
 		purpose = "personal-tutor"
-		quotes, err = h.workspace.context(streamCtx, p, id, turn, input.Content, citations)
+		quotes, err = h.workspace.context(streamCtx, p, id, turn, input.Content, citations, selected)
 		if err != nil {
 			h.end(r.Context(), turn.ID, "GENERATION_FAILED")
 			writeIdentityError(w, err)

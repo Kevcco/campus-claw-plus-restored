@@ -4,7 +4,41 @@
     "title": "Optional classroom P0 workspace",
     "version": "2.0.0"
   },
+  "components": { "securitySchemes": { "sessionBearer": { "type": "http", "scheme": "bearer" } } },
   "paths": {
+    "/api/v1/learning-workspace/personal-materials": {
+      "get": {
+        "summary": "按倒序列出当前班级中本人的笔记",
+        "security": [{ "sessionBearer": [] }],
+        "parameters": [{ "name": "before", "in": "query", "schema": { "$ref": "./schema.json#/$defs/PersonalMaterialID" } }],
+        "responses": {
+          "200": { "description": "笔记目录", "content": { "application/json": { "schema": { "$ref": "./schema.json#/$defs/PersonalMaterialPage" } } } },
+          "401": { "description": "需要有效会话" }
+        }
+      },
+      "post": {
+        "summary": "上传本人的 TXT 或 Markdown 笔记",
+        "security": [{ "sessionBearer": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "./schema.json#/$defs/PersonalMaterialUpload" } } } },
+        "responses": {
+          "200": { "description": "已保存，相同账号、班级、文件名和内容的重试返回原标识", "content": { "application/json": { "schema": { "$ref": "./schema.json#/$defs/PersonalMaterial" } } } },
+          "400": { "description": "文件格式、名称、大小或正文无效" },
+          "401": { "description": "需要有效会话" }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/personal-materials/{id}": {
+      "get": {
+        "summary": "读取本人的笔记内容",
+        "security": [{ "sessionBearer": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "$ref": "./schema.json#/$defs/PersonalMaterialID" } }],
+        "responses": {
+          "200": { "description": "笔记正文", "content": { "application/json": { "schema": { "$ref": "./schema.json#/$defs/PersonalMaterialDetail" } } } },
+          "401": { "description": "需要有效会话" },
+          "404": { "description": "资料不存在或不属于本人当前班级" }
+        }
+      }
+    },
     "/api/v1/learning-workspace/profile": {
       "put": {
         "requestBody": {

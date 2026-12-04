@@ -26,6 +26,13 @@ test('CTE rendering does not enable HTML, JavaScript links or trusted TeX comman
  assert.doesNotMatch(html,/<img|href="javascript:|class="danger"/)
  assert.match(html,/&lt;img/)
 })
+
+test('CTE renders inline and display formulas alongside ordinary Markdown',()=>{
+ const html=answer('由 $a^2+b^2=c^2$ 得到：\n\n$$\nc=5\n$$\n\n[阅读讲义](https://example.com/notes)')
+ assert.equal((html.match(/class="katex"/g)??[]).length,2)
+ assert.match(html,/class="katex-display"/)
+ assert.match(html,/<a href="https:\/\/example\.com\/notes"[^>]*>阅读讲义<\/a>/)
+})
 test('CTE page count explains single-page controls and preserves multi-page boundaries',()=>{
  assert.equal(pager(0),'')
  for(const n of [6,20]){assert.match(pager(n),/第 1 页 · 共 1 页/);assert.doesNotMatch(pager(n),/<button/)}

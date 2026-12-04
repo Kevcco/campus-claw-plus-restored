@@ -69,6 +69,57 @@ class PortableBoundaries(unittest.TestCase):
         self.assertEqual(len(added),1)
         self.assertTrue(added[0]['read_only'])
 
+    def test_assistant_upgrade_switches_manifest_after_success_or_restores_it_after_failure(self):
+        for outcome in ('success', 'migration failed', 'startup failed'):
+            with self.subTest(outcome=outcome), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)
+                names = [*campus.SERVICES, 'admin']
+                old_image = 'sha256:' + 'a'*64
+                new_image = 'sha256:' + 'b'*64
+                prior = {'services': {name: {'image': old_image} for name in names}, 'volumes': {'mysql-data': {}}}
+                campus.json_write(path/'compose.json', prior)
+                site = dict(ready=True, installed=True, owner='a'*16, project='campus-portable-'+'a'*16,
+                            images=dict.fromkeys(names, old_image), compose_sha256=campus.digest(path/'compose.json'))
+                campus.json_write(path/'site.json', site)
+                calls = []
+
+                def start(directory, manifest, args, *, label):
+                    calls.append(label)
+                    self.assertEqual(json.loads((path/'site.json').read_bytes()), site)
+                    current = json.loads(campus.installation_compose(directory, manifest).read_bytes())
+                    self.assertEqual(current['volumes'], prior['volumes'])
+                    if label == 'upgrade-assistant-install':
+                        self.assertEqual(args[-2:], ['admin', 'assistant-install'])
+                        self.assertEqual(current['services']['admin']['image'], new_image)
+                        if outcome == 'migration failed':
+                            raise RuntimeError(outcome)
+                    if label == 'upgrade-start' and outcome == 'startup failed':
+                        raise RuntimeError(outcome)
+                    if label == 'upgrade-rollback-start':
+                        self.assertEqual(current, prior)
+
+                with patch('campus.capacity'), patch('campus.prepare_backend_context', return_value=path), \
+                     patch('campus.builder'), patch('campus.build') as build_images, patch('campus.run', return_value=SimpleNamespace(stdout=new_image.encode())), \
+                     patch('campus.compose', side_effect=start):
+                    if outcome == 'success':
+                        campus.upgrade_assistant_materials(path, site)
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, outcome):
+                            campus.upgrade_assistant_materials(path, site)
+                    self.assertEqual(build_images.call_count, 3)
+
+                saved = json.loads((path/'site.json').read_bytes())
+                self.assertEqual(calls[:2], ['upgrade-mysql', 'upgrade-assistant-install'])
+                if outcome == 'success':
+                    self.assertEqual(calls[2:], ['upgrade-start'])
+                    self.assertTrue(saved['versioned_compose'])
+                    self.assertEqual(saved['images']['frontend'], new_image)
+                    self.assertEqual(saved['images']['mysql'], old_image)
+                    self.assertTrue(campus.installation_compose(path, saved).is_file())
+                else:
+                    self.assertEqual(calls[2:], [] if outcome == 'migration failed' else ['upgrade-start', 'upgrade-rollback-start'])
+                    self.assertEqual(saved, site)
+
     def test_exclusive_lock_preserves_existing_owner(self):
         with tempfile.TemporaryDirectory() as directory:
             with campus.lock(Path(directory)):

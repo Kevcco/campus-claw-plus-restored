@@ -4,6 +4,26 @@ import {readFileSync} from 'node:fs'
 import SwaggerParser from '@apidevtools/swagger-parser'
 import Ajv2020 from 'ajv/dist/2020.js'
 const folder='docs/contracts/learning-workspace-v2/'
+test('个人笔记列表仅返回摘要，详情才包含正文，身份取自会话', async () => {
+  const api = await SwaggerParser.dereference(folder+'openapi.json')
+  const collection = api.paths['/api/v1/learning-workspace/personal-materials']
+  const detail = api.paths['/api/v1/learning-workspace/personal-materials/{id}'].get
+  const compile = (content) => {
+    // Dereferencing may inline the same shared ID schema in two properties.
+    const schema = JSON.stringify(content['application/json'].schema, (key,value) => key === '$id' ? undefined : value)
+    return new Ajv2020({strict:false}).compile(JSON.parse(schema))
+  }
+  const upload = compile(collection.post.requestBody.content)
+  const list = compile(collection.get.responses[200].content)
+  const read = compile(detail.responses[200].content)
+  const note = {id:'1', name:'我的笔记.md'}
+  assert(upload({name:note.name, data:'YWJj'}))
+  assert(!upload({name:note.name, data:'YWJj', user_id:'2'}))
+  assert(list({items:[note]}))
+  assert(!list({items:[{...note,text:'正文'}]}))
+  assert(read({...note,text:'正文'}))
+  assert(!read({...note,text:''}))
+})
 test('SP/GW P0 closed request contracts agree through schema and OpenAPI references',async()=>{
  const schema=JSON.parse(readFileSync(folder+'schema.json'))
  const api=await SwaggerParser.dereference(folder+'openapi.json')

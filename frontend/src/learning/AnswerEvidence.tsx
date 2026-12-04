@@ -47,10 +47,10 @@ export function AnswerEvidence({client,conversation,turn,status,teacher,openCita
   {value&&<>
    {unknown&&<p role="status">回答中有无法对应原文的引用，请核对后使用。</p>}
    {value.sources.length?<details><summary>查看参考资料（{value.sources.length}）</summary><ol className="answer-evidence-list">{value.sources.map(s=><li key={s.label}>
-    <div className="answer-evidence-heading"><strong>{s.label}</strong>{s.citation&&!s.unavailable?<button type="button" onClick={()=>openCitation(s.citation!)}>{s.name}</button>:s.document&&!s.unavailable?<Link to={'/app/materials/documents/'+s.document.id}>{s.name}</Link>:<span>{s.name}</span>}</div>
-    {!s.unavailable&&<><small>{cited.has(s.label)?'回答中引用':'其他参考资料'} · {s.kind==='class_material'?`片段 ${s.citation!.ordinal+1} · 第 ${s.version} 版`:s.kind==='course_document'?'所选范围资料 · 原文版本已核对':'本会话附件'}</small><blockquote>{s.text}</blockquote></>}
+    <div className="answer-evidence-heading"><strong>{s.label}</strong>{s.citation&&!s.unavailable?<button type="button" onClick={()=>openCitation(s.citation!)}>{s.name}</button>:s.document&&!s.unavailable?<Link to={'/app/materials/documents/'+s.document.id}>{s.name}</Link>:s.kind==='selected_text'&&s.source_id?<Link to={'/app/materials/'+s.source_id}>{s.name}</Link>:<span>{s.name}</span>}</div>
+    {!s.unavailable&&<><small>{cited.has(s.label)?'回答中引用':'其他参考资料'} · {s.kind==='class_material'?`片段 ${s.citation!.ordinal+1} · 第 ${s.version} 版`:s.kind==='course_document'?'所选范围资料 · 原文版本已核对':s.kind==='selected_text'?'本班资料':s.kind==='personal_note'?'我的笔记':'本会话附件'}</small><blockquote>{s.text}</blockquote></>}
     {s.unavailable&&<p className="muted">资料已撤回或发生变化，当前不能查看原文。</p>}
-   </li>)}</ol></details>:<p className="muted">本轮未引用课堂资料或会话附件。</p>}
+   </li>)}</ol></details>:<p className="muted">本轮没有参考资料。</p>}
    {teacher&&status==='completed'&&<details className="answer-correction"><summary>{value.correction?'查看纠错记录':'记录回答问题'}</summary>
     <form onSubmit={save}>
      <label htmlFor={prefix+'-reason'}>哪里有问题</label><textarea id={prefix+'-reason'} rows={2} value={reason} onChange={e=>setReason(e.target.value)} maxLength={1200} required disabled={busy}/>

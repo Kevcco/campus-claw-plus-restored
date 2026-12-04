@@ -2,7 +2,7 @@ import { parseCitation } from '../materials/contracts.ts'
 import type { Citation } from '../materials/contracts.ts'
 import { bounded, shape, object, validId } from '../shared/values.ts'
 
-export type EvidenceSource = {label:string;kind:'class_material'|'personal_file'|'course_document';name:string;text:string;version:string;citation:Citation|null;unavailable:boolean;document?:{id:string;name:string;version:string;text:string;start:number;end:number}}
+export type EvidenceSource = {label:string;kind:'class_material'|'personal_file'|'course_document'|'selected_text'|'personal_note';name:string;text:string;version:string;citation:Citation|null;unavailable:boolean;source_id?:string;document?:{id:string;name:string;version:string;text:string;start:number;end:number}}
 export type AnswerCorrection = {answer_sha256:string;reason:string;correction:string;version:number;state:'pending'}
 export type AnswerEvidence = {sources:EvidenceSource[];source_sha256:string;answer_sha256:string;correction:AnswerCorrection|null}
 const hash=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v)
@@ -16,7 +16,9 @@ export function parseEvidence(value:unknown):AnswerEvidence|null{
  if(value===null)return null
  if(!shape(value,['sources','source_sha256','answer_sha256','correction'])||!hash(value.source_sha256)||!hash(value.answer_sha256)||!Array.isArray(value.sources)||value.sources.length>16)return fail()
  const sources=value.sources.map((v:unknown,i:number):EvidenceSource=>{
-  if(!object(v)||!shape(v,['label','kind','name','text','version','citation','unavailable',...('document'in v?['document']:[])])||v.label!==`资料${i+1}`||!['class_material','personal_file','course_document'].includes(String(v.kind))||typeof v.unavailable!=='boolean'||!bounded(v.name,1,200)||typeof v.text!=='string'||typeof v.version!=='string')return fail()
+  if(!object(v)||!shape(v,['label','kind','name','text','version','citation','unavailable',...('document'in v?['document']:[]),...('source_id'in v?['source_id']:[])])||v.label!==`资料${i+1}`||!['class_material','personal_file','course_document','selected_text','personal_note'].includes(String(v.kind))||typeof v.unavailable!=='boolean'||!bounded(v.name,1,200)||typeof v.text!=='string'||typeof v.version!=='string')return fail()
+  const selected = v.kind === 'selected_text' || v.kind === 'personal_note'
+  if (selected && !v.unavailable ? !validId(v.source_id) : 'source_id' in v) return fail()
   if(v.kind!=='course_document'&&'document'in v)return fail()
   if(v.unavailable){if(v.text!==''||v.version!==''||v.citation!==null||'document'in v)return fail()}
   else {

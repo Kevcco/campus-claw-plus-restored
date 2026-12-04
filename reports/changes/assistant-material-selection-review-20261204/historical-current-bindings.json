@@ -1,0 +1,53 @@
+{
+  "scope": "Historical receipt projection only; current application and feature tests continue reading live files. Prior snapshots remain unchanged.",
+  "previous_commit": "1b81a14253ef99f01b62a998eb9b6f7e7d171558",
+  "candidate_commit": "6954d6eb57cb7b0fad761f83773a0443581b306f",
+  "inputs": {
+    "backend/internal/httpserver/learning_workspace.go": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/backend__internal__httpserver__learning_workspace.go.txt",
+      "previous_candidate_sha256": "86c643ade6410847aea4461ae4505cff0b22898c5dff7808cc3109d081342dfa",
+      "current_sha256": "5e33de381f31231d774ea303813363f662d4cf560aa20bfb058a7497c64ade2d"
+    },
+    "frontend/src/learning/AnswerEvidence.tsx": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__learning__AnswerEvidence.tsx.txt",
+      "previous_candidate_sha256": "0388fbd3fb607df35c53eb50e3ef7ac7b533f32d19be9def5c6c253768f19a08",
+      "current_sha256": "420c87d23b1892cd9c2bd4607b8cd4fd1989433cc968c0c1d1b18b696be7608c"
+    },
+    "frontend/src/learning/Assistant.tsx": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__learning__Assistant.tsx.txt",
+      "previous_candidate_sha256": "db1487181fcd2d9387922c58d41bfb3782ba1a1b8565e477d927dcfdb3d29e27",
+      "current_sha256": "7b6d36ab3f402dfa089acb65f1f02f1742bd0e81c57d28660c898279d6354905"
+    },
+    "frontend/src/learning/workspace.ts": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__learning__workspace.ts.txt",
+      "previous_candidate_sha256": "517ee91434d50071e868b9e7f5f6d49adef1eeb4a1c2e308ca8d6ac240361949",
+      "current_sha256": "2c5f4511a05c5c9a787371ba23889644758c45fb349079d8017486c437c7dc4e"
+    },
+    "frontend/src/materials/CatalogPage.tsx": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__materials__CatalogPage.tsx.txt",
+      "previous_candidate_sha256": "9583bc2978c9957cc10c87889cca997ecf82435eacf9d562ffa11b9081298f70",
+      "current_sha256": "44b7cd1583089ed88160dc39899900d097cb4056d072c2b496344bb2cb02064c"
+    },
+    "frontend/src/pages/App.tsx": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__pages__App.tsx.txt",
+      "previous_candidate_sha256": "dbbe85a90d378225fba8eede840c44be85abcf08909b8f77d0016d4b522fd173",
+      "current_sha256": "c820257a54dfc6f438250b087210312614a50fc41aaaa03cf4740faf8cba8344"
+    },
+    "scripts/verify-assistant-local.mjs": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/scripts__verify-assistant-local.mjs.txt",
+      "previous_candidate_sha256": "6c1b64acf9c938d9a644a5e662a71ddfa7978362d27e009f77f4ecba8603f701",
+      "current_sha256": "86d758973b59e8d09e0762ca1f3d24db2b95c30915d85a450f371301c4a0fe9d"
+    },
+    "frontend/src/materials/catalog.ts": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/frontend__src__materials__catalog.ts.txt",
+      "previous_candidate_sha256": "069d77c98de73dc17a572ab3685357540024c4cc314cfaa2656a55e90a64eb37",
+      "current_sha256": "daa80e7b81bc223218599945329f04160817f8106a6d81da9d42ca89eafc4187"
+    },
+    "package.json": {
+      "snapshot": "reports/changes/assistant-material-selection-review-20261204/before/package.json.txt",
+      "previous_candidate_sha256": "9587ddac5f0be023c013cfe860b917dec91e22bf23f26396f48244f70028a1ae",
+      "current_sha256": "1b2fa5d78d8f71a6800464724071cf905c20c768cfadc8acd1d6fabeb3a60407"
+    }
+  },
+  "candidate_note": "Feature baseline 6954d6e plus local PR 4 follow-up. Current frontend scope guidance and the unified frontend test list are bound below."
+}

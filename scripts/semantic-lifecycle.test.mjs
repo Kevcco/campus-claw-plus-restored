@@ -1,10 +1,28 @@
 import {readPreDNSApplication} from './dns-preparation-history.mjs'
-import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy} from './public-audit-history.mjs'
+import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy,readBeforeMaterialSelection} from './public-audit-history.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {test} from 'node:test'
 import {reviewLifecycleCalls,validateLifecycleContract,validateBrowserSuccessPredecessor,reviewProcessRecoveryCalls,validateProcessRecoveryContract} from './semantic-default-browser.mjs'
+
+test('Material selection preserves each prior input while rejecting changed live and archived bytes',()=>{
+ const rows=JSON.parse(readFileSync('reports/changes/assistant-material-selection-review-20261204/historical-current-bindings.json')).inputs
+ assert.deepEqual(Object.keys(rows).sort(),[
+  'backend/internal/httpserver/learning_workspace.go','frontend/src/learning/AnswerEvidence.tsx',
+  'frontend/src/learning/Assistant.tsx','frontend/src/learning/workspace.ts',
+  'frontend/src/materials/CatalogPage.tsx','frontend/src/materials/catalog.ts','frontend/src/pages/App.tsx',
+  'package.json','scripts/verify-assistant-local.mjs',
+ ])
+ for(const [path,row] of Object.entries(rows)){
+  assert.deepEqual(readBeforeMaterialSelection(path),readFileSync(row.snapshot))
+  assert.throws(()=>readBeforePublicAudit(path,p=>p===path?Buffer.concat([readFileSync(p),Buffer.from('\nchanged material input')]):readFileSync(p)),/Changed .* candidate/)
+  assert.throws(()=>readBeforePublicAudit(path,p=>p===row.snapshot?Buffer.from('changed previous bytes'):readFileSync(p)),/Changed pre-classroom snapshot/)
+  readBeforePublicAudit(path)
+ }
+ const command=JSON.parse(readFileSync('package.json')).scripts['check:frontend-auth']
+ assert.ok(command.split(/\s+/).includes('frontend/tests/personal-materials.test.mjs'),'Private-note regressions must execute in the complete gate')
+})
 
 test('Product copy projection keeps verified trial originals and rejects live or archived drift',()=>{
  const rows=JSON.parse(readFileSync('reports/changes/product-copy-20261203/historical-current-bindings.json')).inputs

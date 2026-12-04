@@ -7,12 +7,30 @@
     },
     "message": {
       "type": "object",
+      "if": { "required": ["sources"] },
+      "then": { "required": ["personal"], "properties": { "personal": { "const": true } } },
       "required": [
         "client_message_id",
         "content"
       ],
       "additionalProperties": false,
       "properties": {
+        "personal": { "type": "boolean" },
+        "sources": {
+          "description": "本轮显式选用的资料。省略或空数组沿用默认检索。",
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "id"],
+            "properties": {
+              "kind": { "enum": ["text", "document", "personal"] },
+              "id": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
         "client_message_id": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_-]{16,64}$"
