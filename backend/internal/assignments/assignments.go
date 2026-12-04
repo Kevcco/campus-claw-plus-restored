@@ -91,6 +91,7 @@ func (v Version) Matches(n uint64) bool { return !v.Large && v.Value == n }
 type SubmitInput struct {
 	Answer  string
 	Version Version
+	FileIDs []string
 }
 type Permit func() error
 
@@ -182,7 +183,7 @@ func (s *Service) Submit(ctx context.Context, p identity.Principal, id, key stri
 	if e := Action(p, "student"); e != nil {
 		return Accepted{}, e
 	}
-	if !ValidID(id) || !ValidKey(key) || !Text(in.Answer, 20000) || (!in.Version.Large && in.Version.Value == 0) {
+	if !ValidID(id) || !ValidKey(key) || !ValidSubmitAnswer(in) || !ValidFileIDs(in.FileIDs) || (!in.Version.Large && in.Version.Value == 0) {
 		return Accepted{}, identity.ErrInvalid
 	}
 	return s.Repo.SubmitAssignment(ctx, p, id, key, in, s.permit(p))
@@ -201,9 +202,10 @@ func (s *Service) Change(ctx context.Context, p identity.Principal, id, action s
 // inputs already differ from every possible committed snapshot/current version.
 func Digest(in SubmitInput) [32]byte {
 	b, _ := json.Marshal(struct {
-		Answer  string `json:"answer"`
-		Version uint64 `json:"assignment_version"`
-	}{in.Answer, in.Version.Value})
+		Answer  string   `json:"answer"`
+		Version uint64   `json:"assignment_version"`
+		FileIDs []string `json:"file_ids,omitempty"`
+	}{in.Answer, in.Version.Value, in.FileIDs})
 	return sha256.Sum256(b)
 }
 

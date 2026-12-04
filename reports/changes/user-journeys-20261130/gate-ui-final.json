@@ -1,0 +1,30 @@
+{
+  "exit_code": 1,
+  "seconds": 542.849054100001,
+  "same_source": true,
+  "gate": {
+    "time": "2026-11-30T09:02:29.399Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 532700
+      },
+      {
+        "name": "audit",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 8850
+      }
+    ],
+    "notRun": [
+      "secret-scan",
+      "verify"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "owner": "小张",
+  "status": "frozen-selected-process-supervision",
+  "date": "2026-11-19",
+  "runtime_activation": false,
+  "scope": "DI-SC-19：实际取消后发现已杀死但未wait的Tesseract僵尸。只修私有调度边界，不改五个冻结OCR核心、模型、语料或评分。",
+  "platform": "既定Linux/cgroup v2隔离环境；选定服务必须实际设置并读回PR_SET/GET_CHILD_SUBREAPER，失败启动非零；发任务前再确认，不调用全局SIGCHLD忽略。",
+  "ownership": "每次Popen创建独立session/进程组，只SIGKILL该持有的组；先wait直接子进程，再waitpid(-该PGID,WNOHANG)回收被收养的组内后代，绝不用waitpid(-1)或扫描/杀死无关PID。",
+  "deadline": "从调用方已有总监督预算预留最多1秒作杀死/wait清理；处理预算不超过剩余额度，原15秒页/180秒任务最大值不增加。组内后代未及时回收则非零/失败，不把僵尸排除后假报已清理。",
+  "verification": "独立非PID1 Python进程真实创建两层后代并断开，证明后代/proc条目消失且独立哨兵进程仍活；隔离删除组wait必须红，恢复绿。新准确原生镜像再实测OOM/超时/实际Tesseract被观察后的取消/同服务复用及空模型目录拒绝；旧候选失败和源码快照保留。"
+}

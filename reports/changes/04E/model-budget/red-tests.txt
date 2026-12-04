@@ -1,0 +1,15 @@
+test_uncertain_charge_stays_reserved_across_restart (__main__.SharedBudgetTests.test_uncertain_charge_stays_reserved_across_restart) ... FAIL
+
+======================================================================
+FAIL: test_uncertain_charge_stays_reserved_across_restart (__main__.SharedBudgetTests.test_uncertain_charge_stays_reserved_across_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/test_budget.py", line 85, in test_uncertain_charge_stays_reserved_across_restart
+    with self.assertRaises(Denied): restored.cancel_before_send(a)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: Denied not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.138s
+
+FAILED (failures=1)

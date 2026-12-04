@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "stage": {
+    "name": "secret-scan",
+    "exitCode": 0,
+    "reason": "passed",
+    "signal": null,
+    "durationMs": 112039,
+    "log_sha256": "198d44fa41ddda003fb7db2ad4ea7e689dc3e847a8f28877a48b52c35d3456fc"
+  },
+  "source_unchanged": true,
+  "files": 4338,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2850,
+    "held": 77824,
+    "breached": false,
+    "available": 19919326
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2850,
+    "held": 77824,
+    "breached": false,
+    "available": 19919326
+  },
+  "scope": "current source and archives after flat-citation correction; no full gate or paid browser pass",
+  "originals": {
+    "path": "reports/changes/04E/semantic-browser-citation/public-scan-originals.zip",
+    "sha256": "8724ed924df651a003f8452f0249d1c8fbd423a85d789f127ad3709b6e444c30"
+  }
+}

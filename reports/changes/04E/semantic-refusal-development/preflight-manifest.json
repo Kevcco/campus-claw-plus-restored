@@ -1,0 +1,286 @@
+{
+  "exit_code": 0,
+  "scope": "development-only new refusal policy; original base ranking and19domain/7HTTP observation suite retained. Not new formal quality or final full gate.",
+  "provider_calls": 0,
+  "formal_questions_scored": 0,
+  "formal_vectors_read": 0,
+  "source_container_note": "固定候选语料ZIP包含两cohort并完整校验，但只选338开发段和20开发题进行向量排序/调参；零正式题排序或正式向量读取。早期实验formal_inputs_read=0应按此精确范围理解，不声称没有读取包含正式文本的外层ZIP。",
+  "development": {
+    "answerable": 10,
+    "no_answer": 10,
+    "correct_empty": 9,
+    "true_answer": 9,
+    "recall5": 0.64,
+    "mrr10": 0.85,
+    "f1": 0.9,
+    "vector_and_hybrid_rows": 40
+  },
+  "first_guard_error": "首破坏用true替换判断导致evidence未使用而编译失败，未计行为红灯；修正为len(evidence)>=0后确实出现unsupported numeric constraint passed，恢复通过。旧失败日志保留。",
+  "precommit_bytes_note": "首v1实验使用Windows文本模式写入，打印的未翻译LF摘要与落盘CRLF不同；首次读取在摘要断言处停止，尚未评分。改用实际落盘80bb111e摘要后才执行实验；候选规则未变。",
+  "sources": [
+    {
+      "path": "backend/internal/semantic/refusal.go",
+      "sha256": "1de535597107faa5c7e65c40112429943325a054d6726822f70a99e3b6cc908e"
+    },
+    {
+      "path": "backend/internal/semantic/refusal_test.go",
+      "sha256": "b112add8ece84c8ebf039db72a5029e99f00354d46a2ed16c0d6be013817b75f"
+    },
+    {
+      "path": "backend/internal/semantic/refusal_native_proof_test.go",
+      "sha256": "9af2f1629fadc584e0945dc4f1f8aa03fd75d44260f6902321372dda51188984"
+    },
+    {
+      "path": "backend/internal/semantic/source.go",
+      "sha256": "80b4e0220a9765cd78bf596fa4278f19041a26715afbb46cc0293f0d9ea402a9"
+    },
+    {
+      "path": "backend/internal/semantic/search.go",
+      "sha256": "2d73b7c1b29cacdda4ee84bbe214b528dcb4e9e7541a7d43f3f93e2bbaff69b0"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic_observation.go",
+      "sha256": "82c1710e0dfb0e06844a99124b381f15aa778c7a85d8cb5d930424e52bc554a1"
+    },
+    {
+      "path": "scripts/semantic_number_evidence.py",
+      "sha256": "8a300b2381535b9a90945b1d83a90bdff77e9e8d7cd4fb90921bba89a4eb451c"
+    },
+    {
+      "path": "scripts/evaluate-refusal-development.py",
+      "sha256": "c0ffd0b30df7deb5e403c12837675e43a9d834a68b3f30a086fd0bb5b63fd2c1"
+    },
+    {
+      "path": "scripts/check-semantic-refusal.mjs",
+      "sha256": "a4e32b7382f91265355f2545b37593436b818054c87eab62b28d36af808c7a5e"
+    },
+    {
+      "path": "scripts/semantic-contract.mjs",
+      "sha256": "7e42d88c8be06ab5af9fb47789006ee8fcf40e6e7facf14b387d448e0caaaf97"
+    },
+    {
+      "path": "scripts/semantic-refusal.test.mjs",
+      "sha256": "7a24f8a5d7969480ac64492dd08a7fec8bcd7da852d0c48ba958c7f065cb27dc"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/refusal-policy-v1.json",
+      "sha256": "0f5ab717c626df964c268a6b09808d498181b72131edc71b8d16d70c0b6a1f77"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/PolicyManifest.schema.json",
+      "sha256": "bfec527594adee334465ad361133498aa6cc0f8afeff1401a67a6cb29c32a01c"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.policy.json",
+      "sha256": "0bb078a057066ed63764c6e684fa65621f0deb14ab485cde92d471ce8ab38028"
+    }
+  ],
+  "archive": {
+    "path": "reports/changes/04E/semantic-refusal-development/preflight-originals.zip",
+    "sha256": "ae2a056fa580fe6f18a956072ad5f488258b5510d30a099dfc4bf5cc7a7ab2b6",
+    "bytes": 154830
+  },
+  "members": [
+    {
+      "path": "current-refusal/contracts.txt",
+      "sha256": "3916fd05157a34242a91295e2713f122d5275138a5c5005fe59a5610c1cac7c5",
+      "bytes": 357
+    },
+    {
+      "path": "current-refusal/guard-red.txt",
+      "sha256": "0eef0a2cc6d8d72a01ae435d122187fe184c16b427eba6add0c57b359ebcf815",
+      "bytes": 401
+    },
+    {
+      "path": "current-refusal/guard-restored.txt",
+      "sha256": "fa714166594d254a3ae61701bca4e83515448420c676812a58c54e6dbc62d16a",
+      "bytes": 261
+    },
+    {
+      "path": "current-refusal/input/hybrid-rankings.json",
+      "sha256": "508eea0a5bbc83aaf5e1fc7fd2915e1133cdfe62807b61f77881994c61b13da0",
+      "bytes": 31340
+    },
+    {
+      "path": "current-refusal/input/reference.json",
+      "sha256": "8d2998337d540d0e6e82e146a0a906edc948f57a498281dca5d08c307ddc1021",
+      "bytes": 120694
+    },
+    {
+      "path": "current-refusal/input/results.json",
+      "sha256": "34dba54586d0c57ad4fdc49d68e644e9b4dfd9ddb34323fb335630d991af6800",
+      "bytes": 7756
+    },
+    {
+      "path": "current-refusal/input/vector-rankings.json",
+      "sha256": "dad498b5a5e906ab8de27f21f97c8d4f76b5d64d5258d32413558a4872474e58",
+      "bytes": 31340
+    },
+    {
+      "path": "current-refusal/normal.txt",
+      "sha256": "856f81a761c22c590ba039eecfa4535c5de8fab016b36461aaec1893ec567735",
+      "bytes": 645
+    },
+    {
+      "path": "current-refusal/python.txt",
+      "sha256": "f0669b9133e1d475e97f27de2ac934e337546eefd01c4a8226b1c623615471e0",
+      "bytes": 468
+    },
+    {
+      "path": "current-refusal/results.json",
+      "sha256": "fdbf2a53d5042b0f3457756deb7ab5151866b53010781271669a942934d705eb",
+      "bytes": 71630
+    },
+    {
+      "path": "first-guard-compile-failed/guard-red.txt",
+      "sha256": "b812b60b733dc7df881ba76fd5a9bd31936b5f49e0244787c11211accaa49340",
+      "bytes": 401
+    },
+    {
+      "path": "first-guard-compile-failed/guard-restored.txt",
+      "sha256": "e09c91b406f87e33f4e6fb14aad5b5e44a249c61971a9171e0ecf3b18c6082e3",
+      "bytes": 261
+    },
+    {
+      "path": "first-guard-compile-failed/normal.txt",
+      "sha256": "4f7d93fb38058213877602df25cd7cc17fe81d06bbeb61109c34bcd9df148e1d",
+      "bytes": 645
+    },
+    {
+      "path": "first-guard-compile-failed/python.txt",
+      "sha256": "f0669b9133e1d475e97f27de2ac934e337546eefd01c4a8226b1c623615471e0",
+      "bytes": 468
+    },
+    {
+      "path": "first-guard-compile-failed/results.json",
+      "sha256": "86ad5f127478c05f18c5751e0b11d6c27fe685caf2ba9ae584210cf24df9b219",
+      "bytes": 70940
+    },
+    {
+      "path": "original-observation/closed-mode-red.txt",
+      "sha256": "95e84c5e0f7c0505078707463ba264d018d7623b4e8488f142869268a7099c18",
+      "bytes": 485
+    },
+    {
+      "path": "original-observation/closed-mode-restored.txt",
+      "sha256": "9acbb2ea7ae30483a3429cfcddd2224af5835d9e0ead5751bebe256e97b1818d",
+      "bytes": 416
+    },
+    {
+      "path": "original-observation/normal.txt",
+      "sha256": "a6048bcdb8ce9348e3f7963e15a227b010f9749673b1a2d4945dc3827b6cfb9e",
+      "bytes": 4178
+    },
+    {
+      "path": "original-observation/observer-fault-red.txt",
+      "sha256": "1ea653dddc89c3a1d4a71f9100700ac90ca3e51c1d79d30bc35e66358ff2f4e3",
+      "bytes": 1924
+    },
+    {
+      "path": "original-observation/observer-fault-restored.txt",
+      "sha256": "624efe0c8f1713657cdeaa2729e45192a6599738cebe5845dc5251dacaeced6f",
+      "bytes": 420
+    },
+    {
+      "path": "original-observation/results.json",
+      "sha256": "9e567cc125c4092dc25bca81a173bdeee5c78be72c820b38ab824f9727226584",
+      "bytes": 63233
+    },
+    {
+      "path": "original-rank/extract.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "original-rank/gap-red.txt",
+      "sha256": "3a4a8cfb7abaeb98b179342f0d73293a48de23ab7cf120b71942534e5fd45dbe",
+      "bytes": 242
+    },
+    {
+      "path": "original-rank/gap-restored.txt",
+      "sha256": "6ad5cdc86b21d90eab9b48aad78185fbb578b4498c241e29394b62ca8d40e45e",
+      "bytes": 163
+    },
+    {
+      "path": "original-rank/normal.txt",
+      "sha256": "6a3a05181ac58fb032b4220a478d0986b8246e47aeb3647b4110fd3bd54b66fc",
+      "bytes": 1085
+    },
+    {
+      "path": "original-rank/results.json",
+      "sha256": "50cd3e6a7fd4eb6335dd32d3ed2b4275f9e137160e38227892472720e060c805",
+      "bytes": 2062
+    },
+    {
+      "path": "source/backend/internal/httpserver/semantic_observation.go",
+      "sha256": "82c1710e0dfb0e06844a99124b381f15aa778c7a85d8cb5d930424e52bc554a1",
+      "bytes": 2081
+    },
+    {
+      "path": "source/backend/internal/semantic/refusal.go",
+      "sha256": "1de535597107faa5c7e65c40112429943325a054d6726822f70a99e3b6cc908e",
+      "bytes": 5791
+    },
+    {
+      "path": "source/backend/internal/semantic/refusal_native_proof_test.go",
+      "sha256": "9af2f1629fadc584e0945dc4f1f8aa03fd75d44260f6902321372dda51188984",
+      "bytes": 2638
+    },
+    {
+      "path": "source/backend/internal/semantic/refusal_test.go",
+      "sha256": "b112add8ece84c8ebf039db72a5029e99f00354d46a2ed16c0d6be013817b75f",
+      "bytes": 4093
+    },
+    {
+      "path": "source/backend/internal/semantic/search.go",
+      "sha256": "2d73b7c1b29cacdda4ee84bbe214b528dcb4e9e7541a7d43f3f93e2bbaff69b0",
+      "bytes": 6610
+    },
+    {
+      "path": "source/backend/internal/semantic/source.go",
+      "sha256": "80b4e0220a9765cd78bf596fa4278f19041a26715afbb46cc0293f0d9ea402a9",
+      "bytes": 8459
+    },
+    {
+      "path": "source/docs/contracts/semantic-v1/PolicyManifest.schema.json",
+      "sha256": "bfec527594adee334465ad361133498aa6cc0f8afeff1401a67a6cb29c32a01c",
+      "bytes": 1086
+    },
+    {
+      "path": "source/docs/contracts/semantic-v1/openapi.policy.json",
+      "sha256": "0bb078a057066ed63764c6e684fa65621f0deb14ab485cde92d471ce8ab38028",
+      "bytes": 316
+    },
+    {
+      "path": "source/docs/contracts/semantic-v1/refusal-policy-v1.json",
+      "sha256": "0f5ab717c626df964c268a6b09808d498181b72131edc71b8d16d70c0b6a1f77",
+      "bytes": 3890
+    },
+    {
+      "path": "source/scripts/check-semantic-refusal.mjs",
+      "sha256": "a4e32b7382f91265355f2545b37593436b818054c87eab62b28d36af808c7a5e",
+      "bytes": 5722
+    },
+    {
+      "path": "source/scripts/evaluate-refusal-development.py",
+      "sha256": "c0ffd0b30df7deb5e403c12837675e43a9d834a68b3f30a086fd0bb5b63fd2c1",
+      "bytes": 4574
+    },
+    {
+      "path": "source/scripts/semantic-contract.mjs",
+      "sha256": "7e42d88c8be06ab5af9fb47789006ee8fcf40e6e7facf14b387d448e0caaaf97",
+      "bytes": 8335
+    },
+    {
+      "path": "source/scripts/semantic-refusal.test.mjs",
+      "sha256": "7a24f8a5d7969480ac64492dd08a7fec8bcd7da852d0c48ba958c7f065cb27dc",
+      "bytes": 1760
+    },
+    {
+      "path": "source/scripts/semantic_number_evidence.py",
+      "sha256": "8a300b2381535b9a90945b1d83a90bdff77e9e8d7cd4fb90921bba89a4eb451c",
+      "bytes": 2350
+    }
+  ],
+  "unchanged": "原模型/供应商/profile0.65/.08/RRF、document20/query10/public11/health3/p95仍6/20CNY/13unknown和SQL9保持。新独立policy绑定manifest；真实持久1000复用/新题/正式及最终gate仍待。"
+}

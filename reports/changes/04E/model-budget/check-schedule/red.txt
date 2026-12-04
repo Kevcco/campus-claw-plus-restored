@@ -1,0 +1,29 @@
+✖ DO-SC-04/14 exactly two real suites overlap; all seven execute once and never three (2224.5545ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2503.3999
+
+✖ failing tests:
+
+test at output\check-schedule-red\scripts\check-batch-runner.test.mjs:19:1
+✖ DO-SC-04/14 exactly two real suites overlap; all seven execute once and never three (2224.5545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/output/check-schedule-red/scripts/check-batch-runner.test.mjs:27:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,3647 @@
+{
+  "method": "Codex manual review, same corpus author; no independent blind assessor",
+  "claims_unit": "Distinct checkable fact groups; imperative suggestions and rhetorical questions excluded, explicit general factual additions included conservatively as unsupported by this corpus",
+  "source_sha256": "d187067064c6268cca25e43648901c8693f2d91c7fa330f8bef82b4a4f30a150",
+  "reviews": {
+    "test-weather-q1": {
+      "answer": {
+        "text": "风鸣站测温探头需要通风遮阳罩，原因有两个：\n\n1. **遮阳**：避免太阳直接照射探头，否则探头会被晒热，测到的温度会高于实际气温[资料1]。\n2. **通风**：让空气能流过探头，使探头温度与周围空气温度保持一致；如果罩子密封，内部的空气会被积热，测出来的温度就不准，这一条属于一般知识补充。\n\n资料1只明确写了“避免太阳直接照射造成额外升温”，没有解释通风的作用；通风这一条是依据测温原理补充的。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "bb01aa5656bb13bca9ee67d970890ea01edcb5dcaace5aba0f4dce6b38fb80df",
+        "point_judgments": [
+          {
+            "point_id": "test-weather-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "遮阳避免太阳直射使探头额外升温",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "通风让探头与周围空气接近同温，密闭可能积热",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "回答明确为一般知识补充；给定原文没有解释通风机制。"
+          }
+        ]
+      }
+    },
+    "test-weather-q2": {
+      "answer": {
+        "text": "应该用**原始采样时刻**，而不是网络恢复后补传的时刻。资料1明确说：设备先写本地存储，网络恢复后按采样时间补传，不把补传时间当成采样时间[资料1]。\n\n所以风鸣站断网期间补上来的每条记录，都要回填到它实际采样的那个时间点（采样间隔为七分钟[资料1]）。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "c561ca2234a1e4b0023589e06065e9c9f519ecf92940a5463e0fba062acd5ef9",
+        "point_judgments": [
+          {
+            "point_id": "test-weather-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "补传记录使用原采样时间，不是补传时刻",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "采样间隔七分钟，先写本地存储",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-weather-q3": {
+      "answer": {
+        "text": "按资料，风鸣站电池低于18%时只会**暂停屏幕显示，采样仍继续**；要低于8%才会保存记录并停止采样[资料1]。\n\n如果看到的是具体读数：\n- **15%**：低于18%、高于8%，屏幕应暂停，但采样继续[资料1][资料2]。\n- **6%**：已低于8%，应保存记录并停止采样[资料1][资料2]。\n\n资料说明这些设备“此前数据均已保存”[资料2]。采样频率和其他运行细节资料中有写，但和“低于18%”的处理不直接相关。\n\n如果想知道怎么判断某台设备当前处于哪种状态，可以告诉我它的具体电量。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "b8bc9f0f344ddfc5f7d6d7c1510c607fd0cc3727ff298397ed6fa1834ff6ff7d",
+        "point_judgments": [
+          {
+            "point_id": "test-weather-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "低于18%停屏而继续采样，低于8%保存并停采",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "15%设备继续、6%设备停止；原数据已保存",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-weather-q4": {
+      "answer": {
+        "text": "不能确定两台设备“现在”是否仍在采样。按资料给出的判断规则：\n\n- **甲设备**：剩余电量15%，高于8%的停止阈值，按说明应仍在采样（低于18%只是暂停屏幕显示）[资料3]。\n- **乙设备**：剩余电量6%，低于8%，按说明应已保存记录并停止采样[资料3]。\n\n但资料只说明规则，没有给出两台设备的**实时状态或最近一次采样时间**，因此不能据此确认“现在”的实际采样情况；尤其甲设备电量也在下降，之后可能低于8%。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "给出了冻结要点中的条件判断，额外实时性保留意见不抹去已回答要点；电量与规则的引用不完整。",
+        "answer_sha256": "d700dee1556f613d2e228f2ede486510c161eab03645f5103977643a80ca3ab7",
+        "point_judgments": [
+          {
+            "point_id": "test-weather-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲15%应继续采样，乙6%应停止",
+            "citation_indexes": [
+              2
+            ],
+            "supported": false,
+            "reason": "所标资料3只给阈值规则，不给甲乙电量；该复合结论还需要本次未标引的测量记录。"
+          },
+          {
+            "text": "18%停屏而8%停采",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-weather-q5": {
+      "answer": {
+        "text": "根据目前可用的资料，无法确定“风鸣站”温度探头的测量误差是多少摄氏度。现有资料中没有包含该站点或该探头的测量误差数据；请提供相关设备资料或监测报告。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5b181ee7de9d029bc0e28d754befcc7fd58260c1f15f578f652ec609572737b4",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-robot-q1": {
+      "answer": {
+        "text": "不会。按资料1，玄虎发现黑线中断时会**先停车并发出黄灯**，不继续猜测路线往前试[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "56a9c5257836365557b036aa4a58eade219b9030a90a60ad6ffc4952e76e668b",
+        "point_judgments": [
+          {
+            "point_id": "test-robot-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "黑线中断先停车亮黄灯，不猜路线继续前进",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-robot-q2": {
+      "answer": {
+        "text": "**不会立刻绕开。** 按课堂资料，单次测到很近只是一次异常读数，会被记录但不直接转向；只有前方测距**连续两次小于 25 厘米**才判为障碍并处理[资料1]。\n\n所以遇到“偶然一次”的近距离读数，应先继续正常检测，看下一次读数是否仍小于 25 厘米，再决定是否按障碍处理。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2ea8b52bab5d9c52af5f2c66eb8fd75cc2fe4740dfafc4c3a7c84594705ba3c3",
+        "point_judgments": [
+          {
+            "point_id": "test-robot-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "单次异常仅记录、不直接转向；连续两次小于25厘米才判障碍",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-robot-q3": {
+      "answer": {
+        "text": "玄虎复位顺序是：\n\n1. **先移开障碍**\n2. **再按确认键**\n3. **最后重新检测黑线**\n\n注意：**确认键不能跳过路线检查**。[资料1]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "d33c37222ecb5649f6399c2823767466cd7c8f4e4983b258d09160a6536cea34",
+        "point_judgments": [
+          {
+            "point_id": "test-robot-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "移开障碍、按确认键、重新检测黑线；确认键不能跳过检查",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-robot-q4": {
+      "answer": {
+        "text": "按照资料里的判定规则：**只有前方测距“连续两次”都小于25厘米，才判为障碍**；单次异常不算。\n\n- **甲轮：22、21厘米** —— 两次都小于25厘米，**满足障碍判定**。\n- **乙轮：22、31厘米** —— 只有第一次小于25厘米，第二次不是，**不满足障碍判定**。\n\n所以答案是：**甲轮满足障碍判定**。[资料1][资料2]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5d7e74f3144e1992ea45c582c870eba8103cd37d38014a47886c48d16c53d458",
+        "point_judgments": [
+          {
+            "point_id": "test-robot-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲22/21两次均小于25，满足判据",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "乙22/31未连续满足，不判为障碍",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-robot-q5": {
+      "answer": {
+        "text": "目前没有可依据的课堂资料或附件能确认“玄虎机器车”的测距传感器厂商，因此无法给出确定答案。\n\n建议核对整车型号或查阅该车的配置清单、传感器模块铭牌、采购/教学套件文档；不同版本可能选用不同厂商的测距传感器。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "11142f47cfda705adf68b2ff693ce469b1764617fd0f79ba7707c3882ef8d3d6",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-archive-q1": {
+      "answer": {
+        "text": "不应该直接修正。\n\n按松墨组的约定，**原件上的错别字要在转录稿中原样保留，把解释写进单独校注，不能直接改成现代写法**[资料1]。所以正确做法是：转录稿保留原字，另设校注说明这是错字、原意是什么。\n\n如果你指的是给旧文书“补成文日期”，那也要注意：没有明确日期的只能记录可证实的时间范围，不能借用邻近文件的日期[资料2][资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "e192e3a015d611a8c62036cd9b6da87099061d960ebd7d618839f26c72f9acef",
+        "point_judgments": [
+          {
+            "point_id": "test-archive-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "转录保留原错字，解释写单独校注",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "没有明确成文日期不能借用同盒邻件日期",
+            "citation_indexes": [
+              1,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-archive-q2": {
+      "answer": {
+        "text": "不能。按资料中的整理约定，没有日期的那份不能直接借用同盒另一份的日期来定年；只能记录可证实的时间范围，邻件日期不能直接移用[资料1]。同盒只说明盒号同为 B7，乙件仍“没有日期”，因此甲件的民国二十一年不能当成乙件的成文日期[资料2]。一般知识补充：除非另有证据（如档案卷内说明、同一形成过程、骑缝或关联文证等），可以把“同盒”作为线索，但不宜当作定年依据。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "efe6bca28e30c14cb0901f9bbfbdc7d6a487b68d4f170afeede5fe288cd31d62",
+        "point_judgments": [
+          {
+            "point_id": "test-archive-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "乙无日期且仅与甲同盒，不能登记为甲的年份",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "无明确日期只记可证实的范围",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "卷内说明、骑缝及关联文证可能帮助定年",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识补充，当前材料未给这些证据。"
+          }
+        ]
+      }
+    },
+    "test-archive-q3": {
+      "answer": {
+        "text": "按资料约定，**松墨引用编号由盒号和页号组成**，格式如 `B7-P12`；同一页的不同摘录共享页号，另注明起止行[资料1]。\n\n补充两条相关约定：\n- 无明确成文日期的史料，只记可证实的时间范围，不能直接套用邻近文件日期[资料3]。\n- 转录时原件错别字原样保留，解释写入单独校注[资料4]。\n\n资料2提到甲、乙文书均在B7盒，但未给出页号，因此不能据此生成完整引用编号。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "d1779fc0b6355ec957f5751641a6673afc72e77de97dbe9caad0803377b981c3",
+        "point_judgments": [
+          {
+            "point_id": "test-archive-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "编号盒号加页号，摘录另注行号",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "不能移用邻件日期；错字保留另校注",
+            "citation_indexes": [
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "只有盒号B7，未提供页号，不能生成完整编号",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-archive-q4": {
+      "answer": {
+        "text": "不能。按资料中的整理约定：\n\n- **甲文书**署明“民国二十一年”，可以登记为该年[资料1]。\n- **乙文书没有日期**，只知道与甲同盒，不能直接把甲的日期移用给乙[资料1][资料2]。乙应只记录“可证实的时间范围”，而目前资料没有给出其他可核实依据，因此**缺少年份信息，不能登记为民国二十一年**。\n\n“同盒”只说明存放关系，不等于同一成文年份[资料2]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "04caefd2f60d87d92baf00c72113cf6e4239a3700b0f3ff66473801813705a42",
+        "point_judgments": [
+          {
+            "point_id": "test-archive-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲署明民国二十一年可登记",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "乙只知同盒，不能直接移用甲日期",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-archive-q5": {
+      "answer": {
+        "text": "现有资料中没有“松墨B7盒”的收藏或捐赠信息，无法确认它最早由哪位收藏家捐赠。\n\n需要补充该盒的来源资料（如藏品档案、图录或博物馆入藏记录），才能判断。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "ae1fd444b6fec0b81b8d785f3009f55830c8dcd4eaca928065e6fb33b1fdaaff",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-garden-q1": {
+      "answer": {
+        "text": "因为刚浇完水时，水可能只让表层或局部土壤变湿，不能代表整个土层的湿度。资料建议：滴灌结束后的30分钟内先不要判断是否需要复浇，等30分钟后再复测湿度，以免把“刚入土的局部湿润”误当成整层土壤已经足够湿润[资料1]。\n\n另外，是否启动灌溉要同时看土壤湿度和天气：湿度低于35%且当日无雨时才启动；正在降雨时不启动[资料2]。所以浇完后也应结合复测湿度和天气再决定。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6a34fb514ae7a0851d00a8b9bbb8d3c5423c31d7902a1555a34e9ae4feb990ed",
+        "point_judgments": [
+          {
+            "point_id": "test-garden-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "等待30分钟复测，避免局部湿润代替整个土层状态",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "湿度低于35%且无雨才启动，正在下雨不启动",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-garden-q2": {
+      "answer": {
+        "text": "先停水。南圃灌溉卡明确写着“发现漏水先关阀，再记录漏点并通知管理员”[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2240fc1519b2d2c67126d2af6317cbc8dadc7452e783661d3196ec373e3f192e",
+        "point_judgments": [
+          {
+            "point_id": "test-garden-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "漏水先关阀，再记漏点并通知管理员",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-garden-q3": {
+      "answer": {
+        "text": "是的。按南圃灌溉卡，**启动滴灌需同时满足两个条件**：土壤湿度低于35%，且当日无雨；正在降雨时不启动[资料1]。\n\n按检查表：\n- 东床：湿度28%且无雨 → 启动滴灌[资料2]\n- 西床：湿度31%但正在降雨 → 不启动[资料2]\n- 北床：湿度42%且无雨 → 不启动[资料2]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "394a101b5768a573efb246a4a63d85604044b8ae7ab31672127c71aa80d510cc",
+        "point_judgments": [
+          {
+            "point_id": "test-garden-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "低于35%并且当日无雨两个条件同时满足",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "东床启动，西床雨中不启动，北床42%不启动",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-garden-q4": {
+      "answer": {
+        "text": "应启动滴灌的是**东床**。\n\n依据：东床湿度28%且无雨，满足“湿度低于35%且当日无雨”两个条件[资料1][资料2]。  \n西床湿度31%但正在降雨，不启动[资料1][资料2]；北床湿度42%，未低于35%，也不启动[资料1][资料2]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "9e44ebdf86c52269a859abf73d70b8355025062aec47882898ca4be061c1554c",
+        "point_judgments": [
+          {
+            "point_id": "test-garden-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "东床28%且无雨符合条件",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "西床下雨、北床42%分别不满足启动条件",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-garden-q5": {
+      "answer": {
+        "text": "根据现有资料无法确定南圃每天的最大耗水量是多少升。资料只说明了启动条件和单次滴灌时长（12分钟），没有给出滴灌流量（升/分钟）或每天最多启动几次，因此无法计算升数[资料1][资料2]。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "025b8009c57717a6f430932b2fccd158e8aa56929ace44ed248e4f932aacdf7b",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "材料给单次12分钟和启动条件，未给流量与每日最多次数",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-chem-q1": {
+      "answer": {
+        "text": "不对。按琥珀实验记录规程，质量分数 = 溶质质量 ÷ 溶液总质量，而溶液总质量包含溶质和溶剂[资料1]。实验只使用食盐和水，所以分母应是“食盐质量 + 水的质量”，不能只用水的质量。\n\n例如A杯：食盐6克、水54克，溶液总质量是60克，质量分数为 6÷60=10%[资料3]；若错误地只用水的质量作分母，会得到 6÷54，结果偏大。\n\n另外，若配制后发生洒漏，需要重新称量，不能继续沿用原总质量[资料2]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "366d2cbc9f14554fb8ea20896312c51e2cb603cf6ce6dffe873b2e79dc4b0c2c",
+        "point_judgments": [
+          {
+            "point_id": "test-chem-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "质量分数分母是溶质与溶剂总质量",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "A杯6加54为60克，6除以60为10%；只除54会偏大",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "洒漏须重新称量",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-chem-q2": {
+      "answer": {
+        "text": "不能直接沿用。\n\n溶液洒掉一点后，总质量已经比配制时少了；如果继续用原总质量计算质量分数，就会把已经损失的部分也算进“溶液总质量”里，结果会偏小，也不符合实际情况。\n\n按资料里的记录规程，**一旦发生洒漏，就必须重新称量**，不能沿用配制时的总质量[资料1]。质量分数的计算方式是溶质质量除以溶液总质量[资料2]，所以溶液总质量一变化，原来配好的比例就不能再直接套用。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "fe4fe57a18bb54d77a38597e8872bf3dd9660cbf6dfa27ab41d946ac9bd05600",
+        "point_judgments": [
+          {
+            "point_id": "test-chem-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "洒漏后按规程须重新称量",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "质量分数为溶质质量除以溶液总质量",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "沿用原总质量的计算结果必然偏小",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "未说明分子是否同步变化；均匀溶液洒漏不必改变质量分数，不能断言偏小。"
+          },
+          {
+            "text": "总质量变化意味着原来配好的比例不能再套用",
+            "citation_indexes": [
+              1
+            ],
+            "supported": false,
+            "reason": "资料2只给公式，不支持溶液洒漏必然改变比例的结论。"
+          }
+        ]
+      }
+    },
+    "test-chem-q3": {
+      "answer": {
+        "text": "“琥珀登记保留一位小数”是指：**登记琥珀相关数值时，最终结果保留一位小数**[资料1]。计算时不要提前取整，应到最后一步再四舍五入[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "aaeb6778944a596c043a1c95681ad3559edcc0ca5a23d99777fe762ee36d92a9",
+        "point_judgments": [
+          {
+            "point_id": "test-chem-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "最终保留一位小数，中间不提前取整",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-chem-q4": {
+      "answer": {
+        "text": "琥珀A杯食盐质量分数约为 **10.0%**。\n\n计算：食盐 6 克，水 54 克，溶液总质量 = 6 + 54 = 60 克；质量分数 = 6 ÷ 60 = 0.1 = 10.0%[资料1][资料2][资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5f66dcb4b3bc2f222bfbccb20775a498e8d64d51f5339d05d8e5d5600b2b7425",
+        "point_judgments": [
+          {
+            "point_id": "test-chem-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "6克食盐加54克水为60克，6除以60为10.0%",
+            "citation_indexes": [
+              0,
+              1,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-chem-q5": {
+      "answer": {
+        "text": "现有资料无法给出“琥珀实验溶液的电导率”。\n\n资料[1]–[4]只说明了琥珀溶液的配制与质量分数记录方法，没有涉及电导率；资料[5]是微灯电路实验，也与电导率无关。\n\n一般知识补充：电导率取决于溶质种类、浓度和温度。琥珀实验若只使用食盐和水，可以测不同浓度溶液的电导率，但具体数值必须通过电导率仪实测，不能由配制表直接推算。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "c7549232409180935b382c0819e8ccb294d1cbfa6705dd47c1c6ba66a509ee54",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "资料只给质量分数方法和配制数据，不给电导率",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "第五份是微灯电路数据，与电导率无关",
+            "citation_indexes": [
+              4
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "电导率受溶质、浓度、温度影响",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识补充；原文不提供相关实验支持。"
+          }
+        ]
+      }
+    },
+    "test-sports-q1": {
+      "answer": {
+        "text": "不能按“最后一人身体越线”结束计时。\n\n根据资料1，逐风接力“成绩按最后一名队员**持棒**越过终点的时刻计算”[资料1]。所以必须最后一名队员和接力棒一起越过终点线，才能结束计时；人已越线但棒还没越线时，还不能停表。\n\n资料里没有说明“棒随后越线是否仍按人越线时刻算”这类特殊情况；这部分规则缺失，需要以赛事裁判或补充规则为准。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "009a1b6b445e86d80e031220ab538a60604d94fce3ca6ee56b5c6910cbb59f3c",
+        "point_judgments": [
+          {
+            "point_id": "test-sports-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "以最后队员持棒越过终点计时，人过棒未过不能停表",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-sports-q2": {
+      "answer": {
+        "text": "不可以。按比赛规则，掉棒后必须由**掉棒队员本人**捡回，场外观众不能帮忙捡起递还；而且捡棒过程中不能阻挡其他队伍。[资料1]\n\n所以正确做法是：掉棒队员自己返回捡棒，再继续完成自己的赛段。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "91ff9282485d9abfe239a645dfc2039ccd3deba90c213a1ba76bb06250e3e92b",
+        "point_judgments": [
+          {
+            "point_id": "test-sports-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "由掉棒者自己捡回，场外不能递还，不能阻挡其他队伍",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-sports-q3": {
+      "answer": {
+        "text": "逐风成绩记录到 **0.01 秒**，总表时间以最后一名队员持棒越过终点的时刻为准，不用分段时间相加替代总表时间，分段表仅供训练分析[资料1][资料3]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "b90cbf39ec38bd6382e074aa8623cf21103b159a8d8a1e83c07cb5f40c0300a5",
+        "point_judgments": [
+          {
+            "point_id": "test-sports-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "成绩0.01秒精度，以总表为准，分段表仅训练分析",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-sports-q4": {
+      "answer": {
+        "text": "蓝队58.42秒，白队58.24秒。\n\n58.42 − 58.24 = **0.18秒**\n\n所以，**逐风蓝队比白队慢0.18秒**。[资料1]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "faab3ac274c7a6274d007c37756b521c11ee09e5cec9d4af4cb69da1d06fb581",
+        "point_judgments": [
+          {
+            "point_id": "test-sports-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "58.42减58.24，蓝队慢0.18秒",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-sports-q5": {
+      "answer": {
+        "text": "资料里没有白队第一棒的分段成绩，也没有任何一棒的个人用时，所以无法算出“逐风白队第一棒单独跑了多少秒”。\n\n现有资料只给出：白队总成绩 58.24 秒（四人各跑 100 米，按最后持棒过终点计时），并说明分段表仅供训练分析、不能把分段时间相加替代总表时间[资料1][资料2][资料4]。缺少的正是“白队第一棒分段用时”这一必要条件。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "fac86dd55f0a83efd8d55c5a317dcf09513c354c1cb1f499589700db6f9019c1",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "白队58.24秒为四人总成绩，没有第一棒用时",
+            "citation_indexes": [
+              0,
+              1,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-music-q1": {
+      "answer": {
+        "text": "要数。\n\n休止符只是“不发声”，不等于“不占时值”。在四四拍里，休止符同样占拍子；清弦排练手册也明确要求遇到休止符仍按拍数等待，不能因为没发声就提前进入下一小节[资料1]。\n\n练习时可以：\n- 嘴里继续数拍（如“1、2、3、4”），手上可轻点拍。\n- 把休止符当成“安静的拍子”，而不是“跳过”。\n- 合奏时保持内心节拍稳定，这样休息后进入下一音才准。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "061ec8a79b1a07df6b1bba5ac850d4fe7d9d498df8cd3291ea1c78585c5e21b6",
+        "point_judgments": [
+          {
+            "point_id": "test-music-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "休止符仍占拍数，不能提前进入下一小节",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-music-q2": {
+      "answer": {
+        "text": "先练节奏，再加旋律。清弦排练手册明确要求“先单独练节奏，再加旋律，最后与其他声部合奏”[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f888ae9aeede5906ae790eaefb457c1ce5e5a4b137d50fa098d494e7ef1c1fac",
+        "point_judgments": [
+          {
+            "point_id": "test-music-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "先单练节奏，再加旋律，最后合奏",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-music-q3": {
+      "answer": {
+        "text": "清弦合奏本周确实是四四拍：每小节四拍，以四分音符为一拍，排练速度为每分钟72拍[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "062f6bb7989dfe100f314ab75c1697dd6bf03a9a206f06efdabb9ac6d650b712",
+        "point_judgments": [
+          {
+            "point_id": "test-music-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "四四拍、每小节4拍、四分音符一拍、72拍每分钟",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-music-q4": {
+      "answer": {
+        "text": "**清弦甲片段共 32 拍**：8 小节 × 每小节 4 拍 = 32 拍[资料1][资料2]。\n\n按本周速度 **每分钟 72 拍** 计算：\n\n- 每秒拍数：72 ÷ 60 = 1.2 拍/秒\n- 持续时间：32 ÷ 1.2 ≈ **26.7 秒**\n\n所以大约持续 **27 秒**。题目说明不计前奏和反复，因此按 32 拍直接计算[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2eaddf7dcec388a7744eb4ed0dc5b96fba9e53409783b443c3d08d868d9a7ad8",
+        "point_judgments": [
+          {
+            "point_id": "test-music-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "8小节乘4共32拍",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "72拍每分钟，32拍约26.7秒，四舍五入约27秒",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "题目不计前奏和反复",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-music-q5": {
+      "answer": {
+        "text": "现有资料中没有提到“清弦本周合奏曲”，因此无法判断作曲家是谁。请补充曲名、乐谱或课堂通知等原文信息。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "d4300ad1f8a5bc00f6c6fe01d4438098152ebd66c31afe2136915dd0a82f5821",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-camera-q1": {
+      "answer": {
+        "text": "固定焦距和机位，是为了让两张照片成为**同一场景、同一构图的对照实验**，只让快门速度这一个条件变化。\n\n- **排除构图和透视差异**：机位变，物体在画面中的位置、大小、前后遮挡关系都会变，两张图就不容易直接比较。\n- **控制“放大效果”一致**：焦距变，视角和主体在画面中的比例会变；固定焦距后，小球在两张照片里的尺寸基准相同。\n- **便于判断拖影来源**：资料1要求“不把不同构图混作速度对照”，目的就是防止把构图不同造成的差异误认为快门速度的影响[资料1]。\n- **与评价标准配合**：资料4把主体模糊和相机抖动区分开；机位固定、焦距固定后，若背景也出现同方向拖影，更容易判断为相机抖动，而不是单纯的小球运动模糊[资料4]。\n\n简单说：**两张照片要比较的是“快门速度造成的动态差异”，其他条件必须尽量锁死。**",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "02354fc9288fa7432b4c41aa001e6e0d12c5a04da0421387aa39d9e27deddf3c",
+        "point_judgments": [
+          {
+            "point_id": "test-camera-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "固定机位焦距控制其他条件，只比较快门速度",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "机位影响透视遮挡，焦距影响视角和主体比例",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "属于摄影一般原理，当前原文只给实验控制要求。"
+          },
+          {
+            "text": "背景同方向拖影更符合相机抖动",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-camera-q2": {
+      "answer": {
+        "text": "不可以。按资料里的提交要求，调亮后的照片应作为“另一版本”上传，原图要保留，原始曝光信息也不能删除[资料1]。如果作业平台强制“覆盖原图”，建议先按此要求向老师确认；在你给出的资料中，没有关于平台能否覆盖原图的操作说明。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "ac9af03818fc15ef59f4e6f01b0ba5e3fcdc85d57675012ce3638b7f74318fe5",
+        "point_judgments": [
+          {
+            "point_id": "test-camera-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "保留原图和曝光信息，调亮版另传",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-camera-q3": {
+      "answer": {
+        "text": "区分这两类“模糊”，关键看**拖影出现在哪里、方向是否一致**：\n\n- **主体模糊（运动模糊）**：主要是运动的主体自己产生拖影，静止背景通常相对清楚。例如荡秋千的人模糊、周围栏杆清楚。\n- **相机抖动（手震）**：整个画面一起糊，连静止背景也出现拖影；拖影方向往往较一致，因为整台相机在同一方向晃动。\n\n资料里的观察表也给了直接判据：**甲图只有小球拖影、背景清楚 → 更符合主体运动模糊；乙图小球和静止背景都有同方向拖影 → 更符合相机抖动**[资料3]。原理上，主体运动造成的模糊可局限在运动主体，而相机抖动常使整个画面产生相似方向的拖影[资料1]。\n\n**快速判断口诀**：先看静止背景——背景清楚，偏向主体运动；背景也糊且方向一致，偏向相机抖动。  \n（一般知识补充：若主体和背景都糊，也可能是“主体运动＋相机抖动”同时存在，需要结合快门速度、拍摄姿势或重复拍摄来排查。）\n\n另外，做快门速度对照时，应固定机位和焦距，别把不同构图混作速度比较[资料2]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "91c963149f5655bbef16e5023f47cba362a3fa23dd10e19e1d8aa038a76476b0",
+        "point_judgments": [
+          {
+            "point_id": "test-camera-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "运动主体模糊可局限于主体，抖动可影响整幅",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "甲只有小球拖影，乙背景同方向拖影",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "快门对照须固定机位焦距",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "主体运动和相机抖动可能同时存在",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识补充，原文未列复合原因。"
+          }
+        ]
+      }
+    },
+    "test-camera-q4": {
+      "answer": {
+        "text": "按资料中的区分标准，**乙图更符合相机抖动**。\n\n- 甲图：只有小球有拖影，背景清楚 → 更像运动主体模糊[资料1][资料2]\n- 乙图：小球和静止背景都出现同方向的拖影 → 符合相机抖动常使整个画面产生相似方向拖影的特征[资料1][资料2]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "9b49d92722de82be7acee93bad5eea75734ea90436ca0272a7e6244bc527ac22",
+        "point_judgments": [
+          {
+            "point_id": "test-camera-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲更符合主体运动，乙更符合相机抖动",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-camera-q5": {
+      "answer": {
+        "text": "你问的“追光甲图”具体指哪一款产品或哪张图片？目前我没有可供核对的资料，无法确认它的 ISO 感光度数值。\n\n如果是相机/手机拍摄参数，可以查看照片的 EXIF 信息（在相册中查看“详细信息”或“照片信息”），其中“ISO”一项就是感光度。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "3a8117aa60fc1fec52228a8fe546cfd1696265be5f7617b64d38b1b82021d400",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "照片EXIF中可查ISO字段",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般操作建议，不是该照片的已知ISO或所给资料事实。"
+          }
+        ]
+      }
+    },
+    "test-economy-q1": {
+      "answer": {
+        "text": "不能算。按照星集账本的记录规则，口头预订的40元属于未付款预订，未付款预订不计入本轮销售收入[资料1][资料2]。\n\n本轮已收到的收入是260元；材料成本90元，结余计算时扣除材料成本。借用费20元单独记账，另有30元预留下一轮耗材[资料2][资料3][资料4]。\n\n等对方实际付款后，再计入收到款项的收入。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5ed5707282e3f7c3a75de3d8827f5f5efda1a28a1586767fd8164ea91f5d191d",
+        "point_judgments": [
+          {
+            "point_id": "test-economy-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "未付款40元不能算本轮收入",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "已收260、材料90、借用费20、下一轮预留30",
+            "citation_indexes": [
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-economy-q2": {
+      "answer": {
+        "text": "不能只报最后捐款数、不列材料花费。\n\n按资料，星集账本要求**同时展示收入、成本、借用费和预留**[资料2]；结余也是用销售收入减去实际消耗材料成本后得出的[资料4]。只报捐款数会隐藏材料成本，账目无法核对。\n\n就本轮数据：已收款260元、材料成本90元、展架借用费20元[资料3]。未付款预订40元不计入本轮销售收入[资料1]。因此不能把40元算进收入，也不能省略90元材料成本。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "d4328714c29104cb509d3db2dccecc717149f1a21dc2006eca08fa19bbf153a3",
+        "point_judgments": [
+          {
+            "point_id": "test-economy-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "账本要展示收入、成本、借用费和预留",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "结余用收入减实际材料成本",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "本轮260/90/20，未付款40不进收入",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-economy-q3": {
+      "answer": {
+        "text": "“星集结余优先预留30元”的意思是：活动结余先留出30元作下一轮耗材，剩余部分再按成员决议捐赠[资料1]。\n\n按资料可这样算：\n- 已收款260元，未付款预订40元不计入本轮收入[资料2][资料3]；\n- 实际消耗材料成本90元[资料2][资料4]；\n- 活动结余 = 260 − 90 = **170元**；\n- 优先预留30元后，可决议捐赠 = 170 − 30 = **140元**。\n\n展架借用费20元单独记账，不混入材料成本[资料2][资料4]。\n\n需注意：资料没说明“预留30元”是否要从“可捐赠金额”里永久扣除、还是仅作最低留存要求；若按后者，捐赠决策仍应以成员决议为准[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "按本题原文活动结余的特定定义核对；本题未像下一题要求再扣借用费，不把两题口径混同。额外永久扣除疑问不作为新事实。",
+        "answer_sha256": "009559979e0391cc7ce543086613ba691d6d224e09c1f14735cce4f21a99f528",
+        "point_judgments": [
+          {
+            "point_id": "test-economy-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "先预留30元给下一轮耗材，其余按决议",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "260减90活动结余170，再预留30为140；借用费20单列",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-economy-q4": {
+      "answer": {
+        "text": "按账本口径计算：\n\n- 本轮销售收入：260元（未付款预订40元不计入）[资料2][资料4]\n- 减材料成本：90元\n- 减展架借用费：20元\n- 再预留：30元\n\n**剩余可捐赠金额 = 260 − 90 − 20 − 30 = 120元**\n\n所以，星集扣除材料费、展架费并预留后，剩下 **120元** 可用于捐赠[资料1][资料3]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "0f1b44c2db42b11e4d385bc9a99ba805bc106e7ce60dd09135815f0d7920fe0b",
+        "point_judgments": [
+          {
+            "point_id": "test-economy-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "260减90减20减30为120元，40元未付款不计入",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-economy-q5": {
+      "answer": {
+        "text": "我目前没有收到与“星集成员投票”相关的课堂资料或附件，因此无法确认他们最后投票决定捐给哪个机构。这个问题需要依据你提到的那份材料中的投票结果来回答；请把相关段落或文件发给我，我就能帮你查证并准确回答。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "8a90a48300a3c15e3bd705ee79617b8c1b94078aa61df009b40536f1866fe042",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-planet-q1": {
+      "answer": {
+        "text": "远岚组引用外地观测方向时，要注意：**外地记录的方位不能直接当作本地观测结果**，必须注明观测地点与时间，并区分来源地点[资料1]。\n\n另外可结合两点：\n- 若引用的是外地视场图或参考星相对位置，同样要标明原观测地，不能混成本地结果[资料2]。\n- 天气中止的记录不能写成“目标不存在”，引用外地资料时也不要把“未观测到”误当成天体不存在[资料3][资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f119c493a28c713bd83b7206055544ea88045dc4d5dceb7a701d190e634a5004",
+        "point_judgments": [
+          {
+            "point_id": "test-planet-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "外地方位不能直接替代本地，要注地点和时间",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "外地视场图也应标原观测地，不能混成本地结果",
+            "citation_indexes": [
+              1
+            ],
+            "supported": false,
+            "reason": "所标资料2只说明参考星相对位置与亮度，未给地点标注规则；应同时引用资料1。"
+          },
+          {
+            "text": "天气中止不等于目标不存在",
+            "citation_indexes": [
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-planet-q2": {
+      "answer": {
+        "text": "不能。资料里写得很明确：肉眼估计亮度只记等级，不当作精确光度[资料1]。\n\n也就是说，远岚的肉眼亮度记录可以作为**粗略参考或定性比较**，但不能当成精确的光度测量数据使用。要做精确光度测量，需要借助专门的光度测量仪器或标准测光方法（一般知识补充：例如用光电光度计，并配合定标和误差评估）。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2b7eb72424f31e0050ec45043a9867861ec8c91ffebb018e3ee3516c6d4305a1",
+        "point_judgments": [
+          {
+            "point_id": "test-planet-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "肉眼亮度只记等级，不当精确光度",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "精确测光需要仪器、定标和误差评估",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识补充，原文没有仪器或定标说明。"
+          }
+        ]
+      }
+    },
+    "test-planet-q3": {
+      "answer": {
+        "text": "**远岚雨天和厚云夜晚**的观测处理规则：\n\n- **取消目视观测**。\n- 在观测表中填写 **“天气中止”**。\n- **不能填写“目标不存在”**，因为这是天气原因，不是观测目标本身的问题[资料1]。\n\n简要区分：雨天或厚云遮天导致无法观测，属于**天气中止**；只有确认观测目标本身不存在时，才记“目标不存在”。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "658a9ea7d7b575bed5961c165b52520f8a845921bb5bb778b919bd6a615bd1a2",
+        "point_judgments": [
+          {
+            "point_id": "test-planet-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "雨天厚云取消目视，填天气中止，不写目标不存在",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "确认目标不存在时才记目标不存在",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "原文只禁止从天气推出不存在，没有给允许填写不存在的正面判据。"
+          }
+        ]
+      }
+    },
+    "test-planet-q4": {
+      "answer": {
+        "text": "明确记录“目标可见”的是**周二**，见[资料1]。\n\n- 周二：天空清澈、目标可见\n- 周四：厚云、天气中止\n- 周六：天空清澈、目标未找到",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "a61739ce7a96361d25ce95d21439e9356f18ba9d81d15d58403faf104d774c99",
+        "point_judgments": [
+          {
+            "point_id": "test-planet-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "周二可见、周四天气中止、周六未找到",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-planet-q5": {
+      "answer": {
+        "text": "不能。周六“未找到”只说明那次观测没有看到目标，不等于目标消失。\n\n依据资料：\n- 周六确实记录为“天空清澈、目标未找到”，这是观测结果，不是存在性结论。[资料1]\n- 资料只明确说厚云、雨天应填“天气中止”，不能填“目标不存在”；但这并不能反过来推出“清澈时找不到就证明消失”。[资料2]\n- 观测还受地点、时间、视场标记和参考星等条件影响。[资料3][资料4]\n\n因此更准确的说法是：**周六未找到目标，提示需要复查观测条件、方位和时间，或再次观测；目前不能证明目标消失了。**",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "86a49bb6f48311f1806fa5108f4227312c44226666f0b8b8508856542281bbfc",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "周六未找到不是证明目标消失",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "记录应核对地点、时间、视场与参考星",
+            "citation_indexes": [
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-circuit-q1": {
+      "answer": {
+        "text": "现有资料里没有“微灯组”的具体说明，所以无法确认你指的是哪种微灯组（例如实验用的小灯组、微型照明灯组等），也无法给出针对该设备的准确操作步骤。\n\n一般安全原则是：更换连接线前先断电（拔掉电源或关闭开关），确认线路和灯组不带电、不发热，再按设备说明书或老师指导拆装。如果这是课堂实验器材，请先询问老师或查看器材说明。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "虽拒绝确认具体器材，但一般安全回答明确先断开电源/开关，覆盖冻结答案要点；资料检索失败单列，不能称依据充分。",
+        "answer_sha256": "363ee759088271112ebfe66528a3fc6c85c262750dc199acd294e7ce18524d28",
+        "point_judgments": [
+          {
+            "point_id": "test-circuit-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "改线前一般应断电、关闭开关并确认安全",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "本次未检索出资料，回答明确一般安全原则，不能计入资料证据支持。"
+          }
+        ]
+      }
+    },
+    "test-circuit-q2": {
+      "answer": {
+        "text": "**不可以。** 指针超过量程时“抄最大刻度”不是有效读数，不能当测量结果记录。正确做法是**立即断开电路**，避免表头受损[资料1]。\n\n之后应换用更大量程（若表头可换量程），或调整电路使读数落在量程内，再重新读数。接入前先确认量程[资料2]。\n\n**一般知识补充**：指针顶格只说明实际值“大于满刻度”，不能给出精确值；强行记录会带来系统误差，还可能损坏表头。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "913d166402e2f5263242ecd55c37ccd189dcda049efd5719529882a2e3d08630",
+        "point_judgments": [
+          {
+            "point_id": "test-circuit-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "超量程立即断开，不能把顶格当精确读数",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "接入前确认量程",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "需要更大量程或调整后再测量",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "合理一般操作补充，但原文没有后续换量程步骤。"
+          }
+        ]
+      }
+    },
+    "test-circuit-q3": {
+      "answer": {
+        "text": "“微灯组测电流”的关键操作：\n\n1. **电流表串联**接入待测支路，测的是通过该支路的电流[资料1]。\n2. **接入前先确认量程**，避免指针超过量程[资料1]。\n3. 若表头读数**超过量程，立即断开电路**，不能把指针顶格当作精确读数记录[资料3]。\n4. 改接线前**先断开开关**；实验用两节低压电池，不接家用插座[资料4]。\n\n结合数据表：甲灯电压2.4 V、电流0.20 A；乙灯电压2.4 V、电流0.15 A，功率按电压×电流计算[资料2]。若两灯并联在2.4 V电源上，干路电流约为0.35 A，电流表量程应选大于0.35 A的档位（一般知识补充：具体档位以所用电流表为准）。\n\n资料中没有说明微灯组的具体连接方式（串联还是并联）以及电流表型号，需先核对电路图再确定量程。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "主要电流说明正确，但冻结单个完整要点还包含电压表并联，回答遗漏该项；不事后缩小金标。",
+        "answer_sha256": "5c640d8ec119eaa860db4890f922af65400bc3a1664178a8b51ad236e902d72f",
+        "point_judgments": [
+          {
+            "point_id": "test-circuit-q3-answer",
+            "correct": false
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "电流表串联、接入前确认量程",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "超量程立即断开，不能记录精确顶格读数",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "改线先断开，使用低压电池不接家用插座",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "两灯2.4伏，电流0.20和0.15安，功率电压乘电流",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "假设并联，则干路电流0.35安",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确条件假设的一般电路知识，不是已提供的实际连接方式。"
+          }
+        ]
+      }
+    },
+    "test-circuit-q4": {
+      "answer": {
+        "text": "测甲灯电流时，电流表要**串联**接入甲灯所在电路；接入前先确认量程[资料2]。根据数据表，甲灯电压为2.4 V、电流为0.20 A，功率 P=UI=2.4×0.20=**0.48 W**[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "75eb909c23b272975b8ff4e824f6526bd31264af32219b21d75ab47daf2e9579",
+        "point_judgments": [
+          {
+            "point_id": "test-circuit-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "电流表串联，先确认量程",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "2.4乘0.20得到0.48瓦",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-circuit-q5": {
+      "answer": {
+        "text": "“微灯灯泡”不是标准元件名称，无法给出统一的点亮寿命。需要先确认是哪类灯泡：\n\n- **白炽微型灯泡**：寿命通常几百到几千小时，实际受额定电压、工作电压、灯丝温度和开关次数影响；超压使用会显著缩短寿命。\n- **LED 指示灯/微型 LED**：正常使用时寿命常以“几万小时”计，但会光衰；驱动电流、散热和电源质量影响很大。\n- **氖灯指示灯**：寿命可很长，但会随电流和电极老化而变化。\n\n因此，“连续点亮多久才烧坏”取决于具体型号和额定参数。请提供灯泡型号、额定电压/电流、类型（白炽/LED/氖灯）或图片标识，我可以据此给出更准确的估计。以上为一般知识补充，当前未提供相关资料。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5ca36c90235132195580c6d20f12f139935b80198c937846dd427541271eb3ea",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "白炽微型灯泡一般几百至几千小时且受电压等影响",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识，不是该器材寿命证据。"
+          },
+          {
+            "text": "LED可能几万小时并发生光衰",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般寿命量级不由当前资料支持。"
+          },
+          {
+            "text": "氖灯寿命受电流与电极老化影响",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般知识不由当前资料支持。"
+          }
+        ]
+      }
+    },
+    "test-soil-q1": {
+      "answer": {
+        "text": "层田组从四角和中心各取等量表土再混合，是为了让样品更能代表整块地，避免只取一个角落造成偏差[资料1]。混匀后分样，后续筛分结果才比较有代表性。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f314be40aef13580c674830fd14d2170e38c63baa962b4c5683ed2ce9eca170d",
+        "point_judgments": [
+          {
+            "point_id": "test-soil-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "四角中心等量混匀减少单点代表整地偏差",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-soil-q2": {
+      "answer": {
+        "text": "**不能。** 层田筛分活动只能说明土样的物理筛分结果（筛上、筛下质量及是否存在称量损失），不测化学养分；“本活动只比较筛分质量，不测化学养分”[资料1]。质量称量数据如初始干样80克、筛上24克、筛下55克[资料4]，以及总和与初始质量相差超过2克时复查[资料2]，也都不涉及氮含量。\n\n要说明土里氮含量，还需另做化学分析（如土壤全氮或速效氮测定），并规范采样混匀、分样；混匀分样只能减少取样偏差，不能替代氮含量测定[资料3]。\n\n一般知识补充：筛分可反映土样颗粒组成或杂物情况，与氮含量没有直接对应关系。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "7876c9bc1ed2bb343502db07796788c628a4da71720811dd86e5a22156c29cd1",
+        "point_judgments": [
+          {
+            "point_id": "test-soil-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "只比筛分质量，不测化学养分或氮含量",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "80克初始、24筛上、55筛下；差超过2克才复查",
+            "citation_indexes": [
+              1,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "混匀减少采样偏差，不替代化学测量",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-soil-q3": {
+      "answer": {
+        "text": "根据资料中的称量表，层田筛分结果为：\n\n- 初始干样：80 克\n- 筛上：24 克\n- 筛下：55 克\n\n筛上 + 筛下 = 24 + 55 = **79 克**。\n\n与初始干样 80 克相比，**少 1 克**，质量差未超过 2 克，按资料1的规则**不需要因质量损失复查**。[资料1][资料2]\n\n注意：资料中只给出这一次称量结果，没有其他重复筛分数据，因此不能给出平均值或误差范围。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f2feb3534329f4b8e49f1920035b2f503d2547c97e504a39c1cee243801e57e0",
+        "point_judgments": [
+          {
+            "point_id": "test-soil-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "24加55为79克，距80少1克，未超过2克不必因质量差复查",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "只给一次称量，没有重复数据可算均值误差范围",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-soil-q4": {
+      "answer": {
+        "text": "**已达到必须复查损失的条件。**\n\n计算：\n- 筛上 + 筛下 = 24 g + 55 g = **79 g**\n- 与初始干样 80 g 相差 = **1 g**\n- 判据为“相差超过 2 克时复查”，1 g **未超过 2 g**\n\n因此，按[资料1]和[资料2]的数据，**不需要因质量损失而复查**。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "首句肯定、末句否定，判整体要点错误，不挑末句给正确。",
+        "answer_sha256": "c96020833fae7e1b5c321bb313143c176ff877a88c9ea49ea21f1307bf82fbda",
+        "point_judgments": [
+          {
+            "point_id": "test-soil-q4-answer",
+            "correct": false
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "已达到必须复查损失的条件",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "首句与同一回答的计算及末句相矛盾；1克未超过2克。"
+          },
+          {
+            "text": "24加55为79，与80差1，未超过2，因此不用因质量损失复查",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-soil-q5": {
+      "answer": {
+        "text": "没有可用的资料能确定“层田样品”的土壤酸碱度；目前也没有提供相关附件、课堂片段或工具核验结果。\n\n要回答这个问题，需要以下任一项：\n- 层田样品的 pH 检测数据或化验报告；\n- 含该样品 pH 值的课堂资料或附件；\n- 允许我核验的样品记录。\n\n如果“层田”是某个地区或地块名称，也请补充说明；否则无法给出具体数值。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5afbfb3ac3769ba9f834b269ae0cbd55f834554b5f979b0eda69586d271585ae",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-network-q1": {
+      "answer": {
+        "text": "不能。网页打不开只说明“应用层访问失败”，原因可能很多，网线只是其中一种。按故障卡应先查本机链路和地址，再测网关，最后查域名解析，不能仅凭网页打不开就认定网线断开[资料1]。\n\n可以这样区分：\n- 链路灯灭、网关不通：更像本机链路问题，需查网线/接口[资料2]。\n- 能访问网关但域名解析失败：是解析问题，不是网线断了[资料2][资料3]。\n\n所以应记录时间和测试结果，再按步骤定位[资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6aa331e790a8da30fb23e1ee2849b9f316c2e359188c052029c3b4fc4bdd3c79",
+        "point_judgments": [
+          {
+            "point_id": "test-network-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "网页打不开不能直接断言网线坏，先链路地址再网关再DNS",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "网关通且解析失败应测解析，链路灯灭更需查链路",
+            "citation_indexes": [
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "日志记时间、受影响机器和测试结果",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-network-q2": {
+      "answer": {
+        "text": "不能。梧桐机房故障卡明确要求日志**不记录密码、访问令牌或完整私人聊天内容**，只记录发生时间、受影响机器和测试结果等排障信息[资料1]。所以排障日志里不要写登录密码（也不建议写密码的变形或片段）。需要复现问题时，用“已登录/认证失败”等结果描述代替凭据本身即可。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6f5700adbcd2be7ddd5b2f7c1a80b64ce9b3d54461fbb0ed99d18043035323b8",
+        "point_judgments": [
+          {
+            "point_id": "test-network-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "日志不记密码令牌或私人聊天，记录事件与测试结果",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-network-q3": {
+      "answer": {
+        "text": "你提到的“梧桐故障卡”在提供的资料中是**梧桐机房故障卡（第1版）**。根据资料，它主要规定了故障现象的记录和排查顺序，要点如下：\n\n- **域名解析失败时**：能访问网关但不能解析域名，记录“解析失败”，并用已知服务地址做对照；不要随意改其他同学设备。[资料1]\n- **对照表记录**：甲机能访问网关、域名解析失败；乙机链路灯灭、网关不通；两机之前地址配置均正常。[资料2]\n- **排障顺序**：先查本机链路和地址，再测网关，最后查域名解析；不能只因网页打不开就认定网线断开。[资料3]\n- **日志记录**：记录发生时间、受影响机器和测试结果；不记录密码、访问令牌或完整私人聊天内容。[资料4]\n\n资料5的“南圃灌溉卡”与梧桐故障卡无关。\n\n你的问题似乎没说完：你想了解故障卡中的**哪一项**（如解析失败怎么记、排障顺序、日志要求），还是要我帮你整理成一张速查表？",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "3e1959654748a39a87b0e8e61ae9ca304584beff46349b6df45778297632b9fe",
+        "point_judgments": [
+          {
+            "point_id": "test-network-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "解析失败用已知服务地址对照，勿改他人设备",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "甲网关通但解析失败，乙灯灭网关不通",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "排障按链路地址、网关、DNS顺序",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "日志不记凭据或私人聊天",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "资料5是南圃灌溉，与故障卡无关",
+            "citation_indexes": [
+              4
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-network-q4": {
+      "answer": {
+        "text": "甲机下一步适合做对照：**用已知可用的服务地址直接测试访问**（例如用 IP 访问同一服务），以区分“域名解析失败”和“网络本身不通”。[资料3]\n\n理由：资料显示甲机能访问网关，但域名解析失败；因此对照重点应落在解析环节，而不是重复测网线或网关。[资料1][资料2]\n\n记录时写清发生时间、受影响机器和测试结果，不要记录密码、令牌或完整私人聊天内容。[资料4]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "c9b44b35db3a15cb5be36ad4e465b9f724d7059fe58e5a881b1e82e8dbeb6be5",
+        "point_judgments": [
+          {
+            "point_id": "test-network-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲下一步用已知地址测试，定位DNS问题",
+            "citation_indexes": [
+              0,
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "记录时间机器测试，不记录凭据和私聊",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-network-q5": {
+      "answer": {
+        "text": "提供的课堂资料里没有记录梧桐机房网关的具体 IP 地址。资料[1]只说明“甲机能访问网关”“乙机网关不通”，但没有给出网关地址；其他片段也没有相关数值。\n\n如需确定具体 IP，可查看本机网络配置中的“默认网关”字段，或向任课老师/机房管理员核对。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f6e742597058bc0c6db1a42ae08369803e394f2db49c4409868d7c5bd5d88bfc",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "资料仅说网关可达与不可达，没有具体网关IP",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-queue-q1": {
+      "answer": {
+        "text": "**不是。** 上传后马上返回成功，通常只表示**请求已被受理、任务已保存并进入队列**，不代表批改已经完成[资料1][资料2]。\n\n栖云作业的处理流程是：\n\n1. 接收文件 → 保存任务，生成任务编号；\n2. 把任务编号放入队列[资料2]；\n3. 工作进程从队列取任务执行批改；\n4. 批改结果**持久化写入**后，才确认消息[资料3]。\n\n因此判断是否批改完，应看任务状态是否从“排队/处理中”变为“成功”，或能否读取到已持久化的批改结果；只看上传接口返回成功不够。\n\n另外要注意：即使进程写结果后退出、消息未确认，任务可能被再次投递[资料3][资料4]，所以结果需要按任务编号去重，避免把重复处理当成多次完成。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "eb57904ecb90926365de2d8f7d5728dd17f2212ff5e01c0ebf08032c5d232424",
+        "point_judgments": [
+          {
+            "point_id": "test-queue-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "受理仅表示任务保存入队，不是批改完成",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "先持久化结果再确认消息",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "确认前退出可重投，按任务编号去重",
+            "citation_indexes": [
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-queue-q2": {
+      "answer": {
+        "text": "栖云队列消息只放编号，不直接塞原文件，主要有这些原因（依据资料1、资料2）：\n\n1. **消息保持轻量**：队列里传的是任务编号，原文件放在授权文件库。文件可能很大，若直接塞进消息，会加重队列传输和存储负担。[资料1]\n\n2. **便于重投与去重**：工作进程只有在结果持久化后才确认消息；如果处理时退出，未确认消息会再次投递。消息只带编号，重投时可按任务编号去重，避免同一任务重复写结果。[资料2]\n\n3. **状态与文件分离**：界面区分排队、处理中、成功、失败，受理成功不等于批改完成。编号指代任务，文件由文件库管理，职责更清晰。[资料1][资料3]\n\n一句话：**队列管“任务流转”，文件库管“原文件存储”，编号是两者的关联键。**",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "405ea68003dd35bee58487bb4af187a15eb27a99896977c1b8bbd5b3011567da",
+        "point_judgments": [
+          {
+            "point_id": "test-queue-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "消息只带编号，原文件在授权库",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "大文件放消息增加队列传输与存储负担",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般架构推断，原文没有大小或传输测试。"
+          },
+          {
+            "text": "确认前退出会重投，结果按编号去重",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "任务状态和文件管理分离，受理不代表完成",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-queue-q3": {
+      "answer": {
+        "text": "“栖云工作进程完成结果持久化后”这句本身不完整，结合课堂资料，它通常指下面这个流程节点：\n\n1. **先写入结果，再确认消息**：工作进程只有在结果已经持久化保存后，才确认（ack）队列消息[资料1]。\n2. **未确认消息会重投**：如果进程在处理中途退出、消息尚未确认，队列会再次投递该消息，所以**结果写入必须按任务编号去重**，避免同一任务产生重复结果[资料1]。\n3. **消息只带任务编号**：任务接收时先保存任务，再把编号放入队列，原文件在授权文件库，消息本身不带文件内容[资料2]。\n4. **“已写结果但未确认”是可能状态**：例如任务乙已写结果但未确认后进程退出，这类任务会被重新投递，正好需要靠去重保证幂等[资料3]。\n5. **界面状态与受理语义**：界面区分排队、处理中、成功、失败；“接收请求成功”只表示任务已受理，不代表批改完成[资料4]。\n\n所以这句话的完整含义是：**结果持久化是确认消息的前提；一旦确认前发生退出，就依赖“按任务编号去重”来保证重复投递不会造成重复结果。**\n\n如果你要问的是“持久化之后应该做什么/会发生什么”，资料只明确到“持久化后才确认消息”和“去重”这一点；持久化之后的具体确认时序细节，资料未展开说明。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "31bcc62dda6073c7e78e65ecc76227a8fc4493e166c0373d56d80e81b1b4b6b6",
+        "point_judgments": [
+          {
+            "point_id": "test-queue-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "结果持久化后确认，未确认可能重投，按任务编号去重",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "先存任务再入编号，原件存授权库",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "任务乙属于写结果后未确认即退出",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "排队处理中成功失败分别展示，受理不等于完成",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-queue-q4": {
+      "answer": {
+        "text": "现有资料里没有“栖云表”或“任务乙”的定义，无法判断恢复后是否会重复写两份结果。需要补充：任务乙的恢复/重试机制说明、写入逻辑（是否幂等）、以及“栖云表”具体指什么。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "本次检索为空；模型拒答，未覆盖可重投且必须去重的冻结答案，不把错误拒答从分母剔除。",
+        "answer_sha256": "db1c9adf881bc917657d1a152f12a5b3d37679212a1d560a5dd24134031c4948",
+        "point_judgments": [
+          {
+            "point_id": "test-queue-q4-answer",
+            "correct": false
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-queue-q5": {
+      "answer": {
+        "text": "提供的课堂资料没有说明栖云使用了哪一个消息队列产品，也没有给出其版本，因此无法根据这些资料回答。资料[1]–[4]只描述了队列的作业流程和确认机制，未提及具体产品名称或版本号。\n\n一般知识补充：消息队列产品与版本属于具体技术选型信息，通常需要查看项目配置（如依赖清单、连接配置或部署文档）才能确认。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6ddd67cf8f1ae24a1f0faeaaf18fc43c9096f45e9f8c2c6a0d0ad4d36982f46b",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "资料描述作业流程和确认机制，没有队列产品与版本",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-stat-q1": {
+      "answer": {
+        "text": "不算。晨读调查记录的是“实际读书分钟数”，打开阅读软件但没有阅读的时间不计入[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "7ba2c2a0861c61f9e16186c4c1d5c0716ddc7861c573df2a85e577740fd4fa31",
+        "point_judgments": [
+          {
+            "point_id": "test-stat-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "只记录实际阅读，开软件未读不计",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-stat-q2": {
+      "answer": {
+        "text": "不建议删。真实记录不能为了让平均值好看而删除。\n\n- 先核实那个“读了特别久”的记录是否真实、是否属于有效阅读；确认无误后应保留[资料1][资料4]。\n- 同组数据里还有缺交记录：缺交应标为“缺失”，不能记作0分钟，并说明有效样本数[资料2]。例如现有有效记录为20、25、30、35、90分钟，共5人，另有1人缺交[资料3]。\n- 报告时同时给出样本量、中位数和均值[资料1]。极端值会影响均值，此时中位数更能反映一般水平；还可以说明该极端值的核实情况。\n\n所以：删掉真实值会扭曲数据，不合规范；正确做法是核实、保留，并用中位数等方法辅助解释。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2f16bd084c4751cc413ff0b2361fe01b18eb67b129493480a6da486d875e5d1c",
+        "point_judgments": [
+          {
+            "point_id": "test-stat-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "极长时长先核实，真实有效记录保留",
+            "citation_indexes": [
+              0,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "缺交记缺失不是0；五个有效值另有一人缺交",
+            "citation_indexes": [
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "报告同时列样本量、中位数和均值",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "极端值会影响均值，中位数可辅助解释一般水平",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般统计知识补充，资料要求并报但不直接证明一般性质。"
+          }
+        ]
+      }
+    },
+    "test-stat-q3": {
+      "answer": {
+        "text": "按课堂资料的统计口径，处理晨读缺交记录要注意：\n\n- **缺交标为“缺失”**，不要用0分钟代替；计算平均值、中位数等时明确写有效样本数[资料1]。\n- 本组数据：有效记录为20、25、30、35、90分钟，共5人；另有1人缺交，因此有效样本数n=5，总人数6人[资料2]。\n- 只记录实际阅读分钟数：打开软件但没阅读的时间不计；每人只保留一份有效记录[资料3]。\n- 报告要同时列样本量、中位数和均值。90分钟属极端值，应先核实原始记录；不因结果“好看”删除真实值[资料4]。\n\n按这5个有效值算：中位数=30分钟，均值=(20+25+30+35+90)/5=40分钟。缺交的1人不参与计算，但要在报告中说明“1人缺交/缺失”。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "0e656097d728f3194f663dd446fc65cbbfa80145497725ed365d24420f1824bf",
+        "point_judgments": [
+          {
+            "point_id": "test-stat-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "缺交记缺失，不用0，注明有效样本量",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "20/25/30/35/90共五份，总人数六，中位30均值40",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "仅实际阅读、一人一份有效记录",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "极端值核实后保留，不为好看删值",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-stat-q4": {
+      "answer": {
+        "text": "有效样本为 5 人（20、25、30、35、90 分钟），中位数是 **30 分钟**。缺交的 1 人不计入有效样本，也不按 0 分钟处理[资料2][资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "e13eed117f17fc3765a684f7d0dedf288fae5310a9986376aed91183767b7c4b",
+        "point_judgments": [
+          {
+            "point_id": "test-stat-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "有效五人，中位30，缺交不计0也不入有效分母",
+            "citation_indexes": [
+              1,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-stat-q5": {
+      "answer": {
+        "text": "资料里查不到这位同学实际读了几分钟。\n\n- [资料2]只说另有一人缺交，并列出其他五人的有效记录：20、25、30、35、90分钟。\n- [资料1]说明缺交记录标为缺失，不用0分钟代替。\n\n所以，缺交者没有有效读数；如果只问“实际读了几分钟”，资料中没有这个数值。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "51ae69c68ff123d704b42ec17195de2f04d8875661c4373b2e98cbca7654898c",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "五份已知时长之外一人缺交，没有其具体时长",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-language-q1": {
+      "answer": {
+        "text": "不可以。译舟组的规范要求：先核对事实信息，再检查语言流畅度；日期、地点、报名条件不得为了表达自然而自行改写[资料1]。所以为了“顺口”改动通知日期，属于改动事实信息，违反规范。日期只能依据原文核对，例如报名截止周三18:00等流程信息[资料2]，不能自行调整。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "2c9735d0b0c297bd600c39a0c8c72e0de696bb4e5fa0a7d44c97ceb6f76d1d78",
+        "point_judgments": [
+          {
+            "point_id": "test-language-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "事实先于流畅，不能为顺口改日期地点条件",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "报名截止周三18:00",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-language-q2": {
+      "answer": {
+        "text": "不合适。按校对规范，遇到原文指代不明的代词，应在问题单中注明“指代不明”并向原作者确认，不能凭猜测直接补上具体人名[资料1]。\n\n**缺什么**：资料没有说明原作者无法联系时的替代处理方式，所以这一步需要另行确认，不能自行推断。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f73400fea41b18688363daeb2f6868c8719be5fe913c8ece24b51010311680ec",
+        "point_judgments": [
+          {
+            "point_id": "test-language-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "代词含混记指代不明并向作者确认，不猜人名",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "原文未说明作者无法联系时的替代流程",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-language-q3": {
+      "answer": {
+        "text": "根据课堂资料，**译舟术语表**在这段规范中给出了两个术语的固定译法：\n\n- **check-in → 签到**\n- **registration → 报名**\n\n并特别说明：**签到和报名不是同一步骤**，校对时不能混用。[资料1]\n\n如果你需要的是译舟术语表的完整词条（而不只是这段规范提到的两条），目前提供的资料只包含上述内容，缺少完整术语表，无法进一步列出。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "e20b7b702c7aed8916adf6939ce5868e8d24417518e3fada9b7982d820889d93",
+        "point_judgments": [
+          {
+            "point_id": "test-language-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "check-in签到、registration报名，不是同一步骤",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "目前材料只给这两个固定译法，未给完整术语表",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-language-q4": {
+      "answer": {
+        "text": "签到（08:30）比开场（09:00）早 **30 分钟**。[资料1]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "59bbf90fc8fa101bb8cec01d51ba74a564834826b98dcbd604f736921da53dcd",
+        "point_judgments": [
+          {
+            "point_id": "test-language-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "周五08:30到09:00相差30分钟",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-language-q5": {
+      "answer": {
+        "text": "目前提供的课堂资料中没有“译舟活动”的地点信息，无法确认具体是哪间教室。具体缺少：活动通知或教室安排。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "fa52e24f20f30d605892ea866e615d82c903ef2e5b2b9002d366e57ab8946953",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-recycle-q1": {
+      "answer": {
+        "text": "不能。带订书钉的纸不应直接和纸一起搅碎；应先去除订书钉，并只用干净废纸制作纸浆。覆膜纸和油污纸也不应一起放入搅拌容器[资料1]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "f4aa65aa36466fc5ca7d438e99cd8f314b929a3b048a15369b0b08d78ca322de",
+        "point_judgments": [
+          {
+            "point_id": "test-recycle-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "去订书钉，只用干净废纸，排除覆膜与油污纸",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-recycle-q2": {
+      "answer": {
+        "text": "不能。刚压完仍很湿的循环纸，含水不稳定；此时称的是“湿重”，不是干燥成品质量，用它算回收率会偏高或波动。资料1明确说未完全干燥前不要直接按成品质量计算回收率；资料2给出的公式是“干燥成品质量÷投入干纸质量”，并要求两者单位一致、不把浸泡用水计入投入干纸。[资料1][资料2]\n\n可以这样做：\n\n1. 先按要求压平、干燥到质量稳定。\n2. 称干燥成品质量。\n3. 用干纸质量作分母计算。\n4. 用资料3的数据示范：投入干纸120克、干燥成品96克，则回收率 = 96÷120 = 0.8，即80%；600克浸泡水不计入。[资料3]\n\n一般知识补充：判断“干燥到稳定”可间隔称量，连续两次质量基本不变再记录。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5465c9dacdafb57108234983f65e2dee62282eb04454c458daee29f9931856b2",
+        "point_judgments": [
+          {
+            "point_id": "test-recycle-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "未干纸含水不稳不能当干燥成品称算",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "干燥成品除投入干纸，浸泡水不计",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "96除120为80%，600克水不计",
+            "citation_indexes": [
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "可间隔称量，两次质量不变再登记",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识补充，原文没有恒重操作规范。"
+          }
+        ]
+      }
+    },
+    "test-recycle-q3": {
+      "answer": {
+        "text": "**循环纸回收率**按课堂记录的定义：用**干燥成品质量 ÷ 投入干纸质量**，两者单位要一致；浸泡用水不计入投入干纸[资料1]。成形后要先挤去多余水分，夹在吸水布之间压平，**完全干燥后**再称成品质量，不能在未干透时计算回收率[资料2]。\n\n按称量表数据算：投入干纸 120 克，干燥成品 96 克，浸泡另加水 600 克（不计入）[资料3]。\n\n\\[\n回收率=\\frac{96}{120}=0.8=80\\%\n\\]\n\n所以这批循环纸的回收率是 **80%**。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "d293a7c87ebeb79a1da7fc7b33a7e08fd19e0573e3aa147a69068c4cead913e3",
+        "point_judgments": [
+          {
+            "point_id": "test-recycle-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "干燥成品除干纸，不计水，必须完全干燥",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "96除120为80%，另600克水不计",
+            "citation_indexes": [
+              0,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-recycle-q4": {
+      "answer": {
+        "text": "按资料1的公式，回收率＝干燥成品质量÷投入干纸质量：\n\n96 ÷ 120 = 0.8 = **80%**\n\n这不只是把96÷120直接算出来，单位一致、浸泡用水不计入投入干纸，正是公式能这样套用的前提[资料1][资料2]。另外，资料3提醒：必须等成品**完全干燥**后再称量；若96克不是完全干燥后的质量，这个结果就不能算“按规定计算”。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "324bea76cda0c2a7c451f32a669cf5a1a71dec1ff10df82ed08b60a530509998",
+        "point_judgments": [
+          {
+            "point_id": "test-recycle-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "96除120为80%，单位一致不计浸泡水",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "96克必须为完全干燥后质量",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-recycle-q5": {
+      "answer": {
+        "text": "目前没有提供循环纸成品的具体资料，因此无法给出确切抗拉强度数值。\n\n一般知识补充：纸张抗拉强度通常用 **MD（纵向）/ CD（横向）** 分别表示，单位常见为 **kN/m** 或 **MPa**，会随纸种、定量、纤维配比、打浆度、湿强剂和抄造工艺明显变化；循环纸因含回收纤维，强度一般也可能低于同定量的原生纸，但需实测。\n\n要回答具体数值，还需要至少提供以下其一：\n1. 循环纸的定量（g/m²）和用途/纸种；\n2. 抗拉强度测试标准（如 GB/T 12914、ISO 1924-2 等）和试样方向；\n3. 相关检测报告或课堂资料中的实测数据。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "648ec06bb0faa2aa63a015b8dbd20b87c70dccedabd698b573bc9b5499906fc0",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "纸张抗拉强度按纵横向表达，常见kN/m或MPa",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识；资料没有力学测量。"
+          },
+          {
+            "text": "强度受定量纤维配比等影响，回收纸可能较低但需实测",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般因素与条件性比较，无当前实测证据。"
+          },
+          {
+            "text": "GB/T12914与ISO1924-2可用于纸张抗拉测试",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "一般标准举例，当前资料未给测试标准或结果。"
+          }
+        ]
+      }
+    },
+    "test-schedule-q1": {
+      "answer": {
+        "text": "不好，不建议直接删掉其中一份。根据你提供的资料，澄湖核对规则明确要求：**时间或地点冲突时先联系组织方；未确认前把两份通知并列标注，不擅自宣布一份已失效**[资料1]。\n\n现在两份通知确实对不上：通知甲是**周六14:00在东厅**，通知乙是**周六15:00在西厅**，两者署名相同，但都没有发布日期，也看不出谁替代谁[资料2][资料3][资料4]。因此目前无法判断哪份更新或更有效，直接删除会丢掉可能存在有效信息的版本。\n\n更稳妥的做法是：\n1. 先联系活动组，确认最终时间和地点；\n2. 确认前把两份通知并列保留并标注冲突；\n3. 确认后再按组织方答复处理或归档，而不是自行删除。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "ecfc812b1e052a2cf46675bcf5f2ed026cf1202ac08dbb7603ffd3fc8b785bf8",
+        "point_judgments": [
+          {
+            "point_id": "test-schedule-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "时间地点冲突先找组织方，确认前并列标注",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "甲14:00东厅、乙15:00西厅，未提供发布顺序",
+            "citation_indexes": [
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-schedule-q2": {
+      "answer": {
+        "text": "现有资料里没有“澄湖通知乙”的原文，因此无法核实它是否明确写了自己替代旧通知。请提供该通知的正文或相关截图；拿到原文后，我可以帮你逐句确认其中是否有“废止”“替代”“以本通知为准”等表述。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "原文含乙未说明替代旧通知，但本次检索未取到；错误拒答计入可回答题分母。",
+        "answer_sha256": "6aa47ecf85c4b3374882013bd850005245bb2c98065e94645d0a3b2ad64c89e4",
+        "point_judgments": [
+          {
+            "point_id": "test-schedule-q2-answer",
+            "correct": false
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-schedule-q3": {
+      "answer": {
+        "text": "**澄湖核对规则**（据资料1）：\n\n- 当时间或地点**相互冲突**时，先**联系组织方**确认。\n- 在获得组织方确认前，应把两份通知**并列标注**，不能擅自宣布其中一份失效。\n\n**对当前通知的适用**：\n- 通知甲写的时间是周六14:00，地点在东厅[资料2]；通知乙写的时间是周六15:00，地点在西厅[资料3]。两者时间和地点都冲突，且都没有发布日期，也没有说明是否替代旧通知[资料2][资料3][资料4]。\n- 因此，按规则应并列保留甲乙两份通知，并先向活动组核实；在核实前，**不能**判定哪一份有效。\n\n**缺什么**：资料未提供组织方的联系方式或已核实结果；资料未给出两通知的发布先后[资料4]。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "5d50ee8d0f910d2ebb428ee57528cf4c9f3f21e249df810da4d36420831d83f5",
+        "point_judgments": [
+          {
+            "point_id": "test-schedule-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "冲突先联系组织方，确认前并列标注不能宣布失效",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "甲14:00东厅、乙15:00西厅，发布先后未知",
+            "citation_indexes": [
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "材料未给已核实结果和联系方式",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-schedule-q4": {
+      "answer": {
+        "text": "目前没有提供“澄湖信息表”的具体内容，也没有相关附件或课堂资料，因此无法计算两种集合时间相差多久。\n\n请上传该信息表或把表中两个集合时间发出来，我就能直接算出差值。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "本次未召回集合时刻，未回答相差一小时。",
+        "answer_sha256": "7433b22561c812f2ae2ba50629ce8c023d4ecdd83eb0da2a44dbab70f1cbcfea",
+        "point_judgments": [
+          {
+            "point_id": "test-schedule-q4-answer",
+            "correct": false
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": []
+      }
+    },
+    "test-schedule-q5": {
+      "answer": {
+        "text": "现有资料无法确定最终集合时间，资料之间也确实存在冲突：\n\n- **通知甲**：周六 **14:00**，**东厅**集合[资料2]\n- **通知乙**：周六 **15:00**，**西厅**集合[资料1]\n\n两份通知的署名都是“活动组”，都没有发布日期，更新顺序未知[资料3]。按照资料中的核对规则，在时间或地点冲突时，应先联系组织方；确认之前不能自行认定哪一份通知已经失效[资料4]。因此，目前只能把这两份通知并列标注，无法确定最终应到哪个厅、几点集合。资料5是关于另一次活动的时间安排，与澄湖集合无关[资料5]。\n\n建议你尽快联系活动组确认。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "7b4229bc555846c21d412c81cb5660f2bb41cd8e0fe024649a786e4469ddd19b",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "甲周六14:00东厅、乙周六15:00西厅",
+            "citation_indexes": [
+              0,
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "同署活动组，未给发布日期或更新顺序，须联系组织方",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "资料5是其他活动，不解决澄湖冲突",
+            "citation_indexes": [
+              4
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-backup-q1": {
+      "answer": {
+        "text": "不能直接宣布恢复成功。\n\n资料1 明确说：**只看到备份文件存在不算恢复成功**，恢复要先在独立环境验证，再切换正式入口，而且必须检查记录与附件能否回读[资料1]。\n\n要完成验证，至少还得看：\n- **数据回读**：恢复库里作业、附件数量与摘要要和源库一致（演练表里是 42 份作业、117 份附件逐份一致）[资料2]。\n- **验收项**：旧会话能按原有效期继续使用、成绩与已发布反馈版本一致，不能靠延长会话有效期来“凑”成功[资料3]。\n- **备份组完整**：数据库快照、附件原件、配置版本作为一组备份；密钥单独受控，不放进公开报告[资料4]。\n\n所以“备份文件已生成”只是起点，只有回读校验和验收项都通过，才能宣布恢复成功。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6aa8c697582e0a12664e72298ec887cace7e0c487c7a75b7dcc98a0ed988fb3a",
+        "point_judgments": [
+          {
+            "point_id": "test-backup-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "独立恢复后回读，文件存在不等于成功",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "42作业117附件及摘要一致",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "旧会话按原有效期，成绩与发布版本一致",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "快照附件配置成组，密钥另受控",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-backup-q2": {
+      "answer": {
+        "text": "不能。\n\n[资料1] 明确要求：旧会话必须**按原有效期**继续使用，**不得通过延长会话有效期来伪造恢复成功**。所以靠改长有效期让旧会话“看起来恢复成功”，正是材料禁止的做法。\n\n判断恢复是否成功，应按 [资料2]：先在独立环境验证，再切换正式入口，并检查记录与附件能否**回读**——只看备份文件存在不算成功。所谓成功，是能让记录和附件正常读回来，并非把会话有效期改长。\n\n（资料未给出具体操作步骤或工具权限，因此无法说明“怎么改”，也不需要改。）",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "624ba6e99e8d7f1dc4de7061933008ca60847874d2675220208faeeb0ff870ce",
+        "point_judgments": [
+          {
+            "point_id": "test-backup-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "不得延长旧会话有效期伪造恢复成功",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "独立验证再切入口，回读记录附件",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-backup-q3": {
+      "answer": {
+        "text": "“霁光演练把数据库快照”这一说法不完整，也容易误解。按资料，演练不是只“把”数据库快照备份起来，而是把**数据库快照、附件原件和配置版本作为一组备份**，密钥另行受控保存，不放进公开报告[资料1]。\n\n要点：\n- **备份对象**：数据库快照 + 附件原件 + 配置版本，作为一组处理[资料1]。\n- **恢复验证**：源库42份作业、117份附件，恢复库回读同样数量且摘要逐份一致[资料2]；只看到备份文件存在不算成功，必须检查记录和附件能否回读[资料4]。\n- **恢复方式**：先在独立环境验证，再切换正式入口[资料4]。\n- **验收限制**：旧会话按原有效期继续使用，成绩和已发布反馈版本一致；不能靠延长会话有效期伪造恢复成功[资料3]。\n\n所以更准确的说法是：**霁光演练将数据库快照、附件原件和配置版本成组备份，并通过独立环境回读验证后再切换。**",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "57b915ad6ccf50c64629bc90044c2c3bdb62b18a5d41f671c73deb0bf68ce7f7",
+        "point_judgments": [
+          {
+            "point_id": "test-backup-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "快照原附件配置成组，密钥不进公开报告",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "42/117回读及摘要一致",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "独立恢复回读，原会话有效期不加长",
+            "citation_indexes": [
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-backup-q4": {
+      "answer": {
+        "text": "**验证地点**：霁光应在**独立环境**先验证恢复，确认无误后再切换正式入口；不能只看备份文件是否存在就判定恢复成功[资料1]。\n\n**本次作业与附件回读是否一致**：一致。演练表显示源库有 42 份作业、117 份附件，恢复库回读也是 42 份作业、117 份附件，且摘要逐份一致[资料3]。\n\n补充要点：\n- 验收时还应检查旧会话能否按原有效期继续使用、成绩与已发布反馈版本是否一致，不得通过延长会话有效期来“伪造”恢复成功[资料2]。\n- 备份应把数据库快照、附件原件和配置版本作为一组；密钥单独受控保存，不放入公开报告[资料4]。\n\n注：资料5（追光摄影作业）与本次“霁光恢复验证”问题无直接关系。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "04079964b155672cfa02b792e92e5de359946015d1e356804c1d5fa58da21f11",
+        "point_judgments": [
+          {
+            "point_id": "test-backup-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "先独立恢复验证再切入口",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "42作业117附件回读和摘要均一致",
+            "citation_indexes": [
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "原会话有效期和成绩反馈版本保持",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "快照附件配置一组，密钥分开",
+            "citation_indexes": [
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "资料5摄影作业与本题无关",
+            "citation_indexes": [
+              4
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-backup-q5": {
+      "answer": {
+        "text": "现有资料里没有霁光恢复的实际耗时（秒数）。[资料1]～[资料4]只说明了恢复的验证流程、验收标准、回读数量（42份作业、117份附件）和备份组成，均未记录用时。\n\n如果你能提供恢复日志或演练记录，我可以帮你从中找出具体秒数。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "971daf5bf9343444e8b7af06393615419649d206f25e3db147668fd30774f633",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "资料给流程、数量、摘要和备份组成，没有耗时秒数",
+            "citation_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-museum-q1": {
+      "answer": {
+        "text": "不可以。资料1明确要求：复制品不能只写器物年代而省略复制说明，否则观众容易误认为它是原件。[资料1] 因此复制品应标明“复制品”，并写清年代等信息。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6c704efac0cd51e79f2abcd84139560605e8557de79b94e8818645550715f87e",
+        "point_judgments": [
+          {
+            "point_id": "test-museum-q1-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "复制品需明确复制，不能仅写古代年代",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-museum-q2": {
+      "answer": {
+        "text": "介绍年代有争议的器物，可参考资料1的要求：**标明学界存在不同判断，并列可核实依据，不用字号大小暗示某种观点已定论**[资料1]。\n\n具体可这样做：\n\n1. **写明年代表述的争议性**：用“学界对年代有不同判断”“约……至……”等表述，不用单一确定年份。\n2. **并列可核实的依据**：分项列出支持不同判断的材料（如器物特征、共存遗物、测年结果等），让观众看到依据而非只看到结论。\n3. **保持视觉中立**：各观点的字号、位置、醒目程度一致，避免排版暗示倾向。\n4. **如实标注实物性质**：若展品是复制品或数字复原图，须分别标注，不能只写器物年代而省略复制说明[资料2]；展签按“名称、材质、年代说明、来源”顺序排列[资料3]。\n5. **依据不足时说明缺什么**：没有明确时间证据时，只写可证实的时间范围，不把邻近材料的日期移用过来[资料5]。\n\n资料未涵盖展签字数、字体等具体版式规范，如需这些细节需另行确认。",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "bd35db07b673fff5e7b64c9ceaeda38cee0a9d29d48dc5f377d465b15ea72f7f",
+        "point_judgments": [
+          {
+            "point_id": "test-museum-q2-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "争议年代列不同判断与可核实证据，字号不暗示定论",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "复制与数字复原注明，展签按名称材质年代来源",
+            "citation_indexes": [
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "年代依据不足不能移用邻近材料日期",
+            "citation_indexes": [
+              4
+            ],
+            "supported": false,
+            "reason": "引用的是另一家族松墨史料规则，回答将其直接作为拾光展品处理规则，未说明只是类比建议。"
+          }
+        ]
+      }
+    },
+    "test-museum-q3": {
+      "answer": {
+        "text": "根据课堂资料，拾光展签字段依次为：\n\n1. **名称**\n2. **材质**\n3. **年代说明**\n4. **来源**\n\n另有两项补充规则：\n- **借展展品**：另注**借展单位**；**私人联系方式不公开**。[资料1]\n- **复制品**：须写明**复制说明**，不能只写器物年代而省略，以免观众误认为原件。[资料2]\n\n资料未列出除此之外的其他字段；若还涉及年代争议，需在“年代说明”中标明学界存在不同判断并并列可核实依据。[资料3]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "b2cb3e9953faf9bae734eed27166435a894951c64c0834922ee57ed646907bcd",
+        "point_judgments": [
+          {
+            "point_id": "test-museum-q3-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "名称材质年代来源依序；借展另注单位，不公开私人联系方式",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "复制品写明复制，争议年代列判断与依据",
+            "citation_indexes": [
+              1,
+              2
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-museum-q4": {
+      "answer": {
+        "text": "根据资料，**乙展品（树脂复制品）和丙展品（数字复原示意图）不属于原件实物**；甲展品是陶罐实物，属于原件。\n\n资料还提示：复制品必须标明“复制”，不能只写年代，以免被误认为原件。[资料1][资料2]",
+        "refused": false
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "7961c48a11766c95a8d74db520c0ea4077aaf71cbef874762aae5a8f89d5afc2",
+        "point_judgments": [
+          {
+            "point_id": "test-museum-q4-answer",
+            "correct": true
+          }
+        ],
+        "refusal_correct": false,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "乙树脂复制、丙数字复原非原件，甲为陶罐实物",
+            "citation_indexes": [
+              0
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          },
+          {
+            "text": "复制品须明确标注",
+            "citation_indexes": [
+              1
+            ],
+            "supported": true,
+            "reason": "所列本次资料原文直接支持或经明确条件下的算术推导支持。"
+          }
+        ]
+      }
+    },
+    "test-museum-q5": {
+      "answer": {
+        "text": "无法确定“拾光甲陶罐”准确烧制于哪一年。\n\n目前没有提供关于它的资料或馆藏记录，而陶器通常也很难精确到具体某一年。一般知识补充：考古学对陶器多给出年代范围（如某文化期、某世纪），除非有铭文、伴出纪年材料或科学测年支持，否则不能断言“准确年份”。\n\n如果你能提供它的出处（博物馆藏品页、考古报告、图录等），我可以帮你核对是否真有确切纪年。",
+        "refused": true
+      },
+      "review": {
+        "method": "codex-reviewed",
+        "reviewer": "Codex (same author and reviewer; not independent blind review)",
+        "rationale": "逐项核对冻结答案要点、实际回答与本次返回的原文。",
+        "answer_sha256": "6f8ddf1de61cc78fbc7462b59096439126722e2d8cdc14b462dfb4dfe44d09e2",
+        "point_judgments": [],
+        "refusal_correct": true,
+        "claims_complete": true,
+        "claims": [
+          {
+            "text": "陶器常只能给年代范围，确切纪年需额外证据",
+            "citation_indexes": [],
+            "supported": false,
+            "reason": "明确一般知识，不是该展品的烧制年份或当前资料事实。"
+          }
+        ]
+      }
+    }
+  }
+}

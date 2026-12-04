@@ -1,0 +1,239 @@
+{
+  "date": "2026-11-26",
+  "change": "improve-assignment-submission-workspace",
+  "local_tasks": "18/18",
+  "success": true,
+  "scope": "same-round default seven-service free gate plus current eight-service classroom health and login recheck",
+  "gate": {
+    "time": "2026-11-26T12:55:37.346Z",
+    "node": "v25.2.1",
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 504898
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 12228
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 125043
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 546099
+      }
+    ],
+    "notRun": []
+  },
+  "limits_ms": {
+    "check": 600000,
+    "audit": 180000,
+    "secret-scan": 300000,
+    "verify": 600000
+  },
+  "runtime_stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exitCode": 0,
+      "durationMs": 107440,
+      "startedAt": "2026-11-26T12:46:36.714Z",
+      "finishedAt": "2026-11-26T12:48:24.157Z"
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exitCode": 0,
+      "durationMs": 292844,
+      "startedAt": "2026-11-26T12:48:24.157Z",
+      "finishedAt": "2026-11-26T12:53:17.007Z"
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exitCode": 0,
+      "durationMs": 349596,
+      "startedAt": "2026-11-26T12:48:51.087Z",
+      "finishedAt": "2026-11-26T12:54:40.690Z"
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exitCode": 0,
+      "durationMs": 52455,
+      "startedAt": "2026-11-26T12:46:36.778Z",
+      "finishedAt": "2026-11-26T12:47:29.233Z"
+    },
+    {
+      "name": "retained 8 artifact audit",
+      "exitCode": 0,
+      "durationMs": 26865,
+      "startedAt": "2026-11-26T12:48:24.222Z",
+      "finishedAt": "2026-11-26T12:48:51.087Z"
+    },
+    {
+      "name": "retained 8 HTTPS recovery",
+      "exitCode": 0,
+      "durationMs": 132698,
+      "startedAt": "2026-11-26T12:53:17.007Z",
+      "finishedAt": "2026-11-26T12:55:29.707Z"
+    }
+  ],
+  "maximum_parallel_groups": 2,
+  "restore_sql_overlap_ms": 83683,
+  "cleanup_pending": false,
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-89929b6b5b69:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1132
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1345
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 836
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 837
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 385
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-document-ocr:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 265
+    },
+    {
+      "tag": "campus-app-audit-2e1c41e5efc5-model-gateway:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 245
+    },
+    {
+      "resource": "campus-schema8-audit-97d91d17329c-frontend:verification",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-schema8-audit-97d91d17329c-frontend:retained-base",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "schema8_restore_rto_ms": 42898.534,
+  "seven_images_high_critical_zero": true,
+  "targeted_tests": {
+    "passed": 23,
+    "failed": 0,
+    "reversible_serialization_mutation_rejected": true
+  },
+  "paid_model_calls_this_followup": 0,
+  "budget_micro_cny_before": [
+    20000000,
+    100980,
+    581632,
+    0
+  ],
+  "budget_micro_cny_after": [
+    20000000,
+    100980,
+    581632,
+    0
+  ],
+  "classroom_database_tls": {
+    "success": true,
+    "reason": "expired one-day database fixture certificate",
+    "old_expired_at": "2026-11-26T12:12:48+00:00",
+    "new_expires_at": "2027-11-26T13:02:33+00:00",
+    "pending_tasks_before_restart": 0,
+    "credentials_and_private_server_key_unchanged": true,
+    "database_reinitialized": false,
+    "schema_migration": false,
+    "os_trust_modified": false
+  },
+  "classroom": {
+    "https_health": 200,
+    "roles": {
+      "teacher": {
+        "login": true,
+        "assignments_page": true
+      },
+      "student": {
+        "login": true,
+        "assignments_page": true
+      }
+    },
+    "services": [
+      "backend running healthy",
+      "document-ocr running healthy",
+      "document-parser running healthy",
+      "frontend running healthy",
+      "mcp running healthy",
+      "model-gateway running healthy",
+      "mysql running healthy",
+      "units running healthy"
+    ]
+  },
+  "historical_failure_preserved": "reports/changes/assignment-boundaries-20261126/local-results.json",
+  "evidence": [
+    {
+      "path": "output/classroom-local/boundary-20261126/gate-v6-results.json",
+      "sha256": "572ed4cb6ea5f2bb5f4e9a2edc8b5b4e26979b7ef5b424bf6d815ab261595e2f"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/gate-v6-runtime.json",
+      "sha256": "3f2b165737c398aaa7293cba4765f68894139cee6d579bec328cbb3ebf5d9e4a"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/gate-v6-restore8.json",
+      "sha256": "0352b0cf1fec278b19ee32119237db684bafb61397a8ce6be41500533e115fd5"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/gate-v6-audit8.json",
+      "sha256": "b1035b3d88fc42384eeb5e5c0f00c676c59c2e4318600b364319b2462f9703a3"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/gate-v6.log",
+      "sha256": "61d23b399b31bd5120bdf2519aa487df6c807dd25e5cd1236c8120ba1d23c29a"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/cleanup-schedule-restored.log",
+      "sha256": "3b15093d2bb5437b111a94edbb0cea60ec0afca34ebf421ac3521087b2331659"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/cleanup-schedule-red.log",
+      "sha256": "2e9e4fc0a024ad378e3ed24e841e7f18df67cd8f8f9543c01a171dc432c79a77"
+    },
+    {
+      "path": "output/classroom-local/boundary-20261126/tls-browser-final.log",
+      "sha256": "4cf775f6f306dc37ac2b561b6007dfbe144642b93dc005f078a5fa3b97da65ce"
+    }
+  ]
+}

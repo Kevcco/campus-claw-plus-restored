@@ -1,0 +1,145 @@
+{
+  "success": true,
+  "change": "add-visual-grading-and-quality-evaluation",
+  "requirement": "GQ-02",
+  "scope": "教师主动采用完整AI建议并发布；无数据库或模型策略更改",
+  "gate": {
+    "exit_code": 0,
+    "seconds": 1037.139,
+    "source_unchanged": true,
+    "budget_unchanged": true,
+    "gate": {
+      "time": "2026-11-28T13:10:08.224Z",
+      "node": "v25.2.1",
+      "exitCode": 0,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 436090
+        },
+        {
+          "name": "audit",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 5466
+        },
+        {
+          "name": "secret-scan",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 103542
+        },
+        {
+          "name": "verify",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 490779
+        }
+      ],
+      "notRun": []
+    }
+  },
+  "browser_fixture": {
+    "success": true,
+    "command": "python scripts/verify-learning-browser.py 5187",
+    "exit_code": 0,
+    "transport": "isolated HTTP contract fixture with actual frontend and Firefox",
+    "roles": [
+      "teacher",
+      "student"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "checks": [
+      "adopt-without-manual-input",
+      "manual-dirty-guard",
+      "save-conflict-blocks-publish",
+      "publish-failure-keeps-draft",
+      "retry-reuses-exact-version",
+      "reload-no-duplicate-save",
+      "student-published-feedback",
+      "student-no-teacher-action"
+    ],
+    "sources": {
+      "frontend/src/learning/Feedback.tsx": "76ca44cfa220a681be39538e2f4c9da1bedd998472c7270a82877431b3293b70",
+      "frontend/src/learning/adoptSuggestion.ts": "ef6c5fe5f24748df1646faf8c2e6202418f33e3f84cc39c3341b25ddfd670b5c",
+      "frontend/tests/assignments.test.mjs": "9b8bda4a087626bf62bc31edf4a4439fb271e13f172e7e2b1bdc27dc1b53d0a2",
+      "scripts/verify-learning-browser.py": "e31ba6cd3db161089b2cb6568625ea3a22d265b6015cc875b4f1f89fc74751e3"
+    }
+  },
+  "mutation": {
+    "score_changed_by_one_hundredth_rejected": true,
+    "original_restored": true,
+    "green_exit_code": 0
+  },
+  "live": {
+    "success": true,
+    "model_submission_attempts": 1,
+    "budget_before": [
+      20000000,
+      971179,
+      646752,
+      0
+    ],
+    "task_status": "succeeded",
+    "duration_ms": 4236,
+    "suggested_score": 10000,
+    "max_score": 10000,
+    "student_write_and_publish_rejected": true,
+    "teacher_publish_student_auto_refresh_and_reload": true,
+    "published_score": 10000,
+    "own_test_resources_removed": true,
+    "existing_answers_and_publications_preserved": true,
+    "budget_after": [
+      20000000,
+      972898,
+      646752,
+      0
+    ]
+  },
+  "deployment": {
+    "success": true,
+    "healthy_services": 8,
+    "only_frontend_recreated": true,
+    "database_migrations": 0,
+    "previous_image": "campus-classroom-transcription-20261128:frontend",
+    "image": "campus-classroom-adopt-ai-20261128:frontend"
+  },
+  "restoration": {
+    "success": true,
+    "restored_projects": [
+      "campusclaw-agents",
+      "campusclaw-agents-live",
+      "campusclaw-observation",
+      "campusclaw-settings",
+      "campusclaw-skills",
+      "campusclaw-week06",
+      "campusclaw-week06-ui",
+      "campusclaw-zwh"
+    ],
+    "restored_demo_containers": 58,
+    "legacy_preview_healthy": 8,
+    "current_classroom_healthy": 8,
+    "container_ids_and_mounts_preserved": true
+  },
+  "cleanup": {
+    "success": true,
+    "gate_tags_removed": 9,
+    "only_owned_resources": true
+  },
+  "private_evidence_sha256": {
+    "gate-v1/result.json": "092e24c70c339b27cdd3e0509b7ba053a077ea3500d3e28089c98779ad0bde84",
+    "live-v1/result-adopt-v1.json": "e248d5761ea36aa23447972f401b7a01666683207f2abffd617e0ac5a98ded81",
+    "deployment-v1/result.json": "7d6c6960a69da002ed3f1d5fb25392f75dc46e94ce782353995e0192b4768935",
+    "restoration.json": "7141077d2a691278e89153671755263633602d6ed33bc792793553914760c57f",
+    "image-audit-v2/result.json": "18535f41b80858f163eeb7cbf4efc6fae47d730796909f93fad05fe87f1f92e8"
+  }
+}

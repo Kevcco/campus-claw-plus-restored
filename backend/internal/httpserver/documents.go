@@ -2,18 +2,15 @@ package httpserver
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
 	"io"
 	"log/slog"
 	"mime"
 	"mime/multipart"
-	"net"
 	"net/http"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/zwh9616/campus-claw-plus/backend/internal/documents"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
@@ -46,6 +43,9 @@ func documentRoute(path string) (kind, id, methods string) {
 	return
 }
 func documentUpload(r *http.Request) (documents.Upload, error) {
+	return documentUploadWithImages(r, false)
+}
+func documentUploadWithImages(r *http.Request, images bool) (documents.Upload, error) {
 	if len(r.Header.Values("Content-Type")) != 1 {
 		return documents.Upload{}, identity.ErrInvalid
 	}
@@ -61,7 +61,7 @@ func documentUpload(r *http.Request) (documents.Upload, error) {
 		return documents.Upload{}, documents.ErrTooLarge
 	}
 	if e != nil {
-		return documents.Upload{}, documentReadError(r.Context(), e)
+		return documents.Upload{}, requestReadError(r.Context(), e)
 	}
 	reader := multipart.NewReader(bytes.NewReader(raw), params["boundary"])
 	seen := map[string]bool{}
@@ -98,14 +98,10 @@ func documentUpload(r *http.Request) (documents.Upload, error) {
 	if !seen["title"] || !seen["file"] {
 		return documents.Upload{}, identity.ErrInvalid
 	}
-	return documents.PrepareUpload(title, filename, file)
-}
-func documentReadError(ctx context.Context, e error) error {
-	var timeout net.Error
-	if ctx.Err() != nil || (errors.As(e, &timeout) && timeout.Timeout()) {
-		return identity.ErrTimeout
+	if images {
+		return documents.PrepareUploadWithImages(title, filename, file)
 	}
-	return identity.ErrInvalid
+	return documents.PrepareUpload(title, filename, file)
 }
 
 // DocumentsHandler supplies only the six approved DI operations. Authentication,
@@ -115,18 +111,14 @@ func DocumentsHandler(logger *slog.Logger, auth materialAuthenticator, service *
 		kind, id, methods := documentRoute(r.URL.Path)
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		r, cancel := businessRequest(w, r)
+		defer cancel()
+		ctx := r.Context()
 		if !strings.Contains(","+strings.ReplaceAll(methods, " ", "")+",", ","+r.Method+",") {
 			w.Header().Set("Allow", methods)
 			w.WriteHeader(405)
 			return
 		}
-		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
-		defer cancel()
-		r = r.WithContext(ctx)
-		deadline, _ := ctx.Deadline()
-		control := http.NewResponseController(w)
-		_ = control.SetReadDeadline(deadline)
-		defer control.SetReadDeadline(time.Time{})
 		fail := func(e error) {
 			if errors.Is(e, documents.ErrTooLarge) {
 				writeIdentityCode(w, 413, "PAYLOAD_TOO_LARGE", "文件或请求过大")
@@ -222,7 +214,7 @@ func DocumentsHandler(logger *slog.Logger, auth materialAuthenticator, service *
 				fail(identity.ErrInvalid)
 				return
 			}
-			u, e := documentUpload(r)
+			u, e := documentUploadWithImages(r, service.ImageOriginals)
 			if e != nil {
 				fail(e)
 				return
@@ -247,16 +239,28 @@ func DocumentsHandler(logger *slog.Logger, auth materialAuthenticator, service *
 			}
 			if kind == "download" {
 				media := "application/pdf"
+				extension := detail.Document.Format
 				if detail.Document.Format == "docx" {
 					media = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 				}
+				if service.ImageOriginals && detail.Document.Format == "png" {
+					media = "image/png"
+				}
+				if service.ImageOriginals && detail.Document.Format == "jpeg" {
+					media = "image/jpeg"
+					extension = "jpg"
+				}
 				w.Header().Set("Content-Type", media)
-				w.Header().Set("Content-Disposition", `attachment; filename="document-`+id+`.`+detail.Document.Format+`"`)
+				w.Header().Set("Content-Disposition", `attachment; filename="document-`+id+`.`+extension+`"`)
 				w.Header().Set("X-Content-Type-Options", "nosniff")
 				w.Write(detail.Raw)
 				return
 			}
 			if kind == "retry" {
+				if service.ImageOriginals && documents.IsImage(detail.Document.Format) {
+					fail(identity.ErrConflict)
+					return
+				}
 				out, e := service.Repo.RetryDocument(ctx, p, id)
 				if e != nil {
 					fail(e)

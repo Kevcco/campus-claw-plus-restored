@@ -12,6 +12,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/documents"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/sourceepoch"
 	"regexp"
 	"strconv"
 	"strings"
@@ -34,7 +37,9 @@ var (
 const LeaseDuration = 60 * time.Second
 
 type Store struct {
-	DB *sql.DB
+	DB             *sql.DB
+	ImageOriginals bool // Explicit prepared8 only; images create no parse job.
+	SemanticIndex  bool // Explicit schema9 composition; default8 never touches epochs.
 	// Hook is nil in production; tests interrupt real transaction boundaries.
 	Hook func(string) error
 }
@@ -88,6 +93,9 @@ func (s *Store) tx(ctx context.Context, fn func(context.Context, *sql.Tx) error)
 	if err = fn(ctx, tx); err != nil {
 		return err
 	}
+	if err = publicaudit.RecordWrite(ctx, tx); err != nil {
+		return ErrUnavailable
+	}
 	// An uncertain commit is never retried automatically. The original key
 	// permits a later authorized request to recover the committed snapshot.
 	return storageError(ctx, tx.Commit())
@@ -132,6 +140,21 @@ func validUpload(u Upload) bool {
 	}
 	return u.Format == "pdf" || u.Format == "docx"
 }
+func (s *Store) validUpload(u Upload) bool {
+	if !documents.IsImage(u.Format) {
+		return validUpload(u)
+	}
+	if !s.ImageOriginals {
+		return false
+	}
+	copy := u
+	copy.Format = "pdf"
+	if !validUpload(copy) {
+		return false
+	}
+	_, e := documents.PrepareUploadWithImages(u.Title, "upload."+u.Format, u.Original)
+	return e == nil
+}
 func digest(u Upload) [32]byte {
 	h := sha256.New()
 	for _, b := range [][]byte{[]byte(u.Format), []byte(u.Title), u.Original} {
@@ -150,7 +173,7 @@ func digest(u Upload) [32]byte {
 // New-upload parser preflight belongs before this transaction in the future
 // authorized service; committed replay must be looked up before that preflight.
 func (s *Store) Enqueue(ctx context.Context, u Upload) (out Accepted, err error) {
-	if !validUpload(u) {
+	if !s.validUpload(u) {
 		return out, ErrInvalid
 	}
 	payload := digest(u)
@@ -176,7 +199,14 @@ func (s *Store) Enqueue(ctx context.Context, u Upload) (out Accepted, err error)
 		if e != nil {
 			return e
 		}
-		r, e := tx.ExecContext(ctx, "INSERT INTO documents(class_id,created_by,title,format,version,status,original_bytes,original_digest,size_bytes,attempts,created_at,updated_at) VALUES(?,?,?,?,1,'queued',?,?,?,0,?,?)", u.ClassID, u.UserID, u.Title, u.Format, u.Original, original[:], len(u.Original), at, at)
+		status := "queued"
+		var pages *int
+		if documents.IsImage(u.Format) {
+			status = "needs_ocr"
+			one := 1
+			pages = &one
+		}
+		r, e := tx.ExecContext(ctx, "INSERT INTO documents(class_id,created_by,title,format,version,status,original_bytes,original_digest,size_bytes,attempts,page_count,created_at,updated_at) VALUES(?,?,?,?,1,?,?,?,?,0,?,?,?)", u.ClassID, u.UserID, u.Title, u.Format, status, u.Original, original[:], len(u.Original), pages, at, at)
 		if e != nil {
 			return storageError(ctx, e)
 		}
@@ -188,8 +218,10 @@ func (s *Store) Enqueue(ctx context.Context, u Upload) (out Accepted, err error)
 		if e = s.hook("enqueue-document"); e != nil {
 			return e
 		}
-		if e = exec(ctx, tx, "INSERT INTO document_parse_jobs(document_id,class_id,document_version,delivery_state,available_at,execution_epoch) VALUES(?,?,1,'pending',?,0)", out.ID, u.ClassID, at); e != nil {
-			return e
+		if !documents.IsImage(u.Format) {
+			if e = exec(ctx, tx, "INSERT INTO document_parse_jobs(document_id,class_id,document_version,delivery_state,available_at,execution_epoch) VALUES(?,?,1,'pending',?,0)", out.ID, u.ClassID, at); e != nil {
+				return e
+			}
 		}
 		if e = s.hook("enqueue-job"); e != nil {
 			return e
@@ -206,7 +238,7 @@ func (s *Store) Enqueue(ctx context.Context, u Upload) (out Accepted, err error)
 			Failure  *string `json:"failure_reason"`
 			Created  string  `json:"created_at"`
 			Updated  string  `json:"updated_at"`
-		}{strconv.FormatUint(out.ID, 10), u.Title, u.Format, 1, "queued", len(u.Original), 0, nil, nil, at.UTC().Format("2006-01-02T15:04:05.000Z"), at.UTC().Format("2006-01-02T15:04:05.000Z")})
+		}{strconv.FormatUint(out.ID, 10), u.Title, u.Format, 1, status, len(u.Original), 0, pages, nil, at.UTC().Format("2006-01-02T15:04:05.000Z"), at.UTC().Format("2006-01-02T15:04:05.000Z")})
 		if e != nil {
 			return ErrUnavailable
 		}
@@ -223,7 +255,7 @@ func (s *Store) Enqueue(ctx context.Context, u Upload) (out Accepted, err error)
 
 // Replay does not contact the parser and is called after fresh authorization.
 func (s *Store) Replay(ctx context.Context, u Upload) (out Accepted, found bool, err error) {
-	if !validUpload(u) {
+	if !s.validUpload(u) {
 		return out, false, ErrInvalid
 	}
 	d := digest(u)
@@ -398,6 +430,11 @@ func (s *Store) Finish(ctx context.Context, w Work, r Result) error {
 		return ErrInvalid
 	}
 	return s.tx(ctx, func(ctx context.Context, tx *sql.Tx) error {
+		if s.SemanticIndex && r.Status == "ready" {
+			if e := sourceepoch.Lock(ctx, tx, w.ClassID); e != nil {
+				return e
+			}
+		}
 		v, e := lock(ctx, tx, w.ID)
 		if e != nil {
 			return e
@@ -452,6 +489,11 @@ func (s *Store) Finish(ctx context.Context, w Work, r Result) error {
 		}
 		if e = s.hook("finish-document"); e != nil {
 			return e
+		}
+		if s.SemanticIndex && r.Status == "ready" {
+			if e = sourceepoch.Advance(ctx, tx, w.ClassID); e != nil {
+				return e
+			}
 		}
 		if e = changed(ctx, tx, "UPDATE document_parse_jobs SET delivery_state='closed',worker_owner=NULL,lease_until=NULL WHERE document_id=? AND class_id=? AND document_version=1 AND worker_owner=? AND execution_epoch=? AND delivery_state='leased' AND lease_until>UTC_TIMESTAMP(3)", w.ID, w.ClassID, w.Owner, w.Epoch); e != nil {
 			return e

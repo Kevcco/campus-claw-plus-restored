@@ -1,0 +1,177 @@
+{
+  "local_date": "2026-11-23",
+  "local_gate": "reports/changes/10/C/local-public-audit-gate/gate15-success.json",
+  "public_audit": {
+    "scope": "Latest local backend with six byte-bound dependency images, audit mode enabled on an isolated synthetic checkpoint",
+    "source": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "cfb22716a65f69fb567c9069a31da2ce29e3fca40cf9b5af9e318b5766816055"
+    },
+    "results": {
+      "missing_extension_startup_exit": 2,
+      "single_fault_read_http": [
+        200,
+        200
+      ],
+      "high_risk_http": [
+        503,
+        503
+      ],
+      "sessions_credentials_legacy_audit_assignments_unchanged": true,
+      "queue_capacity_tested": 4096,
+      "queue_full_read": 503,
+      "correlated_warnings": 4,
+      "restart_while_pending": true,
+      "double_failure": {
+        "error": true,
+        "http_503": true
+      },
+      "recovered_events": 4,
+      "all_original_event_fields_preserved": true,
+      "stalled_primary_logout": 503,
+      "stalled_write_rollback_and_error_recovery": true,
+      "observed_recovery_seconds": 7.652,
+      "duplicate_delivery_primary_rows": 1,
+      "explicit_assignment_and_logout": [
+        201,
+        204
+      ],
+      "revoked_bearer": 401,
+      "teacher_class_scope": true,
+      "anonymous_student": [
+        401,
+        403
+      ],
+      "oversized_page": 400
+    },
+    "sample_page_contract": {
+      "registered_operations": 37,
+      "validated_rows": 13
+    },
+    "backend_scan": {
+      "image_id": "sha256:24cfa0abc196a67af8cc5acd53bc12ebc75fe05fff9524d40260db214a2b091e",
+      "high_critical": 0,
+      "report_sha256": "f3c79af3919cdc1d759ea2583d38c861d19faba6fcf30cc2d6a26ae0f5c61b31"
+    },
+    "cleaned_projects": 1,
+    "synthetic_wallet_attempts": [
+      0
+    ],
+    "receipts": {
+      "output/local-delivery-drill/4d4293720cdc/results.json": "4b2bf9980cc749f2815364227a6c80fc50e91cf4ddf8fa6c9aba225aceb0f0ae",
+      "output/local-delivery-drill/4d4293720cdc/run.json": "fd30091e652db1bf2a576b7cc0d22ea66b689c447d3842b45073c770d4f0cd91",
+      "output/local-delivery-drill/4d4293720cdc/audit-image.json": "f3c79af3919cdc1d759ea2583d38c861d19faba6fcf30cc2d6a26ae0f5c61b31"
+    }
+  },
+  "ocr_faults": {
+    "scope": "Rebuilt default OCR runtime. Linux config and all layer filesystem hashes match the gate candidate. Current OCI index has new provenance. The rebuilt runtime was scanned again.",
+    "image": {
+      "exit_code": 0,
+      "image_id": "sha256:028c17f2df8ccb9281ebdf366f5e8afe5273e6324120f4bb7f0e406b82a905a6",
+      "selection": {
+        "kind": "same-linux-config-rebuilt-and-rescanned",
+        "gate_index": "sha256:deff7ef1bbea04f2de9d39766d98189eed225217841ee49cc21a9d09982939fa",
+        "gate_linux_manifest": "sha256:dc0d1034f1330612c57720866c4a9ef4827a685ecde89596545e48a88113face",
+        "gate_audit_sha256": "92f14bead00afe274a8a894506f42a3538cd1a9fe14da8912f122fec5385158b",
+        "gate_scan_sha256": "3efe8af8a3d5a43f7a3b0c6637a419efeaf9ce1e735bb023480384499e70124f",
+        "scanned_config": "sha256:da3834d8726dd4475566554303f0de558688d06512a0911a503f3bdea567df73",
+        "fresh_scan_result": {
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "fresh_scan_sha256": "576495673030c1121169a27f06aeab11053e8c455dee3ab2ea61078590f66a95",
+        "driver_original_sha256": "5c1086e81de1518346d2893bd3caec80fdf19077862636da7366ae7f88441766"
+      }
+    },
+    "faults": [
+      {
+        "mode": "oom",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "memory": "96m",
+        "cpus": "1",
+        "duration_ms": 2507,
+        "actual": {
+          "mode": "oom",
+          "http_status": 422,
+          "reason": "resource_limit",
+          "oom_kill_delta": 1,
+          "health_after": 200,
+          "elapsed_ms": 878,
+          "scope": "真实故障资源，不替代正常1CPU/512MiB性能与质量验收"
+        }
+      },
+      {
+        "mode": "timeout",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "memory": "512m",
+        "cpus": "0.05",
+        "duration_ms": 32928,
+        "actual": {
+          "mode": "timeout",
+          "http_status": 504,
+          "reason": "ocr_timeout",
+          "oom_kill_delta": 0,
+          "health_after": 200,
+          "elapsed_ms": 18601,
+          "scope": "真实故障资源，不替代正常1CPU/512MiB性能与质量验收"
+        }
+      },
+      {
+        "mode": "cancel",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "memory": "512m",
+        "cpus": "1",
+        "duration_ms": 4490,
+        "actual": {
+          "mode": "cancel",
+          "observed_native_pids": [
+            12
+          ],
+          "native_pids_after": [],
+          "same_server_reuse": 200,
+          "health_after": 200,
+          "elapsed_ms": 2796,
+          "scope": "真实故障资源，不替代正常1CPU/512MiB性能与质量验收"
+        }
+      },
+      {
+        "mode": "missing_models",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "memory": "512m",
+        "cpus": "1",
+        "duration_ms": 953,
+        "actual": {
+          "mode": "missing_models",
+          "startup_exit_code": 1,
+          "listening": false
+        }
+      }
+    ],
+    "cleaned_containers": 4,
+    "probe_tag_removed": true,
+    "probe_archive_removed": true,
+    "premise_failures": [
+      {
+        "index_identity": false,
+        "executed_fault_tests": false
+      },
+      {
+        "legacy_archive_projection_matched": false,
+        "executed_fault_tests": false
+      }
+    ],
+    "receipts": {
+      "output/delivery-gate/public-audit-gate15-20261123-143439/ocr-fault-results.json": "001a0bd1808be66bfca08c8b0255451afb2124f6189bdeb63490d29048078f19",
+      "output/delivery-gate/public-audit-gate15-20261123-143439/ocr-runtime-proof.json": "b75c7ada61411d5115e0a431c7520c1327d427e2c7187cdc49734b17fb8362b4",
+      "output/delivery-gate/public-audit-gate15-20261123-143439/ocr-fault-stage.json": "c89248a70e434ac7f78c5db8d2b400bace1c684fb4ffa7991d91e37889a59597",
+      "output/delivery-gate/public-audit-gate15-20261123-143439/ocr-scan-proof.py": "ae4e14c19303382f3adccc11fb0e25a78d7cd5708ff46b28239a34e984125421",
+      "output/delivery-gate/public-audit-gate15-20261123-143439/ocr-fault-driver.mjs": "04f9463647396f4b339a93351ac41a7237beb25212e8780a9189b0d9787c58cd"
+    }
+  },
+  "project_model_requests": 0
+}

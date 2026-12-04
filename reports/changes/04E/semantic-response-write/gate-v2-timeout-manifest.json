@@ -1,0 +1,48 @@
+{
+  "exit_code": 124,
+  "gate": {
+    "time": "2026-11-22T09:33:21.155Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 600454
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "budget_unchanged": true,
+  "paid_model_calls": 0,
+  "own_sql9_cleanup": {
+    "exit_code": 0,
+    "project": "campus-semantic-ddl-f1487c4b0b9e",
+    "steps": [
+      {
+        "resource": "own_sql9_container",
+        "removed": true
+      },
+      {
+        "resource": "own_sql9_image_tag",
+        "removed": true
+      },
+      {
+        "resource": "own_sql9_private_environment",
+        "removed": true
+      }
+    ],
+    "foreign_resources_touched": false
+  },
+  "archive": "gate-v2-timeout-originals.zip",
+  "archive_sha256": "ba4b67d3e88a70a99622bf930c93cd129bb94d08c151e77ca35f72136b64cdca",
+  "next": "Dispatch the long independent SQL9 contract suite first within the original maximum2 groups; all original8 checks/assertions and root600/180/300/600 remain. Complete approved fresh query cohort before the next original full gate; never overlap paid calls with budget guards."
+}

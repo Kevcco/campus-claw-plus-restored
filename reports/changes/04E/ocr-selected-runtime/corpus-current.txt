@@ -1,0 +1,35 @@
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs scripts/ocr-quality.test.mjs && node scripts/check-ocr-quality-profile.mjs && node scripts/check-ocr-v2.mjs && node --test scripts/ocr-v2-corpus.test.mjs && node scripts/check-ocr-selected-contract.mjs
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (94.6199ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (98.6618ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (10.7701ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (0.4903ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.2485ms)
+✔ DI-SC-16 separate scorer counts substitutions/deletions/insertions and deterministic alignment (1.2241ms)
+✔ DI-SC-17 repeated words use global character position, not best geometry or first text match (0.8182ms)
+✔ DI-SC-17 split words union boxes without using gold geometry during matching (0.9828ms)
+✔ DI-SC-16/17 missing pages, empty/duplicated denominators and omitted boxes cannot pass (0.724ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.5661
+DI-SC-16/17: recognition and scoring configuration frozen before first blind run; no production activation
+DI-SC-16/17 frozen v2 candidate and holdout: { blind: 50, negative: 10, boxes: 100, pdfs: 2 }
+✔ DI-SC-16/17 fresh50 blind, original10 negatives, source100 boxes and separate25-page scanned PDFs (116.7627ms)
+✔ DI-SC-16/17 omissions, duplicated IDs, leaked splits, altered quotes/frames and file bytes fail closed (147.31ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 442.4732
+DI-SC-16/17/19 selected core bytes, 7 real HTTP snapshots, mixed fixtures and public compatibility: passed (static replay, not a new native run)

@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { randomBytes, createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync, unlinkSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { verificationSubnets } from './verification-subnets.mjs'
 
 assert.equal(process.argv.length, 4, 'Expected --image immutable-image-id')
 assert.equal(process.argv[2], '--image')
@@ -12,7 +13,9 @@ assert.match(image, /^sha256:[a-f0-9]{64}$/)
 const toolchain = JSON.parse(readFileSync('scripts/toolchain.json'))
 const id = 'campus-parser-client-' + randomBytes(6).toString('hex')
 const directory = resolve('output', id)
-const helper = resolve('backend/output', id)
+const helper = resolve(directory, 'build')
+const probePackage = '_campus_parser_check'
+assert.ok(!existsSync(resolve('backend', probePackage)), 'Probe overlay would shadow a backend package')
 mkdirSync(directory, { recursive: true }); mkdirSync(helper, { recursive: true })
 const secret = resolve(directory, 'credentials.env')
 const probeCode = `package main
@@ -31,6 +34,11 @@ func run()error{
  return json.NewEncoder(os.Stdout).Encode(map[string]any{"documents":rows,"locations":locations,"wrong_auth_rejected":true})}
 `
 writeFileSync(resolve(helper, 'main.go'), probeCode)
+// Make the one-file probe visible to Go inside its module while keeping all
+// generated packages and binaries outside the source tree used for recursive Go package discovery.
+writeFileSync(resolve(helper, 'overlay.json'), JSON.stringify({
+  Replace: { [`/src/${probePackage}/main.go`]: '/out/main.go' }
+}))
 const results = []
 let report = { time: new Date().toISOString(), image_id: image, scope: 'standalone real client/server interoperability probe; default service, persistence and public HTTP acceptance are validated separately', exit_code: 1 }
 let credential = ''
@@ -48,8 +56,14 @@ try {
   run('compile actual Go client probe', ['run', '--rm', '--name', id + '-build', '--label', 'campus.client-run=' + id, '--network', 'none', '-e', 'GOTOOLCHAIN=local', '-e', 'CGO_ENABLED=0',
     '--mount', `type=bind,source=${resolve('backend')},target=/src,readonly`,
     '--mount', `type=bind,source=${helper},target=/out`, '-v', 'campus-claw-plus-go-cache:/root/.cache/go-build', '-w', '/src', toolchain.goImage,
-    'go', 'build', '-trimpath', '-buildvcs=false', '-o', '/out/probe', './output/' + id])
-  run('create exclusive internal parser network', ['network', 'create', '--internal', '--label', 'campus.client-run=' + id, id])
+    'go', 'build', '-overlay=/out/overlay.json', '-trimpath', '-buildvcs=false', '-o', '/out/probe', './' + probePackage])
+  const networkIDs = run('inventory current network IDs', ['network', 'ls', '-q']).trim().split(/\s+/).filter(Boolean)
+  const occupied = run('inspect current allocated prefixes', ['network', 'inspect', '--format', '{{range .IPAM.Config}}{{.Subnet}} {{end}}', ...networkIDs]).trim().split(/\s+/).filter(Boolean)
+  const [subnet] = verificationSubnets(occupied, 1)
+  run('create exclusive internal parser network', ['network', 'create', '--internal', '--subnet', subnet, '--label', 'campus.client-run=' + id, id])
+  const actualSubnets = JSON.parse(run('inspect actual reserved prefix', ['network', 'inspect', '--format', '{{json .IPAM.Config}}', id]))
+  assert.deepEqual(actualSubnets.map(item => item.Subnet), [subnet])
+  report.network_subnet = subnet
   run('start actual private server', ['run', '-d', '--rm', '--name', id + '-server', '--label', 'campus.client-run=' + id, '--network', id, '--network-alias', 'document-parser',
     '--user', '65532:65532', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--memory', '512m', '--memory-swap', '512m', '--cpus', '1', '--pids-limit', '32',
     '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m', '--env-file', secret, '--entrypoint', 'python', image, '-B', '-I', '/app/server.py'])

@@ -1,0 +1,33 @@
+{
+  "scope": "精确工作快照全部规则；只对三个实际公开000003 SQL摘要指纹豁免，合成密钥仍阻断",
+  "exit_code": 0,
+  "snapshot_sha256": "c3bcf58b797917d9b914670ef5b5fa76d3e46c023b809a4e1163b28c22aaef8b",
+  "snapshot_bytes": 9551574,
+  "verified_exit_code": 0,
+  "synthetic_exit_code": 1,
+  "verified": [
+    {
+      "fingerprint": ":generic-api-key:2801",
+      "path": "backend/internal/migrations/manifest.json",
+      "line": 2801,
+      "public_sql": "C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/backend/internal/migrations/sql/000003_identity_auth_audit.down.sql",
+      "sha256": "2b2562162a904817521e01a0482d0665eaabfff88df0a86e71237c7fb08372b4"
+    },
+    {
+      "fingerprint": ":generic-api-key:3687",
+      "path": "docs/contracts/ocr-image-originals/migration-profile.json",
+      "line": 3687,
+      "public_sql": "C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/backend/internal/migrations/sql/000003_identity_auth_audit.up.sql",
+      "sha256": "b83195b44f354ba2909b01a5aceb5b18954e04b075a68095039d4849e5f99c1e"
+    },
+    {
+      "fingerprint": ":generic-api-key:3688",
+      "path": "docs/contracts/ocr-image-originals/migration-profile.json",
+      "line": 3688,
+      "public_sql": "C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/backend/internal/migrations/sql/000003_identity_auth_audit.down.sql",
+      "sha256": "2b2562162a904817521e01a0482d0665eaabfff88df0a86e71237c7fb08372b4"
+    }
+  ],
+  "actual_index_unchanged": true,
+  "repository_ignore_file_changed": false
+}

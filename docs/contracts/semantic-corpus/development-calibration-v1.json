@@ -1,0 +1,39 @@
+{
+  "status": "owner-frozen-development-calibration-v1",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "precommit": "docs/contracts/semantic-corpus/evaluation-precommit-v1.json",
+  "precommit_sha256": "e28395ec2d6fb5edca229f91321ee5f954f0d66ab565e1d85b9ab457c95f26dc",
+  "corpus": "document-parser/testdata/semantic-v2/candidate-inputs.zip",
+  "corpus_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+  "development_questions": "document-parser/testdata/semantic-v2/development-questions.json",
+  "development_questions_file_sha256": "09ce7f1d43e3403d2c575f855e8afdf8fe3bf16303cec237f84f580e8c7f094a",
+  "input": "仅6个development文档全部338实际段（包括实际标题/署名）与20条development query；正式100份/1000段/100题不发送、不评分。文档title+LF+quote；query按原precommit英语instruction+原问题，不发送answer_summary/relevant/reason/阈值或标签。固定按document_key/unit及问题原顺序，文档和query分开连续每批4，85文档批+5查询批，共90。",
+  "model": "qwen/qwen3-embedding-8b",
+  "response_identity": "docs/contracts/model-budget/embedding-response-identity.json",
+  "provider": "nebius/bf16",
+  "dimension": 4096,
+  "encoding": "原float32归一化，native float请求；不改模型/供应商/语料/融合/77组网格或原tie规则。",
+  "calls": {
+    "maximum_paid_posts": 90,
+    "batch_size": 4,
+    "documents": 338,
+    "queries": 20,
+    "maximum_total_reserved_micro_cny_if_all_attempts_uncertain": 1466368,
+    "per_batch": "每个输入4096微元，上限证明沿用模型最大上下文。真实每批独立reserve/send/settle；未知收费完整保留并立即停后续批，不重试。共用现有project20CNY账本及原12微元收费，不创建新额度。"
+  },
+  "authority": "用户授权完成真实语义检索及20CNY共享总上限；小张按本机范围冻结该明确开发用途，不激活默认服务/公开API或schema9。",
+  "transport": "固定现有OpenRouter/Google DoH/严格CA/SAN/SNI/Host/原生公网/IP固定/无代理、重定向或fallback。每批采用明确离线document8秒总预算，不将开发query批量嵌入当在线query1.5秒或C3性能证据；原在线限制不变。元数据免费无认证GET先确认固定provider/价格。 独立显式整轮最多900秒（90×8秒+元数据/文件/清理余量），不是原完整gate或在线请求时限的修改；检查入口不调用该付费命令。",
+  "reservation_binding": "显式新development-calibration-v1.json私有系统目录wx/fsync once marker，绑定合同/完整输入plan SHA、固定90个新attempt ID及真实project identity。必须核对V3成功原件/向量SHA、其私有marker和真实已settled6微元记录。原V1/V2/V3 marker/全部收费和任何预留不删；不按output重建预算或重发已开始批次。",
+  "calibration": "只在全部90批成功且真实账单/源/向量一致后计算开发集77组。按precommit等权RRF60/候选100；文档稳定(document_key,unit)顺序，keyword仍完整query二进制大小写敏感literal，vector精确float64点积、归一化f32；top1>=cosine且top1-top10>=gap才允许vector候选。hybrid在vector不合格时只保留实际literal候选；否则合并两侧候选，各侧1/(60+rank)求和，稳定出处顺序破同分。主阈值按hybrid开发F1→Recall5→MRR10→少false-answer→高cosine→高gap选；vector同阈值另报。阈值结果fsync封存后正式只跑一次，不用正式分调参。",
+  "resources": "固定Python3.14.10镜像、UID65532、只读root、capdrop/no-new-privileges、128MiB/1CPU/32PIDs/16MiB noexec tmpfs；只挂准确源码、无gold的plan、真实project卷和本轮输出。密钥只stdin一次，不进环境/参数/报告；chat字段不导出。",
+  "failure": "任何缺批/重复输入/模型或维度/不明费用/错误scope/SHA/超时/文件写失败均非零，不生成已封存阈值，不回收已收费或未知预留。已得到的可信USD/tokens也在后续向量验证失败时保留。按批持久保存进度/安全错误，无原HTTP body/密钥日志。",
+  "cleanup": "只清理本轮准确自身容器和网络；保留真实project账本/私有once marker与输出原件，不动持有人库/预览。",
+  "completion": "仅完成开发阈值准备，不是C1.2完整合同/索引发布/HTTP权限/正式质量性能验收；所有清单据真实后续证据另勾。"
+}

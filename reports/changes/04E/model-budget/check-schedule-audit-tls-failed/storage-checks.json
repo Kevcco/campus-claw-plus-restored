@@ -1,0 +1,76 @@
+{
+  "start": "2026-11-18T15:57:31.547Z",
+  "time": "2026-11-18T15:59:46.632Z",
+  "concurrency": 2,
+  "sources": [
+    {
+      "path": "package.json",
+      "sha256": "0c2dd2e59eb964d799d9af878a7601c80f809affa0e71c023ad330914831f431"
+    },
+    {
+      "path": "scripts/gate-runner.mjs",
+      "sha256": "9b9e3005ab82e88e320a9f92cbc8aa9677c53824feea61cd8cb3eb88405efe6d"
+    },
+    {
+      "path": "scripts/check-batch-runner.mjs",
+      "sha256": "773b682e06057e5294da6292d39cdbe376c8abc3381203974b3119e55044d7db"
+    },
+    {
+      "path": "scripts/check-storage-integration.mjs",
+      "sha256": "2b04be8cc51c92dbf7748ce203f9ae7ed3f0eaf28db3619d21ae2354919c4ae5"
+    }
+  ],
+  "exitCode": 0,
+  "results": [
+    {
+      "name": "check:document-storage-contract",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 26275
+    },
+    {
+      "name": "check:ocr-revisions",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 21659
+    },
+    {
+      "name": "check:ocr-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 51856
+    },
+    {
+      "name": "check:ocr-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 20434
+    },
+    {
+      "name": "check:ocr-image-storage",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 19127
+    },
+    {
+      "name": "check:ocr-image-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 69235
+    },
+    {
+      "name": "check:ocr-image-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 22094
+    }
+  ],
+  "notRun": []
+}

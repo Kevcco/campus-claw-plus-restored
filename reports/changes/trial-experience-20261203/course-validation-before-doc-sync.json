@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-03",
+  "scope": "Portable Docker installation and bounded risk checks; original classroom unchanged; no new full-site release gate.",
+  "previous_validation": "reports/changes/bounded-risk-load-20261203/course-validation-before-portable.json",
+  "openspec": {
+    "command": "npx --no-install openspec validate make-docker-installation-portable --strict",
+    "exit_code": 0
+  },
+  "risk_run": {
+    "command": "python scripts/campus.py check",
+    "run_id": "campus-risk-45ef3b53450e",
+    "exit_code": 0,
+    "duration_seconds": 139.824,
+    "measured_requests": 36146,
+    "errors": 0,
+    "source_hashes_verified": true,
+    "original_containers_unchanged": true,
+    "running_after": 8
+  },
+  "installation": {
+    "success": true,
+    "model_calls": 0,
+    "checks": [
+      "host HTTPS with CA and hostname verification",
+      "frontend application served",
+      "both roles login, session policy and settings",
+      "personal configuration stored without key echo; other account cannot read it",
+      "teacher publishes assignment, student submits, teacher reads answer",
+      "platform model request explicitly refused without credentials",
+      "restart preserves credentials, database, settings and pre-restart sessions"
+    ],
+    "repeat_up_preserves_private_files": true,
+    "stop_preserves_volume": true
+  },
+  "preservation": {
+    "original_containers_unchanged": true,
+    "original_private_files_unchanged": true,
+    "original_private_file_count": 206,
+    "running": 8,
+    "stopped": 123,
+    "test_containers_removed": 8,
+    "test_image_tags_removed": 9,
+    "test_networks_removed": 8,
+    "test_database_volume_removed": true,
+    "test_oom": false
+  },
+  "unit_tests": {
+    "windows": 27,
+    "linux_container_script_tests": 16
+  },
+  "render": {
+    "source": "report.md",
+    "source_sha256": "ff66d2748c9ed332ac2600a7327967f44a3b580e1ba0293232a15c61469af726",
+    "pages": 2,
+    "six_sections_present": true,
+    "rendered_images": [
+      "output/course-report-preview/page-1.png",
+      "output/course-report-preview/page-2.png"
+    ],
+    "pdf_sha256": "1424a252abe859f8544886514e59c053014de1f1254c90934498235707f07441"
+  },
+  "visual_review": "Both rendered A4 pages inspected: six sections and updated tables complete.",
+  "public_secret_scan": {
+    "command": "node scripts/check-public-secrets.mjs",
+    "status": "passed",
+    "exit_code": 0,
+    "files": 5751,
+    "bytes": 295078976,
+    "private_receipt": "output/public-secret-scan/campus-public-scan-4d9ac9cc968d/results.json",
+    "document_hashes_match_scanned_inputs": true,
+    "receipt_note": "This generated validation receipt was finalized after the scan; implementation, documents and report are unchanged from the scanned snapshot."
+  },
+  "artifacts": [
+    {
+      "path": "report.md",
+      "sha256": "ff66d2748c9ed332ac2600a7327967f44a3b580e1ba0293232a15c61469af726"
+    },
+    {
+      "path": "INSTALL.md",
+      "sha256": "40c12c6ba44098db2cbfa92c1fd9f59d0b157e7aa8f1a08160c40b47daec7ac2"
+    },
+    {
+      "path": "reports/course/ai-checklist.md",
+      "sha256": "d121893b0d6baa44d7e06eb063f6f5d65fe8425ec635249fae7c2a6494592469"
+    },
+    {
+      "path": "reports/course/code-guide.md",
+      "sha256": "a75570211352b6743be3a93020dd4f6924efd672417a392d0d511333039c387f"
+    },
+    {
+      "path": "reports/course/load-results.md",
+      "sha256": "d78e6cc40d6aebf087fa11d87c2aeacf1882674b8e9566b874c9d8a1533fb9bb"
+    },
+    {
+      "path": "reports/course/README.md",
+      "sha256": "a987ce14e9df9ece39f9137ffde3a9f4f4e0d66c1f98cc9f05aa40260bbc476a"
+    },
+    {
+      "path": "reports/course/review-records.md",
+      "sha256": "d6f5735aa2567a53c99267be19b249c6d41cd0feea26d21263010871d7f0eb28"
+    },
+    {
+      "path": "reports/course/risk-checks.md",
+      "sha256": "8fe38cec5b2ff6c79ee0ef38b38f6b1c9ca7198c56dc0f4c2aeb249071f6e3fe"
+    },
+    {
+      "path": "reports/changes/portable-docker-20261203/README.md",
+      "sha256": "e5f856eb42b17e5fd081174a5bb25958135e5ca97c44dd8b0308de1eb0627751"
+    }
+  ],
+  "pending_user_metadata": [
+    "group number",
+    "other member names and actual responsibilities",
+    "video URL",
+    "whole-team historical AI generation declaration"
+  ],
+  "not_performed": [
+    "second physical machine installation",
+    "ARM installation",
+    "new full release gate",
+    "new image vulnerability scan",
+    "paid model calls",
+    "original classroom deployment",
+    "video upload or course submission",
+    "git stage/commit/push"
+  ],
+  "documents": 7,
+  "local_links_checked": 40,
+  "issues": []
+}

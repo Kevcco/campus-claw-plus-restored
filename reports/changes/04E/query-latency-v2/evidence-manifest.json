@@ -1,0 +1,1011 @@
+{
+  "owner": "小张",
+  "native_exit_code": 0,
+  "scope": "用户授权query5秒/public6秒后的真实Go应用HTTPS/SQL/模型联验；非默认Nginx/浏览器/OS kill/完整gate/C3",
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "native_requests": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "74b0e03c3db74f018cd95e7ef7e2d9dc",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1546.111,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1544.359,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.068,
+        "connect_tls_ms": 0.433,
+        "send_ms": 8.012,
+        "headers_ms": 1101.413,
+        "body_ms": 412.973,
+        "response_bytes": 88373
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "cc4eaf77eb4e44ca84f191b1d3d76e6a",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 2150.174,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 2149.637,
+        "stage": "complete",
+        "operation_budget_seconds": 5,
+        "dns_ms": 0.049,
+        "connect_tls_ms": 0.373,
+        "send_ms": 6.372,
+        "headers_ms": 1196.864,
+        "body_ms": 925.592,
+        "response_bytes": 88392
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "280526f9146842d0b1ef9ec2c3b9431e",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 2284.67,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 2284.024,
+        "stage": "complete",
+        "operation_budget_seconds": 5,
+        "dns_ms": 0.083,
+        "connect_tls_ms": 0.334,
+        "send_ms": 5.666,
+        "headers_ms": 1052.263,
+        "body_ms": 1206.032,
+        "response_bytes": 88392
+      }
+    }
+  ],
+  "metadata": {
+    "completed": true,
+    "document_artifacts": 1,
+    "hybrid_duration_ms": 2305,
+    "job_id": "1",
+    "maximum_provider_attempts": 3,
+    "parser": "synthetic protocol fixture with self-authored text; provider is native",
+    "query_requests": 2,
+    "settled_document_intents": 1,
+    "vector_duration_ms": 2173
+  },
+  "validated_dual_path_responses": 27,
+  "native_source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "native_cleanup": [
+    {
+      "resource": "campus-semantic-project-33a6a4707443-client",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443-gateway",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443-mysql",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443-data",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443-model",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443-egress",
+      "exit_code": 0
+    },
+    {
+      "resource": "campus-semantic-project-33a6a4707443:mysql",
+      "exit_code": 0
+    }
+  ],
+  "tests_each_platform": 62,
+  "gateway_each_platform": 26,
+  "old_failures_preserved": true,
+  "unknown_released": false,
+  "members": [
+    {
+      "member": "native-v4/1.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/1.txt",
+      "bytes": 111,
+      "sha256": "a731c2a4a95b1caf058d9193f3f70b440334a71b57fa1b8c9b1895a72891f7d2"
+    },
+    {
+      "member": "native-v4/10.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/10.txt",
+      "bytes": 65,
+      "sha256": "6e9fad40da180797cbcefca2b6acc5d08f7fe275ac6ed0b84ec57cf0f539217b"
+    },
+    {
+      "member": "native-v4/11.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/11.txt",
+      "bytes": 65,
+      "sha256": "615908f40ad321b504d783ccc6b316cce24dd4279c7b787d42f0589f6c7f9673"
+    },
+    {
+      "member": "native-v4/12.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/12.txt",
+      "bytes": 65,
+      "sha256": "11d3856eb0f3863a51023bb55867a483da3d205e82b73b70c37cd29ef1d18aaa"
+    },
+    {
+      "member": "native-v4/13.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/13.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "native-v4/14.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/14.txt",
+      "bytes": 45,
+      "sha256": "6800c3801367ed43ed5c29410276b2dfa298c03d727224de68afbfe2fde877bf"
+    },
+    {
+      "member": "native-v4/15.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/15.txt",
+      "bytes": 65,
+      "sha256": "97256863d616fba10747008def1f4874efcd40445556e0694c023a5c08336358"
+    },
+    {
+      "member": "native-v4/16.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/16.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "native-v4/17.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/17.txt",
+      "bytes": 1086,
+      "sha256": "5589324a296d8b07c4a92b746668f4bf065e32b560832d4a72f473c4f26d6664"
+    },
+    {
+      "member": "native-v4/18.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/18.txt",
+      "bytes": 701,
+      "sha256": "b6ebc67bb3ec5dbb79a4e8de6ca63ca47831a295c5d15271b3fc25a69d0760f9"
+    },
+    {
+      "member": "native-v4/19.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/19.txt",
+      "bytes": 548,
+      "sha256": "4ce9ab11daaef29ae1bbb052d5ae6a8c101697a429df37a273b12d27b3d72d63"
+    },
+    {
+      "member": "native-v4/2.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/2.txt",
+      "bytes": 56,
+      "sha256": "2f3f05c18e337ac03dbe5fccf713e4ea2c82fec639a6da45564b78cbc068d73e"
+    },
+    {
+      "member": "native-v4/20.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/20.txt",
+      "bytes": 659,
+      "sha256": "cfb358f2a608e4a9f676050c29aaa6c55db76c7e80e9ea3614307846179c950c"
+    },
+    {
+      "member": "native-v4/21.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/21.txt",
+      "bytes": 100,
+      "sha256": "2afec8743c99587dc2d021410761993716986929a53bb3ff6baebaebb1e216b8"
+    },
+    {
+      "member": "native-v4/22.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/22.txt",
+      "bytes": 497,
+      "sha256": "81dcd457c0569843b910dc076963de5603de14cae76ca1be41d86a867b646a6d"
+    },
+    {
+      "member": "native-v4/3.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/3.txt",
+      "bytes": 6534,
+      "sha256": "b7ce39be6d1f738e41337e1763ed90f7372d2210efb77ca7c94553506bbc424a"
+    },
+    {
+      "member": "native-v4/4.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/4.txt",
+      "bytes": 89,
+      "sha256": "488fb60d170ebcce7abf0a92e9f2a1c40c3d2e28353b6ab3ebb1c7e8ed188fc4"
+    },
+    {
+      "member": "native-v4/5.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/5.txt",
+      "bytes": 72,
+      "sha256": "86b3b251a2b85e9972f9a8c9d050bcf8d1db9e560dd32fb45e0bddddc6095e4b"
+    },
+    {
+      "member": "native-v4/6.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/6.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "native-v4/7.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/7.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "native-v4/8.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/8.txt",
+      "bytes": 65,
+      "sha256": "907be43e6807328fa9f6c44a9e98877cd895070e8f6003d09f01b2793e735831"
+    },
+    {
+      "member": "native-v4/9.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/9.txt",
+      "bytes": 65,
+      "sha256": "c6f532237df41ef7ac5be3927f1d5af44dbe51612c0b0afe43a5c8c57411c7f6"
+    },
+    {
+      "member": "native-v4/gateway-logs.txt",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/gateway-logs.txt",
+      "bytes": 1662,
+      "sha256": "2983d668d1d7a6523245f5d666f9ea0dec183e4044f58b8afc7c1b9cbf7ba191"
+    },
+    {
+      "member": "native-v4/results.json",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/results.json",
+      "bytes": 65350,
+      "sha256": "f34a69d6417d5b24bd0d44467beb3e04981c93fed0945df8e542b6ae1e451059"
+    },
+    {
+      "member": "native-v4/evidence/semantic-runtime-project.json",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/evidence/semantic-runtime-project.json",
+      "bytes": 6887,
+      "sha256": "5f09affdf0c6dae753f7421500688b67ca4ef27b179e4589007ff8b27f328117"
+    },
+    {
+      "member": "native-v4/backend/internal/integration/semanticruntime/project_test.go",
+      "origin": "output/semantic-project/campus-semantic-project-f6e811aea153/backend/internal/integration/semanticruntime/project_test.go",
+      "bytes": 3941,
+      "sha256": "990367ebe456663902b638dbaafae403f8274abacbf4f6446695e1b8481e6742"
+    },
+    {
+      "member": "native-v4/marker.json",
+      "origin": "output/semantic-project/attempt-v4.json",
+      "bytes": 297,
+      "sha256": "58cc3c83d32cadf5f0c3032f6bca7a0321478894e1b3e3fe79990af9596c9075"
+    },
+    {
+      "member": "native-v4/plan.json",
+      "origin": "docs/contracts/semantic-v1/project-smoke-v4.json",
+      "bytes": 2753,
+      "sha256": "362d4827564ae580f37da8c36bc60bdea813d786cc5dd4ee838d3bc0d752e286"
+    },
+    {
+      "member": "native-v5/1.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/1.txt",
+      "bytes": 111,
+      "sha256": "d92b569d817ff6975a7c33e79e5611f26d26f0f95a8073171b76039354e062ff"
+    },
+    {
+      "member": "native-v5/10.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/10.txt",
+      "bytes": 65,
+      "sha256": "eff0e3028761178881f6e31ce494395529f75afe821d95c1006e4bf54643c099"
+    },
+    {
+      "member": "native-v5/11.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/11.txt",
+      "bytes": 65,
+      "sha256": "2dbab2753c879f0d551dc770d5417e86499eba78e7b152515a7b520cc4ffa6b1"
+    },
+    {
+      "member": "native-v5/12.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/12.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "native-v5/13.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/13.txt",
+      "bytes": 45,
+      "sha256": "7fe73382ffce8a34adca777737ddb446b9a941676a6048993089bd1e40d221c9"
+    },
+    {
+      "member": "native-v5/14.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/14.txt",
+      "bytes": 65,
+      "sha256": "fef59b79a35453808ad15109cda7bf15ec443278e085795e617769cee63a6d80"
+    },
+    {
+      "member": "native-v5/15.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/15.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "native-v5/16.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/16.txt",
+      "bytes": 1086,
+      "sha256": "c8e8549e81f12de254aa48eff473d55925fd49410c412781aaf4e7cb02877399"
+    },
+    {
+      "member": "native-v5/17.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/17.txt",
+      "bytes": 701,
+      "sha256": "9a2ee4a5a232ce942d3ea80dd68167349c2d3b579e7140068ddf1c637e84e032"
+    },
+    {
+      "member": "native-v5/18.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/18.txt",
+      "bytes": 548,
+      "sha256": "3b63942ea266d99f2204fb06ca28c13f4140d4b18efef3929ef10c325c737ea0"
+    },
+    {
+      "member": "native-v5/19.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/19.txt",
+      "bytes": 364,
+      "sha256": "fabfbd6dfe2e604d74e4e0937685b892dc63a6fe60bc02a794a2f725dba80d4c"
+    },
+    {
+      "member": "native-v5/2.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/2.txt",
+      "bytes": 56,
+      "sha256": "2f3f05c18e337ac03dbe5fccf713e4ea2c82fec639a6da45564b78cbc068d73e"
+    },
+    {
+      "member": "native-v5/20.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/20.txt",
+      "bytes": 100,
+      "sha256": "48d4a91833a773a4899356836f23fe568a3ad8554949667bee169547344940fa"
+    },
+    {
+      "member": "native-v5/21.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/21.txt",
+      "bytes": 494,
+      "sha256": "7c0f20eeff2419c6b8939b2ba75c4267867a33ba78571c6f657db2c8c97c8b43"
+    },
+    {
+      "member": "native-v5/3.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/3.txt",
+      "bytes": 6524,
+      "sha256": "e9f1c9206c837c977c86e869c7e6be8ec3c8beeec5f01ced6cb99991f1649e76"
+    },
+    {
+      "member": "native-v5/4.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/4.txt",
+      "bytes": 72,
+      "sha256": "86b3b251a2b85e9972f9a8c9d050bcf8d1db9e560dd32fb45e0bddddc6095e4b"
+    },
+    {
+      "member": "native-v5/5.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/5.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "native-v5/6.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/6.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "native-v5/7.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/7.txt",
+      "bytes": 65,
+      "sha256": "b3782710150bea9ea33ed3e482dbd92d860d93adb94279c4433089059f2b594b"
+    },
+    {
+      "member": "native-v5/8.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/8.txt",
+      "bytes": 65,
+      "sha256": "6ea6b1fbf7e420d5e43aa29825cd4ff22bcac2bee2566a3d43fd16b836d00152"
+    },
+    {
+      "member": "native-v5/9.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/9.txt",
+      "bytes": 65,
+      "sha256": "04a020ae7f7601c2fdd851971a3b29d0db84feaabd9bd2aa8891f646ee89e3ef"
+    },
+    {
+      "member": "native-v5/gateway-logs.txt",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/gateway-logs.txt",
+      "bytes": 2469,
+      "sha256": "d85c513535a4ffea4c581d192c32e6e71e9b51f72e272a71e8f4118fe6fe615e"
+    },
+    {
+      "member": "native-v5/results.json",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/results.json",
+      "bytes": 65874,
+      "sha256": "63e3f039cd32f87828a8370bbe988ee2a3f50cec8f8718adbc0b17034b74af91"
+    },
+    {
+      "member": "native-v5/evidence/semantic-runtime-project.json",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/evidence/semantic-runtime-project.json",
+      "bytes": 8532,
+      "sha256": "0c9b5d91439eaba9ba87d25e5317bfcc9769098a81584f5defa2b5c7ad89ca84"
+    },
+    {
+      "member": "native-v5/backend/internal/integration/semanticruntime/project_test.go",
+      "origin": "output/semantic-project/campus-semantic-project-33a6a4707443/backend/internal/integration/semanticruntime/project_test.go",
+      "bytes": 4221,
+      "sha256": "69c5bfea2267a53ce46880ad925c93accbd5fc93a21920cf0ef217bf66f92cdc"
+    },
+    {
+      "member": "native-v5/marker.json",
+      "origin": "output/semantic-project/attempt-v5.json",
+      "bytes": 297,
+      "sha256": "3d01729abb1c08aaee007d8efc5f3767f4078cba9ce9a157c55556a7b39dab0d"
+    },
+    {
+      "member": "native-v5/plan.json",
+      "origin": "docs/contracts/semantic-v1/project-smoke-v5.json",
+      "bytes": 3116,
+      "sha256": "108fde439fc2a319f2171cf682837e81d543eadcdb73e146d9e0085f31957391"
+    },
+    {
+      "member": "query-timing-v1/1.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/1.txt",
+      "bytes": 89,
+      "sha256": "5c0bca0af33adf693b6644f3540385dcd23b0beef23c24d69dff989b326cbd53"
+    },
+    {
+      "member": "query-timing-v1/10.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/10.txt",
+      "bytes": 328,
+      "sha256": "289862103b76966f46cf7d5228dd165d6a28375349b64c820c0bb6e2921fdcb7"
+    },
+    {
+      "member": "query-timing-v1/11.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/11.txt",
+      "bytes": 1104,
+      "sha256": "73eb73e53eb8b5b0c4404377656fb9a09c9b0b4f2ef0f4e0638c4a1233e3d86e"
+    },
+    {
+      "member": "query-timing-v1/12.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/12.txt",
+      "bytes": 1771,
+      "sha256": "293955b49b8030d883c387371fd2e504c782819b4dba904839fc36344afb3850"
+    },
+    {
+      "member": "query-timing-v1/13.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/13.txt",
+      "bytes": 105,
+      "sha256": "d5807fea5f88a3965e952473790d1fc32b20484fc6a3a84f27124fd71d9da8c0"
+    },
+    {
+      "member": "query-timing-v1/14.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/14.txt",
+      "bytes": 389,
+      "sha256": "ffe225616edd950512a78afde5a591687073570739759af93ecdbd3c279aef0e"
+    },
+    {
+      "member": "query-timing-v1/15.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/15.txt",
+      "bytes": 640,
+      "sha256": "75b7a8b061da9cfa84e3151eac0278b102f1fff422b07f72dfa671f583bd28cc"
+    },
+    {
+      "member": "query-timing-v1/2.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/2.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "query-timing-v1/3.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/3.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "query-timing-v1/4.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/4.txt",
+      "bytes": 65,
+      "sha256": "16c08068be0fc6d67535a4c6bea1d13a771b954edc10b51a400fe5887cf309b6"
+    },
+    {
+      "member": "query-timing-v1/5.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/5.txt",
+      "bytes": 65,
+      "sha256": "3175181a3be5a313d802215fb2a63276a924f56ec913d6a04ecc824392575c05"
+    },
+    {
+      "member": "query-timing-v1/6.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/6.txt",
+      "bytes": 65,
+      "sha256": "36409319edcf92f18e2bbf09a0d4137ef72b149c284408115251fe4b992cb705"
+    },
+    {
+      "member": "query-timing-v1/7.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/7.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "query-timing-v1/8.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/8.txt",
+      "bytes": 50,
+      "sha256": "dcc561b075d0e3fa99cfc337f36c94f1dbf621faf3a64e60b40fa90f5463bf9f"
+    },
+    {
+      "member": "query-timing-v1/9.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/9.txt",
+      "bytes": 65,
+      "sha256": "e84c3f5b4ffc274656d61cf49ba314978a2120ea5da9e580399c4cb0b7f9077d"
+    },
+    {
+      "member": "query-timing-v1/results.json",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-3117ca97e44d/results.json",
+      "bytes": 4374,
+      "sha256": "6c91e23cc1a3979fe727ee115ae5aa79c3bb0fa1b35dbb3ba0138910ebb04fc2"
+    },
+    {
+      "member": "query-timing-v1/marker.json",
+      "origin": "output/semantic-query-timing/attempt-v1.json",
+      "bytes": 350,
+      "sha256": "8a1207e525d8e390416339ae0185d0736861415ef670e049b33a83aaca985c70"
+    },
+    {
+      "member": "query-timing-v2/1.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/1.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "query-timing-v2/10.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/10.txt",
+      "bytes": 65,
+      "sha256": "7ea835c3dd821bb02c9080a0f9cb5893ec89464fb048f8757473f3db3d59adea"
+    },
+    {
+      "member": "query-timing-v2/11.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/11.txt",
+      "bytes": 328,
+      "sha256": "186616900f2e470a664f5fb06218ed312cba92dc8bd6ade0a674b65c46ff88c5"
+    },
+    {
+      "member": "query-timing-v2/12.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/12.txt",
+      "bytes": 1104,
+      "sha256": "c871c5100f13a2f1cf362151273149b9dd74c36769e44c3e7fe7ee23faa9ac8e"
+    },
+    {
+      "member": "query-timing-v2/13.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/13.txt",
+      "bytes": 125,
+      "sha256": "40105a4cd173300ed460f8256f730815fc3f92261f950fc2846c752a388a77a3"
+    },
+    {
+      "member": "query-timing-v2/14.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/14.txt",
+      "bytes": 105,
+      "sha256": "4482cc7fb2657e09fd1cddba74dc236c390c76df949c0dc12ad6591f1c14b778"
+    },
+    {
+      "member": "query-timing-v2/15.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/15.txt",
+      "bytes": 389,
+      "sha256": "006c19d213f76b19960651b80e7fa1b20470e3a85dfc274b9d60adfa27dd26d0"
+    },
+    {
+      "member": "query-timing-v2/16.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/16.txt",
+      "bytes": 1100,
+      "sha256": "92544d48238379dc37273593dfc7433d05816e52ed55e230952591b1fa2da37d"
+    },
+    {
+      "member": "query-timing-v2/2.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/2.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "query-timing-v2/3.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/3.txt",
+      "bytes": 663,
+      "sha256": "7993a7925bb500c9dc170b701a0e65b9ac100966e1074ebfaf3bc950a520b988"
+    },
+    {
+      "member": "query-timing-v2/4.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/4.txt",
+      "bytes": 787,
+      "sha256": "2f72ea01cb419969c77f4ec1f94ccfec61c6a445d4a199860ee26bbe365a6c75"
+    },
+    {
+      "member": "query-timing-v2/5.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/5.txt",
+      "bytes": 65,
+      "sha256": "40dd1e0911689b9b988e541b9158c5ece2acffe4c5c4ca03e3a0880560daf8cc"
+    },
+    {
+      "member": "query-timing-v2/6.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/6.txt",
+      "bytes": 65,
+      "sha256": "dcbd563d921f55353c144fe1a478f1e9a4c891b8eeb08b33b5eee030f53dec9f"
+    },
+    {
+      "member": "query-timing-v2/7.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/7.txt",
+      "bytes": 65,
+      "sha256": "9285c8966001cabb58860d304f04b4e6bc744fa942ddf78a6147738b80345c10"
+    },
+    {
+      "member": "query-timing-v2/8.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/8.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "query-timing-v2/9.txt",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/9.txt",
+      "bytes": 50,
+      "sha256": "a3bf23065c5f8327bf960599d989bf708644c53d9d6ba6691c2c1c8726785f19"
+    },
+    {
+      "member": "query-timing-v2/results.json",
+      "origin": "output/semantic-query-timing/campus-semantic-query-timing-7dc36f1ec8f9/results.json",
+      "bytes": 5410,
+      "sha256": "015a9bc05d2c16cf2b39cae9ef32a9a6261a1d062988038f93eb7af3c96141de"
+    },
+    {
+      "member": "query-timing-v2/marker.json",
+      "origin": "output/semantic-query-timing/attempt-v2.json",
+      "bytes": 350,
+      "sha256": "aeac6d89230327fb43e2a61b1ada6da4cce16ca0014f05a2e37b8af1028a0261"
+    },
+    {
+      "member": "query-timing-v1/readonly-unsent-proof.json",
+      "origin": "output/semantic-query-timing/unsent-v1-readonly-proof.json",
+      "bytes": 456,
+      "sha256": "389e8f9b15bd43d16a5000c81614c4e51aadd22fc3d60fedae02880b00d30a02"
+    },
+    {
+      "member": "components62/address-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/address-red.txt",
+      "bytes": 803,
+      "sha256": "ee7afbc6c2ca745273181a496c2565c56f8f6b13808ae4eba40398012f68d327"
+    },
+    {
+      "member": "components62/address-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/address-restored.txt",
+      "bytes": 226,
+      "sha256": "59a1ac8d3605b8bab03bc0ff07e7b195f7ae8c813120019a9fe07183265e22f9"
+    },
+    {
+      "member": "components62/certificates.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/certificates.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "components62/identity-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/identity-red.txt",
+      "bytes": 817,
+      "sha256": "f601e83a33ae607ef9539e9cfcf186ff766dc612defa5e6a69dccddc2df875bd"
+    },
+    {
+      "member": "components62/identity-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/identity-restored.txt",
+      "bytes": 233,
+      "sha256": "11c3cfcad1f92cef2dccb1dd57ac4f9887da1f69074d5b2e5c4d4f9680e39014"
+    },
+    {
+      "member": "components62/pool-ownership-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/pool-ownership-red.txt",
+      "bytes": 886,
+      "sha256": "8b2e702ec88d689ebe60e0f8b679c06e01ce08c93d6ea8df5992206709fa4151"
+    },
+    {
+      "member": "components62/pool-ownership-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/pool-ownership-restored.txt",
+      "bytes": 264,
+      "sha256": "ec6411095293544cd1dfbea613f78894660352c0be84d7bed639de7fb5e67255"
+    },
+    {
+      "member": "components62/pool-response-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/pool-response-red.txt",
+      "bytes": 925,
+      "sha256": "ac67aa268377410db500be1e1ac2ff52796e3feb8770bc098a8605fa3cd7623b"
+    },
+    {
+      "member": "components62/pool-response-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/pool-response-restored.txt",
+      "bytes": 270,
+      "sha256": "33cafd333667a80409eb87159d2a2bcf9a097b4b67fb455342c60ea61caae3f1"
+    },
+    {
+      "member": "components62/price-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/price-red.txt",
+      "bytes": 926,
+      "sha256": "7707450947b6b827523380df67cbdf544bd750348fd1a45f429edb6a8f69461d"
+    },
+    {
+      "member": "components62/price-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/price-restored.txt",
+      "bytes": 270,
+      "sha256": "358c995b08c7c219b15303037ae2d61871e6accb7202a81bd969efa7d1227c9e"
+    },
+    {
+      "member": "components62/receipt-cap-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/receipt-cap-red.txt",
+      "bytes": 930,
+      "sha256": "ec2126b0366826b2637c0f43b8c95815c81b50d27f4b42efaf573fae5d044a26"
+    },
+    {
+      "member": "components62/receipt-cap-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/receipt-cap-restored.txt",
+      "bytes": 260,
+      "sha256": "5d2fa6e1a2fd4cefa125f7f9a2422590140239a2d46db95bb8622be2a13fe86c"
+    },
+    {
+      "member": "components62/tests.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/tests.txt",
+      "bytes": 10362,
+      "sha256": "4400d1527407fc14dd1e6689f7b9d917d72537dbc94fe42f3fd9751f0a72090b"
+    },
+    {
+      "member": "components62/timer-red.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/timer-red.txt",
+      "bytes": 831,
+      "sha256": "42ae1e35fad3f89748d1f54b754c576d7ea8c5558c496d66a7308619f7bc4773"
+    },
+    {
+      "member": "components62/timer-restored.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/timer-restored.txt",
+      "bytes": 238,
+      "sha256": "86550c52ebed16f08e2954f395307ee83356e129c26131c2fec14a3ffd7f40eb"
+    },
+    {
+      "member": "components62/windows.txt",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/windows.txt",
+      "bytes": 10454,
+      "sha256": "2e1cca5a41c049eecfbe842606e06f4d1d894c127adddc3072c7e62faf875d9c"
+    },
+    {
+      "member": "components62/results.json",
+      "origin": "output/embedding-component/campus-embedding-component-08612f16e5d8/results.json",
+      "bytes": 9801,
+      "sha256": "564b549b2ae5f42dff46a0149d1673f8a8c823923107808c97fc8376ba9ff562"
+    },
+    {
+      "member": "gateway26/auth-red.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/auth-red.txt",
+      "bytes": 4387,
+      "sha256": "36ff7db3546eea012dd48e6e9947b691dc94c0334fbdcd1cf81ca50a08e9e0cd"
+    },
+    {
+      "member": "gateway26/auth-restored.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/auth-restored.txt",
+      "bytes": 3835,
+      "sha256": "1f00b7c5efca91b50560d50c9480ab4037e6b9a8790a19a5e32a3f04569bd24c"
+    },
+    {
+      "member": "gateway26/linux.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/linux.txt",
+      "bytes": 3835,
+      "sha256": "d759fc409e0652d4ae06304d48dca8bde3a3a257b730d30978c0781801547383"
+    },
+    {
+      "member": "gateway26/source-input-red.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/source-input-red.txt",
+      "bytes": 5147,
+      "sha256": "1b3828524210819ca4a613da064b1b3970d3003dfd1396af1ef5f9be7ad628a9"
+    },
+    {
+      "member": "gateway26/source-input-restored.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/source-input-restored.txt",
+      "bytes": 3835,
+      "sha256": "759a4a27f54202c2afdfba5179107a0ab2a4ab9d14fe6c91ccd79238b5c167eb"
+    },
+    {
+      "member": "gateway26/timing-stage-red.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/timing-stage-red.txt",
+      "bytes": 4614,
+      "sha256": "a14682d3a959626ed267055f31c03743ddda47790184998eb16ac582e320200d"
+    },
+    {
+      "member": "gateway26/timing-stage-restored.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/timing-stage-restored.txt",
+      "bytes": 3835,
+      "sha256": "2b0e98fa7ba60f3ae32ef0d15847e5bc290fdfee9878328b90fcc2afb232fad0"
+    },
+    {
+      "member": "gateway26/windows.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/windows.txt",
+      "bytes": 3866,
+      "sha256": "d71297bc548db7a09155b5a4c520f5f15b23c8e53bc812e098552c3f19b17e53"
+    },
+    {
+      "member": "gateway26/results.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-e2ba0cd80cfa/results.json",
+      "bytes": 7852,
+      "sha256": "8de3517bbe9e1ee8f51416ad437694870c0d9f1bdea78298b6840149860dac18"
+    },
+    {
+      "member": "gateway26-initial-failed/windows.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-c8183448525f/windows.txt",
+      "bytes": 4989,
+      "sha256": "7054fc5a211835b3dc793851ae4d6ef9832d2eef4553f52ddc59b922362f03ff"
+    },
+    {
+      "member": "gateway26-initial-failed/results.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-c8183448525f/results.json",
+      "bytes": 6618,
+      "sha256": "690cb3fef3696cca3d402d8a93ef76fd2858b9a404cab23884df73ce3f669f97"
+    },
+    {
+      "member": "read-boundary/normal.txt",
+      "origin": "output/query-latency-v2/read-guard/normal.txt",
+      "bytes": 739,
+      "sha256": "2ac94d4ec5657ea68c3aaa300ae9e66fb21729128b082a0b7fc6da409f269682"
+    },
+    {
+      "member": "read-boundary/read-reset-red.txt",
+      "origin": "output/query-latency-v2/read-guard/read-reset-red.txt",
+      "bytes": 944,
+      "sha256": "ab9838c80249ee64933a2af94a9df2edfa8e5b6e467502c66c649c8b5878e243"
+    },
+    {
+      "member": "read-boundary/restored.txt",
+      "origin": "output/query-latency-v2/read-guard/restored.txt",
+      "bytes": 739,
+      "sha256": "03a4f7d530a6b3483b6b02c55e8688773e63f58baed97b756b252f3e6203a601"
+    },
+    {
+      "member": "read-boundary/results.json",
+      "origin": "output/query-latency-v2/read-guard/results.json",
+      "bytes": 712,
+      "sha256": "be3a062e8397252e66d4c21493e39553dd69f827fa793092f773130fbbcf188d"
+    },
+    {
+      "member": "specific-review/recomputed-public-digests.json",
+      "origin": "output/query-latency-v2/public-digest-review.json",
+      "bytes": 2835,
+      "sha256": "8e97a2e5e8e92817ab6cf9e680e1c9eda1d13f1c62040beb5a821f114824dbd1"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/query-latency-v2.json",
+      "origin": "docs/contracts/semantic-v1/query-latency-v2.json",
+      "bytes": 5542,
+      "sha256": "86ddd864daf444e2635034db2dfbbfdc0bf23868660d918bebd44254ce36e446"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/runtime-timing-v1.json",
+      "origin": "docs/contracts/semantic-v1/runtime-timing-v1.json",
+      "bytes": 1740,
+      "sha256": "05fca14450bf4b303cb26c044348e993cd6c40fc2b3e04269427ce1cde58c4e7"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/query-latency-secret-review-v2.json",
+      "origin": "docs/contracts/semantic-v1/query-latency-secret-review-v2.json",
+      "bytes": 1090,
+      "sha256": "c39c7dc38f43707597f6842b62f0a0a61f9dbde5c2c29b2272f3af18d424f407"
+    },
+    {
+      "member": "sources/scripts/check-semantic-project.mjs",
+      "origin": "scripts/check-semantic-project.mjs",
+      "bytes": 18672,
+      "sha256": "4a6037843ec103a31b01b387105694c5b5c7eed4a998b51dabc2075d7ec5fb51"
+    },
+    {
+      "member": "sources/scripts/check-semantic-query-timing.mjs",
+      "origin": "scripts/check-semantic-query-timing.mjs",
+      "bytes": 10963,
+      "sha256": "9893726544874780ecee418767c38a7c61f2be45788eaac84f5b98f1bbff4c26"
+    },
+    {
+      "member": "sources/scripts/check-embedding-component.mjs",
+      "origin": "scripts/check-embedding-component.mjs",
+      "bytes": 12774,
+      "sha256": "e259249f13ba92a56a1b7cfe4aaa50cc90c5659a11bfb4c889c0c875503ea8e4"
+    },
+    {
+      "member": "sources/scripts/check-model-gateway.mjs",
+      "origin": "scripts/check-model-gateway.mjs",
+      "bytes": 5354,
+      "sha256": "8ce65741350387ac31291ae29c9d520f49585c0e43f1b5566d572972e490d015"
+    },
+    {
+      "member": "sources/scripts/contracts/semantic-runtime.mjs",
+      "origin": "scripts/contracts/semantic-runtime.mjs",
+      "bytes": 3682,
+      "sha256": "9b8f15bd91cf26dce48d89c55b0c7751b21ff36c6057a22cde265bb9311436ee"
+    },
+    {
+      "member": "sources/model-service/embeddings.py",
+      "origin": "model-service/embeddings.py",
+      "bytes": 16150,
+      "sha256": "e816db11ccad195c1eec780f149ae62f87b34cada197e74a9836505af9457ec7"
+    },
+    {
+      "member": "sources/model-service/gateway_core.py",
+      "origin": "model-service/gateway_core.py",
+      "bytes": 8839,
+      "sha256": "11ca5aa1c4872453ccc4c3bd00ee4cd0ca14c4a1b9e46ef827a0f02ccfc26e3f"
+    },
+    {
+      "member": "sources/model-service/gateway_http.py",
+      "origin": "model-service/gateway_http.py",
+      "bytes": 6514,
+      "sha256": "328ee7de07474b0a3d6bbb9b31be801d436cd7219ecad57c0cf810973577ea5a"
+    },
+    {
+      "member": "sources/model-service/test_query_wait.py",
+      "origin": "model-service/test_query_wait.py",
+      "bytes": 2252,
+      "sha256": "2985a8b2888be70759f0e6a143df3c800b60352d1e20dd9fee1320907b492bc7"
+    },
+    {
+      "member": "sources/model-service/test_gateway_timing.py",
+      "origin": "model-service/test_gateway_timing.py",
+      "bytes": 2649,
+      "sha256": "211376443bba6e1770bd5735ac5ac97f958828b53f14567a4ad2b3f6dedf5546"
+    },
+    {
+      "member": "sources/model-service/test_gateway_core.py",
+      "origin": "model-service/test_gateway_core.py",
+      "bytes": 5214,
+      "sha256": "b2e31ee93109a0f04c9ec194591eeb9aaca5d6cb2730f81871e2f5069145f655"
+    },
+    {
+      "member": "sources/backend/internal/semantic/search.go",
+      "origin": "backend/internal/semantic/search.go",
+      "bytes": 4840,
+      "sha256": "ce9747558f732e8b35dfd6177baad4a24f4572229be470433a6d29c8c521080f"
+    },
+    {
+      "member": "sources/backend/internal/semanticclient/client.go",
+      "origin": "backend/internal/semanticclient/client.go",
+      "bytes": 10427,
+      "sha256": "c06b62a81ff7853571a4e656b172637fbe32d29b5edf52af2c2283f7d636fc31"
+    },
+    {
+      "member": "sources/backend/internal/semanticclient/query_wait_test.go",
+      "origin": "backend/internal/semanticclient/query_wait_test.go",
+      "bytes": 1777,
+      "sha256": "4f12367865bed2b1725650fac8e45e37a44afc712049b5f85ca6a917e48d5a48"
+    },
+    {
+      "member": "sources/backend/internal/httpserver/semantic.go",
+      "origin": "backend/internal/httpserver/semantic.go",
+      "bytes": 7800,
+      "sha256": "fd797862065d4eafe86e74d150ed358deeeac749488484c502e8fb5f0d3e4624"
+    },
+    {
+      "member": "sources/backend/internal/httpserver/semantic_wait_test.go",
+      "origin": "backend/internal/httpserver/semantic_wait_test.go",
+      "bytes": 2042,
+      "sha256": "bcd5de41ed503155fea86ce13d1d6b86026d05318b9f45870f40cccc710db38e"
+    }
+  ],
+  "archive": {
+    "path": "originals.zip",
+    "sha256": "3648a5c67116b647956ee15364584994e203c94e1b68eab5d0210ec1d13d7493"
+  }
+}

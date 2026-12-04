@@ -1,0 +1,40 @@
+{
+  "scope": "Historical lifecycle positive tests only; validate current SHA against current formal plan first, then exact original bytes. Production validators still reject current candidates.",
+  "inputs": [
+    {
+      "path": "backend/internal/semanticclient/client.go",
+      "snapshot": "reports/changes/04E/document-wait/history-backend__internal__semanticclient__client.go",
+      "historical_sha256": "53d64a2dcc1a340e8e1407d03a7840358376b845921b6e73fb3cc390deb3f12b"
+    },
+    {
+      "path": "backend/internal/semanticclient/client_test.go",
+      "snapshot": "reports/changes/04E/document-wait/history-backend__internal__semanticclient__client_test.go",
+      "historical_sha256": "66d69a9f487f45ff1268e39d5a9ef943b01cfc16ab2183baacd6a9fbc60a3ef0"
+    },
+    {
+      "path": "backend/internal/semanticclient/query_wait_test.go",
+      "snapshot": "reports/changes/04E/document-wait/history-backend__internal__semanticclient__query_wait_test.go",
+      "historical_sha256": "4df0002260114d9cdf8db5ad96e661b6037b590eafe29652dbe79994a368be59"
+    },
+    {
+      "path": "deploy/identity/mysql/Dockerfile",
+      "snapshot": "reports/changes/04E/document-wait/history-deploy__identity__mysql__Dockerfile",
+      "historical_sha256": "906f960d0c4d2ad059d4cc2ca754e58db3a8c902e7bd7d95b02f4a0891a5c857"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "snapshot": "reports/changes/04E/document-wait/history-model-service__embeddings.py",
+      "historical_sha256": "17a898c33b5b90e438fda50674277ea615e3e9de2d8ee800849fac470b56554c"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "snapshot": "reports/changes/04E/document-wait/history-model-service__gateway_core.py",
+      "historical_sha256": "d5c3607f2c062fbe22cef984847cb9e3a378ab79d64c288ccef634a75e043653"
+    },
+    {
+      "path": "model-service/test_gateway_core.py",
+      "snapshot": "reports/changes/04E/document-wait/history-model-service__test_gateway_core.py",
+      "historical_sha256": "40d623eb0072073f2919e21dce55f0775d68d53ee2e476e3803b0b4efeb80a3c"
+    }
+  ]
+}

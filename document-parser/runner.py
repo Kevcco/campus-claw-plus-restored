@@ -21,8 +21,10 @@ def failed(reason):
     return {'status': 'failed', 'failure_reason': reason}
 
 
-def run_child(command, timeout=TIMEOUT):
+def run_child(command, timeout=TIMEOUT, cancelled=None):
     """Internal boundary; the CLI cannot provide command or timeout arguments."""
+    if cancelled is not None and cancelled():
+        return failed('worker_interrupted')
     started = time.monotonic()
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
@@ -31,6 +33,8 @@ def run_child(command, timeout=TIMEOUT):
         with selectors.DefaultSelector() as selector:
             selector.register(process.stdout, selectors.EVENT_READ)
             while selector.get_map():
+                if cancelled is not None and cancelled():
+                    return failed('worker_interrupted')
                 remaining = timeout - (time.monotonic() - started)
                 if remaining <= 0:
                     return failed('parse_timeout')
@@ -42,10 +46,18 @@ def run_child(command, timeout=TIMEOUT):
                         output.extend(chunk)
                         if len(output) > MAX_PROTOCOL:
                             return failed('resource_limit')
-            try:
-                process.wait(timeout=max(0.001, timeout - (time.monotonic() - started)))
-            except subprocess.TimeoutExpired:
-                return failed('parse_timeout')
+            while process.poll() is None:
+                if cancelled is not None and cancelled():
+                    return failed('worker_interrupted')
+                remaining = timeout - (time.monotonic() - started)
+                if remaining <= 0:
+                    return failed('parse_timeout')
+                try:
+                    process.wait(timeout=min(.1, remaining))
+                except subprocess.TimeoutExpired:
+                    continue
+        if cancelled is not None and cancelled():
+            return failed('worker_interrupted')
         if process.returncode in (-signal.SIGKILL, -signal.SIGXCPU):
             return failed('resource_limit')
         if process.returncode < 0:

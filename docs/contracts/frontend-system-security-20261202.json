@@ -1,0 +1,114 @@
+{
+  "cves": [
+    "CVE-2026-107494",
+    "CVE-2026-140044"
+  ],
+  "source_before_sha256": "f4c3999d0491f8b311016519824e4beb59533ae004de9ae0ff53f783ba95598b",
+  "source_after_sha256": "7160a2a5a0d78099c47889783c26970cbdeed93c743c3704832145e43ccbfdda",
+  "source_before": "libcrypto3=3.5.9-r2 libssl3=3.5.9-r2",
+  "source_after": "libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32",
+  "inventory_count": 71,
+  "inventory_sha256": "cadc0ffb109c4a7516c19c0bedcb6ff157d2fccaf823cacaa4f60df93be6d372",
+  "allowed_changes": [
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "busybox",
+        "1.37.0-r31",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "busybox",
+        "1.37.0-r32",
+        null,
+        null,
+        "x86_64"
+      ]
+    },
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "busybox-binsh",
+        "1.37.0-r31",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "busybox-binsh",
+        "1.37.0-r32",
+        null,
+        null,
+        "x86_64"
+      ]
+    },
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "libcrypto3",
+        "3.5.9-r2",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "libcrypto3",
+        "3.5.10-r0",
+        null,
+        null,
+        "x86_64"
+      ]
+    },
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "libssl3",
+        "3.5.9-r2",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "libssl3",
+        "3.5.10-r0",
+        null,
+        null,
+        "x86_64"
+      ]
+    },
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "ssl_client",
+        "1.37.0-r31",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "ssl_client",
+        "1.37.0-r32",
+        null,
+        null,
+        "x86_64"
+      ]
+    }
+  ]
+}

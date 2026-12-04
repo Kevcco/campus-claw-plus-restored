@@ -1,0 +1,90 @@
+{
+  "exit_code": 0,
+  "scope": "Current unpaid DNS transport fix and zero-provider default9 HTTPS continuation readiness; no formal model/quality/performance/full-gate claim",
+  "original_component_per_os": 62,
+  "original_gateway_per_os": 26,
+  "new_dns_component_per_os": 6,
+  "actual_expiry_guard_red_then_restored": true,
+  "trusted_dns_and_probe_original_cases_kept": true,
+  "actual_unpaid_dns": {
+    "exit_code": 0,
+    "scope": "unpaid DNS/TLS metadata only, not formal model/performance",
+    "samples": 135,
+    "failures": 0,
+    "successful_renewals": 3,
+    "background_fetch_failures": 8,
+    "past_initial_expiry_seconds": 74.025,
+    "max_cached_resolution_ms": 0.427,
+    "provider_calls": 0,
+    "all_expiry_checks_kept": true
+  },
+  "new_gateway_audit": {
+    "directory": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\model-gateway-runtime\\campus-gateway-runtime-9a701cb2287c",
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "existing_wallet_health_and_idle_pid1_stop": true
+  },
+  "default_https_readiness": {
+    "exit_code": 0,
+    "restored_sources": 1000,
+    "settled_artifacts": 12,
+    "source_intents": 13,
+    "authorization_requests": 200,
+    "provider_calls": 0,
+    "owned_cleanup": [
+      {
+        "owned_runtime": true,
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:a37b9f386c0129dba234d00c5f41aa75889858c46e47c9cabaa74e3d178f295b",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:7c4b565660357586ce55240bbbc4186c9e4b6c9c94a53c42c3c5dc36c52f84d2",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:b337ff813c7283e5a0cac3481868ea02bf60ae46b1fbbc29995df5850a83cf44",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:f1736010eaea8720f596b1bc15cd55bd8ac70e4276572b94933aa7d588265168",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:6593dcdec5951f74f80caba88135f95477614828c8546982b6f4e5bc0836fdc6",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:e78ec42d9d5fe359615cf422cf5409dca158ecab1a8c1c4ab7a6a8bf13df9e77",
+        "ok": true
+      },
+      {
+        "newly_loaded_image": "sha256:3e8fa6e0e2000c482a4f6ecb0b9569d2586e13e74d4d7629b840fd18f8d55987",
+        "ok": true
+      }
+    ]
+  },
+  "public_scan": {
+    "exit_code": 0,
+    "directory": "output/public-secret-scan/campus-public-scan-5317b3bf81fa",
+    "files": 4427,
+    "bytes": 274765104
+  },
+  "budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 3041,
+    "held": 81920,
+    "breached": false,
+    "available": 19915039
+  },
+  "unknown_retained": 8,
+  "archive": "dns-v1-preflight-success-originals.zip",
+  "archive_sha256": "12b7dad933d8ce005a4b46050c518ad8b475f807f06fe001a366e5d26f259455",
+  "originals": 28,
+  "private_env_wallet_and_sql_excluded": true,
+  "prior_failures_preserved": true,
+  "post_evidence_final_scan_pending": true
+}

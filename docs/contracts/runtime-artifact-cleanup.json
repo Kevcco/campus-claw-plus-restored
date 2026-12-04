@@ -1,0 +1,12 @@
+{
+  "owner": "小张/zwh9616",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "scenario": "DO-SC-11/13",
+  "reason": "The actual full gate passed current-image/runtime/recovery validation but timed out at600820ms while serially removing the five owned audit tags. Two remaining exact tags were subsequently removed; no complete batch summary was written.",
+  "selection": "Keep retainedImageTags unchanged: only the current run's timestamped reports, exact five production audit-tag formats, deduplicated. No image IDs, force deletion, wildcard deletion or unrelated resources.",
+  "schedule": "After every started verification child terminates, remove at most two independent owned image tags concurrently. Attempt all selected tags even after one removal fails; await all actual process exits. Each original docker image rm command retains its30s bound.",
+  "outcome": "Only exit0 or exit1 with an exact No such image diagnostic counts as cleanup success. Spawn errors, timeouts and other failures remain failures. Write a non-success checkpoint before cleanup, then the final summary only after every removal terminates. Overall success still requires all prior evidence and all cleanup outcomes.",
+  "unchanged": "All build, scan, HTTPS, SQL, migration/backup/recovery and same-source/image assertions; peak runtime preparation concurrency two; original600s outer gate and child deadlines. No new service/configuration or paid inference.",
+  "evidence": "Real child IPC must require the first two cleanup processes to overlap, demonstrate at most two active children, await cleanup despite a sibling failure and preserve timeout/spawn failures. Reject unsafe tags before executing anything. A serial-worker mutation must fail the overlap test. Preserve actual full-gate timeout originals; a fresh complete gate is still required."
+}

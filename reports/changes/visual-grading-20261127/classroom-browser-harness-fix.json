@@ -1,0 +1,12 @@
+{
+  "scope": "Post-deployment browser harness only; no application, model, image or SQL changes after gate.",
+  "first_attempt": "Firefox generic disabled matcher treated an option with disabled attribute as enabled. Native DOM and accessibility tree both showed disabled.",
+  "fix": "Assert native option.disabled===true and exact disabled attribute; no assertion removed.",
+  "before_sha256": "d8f50f12b4d60fc808bee9683f21197d92516673041f06d791ded0fac7f69c81",
+  "after_sha256": "29c17f72344b33c793b79dfd20187a9795d95cde42e6874484402c0b499dda6e",
+  "rerun_success": true,
+  "teacher_and_student": true,
+  "paid_calls": 0,
+  "business_writes": 0,
+  "failed_screenshots_retained": "output/visual-grading-browser/classroom-failed-v1"
+}

@@ -2,16 +2,52 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { randomBytes, createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import {parse} from 'yaml'
 import { validateIntegrationProfile, validatePrivateConfigExample, validateDocumentIntegration, validatePrivateOpenApi } from './document-integration.mjs'
 
-const json = p => JSON.parse(readFileSync(p, 'utf8'))
-const contract = () => json('docs/contracts/document-integration.json')
-const register = () => json('docs/contracts/config-register.json')
-test('DI-SC-19 prepared migration7 binds both SQL files and one exact structure snapshot without activating Target7',()=>{
+const json = p => parse(readFileSync(p, 'utf8'))
+const originalContract = json('docs/contracts/document-integration.json')
+const originalRegister = json('docs/contracts/config-register.json')
+const contract = () => structuredClone(originalContract)
+const register = () => structuredClone(originalRegister)
+
+test('ICF archive changes only provenance paths; rehashing current metadata cannot hide original runtime drift',()=>{
+ validateIntegrationProfile(contract(),register())
+ for(const mutate of [
+  e=>e.introduced_by='openspec/changes/archive/other-change',
+  e=>e.secret=false,
+  e=>e.consumers.push('frontend'),
+  e=>e.timeout='changed runtime limit',
+  e=>e.validation='relaxed certificate policy',
+ ]){
+  const c=contract(),r=register();mutate(r.active.find(e=>e.name==='MYSQL_DSN'))
+  const bytes=Buffer.from(JSON.stringify(r,null,2)+'\n')
+  c.activation.active_config_digest=createHash('sha256').update(JSON.stringify(r.active)).digest('hex')
+  c.activation.files['docs/contracts/config-register.json']=createHash('sha256').update(bytes).digest('hex')
+  assert.throws(()=>validateIntegrationProfile(c,r,p=>p==='docs/contracts/config-register.json'?bytes:readFileSync(p)),/Original thirteen active inputs changed/)
+ }
+})
+
+test('DI-SC-15/22 active9 binds exact SQL/snapshot and preserves old8 SQL while activating exact model keys',()=>{
+ validateIntegrationProfile(contract(),register())
+ for(const mutate of [c=>delete c.migration.semantic_prepared_files,c=>delete c.migration.semantic_prepared_files['000009_semantic_index.down.sql'],c=>c.migration.semantic_prepared_files['.env']='0'.repeat(64),c=>c.migration.semantic_prepared_files['000009_semantic_index.up.sql']='0'.repeat(64),c=>c.migration.semantic_prepared_structure.path='.env',c=>c.migration.semantic_prepared_structure.sha256='0'.repeat(64),c=>c.migration.current_target=8]){
+  const c=contract(),reads=[];mutate(c)
+  assert.throws(()=>validateIntegrationProfile(c,register(),p=>{reads.push(p);return readFileSync(p)}));assert.ok(!reads.includes('.env'))
+ }
+ for(const path of ['backend/internal/migrations/sql/000009_semantic_index.up.sql','backend/internal/migrations/semantic-structure.json'])assert.throws(()=>validateIntegrationProfile(contract(),register(),p=>p===path?Buffer.from('drift'):readFileSync(p)))
+})
+test('DI-SC-19 migration7 binds both immutable SQL files and its exact structure snapshot at default8',()=>{
  validateIntegrationProfile(contract(),register())
  for(const mutate of [c=>c.migration.prepared_files['000007_ocr_revisions.up.sql']='0'.repeat(64),c=>c.migration.prepared_files['unexpected.sql']='0'.repeat(64),c=>c.migration.prepared_structure.path='.env',c=>c.migration.prepared_structure.sha256='0'.repeat(64),c=>c.migration.current_target=7]){const c=contract();mutate(c);assert.throws(()=>validateIntegrationProfile(c,register()))}
 })
 
+test('DI-SC-15 migration8 exact registration rejects omissions, extra paths, digest drift and wrong default target', () => {
+ for (const mutate of [c=>delete c.migration.image_prepared_files,c=>delete c.migration.image_prepared_files['000008_image_originals.down.sql'],c=>c.migration.image_prepared_files['.env']='0'.repeat(64),c=>c.migration.image_prepared_files['000008_image_originals.up.sql']='0'.repeat(64),c=>c.migration.image_prepared_structure.path='.env',c=>c.migration.image_prepared_structure.sha256='0'.repeat(64),c=>c.migration.current_target=6]) {
+  const c=contract();mutate(c);const reads=[]
+  assert.throws(()=>validateIntegrationProfile(c,register(),p=>{reads.push(p);return readFileSync(p)}));assert.ok(!reads.includes('.env'))
+ }
+ for (const path of ['backend/internal/migrations/sql/000008_image_originals.up.sql','backend/internal/migrations/image-original-structure.json']) assert.throws(()=>validateIntegrationProfile(contract(),register(),p=>p===path?Buffer.from('drift'):readFileSync(p)))
+})
 test('DI-SC-01/11 public activation cannot read unknown files or rehash away auth and original operations', () => {
   const unknown=contract();unknown.public_http.files.push({path:'.env',sha256:'0'.repeat(64)})
   const reads=[];assert.throws(()=>validateIntegrationProfile(unknown,register(),p=>{reads.push(p);return readFileSync(p)}));assert.ok(!reads.includes('.env'))
@@ -83,9 +119,9 @@ test('DI-SC-02..06/14 private Schema/OpenAPI dual paths and semantic failures', 
   await validateDocumentIntegration()
 })
 
-test('DI-SC-15 exact6 runtime metadata cannot weaken old SQL, entry-point target or restore boundary by rehashing', () => {
+test('DI-SC-15 exact8 runtime metadata cannot weaken old SQL, entry-point target or restore boundary by rehashing', () => {
   for (const [path, mutate] of [
-    ['backend/internal/migrations/target.go', s => s.replace('const Target = 6', 'const Target = 5')],
+    ['backend/internal/migrations/target.go', s => s.replace('const Target = 9', 'const Target = 6')],
     ['backend/internal/migrations/manifest.json', s => { const m = JSON.parse(s); m['000001_identity_users_classes.up.sql'] = '0'.repeat(64); return JSON.stringify(m) }],
     ['docs/contracts/identity-phase.json', s => { const p = JSON.parse(s); p.migrations[5].owner = '05'; return JSON.stringify(p) }],
   ]) {

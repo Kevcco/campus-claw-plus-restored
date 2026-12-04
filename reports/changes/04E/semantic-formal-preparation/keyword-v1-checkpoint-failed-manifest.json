@@ -1,0 +1,756 @@
+{
+  "status": "keyword100-actual-pass-checkpoint-transfer-failed-no-model-calls",
+  "owner": "小张",
+  "parent_exit": 1,
+  "keyword_exit": 0,
+  "documents": 100,
+  "chunks": 1000,
+  "original_downloads": 100,
+  "source_checks": 1000,
+  "keyword_queries": 100,
+  "ingestion_ms": 41214.13,
+  "metrics": {
+    "scope": "offline metric calculation; runtime provenance must be supplied separately",
+    "cohort": "formal",
+    "mode": "keyword",
+    "question_set_sha256": "83448ce0036900ae7304a506fe1a34a5f04456b071a9acb99cb06e2cebcbf156",
+    "answerable_count": 80,
+    "no_answer_count": 20,
+    "correct_empty": 20,
+    "true_answer": 30,
+    "false_answer": 0,
+    "missed_answer": 50,
+    "recall_at_5": 0.375,
+    "mrr_at_10": 0.375,
+    "paraphrase_recall_at_5": 0.0,
+    "exact_recall_at_5": 1.0,
+    "answerability_f1": 0.5454545454545454,
+    "per_question": [
+      {
+        "id": "formal-p01",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p02",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p03",
+        "kind": "paraphrase",
+        "relevant_count": 3,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p04",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p05",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p06",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p07",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p08",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p09",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p10",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p11",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p12",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p13",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p14",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p15",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p16",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p17",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p18",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p19",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p20",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p21",
+        "kind": "paraphrase",
+        "relevant_count": 5,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p22",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p23",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p24",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p25",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p26",
+        "kind": "paraphrase",
+        "relevant_count": 3,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p27",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p28",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p29",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p30",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p31",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p32",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p33",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p34",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p35",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p36",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p37",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p38",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p39",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p40",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p41",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p42",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p43",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p44",
+        "kind": "paraphrase",
+        "relevant_count": 3,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p45",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p46",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p47",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p48",
+        "kind": "paraphrase",
+        "relevant_count": 2,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p49",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-p50",
+        "kind": "paraphrase",
+        "relevant_count": 1,
+        "recall_at_5": 0.0,
+        "reciprocal_rank_at_10": 0
+      },
+      {
+        "id": "formal-e01",
+        "kind": "exact",
+        "relevant_count": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e02",
+        "kind": "exact",
+        "relevant_count": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e03",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e04",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e05",
+        "kind": "exact",
+        "relevant_count": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e06",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e07",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e08",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e09",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e10",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e11",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e12",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e13",
+        "kind": "exact",
+        "relevant_count": 4,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e14",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e15",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e16",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e17",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e18",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e19",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e20",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e21",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e22",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e23",
+        "kind": "exact",
+        "relevant_count": 4,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e24",
+        "kind": "exact",
+        "relevant_count": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e25",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e26",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e27",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e28",
+        "kind": "exact",
+        "relevant_count": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e29",
+        "kind": "exact",
+        "relevant_count": 2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-e30",
+        "kind": "exact",
+        "relevant_count": 1,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "id": "formal-n01",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n02",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n03",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n04",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n05",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n06",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n07",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n08",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n09",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n10",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n11",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n12",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n13",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n14",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n15",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n16",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n17",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n18",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n19",
+        "kind": "no_answer",
+        "correct_empty": true
+      },
+      {
+        "id": "formal-n20",
+        "kind": "no_answer",
+        "correct_empty": true
+      }
+    ]
+  },
+  "checkpoint_error": "docker cp cannot read /run/mysql-tls/c3-prepared9.sql on tmpfs; MySQL dump operation itself exited0. Root source project/volumes/network and seven audit tags cleaned, private copy absent. Do not claim checkpoint prepared.",
+  "primary_documentation": "https://docs.docker.com/reference/cli/docker/container/cp/#corner-cases",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "breached": false,
+    "available": 19915186
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2894,
+    "held": 81920,
+    "breached": false,
+    "available": 19915186
+  },
+  "archive": {
+    "file": "keyword-v1-checkpoint-failed-originals.zip",
+    "sha256": "7c3bb6b6a0f9931e83dce8631ceb7b3bb92a1ef60dadfef77bd5c0105d1abd13",
+    "members": [
+      {
+        "path": "parent/results-v1.json",
+        "sha256": "0b970a01bffe073cb9d4d75718775a7d7046a3951c5cb4ca0393f8f65ca6f52b"
+      },
+      {
+        "path": "parent/actual-v1.txt",
+        "sha256": "699dc2951aa415281a2e9c914d67898dfbb5f7e251a1877120077484b422e489"
+      },
+      {
+        "path": "parent/attempt-v1.json",
+        "sha256": "b333a7c361305a6f448907831a4a874f979c06fc3a36f7174648498b35c0b1f8"
+      },
+      {
+        "path": "parent/claim-v1.json",
+        "sha256": "8e219b06be3ff4ca0fc172300e81df1319440b41415df18bcb6a69659834e2a2"
+      },
+      {
+        "path": "parent/identity-wiring.json",
+        "sha256": "5b174445834df733bcc101b7dca25e06532a4a39e316eb91861d789ca1c02568"
+      },
+      {
+        "path": "keyword/results.json",
+        "sha256": "39614ece2525299377eb72937308de47d173d82f49970aa166580345670900a5"
+      },
+      {
+        "path": "keyword/rankings.json",
+        "sha256": "e80ce86ee1004e3b7b0b4a0321ff53a70f10be17e5bf934ef645da4d6130bf67"
+      },
+      {
+        "path": "keyword/metrics.json",
+        "sha256": "8ed821e453f4e83ea6c7ac9bcb40d199cd21adec2d0ae69affd14b2ff6b79c7f"
+      },
+      {
+        "path": "keyword/persistent-rows.json",
+        "sha256": "91afdcecd2818a8e0215a0cc6804934031f1643ed3f55b9e26ccb5b194a7b039"
+      },
+      {
+        "path": "keyword/driver.txt",
+        "sha256": "dd1e9692d0a81d3dfece852b28fa97aac160f400971b28ec6b3d4b3e931a7edb"
+      }
+    ]
+  },
+  "next": "One new zero-model corpus-only continuation; recreate same byte-bound100 files/1000 sources and compare source projection to original actual rows; reuse exactly these completed100 keyword rankings without rerunning formal questions. Export private dump through Docker exec stdout into direct local file descriptor, never a log."
+}

@@ -1,0 +1,461 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-preparation",
+  "date": "2026-11-19",
+  "scenarios": [
+    "DI-SC-16",
+    "DI-SC-19"
+  ],
+  "scope": "仅已冻结原生载荷的本机离线构建验证包；不激活默认OCR/模型，不替代B质量/安全/主干验收或正式远端分发",
+  "runtime_activation": false,
+  "runtime_profile": "docs/contracts/ocr-v2/source-runtime.json",
+  "runtime_profile_sha256": "53a296f48097a4d47b7f325bdbb8e53a75e2a36575949854da36f9157f840a05",
+  "archive_name": "source-runtime-context.zip",
+  "archive_bytes": 34721725,
+  "archive_sha256": "f322fe18275a688d2236db52007ee88a23ca95e29ba186a7646bef5ff473f2ce",
+  "max_archive_bytes": 67108864,
+  "total_expanded_bytes": 49438912,
+  "max_file_bytes": 10562727,
+  "member_count": 109,
+  "members": {
+    "packages/alpine-baselayout-3.7.2-r1.apk": {
+      "bytes": 8281,
+      "sha256": "b41ddec2088fd7c794ab4fcd79945016d61eadcab56d2414c51463c8c13e7c65"
+    },
+    "packages/alpine-baselayout-data-3.7.2-r1.apk": {
+      "bytes": 10792,
+      "sha256": "2eaa18c8535f6c50bd5846b1a3c27edd9b45a2672d81f13e1f8bf79bd18c41e3"
+    },
+    "packages/alpine-keys-2.6-r0.apk": {
+      "bytes": 12200,
+      "sha256": "dd211936d544f4050924ce8aec078d24e7b1b036ae70b30bd07867349587c708"
+    },
+    "packages/alpine-release-3.24.4-r0.apk": {
+      "bytes": 2089,
+      "sha256": "841c28049cdb0fd7d13387503ea49d229225f6ff66a4ef059ffe777e81ac0591"
+    },
+    "packages/apk-tools-3.0.9-r0.apk": {
+      "bytes": 55597,
+      "sha256": "11e164b878d143d9062ca28ffc72b17e9379e2db7724d5b0bad13d879f879445"
+    },
+    "packages/busybox-1.37.0-r31.apk": {
+      "bytes": 504769,
+      "sha256": "0e626fa97cf937fda7bba4ed4dde8e2f2dbb5083ac34e02180cec0c4eba9351b"
+    },
+    "packages/busybox-binsh-1.37.0-r31.apk": {
+      "bytes": 1571,
+      "sha256": "93f803ae5db6b729c0f66f4afba6e907ccc17d7d5f8b8c3d25bdb4636de2c48a"
+    },
+    "packages/ca-certificates-20261020-r0.apk": {
+      "bytes": 129361,
+      "sha256": "ca8de7a7469e2a04b9008eb728d6de1a6da691e09e3379d83dfd77bbfce4e3f9"
+    },
+    "packages/ca-certificates-bundle-20261020-r0.apk": {
+      "bytes": 107116,
+      "sha256": "bb008f6d214b6af7576324659856fb63dc8dcb4373f8345ff706388696f1254d"
+    },
+    "packages/gdbm-1.26-r0.apk": {
+      "bytes": 31902,
+      "sha256": "3278ccba30b241168ca4ab93c919be805411b918fdc062f06d3684d12dc33ae3"
+    },
+    "packages/giflib-5.2.2-r2.apk": {
+      "bytes": 15592,
+      "sha256": "b9e569173af3a34a4756d9834fab7212863bd3b74f870ea9ed217caaf6faa695"
+    },
+    "packages/leptonica-1.87.0-r0.apk": {
+      "bytes": 1108364,
+      "sha256": "733d26a5e8860c24f6c0c8ec6fe97c630c35de9788b576b9ffa9cd0488e5d614"
+    },
+    "packages/libapk-3.0.9-r0.apk": {
+      "bytes": 134348,
+      "sha256": "24c6116eac6162e74be22026087de1a45bb43351a89f2914f62243b6d1deb76c"
+    },
+    "packages/libbz2-1.0.8-r6.apk": {
+      "bytes": 35467,
+      "sha256": "2737e2b23ed08d4911ee62cd0163b5f4bf0379cacf4dc35b23a00209584c98fd"
+    },
+    "packages/libcrypto3-3.5.9-r0.apk": {
+      "bytes": 1980198,
+      "sha256": "6632d758d8f5e9ea3b650fe966f23bbf9a202f8b8dceecac93da135dec5e3689"
+    },
+    "packages/libffi-3.5.2-r1.apk": {
+      "bytes": 18348,
+      "sha256": "6da1a19313a40c56cac756fb11e2c4d5267831e1c22fc8323f24c943c94da6e0"
+    },
+    "packages/libgcc-15.2.0-r5.apk": {
+      "bytes": 80348,
+      "sha256": "393dcd32629f06d7d85409c272d142d0c082772d10b87ef55ee82f47de3be637"
+    },
+    "packages/libjpeg-turbo-3.1.3-r0.apk": {
+      "bytes": 203552,
+      "sha256": "6299627dd0a9156a7463511e4915a6294dfb592d8b4bdf85e55265adf1b8ea04"
+    },
+    "packages/libncursesw-6.6_p20260516-r0.apk": {
+      "bytes": 159438,
+      "sha256": "cf8caa8a88bc4ce9d9e395567fefaf9ef7fbd55c50ae6155b35c1b58f3755023"
+    },
+    "packages/libpanelw-6.6_p20260516-r0.apk": {
+      "bytes": 5563,
+      "sha256": "057be8b1b788580f4cb72c382a6dcc03467d15bd69700f32192bd709e7a57a12"
+    },
+    "packages/libpng-1.6.59-r0.apk": {
+      "bytes": 95872,
+      "sha256": "d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7"
+    },
+    "packages/libsharpyuv-1.6.0-r0.apk": {
+      "bytes": 11999,
+      "sha256": "34621ff53f43030d24d1224fe9cb53b1590ab614cbce6080005cde703e6c874a"
+    },
+    "packages/libssl3-3.5.9-r0.apk": {
+      "bytes": 381860,
+      "sha256": "05e3393fb95aa5751ca2f9d242f659f6cff82c1cc7767cc2df4a086f7ad01877"
+    },
+    "packages/libstdc++-15.2.0-r5.apk": {
+      "bytes": 961295,
+      "sha256": "14c987b556f5385a5db18376e788c75f37d85321b8dc1920d926ea7daac1d6f6"
+    },
+    "packages/libuuid-2.42.3-r1.apk": {
+      "bytes": 14261,
+      "sha256": "8306e5bb577696c9069fe1dfd9e1dcc39d2d481c6a1b0e707fd03c3e21aa6aa2"
+    },
+    "packages/libwebp-1.6.0-r0.apk": {
+      "bytes": 276581,
+      "sha256": "dc50c0280348330bb113079331c4a35d85e28351c7baa9268ee346aad8398288"
+    },
+    "packages/libwebpmux-1.6.0-r0.apk": {
+      "bytes": 21182,
+      "sha256": "a1004424a4eb991f4db0cef3aa50a61d91f0221ce982d5fbd5e26ee87666558f"
+    },
+    "packages/musl-1.2.6-r3.apk": {
+      "bytes": 415466,
+      "sha256": "e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da"
+    },
+    "packages/musl-utils-1.2.6-r3.apk": {
+      "bytes": 13598,
+      "sha256": "47263d05842c5e12d01e0369e5b5bea51733323501c00ca21968a5102de137ca"
+    },
+    "packages/ncurses-terminfo-base-6.6_p20260516-r0.apk": {
+      "bytes": 22172,
+      "sha256": "ce83be6d0bd10584a53c3a5868cc1595ce5f0f8e0b621f8f7f70b6144e521fc9"
+    },
+    "packages/readline-8.3.3-r1.apk": {
+      "bytes": 127194,
+      "sha256": "766911ecb986a6c5cf0841a6b556cd1e9dbbf22b3559726de32416486cd15c81"
+    },
+    "packages/scanelf-1.3.9-r1.apk": {
+      "bytes": 32364,
+      "sha256": "524e1c0b09bbf85a3474f98904dc30628472fcb0d37aa8f7201407f5c5e72c31"
+    },
+    "packages/sqlite-libs-3.53.4-r0.apk": {
+      "bytes": 877769,
+      "sha256": "a8a216e53d22faa3f04d2e3650c1991af66f8d0b42fadff5afcdb9afb60b19e5"
+    },
+    "packages/ssl_client-1.37.0-r31.apk": {
+      "bytes": 4686,
+      "sha256": "e578a140670e4cf9816117b0c2063632bf3754ecbe8fa593a7fd2b4039372bf0"
+    },
+    "packages/tiff-4.7.2-r0.apk": {
+      "bytes": 170638,
+      "sha256": "757ce87ebe4923a6be9869d026e250958ca09696529c464781e8a91d2b81670b"
+    },
+    "packages/tzdata-2026f-r0.apk": {
+      "bytes": 190864,
+      "sha256": "f41a4a5913372a3694f157825f5133fe32743e679ed8476f258c984e13113602"
+    },
+    "packages/xz-libs-5.8.4-r0.apk": {
+      "bytes": 118503,
+      "sha256": "ab362dd515ead04c31a6c302163248da7aa4813e283c971e6dd3f789b453a1d9"
+    },
+    "packages/zlib-1.4-r0.apk": {
+      "bytes": 56761,
+      "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb"
+    },
+    "packages/zstd-libs-1.5.7-r2.apk": {
+      "bytes": 376646,
+      "sha256": "23c6065b0049b2406441564bcf0032515a43f78e80d76fcb85535a3803ef5d4e"
+    },
+    "packages/brotli-libs-1.2.1-r0.apk": {
+      "bytes": 429435,
+      "sha256": "62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c"
+    },
+    "packages/pcre2-10.49-r0.apk": {
+      "bytes": 323099,
+      "sha256": "2919897914820f42a17a8d7d37df310d2dfad1c82ebe5f539cc5c765f916752a"
+    },
+    "packages/libintl-1.0-r0.apk": {
+      "bytes": 39537,
+      "sha256": "cb03919cba5624b5e8759d04f3b31913b02585355988b914bc31de4746ff5ef6"
+    },
+    "packages/libeconf-0.8.3-r0.apk": {
+      "bytes": 26054,
+      "sha256": "2a791c7957961f830cf31b04f35f814a63afcf633badc9052425ff1cf2f64380"
+    },
+    "packages/libblkid-2.42.3-r1.apk": {
+      "bytes": 98429,
+      "sha256": "2512c2bff496ac2b8561a3c814d21d35ce10cda579b3d410f9f96da93a5aaac1"
+    },
+    "packages/libmount-2.42.3-r1.apk": {
+      "bytes": 134799,
+      "sha256": "e2ae003260f2c1ec13666c6e108d5e8e3d64974b0667166a02432bd3be263a7a"
+    },
+    "packages/glib-2.88.1-r1.apk": {
+      "bytes": 2061645,
+      "sha256": "2f32203b97789bc9a92e57e2d9b89eb2e6951b69534ba082a683c6e49031cb5d"
+    },
+    "packages/graphite2-1.3.14-r6.apk": {
+      "bytes": 64762,
+      "sha256": "2caa36d901f79215753ce3b614818ca71596baf2bbb2c21b6eadcf073d81b552"
+    },
+    "packages/harfbuzz-13.2.1-r0.apk": {
+      "bytes": 782321,
+      "sha256": "01f7862265ef2256bbadd0fc998df3d1243dee606df3bd8284471cf390f86f29"
+    },
+    "packages/icu-data-en-78.1-r0.apk": {
+      "bytes": 1025836,
+      "sha256": "7fc4d3abd06b6e3301c82e9f872e4555d4a41e2abc28087f4286aba01e5dd5a7"
+    },
+    "packages/icu-libs-78.1-r0.apk": {
+      "bytes": 1949839,
+      "sha256": "ef9a3035f23886cf0da5869902c736a775cf3db151ae1ab7f1406e2a0f84bd64"
+    },
+    "packages/harfbuzz-subset-13.2.1-r0.apk": {
+      "bytes": 596276,
+      "sha256": "c5a566d7c0b1dc5ae55a919593802462ff641a2d93997a04dc78a5dbff48640c"
+    },
+    "packages/lcms2-2.19-r0.apk": {
+      "bytes": 153297,
+      "sha256": "b4cb038af3c2f02bedd8456ae876c97ac0a9f29789add77871bfd6ce084ff136"
+    },
+    "packages/freetype-2.15.0-r0.apk": {
+      "bytes": 513087,
+      "sha256": "badb805973b553e0ed94e6a0d0409df0cef794db523ce7a38da180e9aee45385"
+    },
+    "packages/campus-ocr-font-20261119.rsa.pub": {
+      "bytes": 636,
+      "sha256": "526bf108524cd1da0ab45781ab1ec31a9aba6c2a8f397455862d61b6080869b6"
+    },
+    "native/libpdfium.so": {
+      "bytes": 5161176,
+      "sha256": "f81c646c8bf41e0fda2f85ec16b1c52a48b9ca1eb54af20008659ffdda50ab6a"
+    },
+    "provenance/sdk-result.json": {
+      "bytes": 6068,
+      "sha256": "fac2f2c62075d5db80f8a4b518e5dde858836e760cc656457acc41b434aaa211"
+    },
+    "provenance/sdk-run.json": {
+      "bytes": 10467,
+      "sha256": "d853771788e5d062a5f5bac5141a096301f2787126d2b656c35fdcabc0a9fc58"
+    },
+    "provenance/sdk-profile.json": {
+      "bytes": 102881,
+      "sha256": "5c591990bd7659e07bf37ed20d2cae58efe7961945f656490be4174a2d53be5a"
+    },
+    "provenance/process-supervision.json": {
+      "bytes": 1324,
+      "sha256": "e533978915104b014dd41910671ab31dbd50db565d69e44f084ea83e989201a4"
+    },
+    "payload/bin/tesseract": {
+      "bytes": 4707376,
+      "sha256": "9b59a0ce5b0aaf39c3d1e0c6447a2ceca0f12dd5d3f58e4ea3787ff0ebdf44c4"
+    },
+    "payload/licenses/tessdata-LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "payload/licenses/tesseract-LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "payload/tessdata/chi_sim.traineddata": {
+      "bytes": 2469156,
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730"
+    },
+    "payload/tessdata/eng.traineddata": {
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "payload/tessdata/osd.traineddata": {
+      "bytes": 10562727,
+      "sha256": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+    },
+    "payload/tessdata/configs/alto": {
+      "bytes": 23,
+      "sha256": "23a038ff290c7471a1a8aa4b5d23e310b0bf49f718480dad6b619a7d06eca330"
+    },
+    "payload/tessdata/configs/ambigs.train": {
+      "bytes": 146,
+      "sha256": "717e534fd4330ed3f9bdb006f0465aa2633cca866786a8f8d469dbd4b01c10c2"
+    },
+    "payload/tessdata/configs/api_config": {
+      "bytes": 26,
+      "sha256": "2929bc0f1d2ba77f28cfc230f7b835b2b54038c0f9d2e8e4c5ada43803c999fd"
+    },
+    "payload/tessdata/configs/bazaar": {
+      "bytes": 113,
+      "sha256": "8ed339ba12c0b0dd7298d5cdad5485aaaf075f244b6bbd81bc68cdc62e51414b"
+    },
+    "payload/tessdata/configs/bigram": {
+      "bytes": 129,
+      "sha256": "65e6583abc617a34d4091285181f2493d312c296a85629ac3c092d3b93b6e554"
+    },
+    "payload/tessdata/configs/box.train": {
+      "bytes": 311,
+      "sha256": "a421355e3488bf3fdfc14a1bdcca08c6f6414ec92c53f0eea22317c868c1a623"
+    },
+    "payload/tessdata/configs/box.train.stderr": {
+      "bytes": 311,
+      "sha256": "3e62cd37d2383abf0c6dfa5ba39fd1187fcff6856c4f4f27ea1554cb4c1874d2"
+    },
+    "payload/tessdata/configs/digits": {
+      "bytes": 37,
+      "sha256": "e757d95bb1e51444860ea10d7f2c8bb8a0c9c4ccc58a0e8c67e8dc2933a56e2e"
+    },
+    "payload/tessdata/configs/get.images": {
+      "bytes": 24,
+      "sha256": "28c774c157a2f48d835a1d58f5a35dd70106c136e176572ee43bbf46f3d65c92"
+    },
+    "payload/tessdata/configs/hocr": {
+      "bytes": 40,
+      "sha256": "d6a7ec7c5143317a59fce2393054f6b7a8261824b934e7426fdd24febc929ad6"
+    },
+    "payload/tessdata/configs/inter": {
+      "bytes": 59,
+      "sha256": "46303bf83668e446f4966d1ebf7418ad9f0c5e08836bc59d98cae3bbfc3aee9d"
+    },
+    "payload/tessdata/configs/kannada": {
+      "bytes": 101,
+      "sha256": "7d34fec99283142a3a22d157dc5cc8824b93ee923e576e6bfd1b026039c2e8f0"
+    },
+    "payload/tessdata/configs/linebox": {
+      "bytes": 70,
+      "sha256": "eb0279527b009a53432a9e1dde85bf42814901393546bc365bb61837f83355c9"
+    },
+    "payload/tessdata/configs/logfile": {
+      "bytes": 25,
+      "sha256": "5eed5e41e5fbbf0862836c0e4cda7821f8e08441645858ec6821ab41d926e195"
+    },
+    "payload/tessdata/configs/lstm.train": {
+      "bytes": 282,
+      "sha256": "3d1f8e5ab4e41467fdd938dc4d266eea081b477f8d74ab6b198dd1d854b5301c"
+    },
+    "payload/tessdata/configs/lstmbox": {
+      "bytes": 26,
+      "sha256": "61255d1b7c9df76b673ff43d2d91cda7f4c3c2e7d7f0643a71b212739833017e"
+    },
+    "payload/tessdata/configs/lstmdebug": {
+      "bytes": 98,
+      "sha256": "62d40d7a7d80315e10cdca2561d2ddf2981f53dfdbd567513b04d36f3add7f4e"
+    },
+    "payload/tessdata/configs/makebox": {
+      "bytes": 26,
+      "sha256": "a8fe20a2bc9ff1e9e8ed06d56845336c978627b8e965600abd63f1f412c18ffe"
+    },
+    "payload/tessdata/configs/page": {
+      "bytes": 67,
+      "sha256": "6e4b43f27a77124e66c87fce8de518ff81e918d3cc36fe71a3d01179c1856a07"
+    },
+    "payload/tessdata/configs/pdf": {
+      "bytes": 22,
+      "sha256": "54d56e81dfefe289b0d2e4c7bc9bbe662711f5b8255c128b73bcd66efb6bba1a"
+    },
+    "payload/tessdata/configs/quiet": {
+      "bytes": 21,
+      "sha256": "8a93fad8251f61b5f17b8628203a0e068c71e0907cd63012ab22afb7b560fce3"
+    },
+    "payload/tessdata/configs/rebox": {
+      "bytes": 65,
+      "sha256": "73ca35d7d71084fb88e2eb9a5c53ad91682754b3aecb918dece7591ec22a0b26"
+    },
+    "payload/tessdata/configs/strokewidth": {
+      "bytes": 377,
+      "sha256": "ffb140aadd3e26d0d9b3b355d592b50cff8b2c3ce0394b4a6de4fabc1c0942c9"
+    },
+    "payload/tessdata/configs/tsv": {
+      "bytes": 22,
+      "sha256": "59d079bb75d8b3d7c839a3564580cb559e362c93a9d70f234e421c0c3e767e04"
+    },
+    "payload/tessdata/configs/txt": {
+      "bytes": 166,
+      "sha256": "9bcbdbe285fd3a024be563cb237751ceb3435d86610e231f08894023321af5d7"
+    },
+    "payload/tessdata/configs/unlv": {
+      "bytes": 45,
+      "sha256": "1b02e7801de71f0757a26ba6d749e9182a0d9971929966bebb67f99db8733f40"
+    },
+    "payload/tessdata/configs/wordstrbox": {
+      "bytes": 29,
+      "sha256": "9d1787cdce085ad36dc9d6ba6b2702ac262beaf06a0bb4a0b84355f6458261e5"
+    },
+    "code/server.py": {
+      "bytes": 9358,
+      "sha256": "a9dcbe391d0edd29af634bb9b4a2d550a97d37d31297f696bcd8032c1f1c5aa8"
+    },
+    "code/runner.py": {
+      "bytes": 4593,
+      "sha256": "f162e8472275254b990cf764d88606ebd25406b30c47d1163eafc2fd2b958d40"
+    },
+    "code/ocr_server.py": {
+      "bytes": 10254,
+      "sha256": "09d2a69b369ed956eae399f0b41df0c7da61d758a7e899b3fd70f4a43c8aed90"
+    },
+    "code/ocr_v2_server.py": {
+      "bytes": 2642,
+      "sha256": "3f1f3276cc96e9a5f55654b9ab755b369e00cb2339376a9159fbd1fc2951db99"
+    },
+    "code/ocr_mixed_process.py": {
+      "bytes": 5699,
+      "sha256": "2fd8c8e73e8b61759690b5b76612376de942c220c4ad94904d67d2c503448afa"
+    },
+    "code/ocr_v2/ocr_image.py": {
+      "bytes": 6998,
+      "sha256": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b"
+    },
+    "code/ocr_v2/ocr_orientation.py": {
+      "bytes": 4826,
+      "sha256": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1"
+    },
+    "code/ocr_v2/ocr_pdf.py": {
+      "bytes": 3738,
+      "sha256": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f"
+    },
+    "code/ocr_v2/ocr_process.py": {
+      "bytes": 1551,
+      "sha256": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd"
+    },
+    "code/ocr_v2/ocr_result.py": {
+      "bytes": 4493,
+      "sha256": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da"
+    },
+    "code/ocr_service.py": {
+      "bytes": 2227,
+      "sha256": "47978e7d36072582aa966e565865ec4bd3104af5f280b734b77fa96602d76527"
+    },
+    "code/ocr_health.py": {
+      "bytes": 1945,
+      "sha256": "bec20b53f3ca9c9a97cf6255ddab98f0da726e0b3e82297725caf7ac942f15c7"
+    },
+    "wrapper/pdfium.whl": {
+      "bytes": 5193509,
+      "sha256": "ef452a7178744196d4ff97029f46b56a13817346fc7ee0473c75643512276b3a"
+    },
+    "profile.json": {
+      "bytes": 44877,
+      "sha256": "53a296f48097a4d47b7f325bdbb8e53a75e2a36575949854da36f9157f840a05"
+    },
+    "Dockerfile": {
+      "bytes": 995,
+      "sha256": "e4fa43c65afe3afa06d1645e84a5d8834b442780f87c10ebbf20d9338b329363"
+    },
+    "runtime_inside.py": {
+      "bytes": 7788,
+      "sha256": "45e09c907c47e5be63e7708fd5668f6bb4204b19913f6f3132ba303dab1e6764"
+    },
+    ".dockerignore": {
+      "bytes": 120,
+      "sha256": "aea81e31db4e9df20d22d7f35ac37f9b11128f2568dbb47e1b0e49965d825b4c"
+    }
+  },
+  "verification": "整体与逐文件SHA、准确109成员/大小/普通文件、无重复/穿越/链接/加密；全体字节先验证再创建workspace/output新目录；新目录无缓存构建与实际SDK/字体/12代码/33载荷探针另验，不借旧制品证据。",
+  "failure": "不覆盖已有目录；坏包不得创建目标。磁盘/写入失败非零并保留本轮新目录诊断，不递归删除旧私有夹具。",
+  "provenance": "包内保留原源码SDK构建报告/锁定来源、监督合同和运行合同；载荷与当前候选严格逐字绑定，字体公钥非私钥。正式发布/许可分发与精确新镜像质量联验仍另验。"
+}

@@ -1,0 +1,171 @@
+{
+  "exit_code": 1,
+  "scope": "Complete actual formal cohort; technical C3.2 passed but C3.1 quality failed only correct-empty16/20 against18/20. Not proposal completion or archive. No threshold/model/rank tuning or paid rerun authorized by this result.",
+  "cohort": "fresh-user-authorized-version12",
+  "queries": {
+    "vector": 100,
+    "hybrid": 100,
+    "unscored_warmups": 6,
+    "all_http200_and_valid_semantic": true,
+    "all_actual_citations_checked": true,
+    "no_query_vector_cache": true,
+    "all_outliers_retained": true
+  },
+  "metrics": {
+    "vector": {
+      "scope": "offline metric calculation; runtime provenance must be supplied separately",
+      "cohort": "formal",
+      "mode": "vector",
+      "question_set_sha256": "83448ce0036900ae7304a506fe1a34a5f04456b071a9acb99cb06e2cebcbf156",
+      "answerable_count": 80,
+      "no_answer_count": 20,
+      "correct_empty": 16,
+      "true_answer": 54,
+      "false_answer": 4,
+      "missed_answer": 26,
+      "recall_at_5": 0.63875,
+      "mrr_at_10": 0.6451388888888889,
+      "paraphrase_recall_at_5": 0.8420000000000001,
+      "exact_recall_at_5": 0.3,
+      "answerability_f1": 0.782608695652174
+    },
+    "hybrid": {
+      "scope": "offline metric calculation; runtime provenance must be supplied separately",
+      "cohort": "formal",
+      "mode": "hybrid",
+      "question_set_sha256": "83448ce0036900ae7304a506fe1a34a5f04456b071a9acb99cb06e2cebcbf156",
+      "answerable_count": 80,
+      "no_answer_count": 20,
+      "correct_empty": 16,
+      "true_answer": 74,
+      "false_answer": 4,
+      "missed_answer": 6,
+      "recall_at_5": 0.9012499999999999,
+      "mrr_at_10": 0.9125,
+      "paraphrase_recall_at_5": 0.8420000000000001,
+      "exact_recall_at_5": 1.0,
+      "answerability_f1": 0.9367088607594937
+    }
+  },
+  "quality_gate": {
+    "passed": false,
+    "checks": {
+      "recall_at_5": true,
+      "mrr_at_10": true,
+      "paraphrase_gain": true,
+      "exact_recall": true,
+      "correct_empty": false
+    },
+    "exact_primary": {
+      "recall_at_5": "721/800",
+      "mrr_at_10": "73/80",
+      "paraphrase_recall_at_5": "421/500",
+      "exact_recall_at_5": "1",
+      "correct_empty": "16"
+    },
+    "exact_keyword": {
+      "recall_at_5": "3/8",
+      "mrr_at_10": "3/8",
+      "paraphrase_recall_at_5": "0",
+      "exact_recall_at_5": "1",
+      "correct_empty": "20"
+    }
+  },
+  "performance": {
+    "vector": {
+      "samples": 100,
+      "p95_ms": 2808.907,
+      "p50_ms": 1734.9535,
+      "maximum_ms": 4075.296,
+      "successful_http": 100,
+      "passed": true,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true
+    },
+    "hybrid": {
+      "samples": 100,
+      "p95_ms": 2263.558,
+      "p50_ms": 1478.8449999999998,
+      "maximum_ms": 3699.751,
+      "successful_http": 100,
+      "passed": true,
+      "warmups_not_scored": 3,
+      "query_cache": false,
+      "all_samples_retained": true
+    }
+  },
+  "permissions": {
+    "requests": 200,
+    "source_disclosures": 0,
+    "provider_dispatches": 0
+  },
+  "quota": {
+    "actual_admissions": 30,
+    "successful_http_queries": 0,
+    "dependency_errors": 30,
+    "request31": 429,
+    "duration_ms": 5324.486,
+    "provider_dispatches": 0,
+    "explicit_keyword": 200,
+    "restart_health": true,
+    "no_automatic_sends": true
+  },
+  "response_contracts": {
+    "exit_code": 0,
+    "dual_path_responses": 440,
+    "operations": 9,
+    "network_schema_resolution": false
+  },
+  "accounting": {
+    "calls": 206,
+    "document": 0,
+    "query": 206,
+    "prompt_tokens": 7676,
+    "new_charged_micro_cny": 858,
+    "new_unknown": 0,
+    "old_held_micro_cny": 102400,
+    "budget_valuation_cny_per_usd": 10,
+    "per_call_rounding": true
+  },
+  "resources": {
+    "resources-observer.json": {
+      "sha256": "053d25e0818d5835c0291790af1d2bd4dae89cb06fca6bc177350f0735b6e46a",
+      "snapshots": 2
+    },
+    "resources-terminal.json": {
+      "sha256": "f36b6252a19b2a1052d4dccfc6d3e9eeaf8c1f9deae6b656aa42c308634dbdee",
+      "snapshots": 3
+    }
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 15322,
+    "held": 102400,
+    "breached": false,
+    "available": 19882278
+  },
+  "uncertain_attempts_retained": 13,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f4fe8e268d773bbe5b6c24e1ec825788229a86929f279adbc6d65232d6cfde16",
+      "ok": true
+    }
+  ],
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 37457582,
+    "sha256": "7e8ba1306e1ff1ef27ac7fe343d4ce04c4f6d6bbaa0d2b94504cc779a79c5457",
+    "not_public": true
+  },
+  "archive": "query-v12-quality-failed-originals.zip",
+  "archive_sha256": "93b161a8fd2024c1b1d59762252750f9562bc1fd65fc7f68894cf107d191c2fe",
+  "next": "Keep formal questions out of parameter selection. User decision requested for development-only rejection improvements and new unseen formal questions. Current full original free gate still pending."
+}

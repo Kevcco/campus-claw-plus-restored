@@ -1,0 +1,46 @@
+{
+  "scope": "real native OOM and wall-clock timeout injection; fault resources do not replace normal 1CPU/512MiB acceptance",
+  "image_id": "sha256:543c3ae8067ff6d1f3ba32a80a502dc1b2ca13b8a8c6656b1dc4605bf5b8f381",
+  "oom": {
+    "memory_bytes": 100663296,
+    "cpus": 1,
+    "kernel_oom_kill_delta": 1,
+    "http_status": 422,
+    "reason": "resource_limit",
+    "health_after": 200,
+    "exit_code": 0
+  },
+  "timeout": {
+    "memory_bytes": 536870912,
+    "cpus": 0.05,
+    "http_status": 504,
+    "reason": "ocr_timeout",
+    "health_after": 200,
+    "exit_code": 0
+  },
+  "missing_models": {
+    "actual_empty_readonly_mount": true,
+    "startup_exit_code": 1,
+    "expected_rejection_check_exit_code": 0,
+    "secret_file_removed": true
+  },
+  "default_cgroup_regression": {
+    "tests": 11,
+    "exit_code": 0
+  },
+  "normal_native_http": {
+    "tests": 4,
+    "exit_code": 0,
+    "responses_byte_equal_to_before_fix": true
+  },
+  "source_files": {
+    "document-parser/ocr_server.py": "60e35940cc8519676b3e2d72261689fb5f2966fa3cd6a70995fac3dad82dddac",
+    "document-parser/ocr_v2_server.py": "effb9be785f0c02f87636b35186b96f0d7c2546f281dab8fd07505f39d53849b",
+    "document-parser/test_ocr_server.py": "8ee99778d499918da68aefbc2065881f1eb6c5dce5423c39d28ecdc8d9d3975b",
+    "document-parser/ocr_v2/ocr_image.py": "70c48d31b85145b949ae6381f83d44756469e0457def7e37918aa7d77578a21b",
+    "document-parser/ocr_v2/ocr_orientation.py": "5a7adfb5128e516429d26e3329512cdf0cf2bc9eb953805fa0ba2fedc365fec1",
+    "document-parser/ocr_v2/ocr_pdf.py": "53b657c8b03498b8e9eaff83bb6edbf8c404ea46e36ebe70b7074d9acbaf426f",
+    "document-parser/ocr_v2/ocr_process.py": "6e84aaa539989c300a324f902013eb731b8622046cb9b2c0f78b6d654bd929cd",
+    "document-parser/ocr_v2/ocr_result.py": "48606fdf316c705c926544e406c0404e0cdc12f31a2bffae95d482a5454a70da"
+  }
+}

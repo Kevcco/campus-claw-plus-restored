@@ -2,8 +2,7 @@ package migrations
 
 import (
 	"context"
-	"database/sql"
-	"errors"
+	"fmt"
 	"sort"
 	"strings"
 )
@@ -54,25 +53,35 @@ var foreignKeys = map[string][]string{
 	"submission_idempotency": {"submission_id:submissions:id", "assignment_id:submissions:assignment_id", "class_id:submissions:class_id", "user_id:submissions:student_id", "task_id:tasks:id", "submission_id:tasks:submission_id"},
 }
 
-func (e Executor) strings(ctx context.Context, query, table string) ([]string, error) {
-	rows, err := e.DB.QueryContext(ctx, query, e.Database, table)
+// Read one catalogue projection for all tables required at this migration
+// boundary. Table names are bound values. Results live for this check only:
+// repair must observe fresh metadata after each DDL statement.
+func (e Executor) tableValues(ctx context.Context, tables []string, query string) (map[string][]string, error) {
+	args := make([]any, 1, len(tables)+1)
+	args[0] = e.Database
+	for _, name := range tables {
+		args = append(args, name)
+	}
+	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(tables)), ",")
+	rows, err := e.DB.QueryContext(ctx, fmt.Sprintf(query, placeholders), args...)
 	if err != nil {
 		return nil, ErrState
 	}
 	defer rows.Close()
-	var out []string
+	values := make(map[string][]string, len(tables))
 	for rows.Next() {
-		var s string
-		if rows.Scan(&s) != nil {
+		var table, value string
+		if err := rows.Scan(&table, &value); err != nil {
 			return nil, ErrState
 		}
-		out = append(out, s)
+		values[table] = append(values[table], value)
 	}
 	if rows.Err() != nil {
 		return nil, ErrState
 	}
-	return out, nil
+	return values, nil
 }
+
 func equal(a, b []string) bool {
 	a = append([]string{}, a...)
 	b = append([]string{}, b...)
@@ -87,6 +96,19 @@ func (e Executor) Structure(ctx context.Context, version int) error {
 // During explicit repair, validate every already-created object before issuing
 // another DDL statement. Missing tables alone are allowed in this preflight.
 func (e Executor) structure(ctx context.Context, version int, partial bool) error {
+	if version == 9 {
+		prefix, err := e.semanticPrefix(ctx)
+		if err != nil || prefix != 11 {
+			return ErrState
+		}
+		return nil
+	}
+	return e.structureBase(ctx, version, partial, false)
+}
+
+// Only migration9's exact prefix inspector may accept the additional source
+// key while validating the otherwise unchanged schema8 tables.
+func (e Executor) structureBase(ctx context.Context, version int, partial, semanticChunks bool) error {
 	tables := []string{"users", "classes", "class_memberships"}
 	if version >= 2 {
 		tables = append(tables, "sessions", "access_credentials")
@@ -100,19 +122,58 @@ func (e Executor) structure(ctx context.Context, version int, partial bool) erro
 	if version >= 5 {
 		tables = append(tables, "assignments", "submissions", "tasks", "task_outbox", "submission_idempotency")
 	}
+	legacyTables := tables
 	if version >= 6 {
 		tables = append(tables, documentTables...)
 	}
 	if version >= 7 {
 		tables = append(tables, ocrTables...)
 	}
+	engines, err := e.tableValues(ctx, tables, `SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES
+		WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (%s)`)
+	if err != nil {
+		return err
+	}
+	columnValues, err := e.tableValues(ctx, legacyTables, `SELECT TABLE_NAME, CONCAT(COLUMN_NAME,':',COLUMN_TYPE,':',IS_NULLABLE)
+		FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (%s) ORDER BY TABLE_NAME, ORDINAL_POSITION`)
+	if err != nil {
+		return err
+	}
+	// Evaluate the original column predicates in MySQL to retain its NULL and collation semantics.
+	invalidColumns, err := e.tableValues(ctx, legacyTables, `SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.COLUMNS
+		WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (%s) AND (
+			(COLUMN_NAME IN ('username','stable_key') AND COLLATION_NAME<>'utf8mb4_0900_bin')
+			OR (COLUMN_NAME IN ('password_hash','session_id','request_id') AND COLLATION_NAME<>'ascii_bin')
+			OR (COLUMN_NAME='id' AND DATA_TYPE='char' AND COLLATION_NAME<>'ascii_bin')
+			OR (COLUMN_NAME='id' AND DATA_TYPE='bigint' AND EXTRA<>'auto_increment')
+			OR ((COLUMN_NAME IN ('enabled','active') OR (TABLE_NAME='users' AND COLUMN_NAME='security_version')) AND COALESCE(COLUMN_DEFAULT,'')<>'1')
+			OR (COLUMN_NAME='revoked' AND COALESCE(COLUMN_DEFAULT,'')<>'0')
+			OR (TABLE_NAME IN ('materials','material_idempotency','material_chunks') AND ((COLUMN_NAME IN ('title','body','quote') AND COLLATION_NAME<>'utf8mb4_0900_bin') OR (COLUMN_NAME IN ('idempotency_key','payload_digest') AND COLLATION_NAME<>'ascii_bin') OR (COLUMN_NAME='index_status' AND COALESCE(COLUMN_DEFAULT,'')<>'pending') OR (COLUMN_NAME<>'index_status' AND COLUMN_DEFAULT IS NOT NULL) OR (COLUMN_NAME<>'id' AND EXTRA<>'') OR GENERATION_EXPRESSION<>''))
+			OR (TABLE_NAME IN ('assignments','submissions','tasks','task_outbox','submission_idempotency') AND (COLUMN_DEFAULT IS NOT NULL OR GENERATION_EXPRESSION<>'' OR (COLUMN_NAME<>'id' AND EXTRA<>'') OR (COLUMN_NAME IN ('title','description','answer') AND COLLATION_NAME<>'utf8mb4_0900_bin') OR (COLUMN_NAME IN ('worker_owner','route') AND COLLATION_NAME<>'ascii_bin'))))`)
+	if err != nil {
+		return err
+	}
+	indexValues, err := e.tableValues(ctx, legacyTables, `SELECT TABLE_NAME, CONCAT(INDEX_NAME,':',NON_UNIQUE,':',SEQ_IN_INDEX,':',COLUMN_NAME)
+		FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (%s)`)
+	if err != nil {
+		return err
+	}
+	foreignKeyValues, err := e.tableValues(ctx, legacyTables, `SELECT TABLE_NAME, CONCAT(COLUMN_NAME,':',REFERENCED_TABLE_NAME,':',REFERENCED_COLUMN_NAME)
+		FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (%s) AND REFERENCED_TABLE_NAME IS NOT NULL`)
+	if err != nil {
+		return err
+	}
+	if version >= 4 {
+		if err := e.checkBusinessStructure(ctx, legacyTables, engines); err != nil {
+			return err
+		}
+	}
 	for _, table := range tables {
-		var engine string
-		err := e.DB.QueryRowContext(ctx, "SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME=?", e.Database, table).Scan(&engine)
-		if partial && errors.Is(err, sql.ErrNoRows) {
+		engine := engines[table]
+		if partial && len(engine) == 0 {
 			continue
 		}
-		if err != nil || engine != "InnoDB" {
+		if len(engine) != 1 || engine[0] != "InnoDB" {
 			return ErrState
 		}
 		if version >= 7 {
@@ -137,56 +198,20 @@ func (e Executor) structure(ctx context.Context, version int, partial bool) erro
 				}
 			}
 			if document {
-				if err := e.documentStructure(ctx, table); err != nil {
+				definitionVersion := version
+				if semanticChunks && table == "document_chunks" {
+					definitionVersion = 9
+				}
+				if err := e.documentStructure(ctx, table, definitionVersion); err != nil {
 					return err
 				}
 				continue
 			}
 		}
-		cols, err := e.strings(ctx, "SELECT CONCAT(COLUMN_NAME,':',COLUMN_TYPE,':',IS_NULLABLE) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME=? ORDER BY ORDINAL_POSITION", table)
-		if err != nil || strings.Join(cols, ",") != columns[table] {
+		if strings.Join(columnValues[table], ",") != columns[table] || len(invalidColumns[table]) != 0 {
 			return ErrState
 		}
-		// Exact username/key matching and opaque tokens require binary collations;
-		// a preexisting case-insensitive table is not safe to force clean.
-		var invalid int
-		query := `SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME=? AND ((COLUMN_NAME IN ('username','stable_key') AND COLLATION_NAME<>'utf8mb4_0900_bin') OR (COLUMN_NAME IN ('password_hash','session_id','request_id') AND COLLATION_NAME<>'ascii_bin') OR (COLUMN_NAME='id' AND DATA_TYPE='char' AND COLLATION_NAME<>'ascii_bin') OR (COLUMN_NAME='id' AND DATA_TYPE='bigint' AND EXTRA<>'auto_increment') OR ((COLUMN_NAME IN ('enabled','active') OR (TABLE_NAME='users' AND COLUMN_NAME='security_version')) AND COALESCE(COLUMN_DEFAULT,'')<>'1') OR (COLUMN_NAME='revoked' AND COALESCE(COLUMN_DEFAULT,'')<>'0'))`
-		if e.DB.QueryRowContext(ctx, query, e.Database, table).Scan(&invalid) != nil || invalid != 0 {
-			return ErrState
-		}
-		if version >= 4 && (table == "materials" || table == "material_idempotency" || table == "material_chunks") {
-			query = `SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME=? AND ((COLUMN_NAME IN ('title','body','quote') AND COLLATION_NAME<>'utf8mb4_0900_bin') OR (COLUMN_NAME IN ('idempotency_key','payload_digest') AND COLLATION_NAME<>'ascii_bin') OR (COLUMN_NAME='index_status' AND COALESCE(COLUMN_DEFAULT,'')<>'pending') OR (COLUMN_NAME<>'index_status' AND COLUMN_DEFAULT IS NOT NULL) OR (COLUMN_NAME<>'id' AND EXTRA<>'') OR GENERATION_EXPRESSION<>'')`
-			if e.DB.QueryRowContext(ctx, query, e.Database, table).Scan(&invalid) != nil || invalid != 0 {
-				return ErrState
-			}
-			// A cascaded delete or split composite FK is not the approved schema.
-			query = `SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=? AND TABLE_NAME=? AND (DELETE_RULE<>'NO ACTION' AND DELETE_RULE<>'RESTRICT' OR UPDATE_RULE<>'NO ACTION' AND UPDATE_RULE<>'RESTRICT')`
-			if e.DB.QueryRowContext(ctx, query, e.Database, table).Scan(&invalid) != nil || invalid != 0 {
-				return ErrState
-			}
-			if table != "materials" {
-				grouped, er := e.strings(ctx, `SELECT CONCAT(CONSTRAINT_NAME,':',ORDINAL_POSITION,':',COLUMN_NAME,':',REFERENCED_COLUMN_NAME) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=? AND TABLE_NAME=? AND REFERENCED_TABLE_NAME='materials'`, table)
-				name := "fk_chunk_material"
-				if table == "material_idempotency" {
-					name = "fk_replay_material"
-				}
-				if er != nil || !equal(grouped, []string{name + ":1:material_id:id", name + ":2:class_id:class_id", name + ":3:material_version:version"}) {
-					return ErrState
-				}
-			}
-		}
-
-		if version >= 5 && assignmentTables[table] != nil {
-			if err := e.assignmentStructure(ctx, table); err != nil {
-				return err
-			}
-		}
-		keys, err := e.strings(ctx, "SELECT CONCAT(INDEX_NAME,':',NON_UNIQUE,':',SEQ_IN_INDEX,':',COLUMN_NAME) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=? AND TABLE_NAME=?", table)
-		if err != nil || !equal(keys, indexes[table]) {
-			return ErrState
-		}
-		fks, err := e.strings(ctx, "SELECT CONCAT(COLUMN_NAME,':',REFERENCED_TABLE_NAME,':',REFERENCED_COLUMN_NAME) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=? AND TABLE_NAME=? AND REFERENCED_TABLE_NAME IS NOT NULL", table)
-		if err != nil || !equal(fks, foreignKeys[table]) {
+		if !equal(indexValues[table], indexes[table]) || !equal(foreignKeyValues[table], foreignKeys[table]) {
 			return ErrState
 		}
 	}

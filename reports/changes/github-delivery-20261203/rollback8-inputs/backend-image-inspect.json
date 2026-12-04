@@ -1,0 +1,59 @@
+[
+    {
+        "Id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "RepoTags": [
+            "campus-app-audit-2bbc3756e317-backend:verification"
+        ],
+        "RepoDigests": [
+            "campus-app-audit-2bbc3756e317-backend@sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-19T19:53:01.311135046Z",
+        "Config": {
+            "User": "65532:65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/server"
+            ],
+            "WorkingDir": "/",
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "/server",
+                    "--healthcheck"
+                ],
+                "Interval": 5000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 5000000000,
+                "Retries": 5
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 12803921,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:162c3e5f35804ad7102067a0f393ed7e48b6f29c4b5d82b5d8924e15d64f5359"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-19T20:17:43.979881068Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "z5gjam2vjthisjou6l7pzgq1b",
+                    "CreatedAt": "2026-11-19T20:17:44.061160593Z"
+                }
+            ]
+        }
+    }
+]

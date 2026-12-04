@@ -1,0 +1,78 @@
+{
+  "status": "local-complete",
+  "tasks": "24/24",
+  "url": "https://localhost:32821/app",
+  "free_checks": {
+    "mode": "same-source-separate-stages",
+    "all_checks_passed": true,
+    "full_gate_passed": false,
+    "first_failure": "Acceptance README and summary changed during secret scanning; zero findings; later scan and verify passed with exact same application source.",
+    "durations_ms": {
+      "check": 485011,
+      "audit": 5281,
+      "secret-scan": 100850,
+      "verify": 520948
+    },
+    "source_files": 1557,
+    "source_map_sha256": "912d8946f90b80703ce6f5e4957c47ae78eddc9370552d3a6e7eb539bc97a5ff"
+  },
+  "deployment": {
+    "success": true,
+    "healthy_services": 8,
+    "backup_verified": true,
+    "all_existing_tables_unchanged": true,
+    "migration_actions": 1,
+    "automatic_visual_enabled": false
+  },
+  "browser": {
+    "success": true,
+    "paid_calls": 0,
+    "original_submission_report_and_file_unchanged": true,
+    "roles": [
+      "teacher",
+      "student"
+    ]
+  },
+  "schema8_recovery": {
+    "rto_ms": 44055.857,
+    "old_cookie_refresh": true,
+    "screenshots_manually_reviewed": 4
+  },
+  "cleanup": {
+    "own_cleanup_complete": true,
+    "removed_containers": 8,
+    "removed_images": 6,
+    "removed_test_volume": true,
+    "external_real_budget_volumes_preserved": true,
+    "restored_projects": [
+      "campusclaw-agents",
+      "campusclaw-agents-live",
+      "campusclaw-observation",
+      "campusclaw-settings",
+      "campusclaw-skills",
+      "campusclaw-week06",
+      "campusclaw-week06-ui",
+      "campusclaw-zwh"
+    ],
+    "success": true,
+    "restored_demo_containers": 58,
+    "legacy_preview_healthy": 8,
+    "current_classroom_healthy": 8,
+    "container_ids_and_mounts_preserved": true
+  },
+  "budget": {
+    "new_confirmed_micro_cny": 9570,
+    "confirmed_micro_cny": 958584,
+    "unknown_held_micro_cny": 646752,
+    "available_micro_cny": 18394664
+  },
+  "uncommitted_local_only": true,
+  "evidence_sha256": {
+    "free-checks-completion.json": "1d9a2e21db17e6980adc29d8cc25398cc58f88c64bb40981b77ec72ce1f8dac6",
+    "deployment-v1/result.json": "c72d1874db461531624e83c57c1208cd78d02c49d8590b9e508216f30b9b15ed",
+    "deployed-browser-v1/result.json": "f97e445032ee9578dad6c9f38469b805adb21301e7b5ab63dc0c757973a43645",
+    "cleanup-restore-result.json": "34a154d22f853310b583bbc63a87c488f1b2d2e2657a8a80c3a283b2f6224dff",
+    "gate-artifact-cleanup.json": "abd295415aa79af4633db82c49500d6fc6624ece38353596578c7b77e0442fdf",
+    "schema8-recovery-summary.json": "727a6e9469b739122f962eefd5dfe678e0c94f81c2f6fef760d0863d6f3bb90b"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "marker": "chain-v1",
+  "cases": [
+    {
+      "file": "printed-chinese.png",
+      "expected_manual": false,
+      "assignment": "1",
+      "file_id": "e409cf88a1bd9a42e96f94a941c7214f",
+      "submission_attempted": true,
+      "submission": "1",
+      "task": "succeeded",
+      "duration_ms": 11237,
+      "visual": {
+        "model": "qwen3-vl-plus",
+        "mode": "vision",
+        "status": "suggestion",
+        "reason": "作答清晰可辨，包含正确结果与除以100的计算过程。",
+        "transcription": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+        "pages": [
+          {
+            "file_id": "e409cf88a1bd9a42e96f94a941c7214f",
+            "page": 1,
+            "sha256": "0e5f67783deb3ed0d2b3433e30755eaf49b3dfc69e70602af69123fd3d432763"
+          }
+        ],
+        "evidence": [
+          {
+            "file_id": "e409cf88a1bd9a42e96f94a941c7214f",
+            "page": 1,
+            "quote": "376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+            "criterion_id": "1"
+          }
+        ],
+        "usage": {
+          "input_tokens": 1140,
+          "output_tokens": 293
+        }
+      },
+      "published_student_readback": true
+    },
+    {
+      "file": "blank.png",
+      "expected_manual": true,
+      "assignment": "2",
+      "file_id": "0457a418889d0a3fc78ebc94520d71bc",
+      "submission_attempted": true,
+      "submission": "2",
+      "task": "succeeded",
+      "duration_ms": 6156,
+      "visual": {
+        "model": "qwen3-vl-plus",
+        "mode": "vision",
+        "status": "manual_review",
+        "reason": "作答页面为空白，无法识别任何内容；题目要求写出除以100的过程及结果，但无任何文字或计算过程可见。",
+        "transcription": "",
+        "pages": [
+          {
+            "file_id": "0457a418889d0a3fc78ebc94520d71bc",
+            "page": 1,
+            "sha256": "94c9767d1b03b687cae90cc3628fced329c575a1ee6e8cb89935c2abc5f16f66"
+          }
+        ],
+        "evidence": [],
+        "usage": {
+          "input_tokens": 1114,
+          "output_tokens": 78
+        }
+      },
+      "published_student_readback": true
+    },
+    {
+      "file": "same-page-mixed.pdf",
+      "expected_manual": false,
+      "assignment": "3",
+      "file_id": "03a203f85bbc96b355672b0bb86ad7bf",
+      "submission_attempted": true,
+      "submission": "3",
+      "task": "succeeded",
+      "duration_ms": 13850,
+      "visual": {
+        "model": "qwen3-vl-plus",
+        "mode": "vision",
+        "status": "suggestion",
+        "reason": "作答内容清晰可辨，包含正确结果与除以100的计算过程。",
+        "transcription": "The answer is 42. Show each step clearly.\n376 厘米 = 3.76 米\n376 ÷ 100 = 3.76",
+        "pages": [
+          {
+            "file_id": "03a203f85bbc96b355672b0bb86ad7bf",
+            "page": 1,
+            "sha256": "249a6652bbf04d1dbe5eef1c420434c335b7dcc2f34ab7a62d464bac6aa23452"
+          }
+        ],
+        "evidence": [
+          {
+            "file_id": "03a203f85bbc96b355672b0bb86ad7bf",
+            "page": 1,
+            "quote": "376 厘米 = 3.76 米",
+            "criterion_id": "1"
+          },
+          {
+            "file_id": "03a203f85bbc96b355672b0bb86ad7bf",
+            "page": 1,
+            "quote": "376 ÷ 100 = 3.76",
+            "criterion_id": "1"
+          }
+        ],
+        "usage": {
+          "input_tokens": 2530,
+          "output_tokens": 363
+        }
+      },
+      "published_student_readback": true
+    }
+  ],
+  "success": true
+}

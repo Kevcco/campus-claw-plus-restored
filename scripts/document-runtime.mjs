@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 
 // DI-SC-03..07/10/14. Operate only CIDs with this disposable Compose project
 // label. No host database/parser ports. Public HTTPS proof uses separate actors.
-export async function verifyDocumentRuntime({ id, directory, compose, run, client, documentHTTPClient, goArgs, goImage, evidence }) {
+export async function verifyDocumentRuntime({ id, directory, compose, run, client, documentHTTPClient, runWiringTest, evidence }) {
   const own = service => {
     const cid = compose('DI resolve own '+service, ['ps','--all','-q',service]).trim()
     assert.match(cid,/^[a-f0-9]{64}$/)
@@ -33,10 +33,9 @@ export async function verifyDocumentRuntime({ id, directory, compose, run, clien
   const path=resolve(directory,'document-worker-proof.json')
   // Host owns the private0600 file even when a test process runs as root.
   writeFileSync(path,'{}',{flag:'wx',mode:0o600})
-  const stage=name=>run('DI worker '+name,[...goArgs,'--network',id+'_data','-e','DOCUMENT_WORKER_STAGE='+name,
+  const stage=name=>runWiringTest('DI worker '+name,'worker',['--network',id+'_data','-e','DOCUMENT_WORKER_STAGE='+name,
     '--mount',`type=bind,source=${directory},target=/fixtures`,
-    '--mount',`type=bind,source=${resolve('document-parser/testdata/acceptance-v1')},target=/corpus,readonly`,
-    goImage,'go','test','-count=1','-tags=integration,documentruntime','-run=^TestDocumentProductionWorker$','-timeout=120s','-v','./internal/integration/wiring'],{timeout:145000})
+    '--mount',`type=bind,source=${resolve('document-parser/testdata/acceptance-v1')},target=/corpus,readonly`],145000)
   stage('corpus')
   documentHTTPClient('main')
   compose('DI stop actual parser only',['stop','--timeout','15','document-parser'])

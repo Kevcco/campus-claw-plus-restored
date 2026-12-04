@@ -1,0 +1,78 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-frontend-libxml-maintenance",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DO-SC-11",
+    "DO-SC-12",
+    "DO-SC-13",
+    "DI-SC-14",
+    "DI-SC-25"
+  ],
+  "reason": "Fresh image audit after MySQL libxml2 patch passed MySQL/backend/admin, then blocked frontend at one HIGH CVE-2026-86144. Preserve failure; browser/model sends remain0.",
+  "previous_contract": {
+    "path": "docs/contracts/nginx-security-20261120.json",
+    "sha256": "0fc53b5d4c0d6b7786202a4056f8ea42e1bb15d076a61ba1e2fcef6734a55b6c"
+  },
+  "nginx_image": "nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598",
+  "nginx_version": "1.30.7",
+  "package": {
+    "name": "libxml2",
+    "version": "2.13.9-r3",
+    "architecture": "x86_64",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-2.13.9-r3.apk",
+    "bytes": 495394,
+    "sha256": "8b37229c4761cf0eef5089045283526ef43bf335073050515010d34a313186ed",
+    "signature_members": [
+      ".SIGN.RSA.alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub"
+    ],
+    "official_security_database": "https://secdb.alpinelinux.org/v3.24/main.json",
+    "security_database_sha256": "11a0966a96e8d6c3b7716154773f2a12096a7da75c4e00723d89a3c9a1ab1514",
+    "fix": "2.13.9-r3",
+    "cve": "CVE-2026-86144"
+  },
+  "source_transition": {
+    "path": "frontend/Dockerfile",
+    "before_sha256": "79bb30a19090624b882732fc7defc18b8cf08703ef47836d46d30625c572a90f",
+    "after_sha256": "fe39099242bc5ab2c5d6983f11dfe37fc4b7288f78c348e50333633077c8838a",
+    "replacements": [
+      {
+        "before": "FROM nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598\n",
+        "after": "FROM nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598 AS security-apks\nADD --checksum=sha256:8b37229c4761cf0eef5089045283526ef43bf335073050515010d34a313186ed https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-2.13.9-r3.apk /security-apks/libxml2.apk\n\nFROM nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598\n"
+      },
+      {
+        "before": "RUN apk add --no-cache --upgrade libxslt=1.1.43-r4\n",
+        "after": "RUN apk add --no-cache --upgrade libxslt=1.1.43-r4\nRUN --network=none --mount=type=bind,from=security-apks,source=/security-apks,target=/security-apks \\\n    apk add --no-network --no-cache /security-apks/libxml2.apk \\\n    && apk --no-network info --exists libxml2=2.13.9-r3\n"
+      }
+    ]
+  },
+  "expected_inventory": {
+    "identities": 71,
+    "before_sha256": "8ff01b23b52f4ba3137b5845757c73fb3fdba11155b549984d82147995d2f111",
+    "after_sha256": "d2e31e4c08ae5a83fe356ea21e6ea2a3bdb495fdda655cebab3997e56aacda0e",
+    "allowed_changes": [
+      {
+        "before": [
+          "os-pkgs",
+          "alpine",
+          "libxml2",
+          "2.13.9-r2",
+          null,
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "alpine",
+          "libxml2",
+          "2.13.9-r3",
+          null,
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  },
+  "invariants": "原Nginx1.30.7/Node和libxslt1.1.43-r4/前端业务源码/nginx.conf/TLS/长查询缓冲均保持。只从准确签名APK升级libxml2一项，离线安装，默认信任库必须验证；不使用allow-untrusted或删除元数据。全部71身份/许可证保持，原HIGH/CRITICAL/完整gate/HTTPS门槛不变；新七制品及完整运行另验。"
+}

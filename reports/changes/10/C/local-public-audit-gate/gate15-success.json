@@ -1,0 +1,333 @@
+{
+  "local_date": "2026-11-23",
+  "branch": "codex/usable-system-2026-11-18",
+  "gate": {
+    "source": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "0360152c3602c6b03c3599868dbbb59c8cc8169e2c87d184ddc3c4f23f6a5bf2"
+    },
+    "source_unchanged": true,
+    "finished_at": "2026-11-23T06:30:05.748Z",
+    "stages": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 399181
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 5149
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 128350
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 538493
+      }
+    ],
+    "images": [
+      {
+        "service": "mysql",
+        "image_id": "sha256:bdca9cf0b14de8a31471dd844cc0dcc63eaf456ac3d1be220c99242b7b6b41a3",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "admin",
+        "image_id": "sha256:922c6337c4c80a98fde2bbe5a596c528cedceb281d90ee0ec8cf3a2771f7d686",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "backend",
+        "image_id": "sha256:bcb6c3a7d2ec9b0df38fabf8ebc7188f32fc16cea621a2a1c59c566c7822fa9f",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "frontend",
+        "image_id": "sha256:7f0e9ae60e92f27fee5ac2d6c4620556410ae4bd532b038ea6b307a2bbfcd14a",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "document-parser",
+        "image_id": "sha256:7447cdac0ba9c7c52d7a125f2f7e0c10e77eead803c1ac511cb2647340239104",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "document-ocr",
+        "image_id": "sha256:deff7ef1bbea04f2de9d39766d98189eed225217841ee49cc21a9d09982939fa",
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      {
+        "service": "model-gateway",
+        "image_id": "sha256:e81b9349fe72ea0ccdb691d8ef897a9cad72bc1a0e85bb4cebb3ac0638223a05",
+        "HIGH": 0,
+        "CRITICAL": 0
+      }
+    ],
+    "scanned_files": 4691,
+    "scanned_bytes": 281158723,
+    "rollback_rto_ms": 36677.868,
+    "saved_sessions": 2,
+    "synthetic_wallet_attempts": 0,
+    "additional_owned_build_tags_removed": [
+      {
+        "tag": "campus-wiring-fda9f6310e16-mysql:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-admin:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-backend:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-frontend:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-document-parser:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-document-ocr:latest",
+        "exit_code": 0,
+        "ok": true
+      },
+      {
+        "tag": "campus-wiring-fda9f6310e16-model-gateway:latest",
+        "exit_code": 0,
+        "ok": true
+      }
+    ],
+    "receipts": [
+      {
+        "receipt": "mysql-image-verify.json",
+        "sha256": "61d8ae84beff4746a00c933ea9de4c0916cdad6a48d9f3065ac28b82608d4e69"
+      },
+      {
+        "receipt": "application-image-verify.json",
+        "sha256": "92f14bead00afe274a8a894506f42a3538cd1a9fe14da8912f122fec5385158b"
+      },
+      {
+        "receipt": "identity-wiring.json",
+        "sha256": "0729e4493423f25a2ca8757b9558d196e00eab03574cb0a060d0656326b813c2"
+      },
+      {
+        "receipt": "identity.json",
+        "sha256": "7b8885e6a4b667ee94259260c213a4dc020809c20fc446c64003a1c6f8ba9298"
+      },
+      {
+        "receipt": "public-scan-summary.json",
+        "sha256": "6dc51dbce4ff9b3328857df6ae926358adbde52b830bdc5cad5d56d849eaac3c"
+      },
+      {
+        "receipt": "dependencies.json",
+        "sha256": "ae4d9609b3bd7bbf3dea62e16a9a459c68bf757e489cb4804142a785428592dd"
+      },
+      {
+        "receipt": "batch.json",
+        "sha256": "2dee4ad7be81fa2f1b58e4ef958338ee843eec203f51b862ee1ad7ca34fd845d"
+      },
+      {
+        "receipt": "schema8-https.json",
+        "sha256": "df90b7b61761dd92b83ee2111094023abb3045dd4e715cbe9080c89a6572bf11"
+      }
+    ],
+    "receipt_directory": "output/delivery-gate/audit54-20261123-141210"
+  },
+  "original_limits_ms": {
+    "check": 600000,
+    "audit": 180000,
+    "secret-scan": 300000,
+    "verify": 600000
+  },
+  "post_storage": [
+    {
+      "name": "check:semantic-contract",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 99439
+    },
+    {
+      "name": "check:model-budget",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 112219
+    },
+    {
+      "name": "check:embedding-component",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 94321
+    },
+    {
+      "name": "check:ocr-service",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 5374
+    },
+    {
+      "name": "check:semantic-probe",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 21536
+    },
+    {
+      "name": "check:development-calibration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 21452
+    },
+    {
+      "name": "check:semantic-source",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 3203
+    },
+    {
+      "name": "check:semantic-evaluation",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 4019
+    }
+  ],
+  "storage": [
+    {
+      "name": "check:document-storage-contract",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 19735
+    },
+    {
+      "name": "check:ocr-revisions",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 19111
+    },
+    {
+      "name": "check:ocr-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 30369
+    },
+    {
+      "name": "check:ocr-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 21763
+    },
+    {
+      "name": "check:ocr-image-storage",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 17550
+    },
+    {
+      "name": "check:ocr-image-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 31241
+    },
+    {
+      "name": "check:ocr-image-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 22357
+    }
+  ],
+  "database": {
+    "target": 9,
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ]
+  },
+  "recovery": {
+    "https_schema": 8,
+    "rto_ms": 36677.868,
+    "saved_sessions": 2,
+    "response_contracts_exit_code": 0
+  },
+  "cleanup": {
+    "current_audit_tags": 7,
+    "exact8_references": 5,
+    "additional_compose_tags": 7
+  },
+  "targeted_budget": {
+    "cases": 10,
+    "original_group_cap_ms": 150000,
+    "groups": [
+      {
+        "name": "normal-0",
+        "exitCode": 0,
+        "durationMs": 117832
+      },
+      {
+        "name": "normal-1",
+        "exitCode": 0,
+        "durationMs": 132288
+      }
+    ],
+    "broken_binding_guard_exit": 1,
+    "restored_binding_guard_exit": 0
+  },
+  "targeted_embedding": {
+    "name": "embedding component",
+    "exitCode": 0,
+    "reason": "passed",
+    "signal": null,
+    "durationMs": 81176,
+    "cases": 62,
+    "red_cases": 7,
+    "restored_cases": 7,
+    "native_and_linux_overlap": true,
+    "cleanup_containers": 17,
+    "fixture_keys_removed": true,
+    "result_path": "output/embedding-component/campus-embedding-component-03ea728d1eba/results.json",
+    "result_sha256": "2ba66ad0df3b6799e02614b1356c984ce4edafb573399cc99e1b88f4ffde33c5"
+  },
+  "paid_model_calls": 0,
+  "gate_wrapper_sha256": "c319e2faa981dcba126991ce80885b47e7fa87142464175f15872a78ef43dece"
+}

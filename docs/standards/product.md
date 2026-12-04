@@ -1,5 +1,11 @@
 # 产品设计规范
 
+2026-11-20 C2显式页面候选：CatalogPage仅在明确提供语义客户端时显示关键词/语义/混合、教师更新检索与状态/显式重试。解析/OCR出处复用原保护阅读和逐字回查；无答案与依赖失败区分，不静默换关键词，用户可主动选择。结果不明保留原body/key供人工确认，学生无教师写控件。复用北大红布局，70组会话/6组真实浏览器合成客户端交互/19截图（360/1440及原生200%）通过，见reports/changes/04E/semantic-frontend-component；不代真实身份/API/模型或默认服务联验。App默认仍OCR会话，不消费语义frozen；未来按C2合同与schema/config/service同版本原子激活。
+
+2026-11-19本机OCR默认接线候选：按用户仅本机授权与[冻结运行合同](../contracts/ocr-runtime-activation.json)，本工作树源代码已切精确Target8、35 current、17空active及六服务；正在同步页面/校验器并执行真实恢复与默认HTTPS验收，尚不能记B完成或本候选完整gate通过。持有人数据库和既有预览未升级，旧SQL1..8不改，公开健康仍仅3秒真实MySQL Ping；无付费项目模型调用、CNY20保持，不提交/推送/访问远端。以下较早的默认6/28/15/五服务均为历史阶段；05:03 gate只证明此前6的兼容基线，不代本候选验收。
+
+2026-11-18 作业页面实施：用户明确授权实施 `complete-assignment-frontend`。在既有北大红布局中增加 `/app/assignments`、`/app/assignments/new`、`/app/assignments/{id}`、`/app/submissions/{id}`，工作台和侧导航提供「作业」。教师布置并查看本班提交，学生提交文本、按作业回看本人历史，任务状态独立读取；本人合法取消/重试携带当前版本。复用九个 current 操作，真实 pending 显示「待处理」。四态、字段失焦/提交校验、窄屏/键盘/原生200%、结果不明的原键人工确认及切班清理遵循[本轮规约](../../openspec/changes/complete-assignment-frontend/specs/assignment-frontend/spec.md)，证据见[本轮记录](../../reports/changes/06-assignment/README.md)。下方较早的“作业页面待实施”仅保留历史阶段含义。
+
 2026-11-15本批04E公开接线：前置#52/#53/#54/#55已获Kevcco实际批准并正常合入，精确main d874b66完整CI43675360843及原件已核验。本候选将已批准#45的六个Document操作原子转current（共28），提供真实PDF/Word列表、上传、解析状态、关键词出处、原文及原件下载；沿用#49样板方向，用户本轮明确授权继续真实页面。持久异步解析保持Target6/15空active/五服务，持有人库未自动升级，生产进程不执行DDL。OCR与语义检索仍列后续任务。本批最终门禁、浏览器、远端批准和main复验以共享表为准；下面较早日期的候选状态属于历史记录。
 权威位置为本文件，由AGENTS按前端修改范围强制读取。违反先改实现；改变规则需同步规约和README。
 当前02按已批准规约提供公开首页、登录、最小工作台、账号与班级页。G2/G3已成立，北大红与简约布局见[前端视觉规约](frontend-visual.md)，替代历史骨架主题；历史截图/归档不追改。02只调用已实现的current身份操作，06资料页面按已批准规约另消费六个current资料操作，均以[合同登记](../contracts/endpoint-register.json)为准，planned教学操作不接线。实际终审、正常合入和联验见共享表。

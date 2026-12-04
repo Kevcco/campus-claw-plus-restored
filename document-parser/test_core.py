@@ -249,8 +249,13 @@ class ParserTests(unittest.TestCase):
         self.assert_negative('child-timeout', result=timed)
         with tempfile.TemporaryDirectory(prefix='test-descendant-') as directory:
             pidfile = Path(directory) / 'child.pid'
-            script = 'import subprocess,sys;from pathlib import Path;p=subprocess.Popen([sys.executable,"-c","import time;time.sleep(20)"]);Path(sys.argv[1]).write_text(str(p.pid))'
-            self.assertEqual(run_child([sys.executable, '-c', script, str(pidfile)], timeout=.3)['failure_reason'], 'parse_timeout')
+            # Keep the same .3s deadline and real descendant/held-pipe check.
+            # A Python startup+imports could consume the whole deadline before
+            # creating the descendant on a loaded host. Shell builtins publish
+            # the owned background PID without that unrelated startup race.
+            script = 'sleep 20 & printf "%s\\n" "$!" > "$1"'
+            self.assertEqual(run_child(['/bin/sh', '-c', script, 'owned-descendant', str(pidfile)], timeout=.3)['failure_reason'], 'parse_timeout')
+            self.assertTrue(pidfile.is_file(), 'owned descendant fixture did not start before the unchanged deadline')
             pid = int(pidfile.read_text())
             # An exited descendant may briefly remain a zombie under the test
             # container's PID1. It must no longer execute or retain the pipe.

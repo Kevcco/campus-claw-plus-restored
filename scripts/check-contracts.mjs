@@ -12,38 +12,72 @@ import { assignmentBoundaryFixtures } from './contracts/assignments.mjs'
 import { materialBoundaryFixtures } from './contracts/materials.mjs'
 import { documentBoundaryFixtures } from './contracts/documents.mjs'
 import { validateDocumentIntegration } from './contracts/document-integration.mjs'
+import {auxiliarySchemaFiles,ocrBoundaryFixtures} from './contracts/ocr-runtime.mjs'
 
 const root = resolve('docs/contracts')
 const json = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const document = parseDocument(readFileSync(resolve(root, 'openapi.yaml'), 'utf8'), { uniqueKeys: true })
 assert.equal(document.errors.length, 0, 'Invalid YAML or duplicate key')
 const api = document.toJS()
+const auxiliarySources=auxiliarySchemaFiles.map(path=>json(path))
+const schemaDocuments=[...readdirSync(resolve(root,'schemas')).filter(n=>n.endsWith('.schema.json')).map(n=>({file:resolve(root,'schemas',n),source:json('schemas/'+n)})),
+ ...auxiliarySources.map((source,i)=>({file:resolve(root,auxiliarySchemaFiles[i]),source}))]
+const localSchemaIDs=new Set(schemaDocuments.map(s=>s.source.$id))
+const schemaByID=new Map(schemaDocuments.map(s=>[s.source.$id,s]))
+const schemaByFile=new Map(schemaDocuments.map(s=>[s.file,s]))
+function localReference(ref,file){
+ const[path,fragment='']=ref.split('#')
+ const entry=path?(/^[a-z]+:/i.test(path)?schemaByID.get(path):schemaByFile.get(resolve(dirname(file),path))):schemaByFile.get(file)
+ assert.ok(entry,'Only declared local schemas can supply inherited constraints')
+ let source=entry.source
+ if(fragment){assert.ok(fragment.startsWith('/'));for(const part of fragment.slice(1).split('/'))source=source?.[part.replaceAll('~1','/').replaceAll('~0','~')]}
+ assert.ok(source&&typeof source==='object','Unknown local JSON Pointer')
+ return{source,file:entry.file}
+}
+function inheritedClosedObject(schema,file,seen=new Set()){
+ if(!schema||typeof schema!=='object'||seen.has(schema))return false
+ seen.add(schema)
+ if(schema.additionalProperties===false&&schema.properties)return true
+ if(schema.$ref){const ref=localReference(schema.$ref,file);if(inheritedClosedObject(ref.source,ref.file,seen))return true}
+ if(schema.allOf?.some(s=>inheritedClosedObject(s,file,new Set(seen))))return true
+ return false
+}
 validateOperationBoundary(api, json('endpoint-register.json'))
 validateConfigSample(readFileSync('.env.example', 'utf8'), json('config-register.json'))
 validateOutboundCandidate(json('config-register.json'))
 validateIdentityPhase(api, json('config-register.json'), json('identity-phase.json'))
 
 // Reject remote and escaping references before the parser can read anything.
-function inspect(value, file, inSchema = false) {
+function inspect(value, file, inSchema = false, inheritedClosed = false) {
   if (!value || typeof value !== 'object') return
   if (value.$ref) {
     const [path] = value.$ref.split('#')
-    assert.ok(!/^[a-z]+:/i.test(path) && !isAbsolute(path), 'Only local contract refs allowed')
-    if (path) {
+    assert.ok(!isAbsolute(path),'Only local contract refs allowed')
+    if (/^[a-z]+:/i.test(path)) {
+      assert.ok(localSchemaIDs.has(path),'Unknown canonical contract ref; network resolution forbidden')
+    } else if (path) {
       const target = resolve(dirname(file), path)
       const rel = relative(root, target)
       assert.ok(!rel.startsWith('..') && !isAbsolute(rel), 'Reference escapes contracts')
     }
   }
-  if (inSchema && value.type === 'object') {
+  if (inSchema && value.type === 'object' && !inheritedClosed) {
     assert.equal(value.additionalProperties, false, 'Contract objects must be closed')
     assert.ok(value.properties, 'No arbitrary object placeholders')
     assert.deepEqual([...(value.required ?? [])].sort(), Object.keys(value.properties).sort(), 'Every declared field is required; optionality uses null')
   }
   assert.equal(value.nullable, undefined, 'OpenAPI 3.0 nullable is forbidden')
-  for (const child of Object.values(value)) inspect(child, file, inSchema)
+  // JSON Schema 2020-12 allows sibling refinements beside $ref. An items
+  // refinement inherits closure only when the referenced array's real item
+  // schema proves it; arbitrary type:object/allOf still fails the original rule.
+  const referenced=inSchema&&value.$ref?localReference(value.$ref,file):undefined
+  for (const [key,child] of Object.entries(value)) {
+    const closed=key==='items'&&referenced?inheritedClosedObject(referenced.source.items,referenced.file):false
+    inspect(child,file,inSchema,closed)
+  }
 }
 inspect(api, resolve(root, 'openapi.yaml'))
+for(const [i,source]of auxiliarySources.entries())inspect(source,resolve(root,auxiliarySchemaFiles[i]),true)
 const sources = readdirSync(resolve(root, 'schemas')).filter(x => x.endsWith('.schema.json')).map(file => {
   const source = json(`schemas/${file}`)
   assert.equal(source.$schema, api.jsonSchemaDialect)
@@ -59,7 +93,8 @@ function validator() {
   return ajv
 }
 const standalone = validator()
-sources.forEach(source => standalone.addSchema(source))
+const allSources=[...sources,...auxiliarySources]
+allSources.forEach(source => standalone.addSchema(source))
 sources.forEach(source => assert.ok(standalone.getSchema(source.$id)))
 
 // Structural OpenAPI 3.1 validation plus local-only dereferencing.
@@ -70,8 +105,8 @@ const parsed = await SwaggerParser.validate(resolve(root, 'openapi.yaml'), {
     // sources; never perform network requests for those identifiers.
     contracts: {
       order: 1,
-      canRead: file => sources.some(source => source.$id === file.url),
-      read: file => JSON.stringify(sources.find(source => source.$id === file.url)),
+      canRead: file => allSources.some(source => source.$id === file.url),
+      read: file => JSON.stringify(allSources.find(source => source.$id === file.url)),
     },
   }, dereference: { circular: false },
 })
@@ -94,7 +129,7 @@ const semanticFixtures = [
     name: `semantic SSE ${event}`, schema: 'SSE', data: { event, data }, valid: true,
   })),
 ]
-const boundaryFixtures = [...materialBoundaryFixtures(), ...assignmentBoundaryFixtures(), ...documentBoundaryFixtures()]
+const boundaryFixtures = [...materialBoundaryFixtures(), ...assignmentBoundaryFixtures(), ...documentBoundaryFixtures(),...ocrBoundaryFixtures()]
 for (const fixture of [...fixtures, ...semanticFixtures, ...boundaryFixtures]) {
   const a = standalone.getSchema(`https://campusclaw.invalid/contracts/v1/${fixture.schema}.schema.json`)
   const b = validators.get(fixture.schema)
@@ -118,7 +153,7 @@ function checkExamples(value) {
   for (const child of Object.values(value)) checkExamples(child)
 }
 checkExamples(parsed.paths)
-console.log(`Contracts: ${sources.length} schemas; ${fixtures.length} positive/negative fixtures, ${semanticFixtures.length} semantic inputs and ${boundaryFixtures.length} generated boundary cases agree in both paths; ${exampleCount} operation examples;28 current identity/health/material/assignment/document operations. OCR/vector/hybrid runtime operations remain absent.`)
+console.log(`Contracts: ${sources.length} schemas; ${fixtures.length} positive/negative fixtures, ${semanticFixtures.length} semantic inputs and ${boundaryFixtures.length} generated boundary cases agree in both paths; ${exampleCount} operation examples;37 current identity/health/material/assignment/document/OCR/semantic operations; C2 candidate real-model/full-runtime validation remains pending.`)
 
 // The backend-only Docker toolchain embeds test goldens. The root fixture stays
 // authoritative, and changing either copy alone must block the normal gate.

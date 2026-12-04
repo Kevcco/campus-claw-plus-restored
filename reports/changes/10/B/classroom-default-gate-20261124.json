@@ -1,0 +1,188 @@
+{
+  "scope": "Single-round local npm gate for the default seven-artifact batch",
+  "started_at_utc": "2026-11-24T11:01:57.1424743Z",
+  "finished_at_utc": "2026-11-24T11:20:26.0638319Z",
+  "exit_code": 0,
+  "tested_source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "bd1f0512c3e5c315ceaaa9c9d8d08cdb780c39b198904d9c2c359079caad3aa8"
+  },
+  "gate_stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 404212
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 12136
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 113142
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 578071
+    }
+  ],
+  "dependencies": {
+    "exit_code": 0,
+    "original_commands": [
+      "npm audit --audit-level=high",
+      "npm audit --prefix frontend --audit-level=high"
+    ],
+    "exact_inputs_unchanged": true
+  },
+  "public_source_scan": {
+    "exit_code": 0,
+    "files": 4846,
+    "bytes": 282193299,
+    "exact_reviewed_fingerprints": 208
+  },
+  "verify_stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 98174,
+      "startedAt": "2026-11-24T11:10:52.607Z",
+      "finishedAt": "2026-11-24T11:12:30.785Z"
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 286900,
+      "startedAt": "2026-11-24T11:12:30.785Z",
+      "finishedAt": "2026-11-24T11:17:17.693Z"
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 310923,
+      "startedAt": "2026-11-24T11:13:04.225Z",
+      "finishedAt": "2026-11-24T11:18:15.156Z"
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 48808,
+      "startedAt": "2026-11-24T11:10:52.667Z",
+      "finishedAt": "2026-11-24T11:11:41.475Z",
+      "componentPhase": {
+        "message": {
+          "event": "document-component-ready",
+          "run_id": "campus-di-c169ab912e6a",
+          "image_id": "sha256:ce2318bffd3c53a2cac1f95cc9f476f350f133195d554dfdf89151615f8b42e7",
+          "source_fingerprint": "f662233502ed600c2f4096646733faa8c2d044cc7ca7ea78303560e738a79012"
+        },
+        "sender_pid": 39568,
+        "received_at": "2026-11-24T11:11:33.515Z"
+      }
+    },
+    {
+      "name": "retained 8 artifact audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 33380,
+      "startedAt": "2026-11-24T11:12:30.845Z",
+      "finishedAt": "2026-11-24T11:13:04.225Z"
+    },
+    {
+      "name": "retained 8 HTTPS recovery",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 121356,
+      "startedAt": "2026-11-24T11:18:15.156Z",
+      "finishedAt": "2026-11-24T11:20:16.516Z"
+    }
+  ],
+  "audited_images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:122b876ec64bb8e2d903afbe04e8773e0d5c5df8fcb59cc248c2b3232e1f7d45",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:fcdfdf9b68e554b8267914bea007b840cc210d64ea60aa76489e2cd1a54716f8",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:52d90b26e4881bccc9922f77228aa2602592aa7d4008375449624896bce537bf",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:dcd8552add631fc872a3d519a427b152d15049f8a6bdff47842f918626cc87b6",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:dfde5ab942ae9392d90651c6da535353157fdc9c7478faba44f396f376804947",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:fd7d8fa67edd765af504ed07675dfb6d5c7782f1dfa28f0b73419a23fd240aef",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "model-gateway",
+      "image_id": "sha256:138fb2f17730886081d70c4fd7a5ca0df31b4d053a41e25ba31a5388747a7edc",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "database": {
+    "target": 9,
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ]
+  },
+  "retained_8_https": {
+    "run_id": "campus-schema8-https-33bfb3f09088",
+    "rto_ms": 37619.19,
+    "saved_sessions": 2,
+    "old_browser_cookie_refresh": true,
+    "response_contract_pairs": 33,
+    "desktop_retry_count": 0
+  },
+  "real_model_calls": 0,
+  "cleanup": {
+    "current_artifact_resources": 7,
+    "retained_artifact_resources": 5,
+    "retained_runtime_resources": 4,
+    "all_ok": true
+  }
+}

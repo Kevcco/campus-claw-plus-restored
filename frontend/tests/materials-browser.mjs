@@ -44,7 +44,8 @@ try {
     let delaySearch, delayedSearchSeen = false, delayedSearchRelease
     let delayDownload, downloadSeen = false, delayedDownloadRelease
     const calls = []
-    const principal = () => ({ user_id: role === 'teacher' ? '1' : '2', class_id: classId, role, session_id: 'b'.repeat(32), session_version: 1, expires_at: '2030-01-01T00:00:00.000Z' })
+    const expiresAt = new Date(Date.now() + 900_000).toISOString()
+    const principal = () => ({ user_id: role === 'teacher' ? '1' : '2', class_id: classId, role, session_id: 'b'.repeat(32), session_version: 1, expires_at: expiresAt })
     const session = () => ({ access_token: 'synthetic-browser-access', token_type: 'Bearer', expires_in: 900, principal: principal() })
     await page.route('**/api/**', async route => {
       const request = route.request(), url = new URL(request.url()), path = url.pathname
@@ -58,6 +59,8 @@ try {
       if (path.endsWith('/logout')) { loggedIn = false; return route.fulfill({status:204}) }
       if (path.endsWith('/switch-class')) { classId = request.postDataJSON().class_id; return json(session()) }
       assert.match(request.headers().authorization ?? '', /^Bearer /)
+      if (path === '/api/v1/documents') return json({ items: [], page: Number(url.searchParams.get('page')), page_size: 20, total: 0 })
+      if (path === '/api/v1/document-search') return json({ mode: 'keyword', items: [] })
       if (path === '/api/v1/materials' && request.method() === 'POST') {
         uploadCount++
         const multipart = await new Request(origin, { method:'POST', headers:{'Content-Type':request.headers()['content-type']}, body:request.postDataBuffer() }).formData()
@@ -133,7 +136,7 @@ try {
     mode='empty';await goto('/app/materials');await page.getByText('当前班级还没有资料',{exact:true}).waitFor();await capture('teacher-list-empty')
     mode='error';await goto('/app/materials');await page.locator('[role=alert]').waitFor();await capture('teacher-list-error')
     mode='loading';await goto('/app/materials');await page.getByText('正在加载资料…',{exact:true}).waitFor();await capture('teacher-list-loading');mode='normal';releaseList();await page.locator('.material-list').waitFor()
-    mode='paged';await goto('/app/materials');await page.locator('.material-list li').nth(19).waitFor();await page.getByRole('button',{name:'下一页',exact:true}).click();await page.getByText('第 2 页',{exact:true}).waitFor();assert.equal(await page.locator('.material-list li').count(),1);await capture('list-page-two');mode='normal';await goto('/app/materials');await page.locator('.material-list').waitFor()
+    mode='paged';await goto('/app/materials');await page.locator('.material-list li').nth(19).waitFor();await page.getByRole('button',{name:'加载更多',exact:true}).click();await page.locator('.material-list li').nth(20).waitFor();assert.equal(await page.locator('.material-list li').count(),21);await capture('list-page-two');mode='normal';await goto('/app/materials');await page.locator('.material-list').waitFor()
     await page.getByLabel('关键词',{exact:true}).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='material-list-error')
     searchMode='empty';await page.getByLabel('关键词',{exact:true}).fill('不存在');await page.keyboard.press('Enter');await page.getByText('没有找到匹配资料',{exact:true}).waitFor();await capture('search-empty')
     searchMode='error';await page.getByLabel('关键词',{exact:true}).press('Enter');await page.locator('[role=alert]').waitFor();await capture('search-error')
@@ -145,15 +148,15 @@ try {
     detailMode='empty';await goto('/app/materials/'+id);await page.locator('[role=alert]').waitFor();assert.equal(await page.locator('.material-body').count(),0);await capture('detail-empty-contract-error')
     detailMode='404';await goto('/app/materials/'+id);await page.getByRole('alert').waitFor();assert.match(await page.getByRole('alert').innerText(),/资料不存在或当前不可查看/);await capture('detail-not-viewable');detailMode='normal'
     await goto('/app/materials/upload');await page.getByRole('button',{name:'上传资料',exact:true}).click();await page.waitForFunction(()=>document.activeElement?.id==='upload-error');await capture('upload-invalid')
-    await page.getByLabel('标题',{exact:false}).fill('上传𠮷📚资料');await page.getByLabel('文本文件',{exact:false}).setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:raw});uploadMode='uncertain'
-    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await page.waitForTimeout(100);assert.match(await page.getByLabel('文本文件',{exact:false}).inputValue(),/notes\.txt$/)
+    await page.getByLabel('标题',{exact:false}).fill('上传𠮷📚资料');await page.getByLabel('资料文件',{exact:false}).setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:raw});uploadMode='uncertain'
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await page.waitForTimeout(100);assert.match(await page.getByLabel('资料文件',{exact:false}).inputValue(),/notes\.txt$/)
     await page.getByRole('button',{name:'上传资料',exact:true}).click();await page.getByRole('button',{name:'确认上传结果',exact:true}).waitFor();assert.equal(uploadCount,1);await capture('upload-uncertain')
     await page.getByRole('button',{name:'确认上传结果',exact:true}).click();await page.getByRole('button',{name:'重新处理',exact:true}).waitFor();assert.equal(uploadCount,2);assert.equal(stored.title,savedTitle);await capture('detail-failed-saved')
     await page.getByRole('button',{name:'重新处理',exact:true}).scrollIntoViewIfNeeded();await capture('detail-failed-action');await page.getByRole('button',{name:'重新处理',exact:true}).click();await page.getByText('可检索',{exact:true}).waitFor();assert.equal(retryCount,1)
-    await goto('/app/materials/upload');await page.getByLabel('标题',{exact:false}).fill('新上传');await page.getByLabel('文本文件',{exact:false}).setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:raw});uploadMode='limited'
+    await goto('/app/materials/upload');await page.getByLabel('标题',{exact:false}).fill('新上传');await page.getByLabel('资料文件',{exact:false}).setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:raw});uploadMode='limited'
     await page.getByRole('button',{name:'上传资料',exact:true}).click();await page.getByRole('alert').waitFor();await capture('upload-429');const count=uploadCount;await page.waitForTimeout(1250);assert.equal(uploadCount,count)
-    await page.getByRole('button',{name:'更换内容，发起新上传',exact:true}).click();await page.getByRole('button',{name:'确认新上传',exact:true}).click();assert.equal(await page.getByLabel('标题',{exact:false}).inputValue(),'');assert.equal(await page.getByLabel('文本文件',{exact:false}).inputValue(),'')
-    const previousKey=savedKey;await page.getByLabel('标题',{exact:false}).fill('明确的新上传');await page.getByLabel('文本文件',{exact:false}).setInputFiles({name:'new.txt',mimeType:'text/plain',buffer:raw});await page.getByRole('button',{name:'上传资料',exact:true}).click();await page.getByRole('button',{name:'重新处理',exact:true}).waitFor();assert.notEqual(savedKey,previousKey)
+    await page.getByRole('button',{name:'更换内容，发起新上传',exact:true}).click();await page.getByRole('button',{name:'确认新上传',exact:true}).click();assert.equal(await page.getByLabel('标题',{exact:false}).inputValue(),'');assert.equal(await page.getByLabel('资料文件',{exact:false}).inputValue(),'')
+    const previousKey=savedKey;await page.getByLabel('标题',{exact:false}).fill('明确的新上传');await page.getByLabel('资料文件',{exact:false}).setInputFiles({name:'new.txt',mimeType:'text/plain',buffer:raw});await page.getByRole('button',{name:'上传资料',exact:true}).click();await page.getByRole('button',{name:'重新处理',exact:true}).waitFor();assert.notEqual(savedKey,previousKey)
     // Older search and download are cancelled by a navigation or identity change.
     await goto('/app/materials');delaySearch=true;await page.getByLabel('关键词',{exact:true}).fill('old');await page.getByLabel('关键词',{exact:true}).press('Enter');while(!delayedSearchSeen)await page.waitForTimeout(10)
     await page.getByLabel('关键词',{exact:true}).fill('new');await page.getByLabel('关键词',{exact:true}).press('Enter');await page.locator('.material-citations').waitFor();delayedSearchRelease();await page.waitForTimeout(50);assert.equal(await page.getByLabel('关键词',{exact:true}).inputValue(),'new');assert.equal(await page.locator('.material-citations a').innerText(),stored.title)

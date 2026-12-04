@@ -1,0 +1,15 @@
+test_07_runner_real_child_resource_failures (test_core.ParserTests.test_07_runner_real_child_resource_failures) ... FAIL
+
+======================================================================
+FAIL: test_07_runner_real_child_resource_failures (test_core.ParserTests.test_07_runner_real_child_resource_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/test_core.py", line 268, in test_07_runner_real_child_resource_failures
+    self.fail('timed-out descendant remained alive')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: timed-out descendant remained alive
+
+----------------------------------------------------------------------
+Ran 1 test in 0.733s
+
+FAILED (failures=1)

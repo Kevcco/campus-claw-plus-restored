@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/subtle"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"strconv"
 	"time"
 )
@@ -12,6 +13,7 @@ type Service struct {
 	repo              Repository
 	now               Clock
 	origin, dummyHash string
+	policies          bool
 }
 
 func New(repo Repository, now Clock, origin string) (*Service, error) {
@@ -38,6 +40,9 @@ func (s *Service) transaction(ctx context.Context, fn func(Tx) error) error {
 	return err
 }
 func (s *Service) Login(ctx context.Context, username, password, rid string) (out Issued, err error) {
+	return s.login(ctx, username, password, rid, true, "其他浏览器")
+}
+func (s *Service) login(ctx context.Context, username, password, rid string, remember bool, device string) (out Issued, err error) {
 	if !TextLength(username, 1, 64) || !TextLength(password, 1, 128) {
 		return out, ErrInvalid
 	}
@@ -66,10 +71,21 @@ func (s *Service) Login(ctx context.Context, username, password, rid string) (ou
 			return e
 		}
 		sess := Session{ID: sid, UserID: u.ID, ClassID: classes[0], Version: 1, SecurityVersion: u.SecurityVersion}
+		if s.policies {
+			now := s.now().UTC().Truncate(time.Millisecond)
+			mode := "session"
+			duration := 8 * time.Hour
+			if remember {
+				mode = "remember"
+				duration = 30 * 24 * time.Hour
+			}
+			sess.Policy = &SessionPolicy{Mode: mode, Created: &now, Rotated: &now, Absolute: now.Add(duration), Device: device}
+		}
 		out, e = s.issue(tx, u, &sess, true)
 		if e != nil {
 			return e
 		}
+		publicaudit.BindActor(ctx, u.ID, sess.ClassID)
 		return tx.Audit(Audit{"login", "allowed", u.ID, sid, rid, s.now().UTC()})
 	})
 	if err != nil {
@@ -89,6 +105,14 @@ func (s *Service) issue(tx Tx, u User, sess *Session, create bool) (Issued, erro
 	now := s.now().UTC().Truncate(time.Millisecond)
 	sess.RefreshHash, _ = Digest(refresh)
 	sess.RefreshExpires = now.Add(604800 * time.Second)
+	if s.policies {
+		if sess.Policy == nil || !now.Before(sess.Policy.Absolute) {
+			return Issued{}, ErrUnauthenticated
+		}
+		if sess.RefreshExpires.After(sess.Policy.Absolute) {
+			sess.RefreshExpires = sess.Policy.Absolute
+		}
+	}
 	if create {
 		e = tx.CreateSession(*sess)
 	} else {
@@ -97,12 +121,16 @@ func (s *Service) issue(tx Tx, u User, sess *Session, create bool) (Issued, erro
 	if e != nil {
 		return Issued{}, e
 	}
+	age, e := s.rotatePolicy(tx, sess, create, now)
+	if e != nil {
+		return Issued{}, e
+	}
 	hash, _ := Digest(access)
 	expires := now.Add(900 * time.Second)
 	if e = tx.CreateAccess(Access{hash, sess.ID, sess.Version, expires}); e != nil {
 		return Issued{}, e
 	}
-	return Issued{AuthSession{access, "Bearer", 900, principal(u, *sess, expires)}, refresh}, nil
+	return Issued{Body: AuthSession{access, "Bearer", 900, principal(u, *sess, expires)}, Refresh: refresh, CookieMaxAge: age}, nil
 }
 func principal(u User, sess Session, expires time.Time) Principal {
 	return Principal{u.ID, u.Role, sess.ClassID, sess.ID, sess.Version, expires.UTC().Format("2006-01-02T15:04:05.000Z")}
@@ -113,6 +141,9 @@ func (s *Service) valid(tx Tx, sess Session) (User, error) {
 		return u, e
 	}
 	if !u.Enabled || sess.Revoked || u.SecurityVersion != sess.SecurityVersion {
+		return u, ErrUnauthenticated
+	}
+	if s.policies && (sess.Policy == nil || !s.now().Before(sess.Policy.Absolute) || !s.now().Before(sess.RefreshExpires)) {
 		return u, ErrUnauthenticated
 	}
 	classes, e := tx.Classes(u.ID)
@@ -178,6 +209,9 @@ func (s *Service) Me(ctx context.Context, access string) (p Principal, err error
 		p = principal(u, se, a.Expires)
 		return nil
 	})
+	if err == nil {
+		publicaudit.BindActor(ctx, p.UserID, p.ClassID)
+	}
 	return
 }
 
@@ -196,6 +230,7 @@ func (s *Service) GetCSRF(ctx context.Context, refresh string) (value string, er
 		if e != nil {
 			return e
 		}
+		publicaudit.BindActor(ctx, se.UserID, se.ClassID)
 		value, e = CSRF(refresh, se.ID)
 		return e
 	})
@@ -206,6 +241,7 @@ type Mutation struct {
 	Action, Access, Refresh, Origin, CSRF, RequestID string
 	ClassID                                          func() (string, error)
 	ValidateBody                                     func() error
+	Password                                         func() (string, error)
 }
 
 // Mutate authenticates inside the same locked transaction as its write. Body
@@ -238,6 +274,22 @@ func (s *Service) Mutate(ctx context.Context, in Mutation) (out Issued, err erro
 			}
 		}
 		switch in.Action {
+		case "revoke-other-sessions":
+			p, ok := tx.(PolicyTx)
+			if !s.policies || !ok || in.Password == nil {
+				return ErrInvalid
+			}
+			password, err := in.Password()
+			if err != nil {
+				return err
+			}
+			if !TextLength(password, 1, 128) {
+				return ErrInvalid
+			}
+			if !VerifyPassword(u.PasswordHash, password) {
+				return ErrForbidden
+			}
+			e = p.RevokeOthers(u.ID, se.ID)
 		case "refresh":
 			out, e = s.issue(tx, u, &se, false)
 		case "logout":
@@ -277,6 +329,7 @@ func (s *Service) Mutate(ctx context.Context, in Mutation) (out Issued, err erro
 		if e != nil {
 			return e
 		}
+		publicaudit.BindActor(ctx, u.ID, se.ClassID)
 		return tx.Audit(Audit{in.Action, "allowed", u.ID, se.ID, in.RequestID, s.now().UTC()})
 	})
 	if err != nil {

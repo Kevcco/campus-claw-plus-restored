@@ -1,0 +1,302 @@
+{
+  "owner": "小张",
+  "date": "2026-11-23",
+  "status": "owner-frozen-formal-execution-v16",
+  "execution_stage": "query-only",
+  "prepared_directory": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad",
+  "retention_directory": "output/semantic-formal-preparation/accepted7-formal-v16",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 16241,
+    "held": 110592,
+    "breached": false,
+    "available": 19873167
+  },
+  "maximum_provider_calls": 206,
+  "remaining_document_inputs": 0,
+  "fixed_queries": 206,
+  "paid_query_authorization": "user-authorized-formal-retest-with-hybrid-p95-8000ms",
+  "policy_id": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee",
+  "old_marker_kept": true,
+  "original_unknown_retained": 15,
+  "automatic_rebuild_or_query_retry": false,
+  "cumulative_provider_send_upper_bound": 1672,
+  "scope": "对原v15固定100题在当前已实扫的应用上做一次正式复验，向量和混合各100次加6次预热。仅复用既有1000向量。混合p95≤8000ms，10/11秒硬等待、全部质量和出处标准保持，所有旧标记、失败及费用保留。无自动重试、不调参。",
+  "references": [
+    {
+      "path": "docs/contracts/semantic-v1/formal-runtime-v9.json",
+      "sha256": "1990157655ec129fce308a2154242c569fc7ed3e9d45c4071f7701335ac503c3"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/refusal-policy-v1.json",
+      "sha256": "0f5ab717c626df964c268a6b09808d498181b72131edc71b8d16d70c0b6a1f77"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/fresh-formal-cohort-v3.json",
+      "sha256": "06c646ded37545968d6dc7f33d90041063d9f7f07fdac939631d6d87c1e0f773"
+    },
+    {
+      "path": "reports/changes/04E/semantic-refusal-development/readiness-v14-success-manifest.json",
+      "sha256": "dd2e40248b945a0f8dbb484f8e5c5f9f9a337f7caec8bcc4ca078a10c63e82df"
+    },
+    {
+      "path": "reports/changes/04E/semantic-formal-evaluation/query-v12-quality-failed-manifest.json",
+      "sha256": "f6f1697f520db930c3a6f5d5a47c5d246eb08e040c77f6f8b6ac86454fafd5b2"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0/prepared.json",
+      "sha256": "8615ec00e1a068c856cb6cb81d372d973542b188deed0a57609e97e36f9a15b3"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-5369ab66efd0/keyword-rankings.json",
+      "sha256": "fe5978180178b9733f8ba520a0937da47024543468b9031536764b6f8dbbbb96"
+    },
+    {
+      "path": "scripts/verify-semantic-formal.mjs",
+      "sha256": "f549bd91f211004787a37d4e535b961889d99198c5417a7231a0f7ae84c5dee0"
+    },
+    {
+      "path": "scripts/verify_semantic_formal.py",
+      "sha256": "51394f4b1cb52c6ba30088434ca77c4cda6fb0e91c6c009e6cad540a13ae8d0c"
+    },
+    {
+      "path": "scripts/semantic_formal_runtime.py",
+      "sha256": "0088458cb283ac43d71f380ba3fe884618ff356f3c152ffdd3d614ec1ca6b57e"
+    },
+    {
+      "path": "scripts/semantic_formal_protocol.py",
+      "sha256": "5d32ae66f37b174c5da221db2a76a5af159edefd9480ea689c23e4f15de19e71"
+    },
+    {
+      "path": "scripts/semantic_refusal_preparation.py",
+      "sha256": "bf35349606efbf50f05ad128e46ad474b739282b8997ea4bbd54a4631b9a9651"
+    },
+    {
+      "path": "scripts/semantic-formal.test.mjs",
+      "sha256": "8bf3c39a60810574aff8467a1e9c051bf713310263c9f4ad2910c35c5700cd15"
+    },
+    {
+      "path": "output/semantic-formal-preparation/accepted7-formal-v16/mysql-audit.json",
+      "sha256": "592b5affb6f9be006d8e65b280cb4c0d9acbb9d76c667cd7fb853f5a1d485113"
+    },
+    {
+      "path": "output/semantic-formal-preparation/accepted7-formal-v16/application-audit.json",
+      "sha256": "16eddd3b4e3744226cf0b8299ad72fa1089675f37e6300a7330314b9257d4695"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/formal-execution-v15.json",
+      "sha256": "2864cfb450a01892d2b297b43707bb83013d4d0b34b07f75a648c2a946fc6596"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/formal-performance-v1.json",
+      "sha256": "ab1e0092d5c18b3157c1c073c1de026d4f53fd81f8d1527aee0ba3be55553b63"
+    },
+    {
+      "path": "reports/changes/04E/semantic-formal-evaluation/query-v15-failed-manifest.json",
+      "sha256": "02b05c44711f2f282273fe74f8eb728bebbba10fe0ec1c139bdc4ae98c5fbb41"
+    },
+    {
+      "path": "scripts/semantic-formal-retest.mjs",
+      "sha256": "23d74f6dacc0ed8a8da38b289ad4e9539f9e676e7399ffc1ac2236f0bb52cd55"
+    },
+    {
+      "path": "scripts/semantic-formal-preparation.mjs",
+      "sha256": "be5a66c816120ceccc36cdd29de82cd746167cf865d2abaf4d29a4e44eca9d1d"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/prepared.json",
+      "sha256": "8615ec00e1a068c856cb6cb81d372d973542b188deed0a57609e97e36f9a15b3"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/keyword-rankings.json",
+      "sha256": "fe5978180178b9733f8ba520a0937da47024543468b9031536764b6f8dbbbb96"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/keyword-persistent-rows.json",
+      "sha256": "91afdcecd2818a8e0215a0cc6804934031f1643ed3f55b9e26ccb5b194a7b039"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/source-results.json",
+      "sha256": "d2005073abf6947ce35235d9814bda3e02699b21d27014a9e7ae0c52b33707e9"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/private/ca.pem",
+      "sha256": "9fb68605dc1f7dc12f204acbafefbd3f8c00f6010289e7a09314486f5562edd9"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/private/server.pem",
+      "sha256": "f099546ce4d2f42c3966a49b2b9ef60afae55d95b61392e30fb74242a76241f0"
+    },
+    {
+      "path": "output/semantic-formal-preparation/campus-wiring-41796dc4b6ad/private/https.pem",
+      "sha256": "f84b17afd92e1dab6f7b3666653d3658992594a3d5421fda3e21e3a5dee5a42d"
+    }
+  ],
+  "source_updates": [
+    {
+      "path": "backend/cmd/server/main.go",
+      "previous_sha256": "9d916510a4079cb95a7a44e0e52317fdbc5127e80d5768165d9f333032f41bd6",
+      "sha256": "e30fd6bece2746d85261bcdc6e80e6da4f613bdeaf3ef93b07fb7e9aa156713a"
+    },
+    {
+      "path": "backend/internal/documentqueue/store.go",
+      "previous_sha256": "9f78821aa07a615d08757ac57264392f691549dc0bdbcf36f1d9b82d9baf5ca2",
+      "sha256": "0bfaa9a0846717c2f1b9de7402e3385c2f630de4245818c64c0a75cf0f47c1fa"
+    },
+    {
+      "path": "backend/internal/httpserver/handler.go",
+      "previous_sha256": "2071c94ea9de738744e6665ab29992bbe5978845e24875070739fcc262f29b15",
+      "sha256": "10051a455681544d5ecfcf62c46af46da7ed4268268c4dc3cda18e3bcaaebdaf"
+    },
+    {
+      "path": "backend/internal/identity/service.go",
+      "previous_sha256": "b770cf5cc39ef3366dbf6d58ec7268541ff5c792fc1dc25a57bc300e2211aa18",
+      "sha256": "11e838b340314afe600ae6b32abce952365584705f0e074f8902949e2dc2d007"
+    },
+    {
+      "path": "backend/internal/migrations/assignments.go",
+      "previous_sha256": "21adecf396a5b0fdf84c6e74215ccb8ee7ac67e58afcd651e4f723ef61b5eb77",
+      "sha256": "59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2"
+    },
+    {
+      "path": "backend/internal/migrations/structure.go",
+      "previous_sha256": "0465343f2948a59b05179b2bd540ad048b661107779b123bdbfcfa287e2dcc90",
+      "sha256": "c65f725212d75fd466dbbdcb8b71029b8d0d1235fea48b657f695892a1c5b66d"
+    },
+    {
+      "path": "backend/internal/mysqlstore/assignments.go",
+      "previous_sha256": "c07da82e522502ed46632b289f3143c27aed4b2473d081d1e149e414f98968a4",
+      "sha256": "210fa3160362e26c74d350381a183baadc3d20fec480337af74c06ec35c1c552"
+    },
+    {
+      "path": "backend/internal/mysqlstore/materials.go",
+      "previous_sha256": "e32796783332934b846f03a5153dda9c84ea3666895d65486d810ab58377d894",
+      "sha256": "b4179c5e95a60e326cc74fa363de24e3268e2e3526ccc309f462a29b91b32718"
+    },
+    {
+      "path": "backend/internal/mysqlstore/store.go",
+      "previous_sha256": "5763cb9bac520dcf282dad68774b64fc6687fbc99bfebe8a819ec156c9d00d8a",
+      "sha256": "94c8ec0df9be5e288e5ef458b914840b8318e7064da7f02a4cef2cc570ce633c"
+    },
+    {
+      "path": "backend/internal/ocrreview/store.go",
+      "previous_sha256": "d9840cdd719579756dc9d5f656561dce5cbe0264a2718c4abb1f1a479c2f060d",
+      "sha256": "ef7b03045b40b9b560100a001a6fc35089c1a2278d59c4c2fc98e1cda6c3f811"
+    },
+    {
+      "path": "backend/internal/runtimeapp/app.go",
+      "previous_sha256": "ddc8c58583f3b4bf0287c2f95b78d23c27b1a41263c99485591bfd9600adb817",
+      "sha256": "25c073e1dfa95dace7d729ea3049877ba3446291904b1e92faa4655ec31a8db0"
+    },
+    {
+      "path": "scripts/verify-semantic-formal.mjs",
+      "previous_sha256": "ae20ea30d19b6039ae4f2578ae5625cb588f328bd3d0bc73f277bc6e50540a37",
+      "sha256": "f549bd91f211004787a37d4e535b961889d99198c5417a7231a0f7ae84c5dee0"
+    },
+    {
+      "path": "scripts/verify_semantic_formal.py",
+      "previous_sha256": "5795801888b05018409fcc444941cdb3d6909737b10f71c013a88772e6f7de7a",
+      "sha256": "51394f4b1cb52c6ba30088434ca77c4cda6fb0e91c6c009e6cad540a13ae8d0c"
+    },
+    {
+      "path": "scripts/semantic_formal_protocol.py",
+      "previous_sha256": "2a4f5442cb5a4079468f7c57e9d337354110326371e7f21d9a8afbcdbd4ebdb0",
+      "sha256": "5d32ae66f37b174c5da221db2a76a5af159edefd9480ea689c23e4f15de19e71"
+    }
+  ],
+  "images": {
+    "mysql": {
+      "image_id": "sha256:6e7b1a8e37bca96e8e2b3a37332c25dcae0eee9662072c64451230269140584f",
+      "layers": [
+        "sha256:8c9c86d860740603dd77b5eaaa8c40517af92b72aebdd4dfd63a76a8a9fc4f59"
+      ]
+    },
+    "backend": {
+      "image_id": "sha256:d3670ae34fa40f6731136aacda8d1bc5966c0860211a3f4dbd4e05534d2df537",
+      "layers": [
+        "sha256:944f6191f129f51f4a075fa71568a3879d2e73fa266183a47abce45a7d8b7be6"
+      ]
+    },
+    "admin": {
+      "image_id": "sha256:3e5078478fc2a70a8afafecfdaefc1ede2787ef3ab8c4c4221057b0dd023b921",
+      "layers": [
+        "sha256:f31d7b2a9090f30114446edd6f42889e240b241745ba195ad2fd05a3efb579aa"
+      ]
+    },
+    "frontend": {
+      "image_id": "sha256:4f31a72191c134a9d2d847ad5fd9e3e8fa728721999249e59e4f171b72bf1228",
+      "layers": [
+        "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+        "sha256:8e99d0d5ac98b6f187d4829b75455eda450be324244b4af39239bc54ced984b7",
+        "sha256:33ea3d8ba714b8d2685df2ff1b17d16502dca547570f089fe7bd57cce68052b7",
+        "sha256:79143eefbb3dec28f146ecd11c7bfcb845447194a62c2da11238f94895c75144",
+        "sha256:4faadc94c8436387e259f78acb74db251c37893b22ba347d2f6bc922cfc6871d",
+        "sha256:9c6d62ce1209b02439c7856711cb512515b066847f30a4fa72bffa2d31d9e19e",
+        "sha256:e5ac1fcefe9b9af6b1004a10de28c38993a18308726a8234218c8b685c6628f1",
+        "sha256:b6ceaecf6b44db4086a8bed457f76f4a65ad36246c01a4854633d849c7b58009",
+        "sha256:b740ff2c85348a209bf6310c71d2e5ee75ed42d048e58917b3b8618d8d254b64",
+        "sha256:37dba9659b4fcf0d68f61c12bcf91136e7729dde7685a2ba6077cd3064fce233",
+        "sha256:104dccf5e9902fb553fc2e5f22c90e9833d3314fefa1cae8ac25362c3d8b777b",
+        "sha256:fa7ce879a71f6dd8be2969aaf071ec077d4d86bd2e9fa06c5c2774a78db01949"
+      ]
+    },
+    "document-parser": {
+      "image_id": "sha256:05790029ea378ea0ae2c41518e634488e7d4b72011ac8ee601988b5645a0a4d9",
+      "layers": [
+        "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+        "sha256:53ba999d750b82f462193af999f3fcaf4b3c3a6c13b4e92ca10154cfe28e899c",
+        "sha256:777bfdd276b1339ba90876c7b9bb0f4c04cdd38049a494d1250afef3ae17c392",
+        "sha256:a5d3271739d2d8ea1f1ef972ed849135ab4d06356fe430d2a527f90b3968ee4c",
+        "sha256:e0c623b5f5d36609f23ddd0cd4e2e0905ecb5aac61fef982b298666bbd87e6de",
+        "sha256:67119e7db3440cb66d50029d01331d5d80794a446a121967dacbbbc792c6abad",
+        "sha256:c2703e6acb666555e5df37dcc99bd95b391f843c5094427669ed2fef375b0c8f",
+        "sha256:e09c0874d3b908d1c1296e1d6310c8a63eb295b844be2cb2b5f80a1e24c76d64",
+        "sha256:e67acdf0dea4d48aec890d76d86d27b599f4fbe2d7f1cf1ba30c8c58320a39ab"
+      ]
+    },
+    "document-ocr": {
+      "image_id": "sha256:3bbca47deff605f337eefcca2b80da475d79320ff269ae23920e4799b32f8a80",
+      "layers": [
+        "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+        "sha256:53ba999d750b82f462193af999f3fcaf4b3c3a6c13b4e92ca10154cfe28e899c",
+        "sha256:777bfdd276b1339ba90876c7b9bb0f4c04cdd38049a494d1250afef3ae17c392",
+        "sha256:a5d3271739d2d8ea1f1ef972ed849135ab4d06356fe430d2a527f90b3968ee4c",
+        "sha256:5fc7acab772f8d306c0edc4a59a8da721cf1dcdb63f761a4b1d6619efd73528d",
+        "sha256:5c98b98eedafa717a6904cc21d52daafbf409b085cc3e63cf15eef2904b3f1d8",
+        "sha256:ac6803a40bc5fe3d0e4b2d3468479178fce25b15e267e186b93663defcb0f95b",
+        "sha256:e272d5362d1a59fbd9ba134aa8e78d95553b576fc56282db4d07a883bcefd908",
+        "sha256:bbae6d020686cd860b35c9dea03c25d23fe255faf9a37f8e18f8a3658a4de2b4",
+        "sha256:32768fd31f98f53da57ea9d2de31e62f2756b499ae186e72f5fc4ab376b6b155",
+        "sha256:8c15482475442b00b1aacd8b4123ae58a9c6b2c4c7a0b257078846394a0929fb",
+        "sha256:0bdb21a206bb1b6a1833fc4a37761c4f7dcbe5c485730beabd1c23770cfbe7b2",
+        "sha256:a097e4154a279d4ee9962c0aac546243d452f13ae91cc6eac939995e73ad83a1",
+        "sha256:3b553d42e65b95e95c90a0ebfc85d2715353f6984628663c4090466ef305d4d7",
+        "sha256:24c546e4a039841ab8d603cd237683fc9cf866ebc47369438b8e6c5a1722cdbc",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ]
+    },
+    "model-gateway": {
+      "image_id": "sha256:caf2644dded7eef67bb55b3b084678dee556d6d6a2fda1ae5a3d3c033cdceef0",
+      "layers": [
+        "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+        "sha256:53ba999d750b82f462193af999f3fcaf4b3c3a6c13b4e92ca10154cfe28e899c",
+        "sha256:777bfdd276b1339ba90876c7b9bb0f4c04cdd38049a494d1250afef3ae17c392",
+        "sha256:a5d3271739d2d8ea1f1ef972ed849135ab4d06356fe430d2a527f90b3968ee4c",
+        "sha256:e0c623b5f5d36609f23ddd0cd4e2e0905ecb5aac61fef982b298666bbd87e6de",
+        "sha256:67119e7db3440cb66d50029d01331d5d80794a446a121967dacbbbc792c6abad",
+        "sha256:886a05f6fbda6257b57e11e2a9bc55fc426541f3f839f25411b82dd3e6e9b58a"
+      ]
+    }
+  },
+  "checkpoint_fixture_refresh": {
+    "new_tls_files": [
+      "ca.pem",
+      "server.pem",
+      "https.pem"
+    ],
+    "sql_sha256_unchanged": "7f72adfa893e8dff1b89c54a5faf993cd58b3edd6f6af8afc92ca4a6daf2a868",
+    "first_free_readiness_failed_without_provider_call": true
+  }
+}

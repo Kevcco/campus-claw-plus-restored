@@ -1,0 +1,23 @@
+{
+  "status": "owner-frozen-explicit-offline-batch-profile-v2",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "initial_run": "output/model-service/development/run-ebc1ef935652",
+  "base": "docs/contracts/semantic-corpus/development-calibration-v1.json",
+  "reason": "首轮及四次恢复均按原8秒正确失败/停止，成功前缀继续保留；实际等待响应头为主要耗时，四输入批量离线准备不当作单个在线query。新增仅离线4输入批量purpose=calibration_batch，32秒总预算（每输入8秒的四输入上界）；原单document8秒/在线query1.5秒、C3预热100次端到端p95<=2秒、原check/audit/secret/verify门禁时限与所有失败断言不改，不把旧超时改成通过。",
+  "activation": "仅显式--resume命令；无参数原入口仍不允许重跑已领取的首轮。每次先实际核对前次终态/容器不存在、源/plan/前缀向量SHA和90条真实SQL状态，再由小张显式发起一个新恢复轮次；任一轮失败仍立刻停止，父/子进程均不自行启动下一轮。",
+  "resume": "原338+20输入/顺序/模型/方法/计划字节/SHA完全不变。准确拷贝全部连续成功前缀的向量、出处、原生费用与attempt ID，不重新嵌入；失败批若已有记录，创建一个新attempt并永久保留原收费/unknown/sent/prepared预留，若SQL无记录则沿用未开始的ID；后续未开始批沿用原ID。所有新调用仍先reserve、一次begin_send，错误不能创建免费推理。",
+  "admission": "只接受已终态临时连接/DNS/响应超时类固定错误，不接受模型/维度/数据不匹配、校准已成功、缺失/损坏前缀或进程仍活跃。成功前缀逐向量SHA/float32有限单位范数/输入SHA及真实settled费用核对；未开始后缀实际SQL必须空。当前账本state与前次终态不一致时拒绝并先核对，不用历史JSON回滚余额。",
+  "marker": "沿用同一私有10槽有序链和原plan字节/SHA；只允许该V1的准确旧合同SHA在本V2之前出现，新槽写V2 SHA，不允许回退到V1。每槽一次wx/fsync，全部旧原件/费用/占用保留，不增加20CNY额度。",
+  "bounds": "只在固定development计划/显式--resume的独立批量入口使用calibration_batch，1..4输入、每批32秒、连接+TLS仍2秒、整轮仍900秒且850秒后不再启动新批。其余模型/供应商bf16/编码/输入/77组规则及金标准完全不变。最多10个显式恢复槽含既有4槽，不重置次数/费用；原未知预留继续held，既有成功向量/原回执逐字复用。新profile不进入默认服务/公开HTTP或常规document/query，旧8秒结果继续按失败保存。",
+  "evidence": "新轮前后真实charged/held都保存，继承费用和本轮新费用分开；旧不明收费不记0，不计作已结清。最终选定358个向量须分别有可信原生回执；旧未知重复请求仍纳入全项目held。开发只做开发评分，正式题不参与。",
+  "cleanup": "只清理本轮自身容器/网络；旧输出/失败/账本/标记均保留，不升级持有人库/预览，不提交/访问远端。",
+  "extends": "docs/contracts/semantic-corpus/development-recovery-v1.json",
+  "legacy_contract_sha256": "bdbd3666228ef8cb2142510e9b3eae59945c6aa50f3e9c7ee6d0d0cbbae501e3"
+}

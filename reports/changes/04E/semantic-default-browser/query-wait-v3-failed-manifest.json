@@ -1,0 +1,185 @@
+{
+  "exit_code": 1,
+  "scope": "newquery10/public11 actual default HTTPS/Firefox, provider and persisted vectors; first vector returned200 empty and expected1 assertion failed",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "b8340100a7face79a24e7482b2a4b281dacb580de91aa98f4ef960f4644438be"
+  },
+  "same_round_audits": {
+    "artifacts": 7,
+    "high_critical": 0
+  },
+  "actual_calls": [
+    {
+      "purpose": "document",
+      "status": 200,
+      "attempt_state": "settled",
+      "prompt_tokens": 36,
+      "budget_units": 4,
+      "model_timings": {
+        "elapsed_ms": 4815.594,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.053,
+        "connect_tls_ms": 0.448,
+        "send_ms": 7.281,
+        "headers_ms": 4628.148,
+        "body_ms": 153.571,
+        "response_bytes": 88393
+      }
+    },
+    {
+      "purpose": "query",
+      "status": 200,
+      "attempt_state": "settled",
+      "prompt_tokens": 51,
+      "budget_units": 6,
+      "model_timings": {
+        "elapsed_ms": 5502.78,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.047,
+        "connect_tls_ms": 0.415,
+        "send_ms": 5.953,
+        "headers_ms": 5282.955,
+        "body_ms": 193.901,
+        "response_bytes": 88538
+      }
+    }
+  ],
+  "storage": {
+    "vector_artifacts": 1,
+    "settled_build_intents": 1,
+    "uncertain_build_intents": 0
+  },
+  "offline_response_review": {
+    "exit_code": 0,
+    "actual_dual_path_responses": 7,
+    "query_status": 200,
+    "query_items": 0,
+    "scope": "offline shape validation only; original expected1 browser failure remains1, no provider requests"
+  },
+  "visual_review": {
+    "inspected": 5,
+    "passed_states": [
+      "parsed original360/1440",
+      "ready index360/1440"
+    ],
+    "failure_state": "actual vector empty screenshot1440",
+    "not_reached": [
+      "positive vector/hybrid citations",
+      "student search",
+      "other class",
+      "native200%",
+      "explicit keyword outage"
+    ]
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2830,
+    "held": 77824,
+    "breached": false,
+    "available": 19919346
+  },
+  "unknown_attempts_retained": 7,
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-be532d2c4e40:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 2592
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 2972
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1881
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1794
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 682
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-document-ocr:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 790
+    },
+    {
+      "tag": "campus-app-audit-5456f233097b-model-gateway:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 910
+    }
+  ],
+  "project_build_cleanup": [
+    {
+      "tag": "campus-wiring-87317de96e61-mysql:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-admin:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-backend:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-frontend:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-document-parser:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-document-ocr:latest",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "tag": "campus-wiring-87317de96e61-model-gateway:latest",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "archive": {
+    "file": "v3-failure-originals.zip",
+    "sha256": "1c8336298e5bec4534fb2ddffcaeec57f9ac54a917263bdcee360a9970d45aab",
+    "bytes": 211124,
+    "members": 19
+  },
+  "diagnosis_limit": "Original vectors and actual cosine were not retained before owned DB cleanup; do not claim measured score/provider defect. No threshold or model tuning; future numeric observation is separate. Not C2/C3/fullgate/archival pass."
+}

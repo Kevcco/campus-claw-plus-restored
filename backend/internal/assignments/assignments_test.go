@@ -77,7 +77,7 @@ func TestATInputBoundariesAndCanonicalDigest(t *testing.T) {
 			if e != nil {
 				t.Fatal("vector version")
 			}
-			sum := Digest(SubmitInput{input.Answer, v})
+			sum := Digest(SubmitInput{Answer: input.Answer, Version: v})
 			if hex.EncodeToString(sum[:]) != tc.SHA {
 				t.Fatal("AT-SC-06 payload digest drifted")
 			}

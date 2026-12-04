@@ -1,0 +1,118 @@
+{
+  "run_id": "campus-ocr-migration-50bc726815cf",
+  "exit_code": 0,
+  "scope": "actual embedded migration7, six DDL interruptions/repair, and isolated source6/source7 dump restores; production Target6 unchanged",
+  "image_id": "sha256:afb463d5a2b7e9eb32cf883edd905ae7563027d852ce1d15f0e4cbb863bb28b2",
+  "mysql_version": "8.4.13",
+  "migration_groups": [
+    "TestOCRMigrationFreshAndUpgrade",
+    "TestOCRMigrationSixInterruptionsAndDrift",
+    "TestOCRMigrationExactStructureAndHistory",
+    "TestOCRMigrationEmptyDownNeverPretendsRollback"
+  ],
+  "backup6": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-migration/backup6.sql",
+    "bytes": 1542353,
+    "sha256": "455994d56fd2c48502804ddbbd873b814a6e7e76cec081e506866eece807ff6f"
+  },
+  "backup7": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-migration/backup7.sql",
+    "bytes": 1714698,
+    "sha256": "4eeb3e923d8849824f93c7a6231f9d2775ad1229a8ca3542776f7358814fffab"
+  },
+  "restore_ms": 12054,
+  "backup_stages": [
+    "prepare6",
+    "upgrade7",
+    "restored6",
+    "restored7",
+    "source7"
+  ],
+  "sources": {
+    "backend/internal/migrations/migrations.go": "a5f122bd937b681dd7d6c75dfcedad73f1fc87e181452a894398ededd96b214a",
+    "backend/internal/migrations/ocr.go": "adfd832cd111c0b88d15aa7f4cb88f2510405cb6ff8b210b21061a7566b98898",
+    "backend/internal/migrations/structure.go": "8892af05079692f994f7d2dafbe593876d74f343f6ebe11819bd917cf0bf01ce",
+    "backend/internal/migrations/manifest.json": "e45eafd620cf741645b3624df0c4543cd2bdf5805830e7399fe1bf072b60a3e5",
+    "backend/internal/migrations/ocr-structure.json": "53d195d92dddf19a668a57f772eb07cfed628d0df26461dba7dbe45f062f6a3d",
+    "backend/internal/integration/ocrmigration/migration_test.go": "953f19d2d64834b692d7699f6df0cdace0c4b11abaca760fea695a67e82ead87",
+    "backend/internal/migrations/sql/000007_ocr_revisions.up.sql": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
+    "backend/internal/migrations/sql/000007_ocr_revisions.down.sql": "3c13e03c8d8b4378db943a1d05ed47d684db105a3634f15601d10b2bdec410bc"
+  },
+  "cleanup": [
+    {
+      "resource": "campus-ocr-migration-50bc726815cf",
+      "ok": true
+    },
+    {
+      "resource": "campus-ocr-migration-50bc726815cf:probe",
+      "ok": true
+    }
+  ],
+  "private_files_removed": true,
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned temporary MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    },
+    {
+      "label": "embedded7 migration/interruptions/strict drift/empty down",
+      "exit_code": 0
+    },
+    {
+      "label": "create actual populated source6",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source6",
+      "exit_code": 0
+    },
+    {
+      "label": "upgrade source6 to7 and publish real source/review",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source7",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore6",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump6",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored6",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore7",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump7",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored7",
+      "exit_code": 0
+    },
+    {
+      "label": "source7 remains intact after both independent restores",
+      "exit_code": 0
+    }
+  ]
+}

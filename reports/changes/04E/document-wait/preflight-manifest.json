@@ -1,0 +1,90 @@
+{
+  "exit_code": 0,
+  "date": "2026-11-22",
+  "scope": "Document20 Windows/Linux local simulated TLS, exact gateway deadlines and Go transport, original62/26 checks and Go full suite. New same-round actual7 audits all0HIGH/CRITICAL. No provider call by preflight. Not formal quality/performance/final gate.",
+  "authorization": "docs/contracts/semantic-v1/document-wait-v1.json",
+  "original_checks_retained": true,
+  "new_document_tls_success_seconds": 12,
+  "short_deadline_unknown_hold_retained": true,
+  "ceiling_guard_red_restored": [
+    1,
+    0
+  ],
+  "seven_image_retention": {
+    "directory": "output/semantic-formal-preparation/accepted7-doc20-52e2d0efcedd",
+    "sha256": "ec8cb43a269d2f03b286209302d588e01c2307a3cccebc386e0b9314f76fea6d"
+  },
+  "originals": "preflight-originals.zip",
+  "originals_sha256": "15d7ad52aaa1c2a3f8c5dfe899824f1e19dadf21237e8774f11dea83ed5c2a6a",
+  "evidence": [
+    {
+      "path": "output/embedding-component/campus-embedding-component-b66e9fb1599f/results.json",
+      "sha256": "d71619775182779abc9be5675fd4653458f0e7f09a1ec3b82abe7b18238acb42"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-b66e9fb1599f/document-wait-linux.txt",
+      "sha256": "5cc9cbb1fc0ec4499c0c93270ea0575148f15f117ef88b60cfd084bb53c07c45"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-b66e9fb1599f/document-wait-windows.txt",
+      "sha256": "78b4cc06d8ffafe18acaae7017f2aad6917530f4b113e06c2e3d4af2861d090a"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-b7d19bfb320a/results.json",
+      "sha256": "aca230bc5021a6380cb052740e274e66bc125a413a83d7a8eb4c43f76714c9eb"
+    },
+    {
+      "path": "output/semantic-client/campus-semantic-client-201b612749cb/results.json",
+      "sha256": "e5127776e2941a4975c2792e78c32034c0a21b5a341ad38979fa30a26cba59fd"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-backend.txt",
+      "sha256": "77f7f25d1c158477c9039b13877ac0ff05ef4dd089178b6f29a1748d0972365d"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-contracts.txt",
+      "sha256": "63bd07ec9babd86451b6af3c1c0a3e3b11581b3d0d8b9df3a0ad8c175058070c"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-history-tests.txt",
+      "sha256": "394147a7fe9ac4e007dec8a146a918ab2dc74f6e208edbfd90fc84e72177ee8a"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-guard/results.json",
+      "sha256": "b0a958490f18d50ad7b31094130784efd91a76d9cf6f8913986a6f602858fe73"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-guard/document-ceiling-red.txt",
+      "sha256": "9944975ec3ad8dca84fff0787055385e537d26d87e6e84547e3cb52b24461b59"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-guard/document-ceiling-restored.txt",
+      "sha256": "5fab9bf7103c84184634105a2911bf34f65e7063eb30e9e0fbbb787e8c5f2284"
+    },
+    {
+      "path": "output/security-maintenance-20261122/signature-results.json",
+      "sha256": "bea332035d073c8f63e4384f8680fbe75856bb5243c672d065a5cbec976b7393"
+    },
+    {
+      "path": "output/semantic-formal-preparation/document20-curl-contracts-v4.txt",
+      "sha256": "da3298b307209ae06721292f18e30132e23dd6fe116d882d3c7554fbec1f2be7"
+    },
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "sha256": "eefa591fc7bce629b7b802b8979f49f6e7b02ec97ce972c714595daad0aa0962"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "sha256": "b73ac150ab196a45584e9ef6747da48bd4107d8c591d08607672cc34c5b2fc05"
+    }
+  ],
+  "formal_questions_sent": 0,
+  "known_vectors": 550,
+  "fee_before": {
+    "charged": 8982,
+    "held": 102400,
+    "available": 19888618,
+    "uncertain": 13
+  },
+  "full_gate_still_pending": true
+}

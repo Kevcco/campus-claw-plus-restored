@@ -1,0 +1,52 @@
+{
+  "at": "2026-11-18T13:03:14.690Z",
+  "scope": "synthetic isolated OCR UI only; no production API acceptance",
+  "browser": "143.0.7499.4",
+  "checks": [
+    "all nine states, long non-BMP titles/text, 360/1440; exhausted retry absent",
+    "student published version is read-only; raw words and write controls absent",
+    "explicit start changes to queued",
+    "full page editing, acknowledgement reset, keyboard publish and new revision",
+    "lost receipt has no automatic replay; manual same-key same-body replay creates one revision",
+    "CAS conflict preserves draft until explicit discard and reload",
+    "authenticated context replacement clears private draft",
+    "429 cooldown prevents immediate retry and preserves editable draft",
+    "word boxes mount only when expanded and paginate at 50 without dropping the final 21",
+    "actual native zoom 2/DPR2/720CSS viewport; keyboard reaches publish without overflow"
+  ],
+  "screenshots": [
+    "normal-360.png",
+    "loading-360.png",
+    "error-360.png",
+    "idle-360.png",
+    "queued-360.png",
+    "processing-360.png",
+    "failed-360.png",
+    "exhausted-360.png",
+    "low-quality-360.png",
+    "normal-1440.png",
+    "loading-1440.png",
+    "error-1440.png",
+    "idle-1440.png",
+    "queued-1440.png",
+    "processing-1440.png",
+    "failed-1440.png",
+    "exhausted-1440.png",
+    "low-quality-1440.png",
+    "student-360.png",
+    "published.png",
+    "lost-receipt.png",
+    "conflict-kept.png",
+    "rate-limit.png",
+    "native-200-publish.png"
+  ],
+  "sources": {
+    "frontend/src/ocr/contracts.ts": "0f114f393bf106a770c47af51279be2d28932054f793d09d449f481e8b64ff3c",
+    "frontend/src/ocr/client.ts": "cdbb1b9e0ebce369dc3361b1926e28574748fa37d96e302f7e62651d84103e76",
+    "frontend/src/ocr/Pages.tsx": "62d0bbb419eb49a5564307c3c2a0351ac7ee937c7ebea3ec52031dd28aa5d09c",
+    "frontend/src/ocr/ocr.css": "9d8ceb51b73cdb10b3ca82b9ae4f9c4ef2e9780cd8da5110bb65f121b0090778",
+    "frontend/src/samples/OCRSamples.tsx": "25a39d80879ab886779a5c59e2d38977362a97bb7e8beb9431c4c4e7cf072178"
+  },
+  "exit_code": 0,
+  "errors": []
+}

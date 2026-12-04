@@ -1,0 +1,67 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-local-default-browser-v5",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-11",
+    "DI-SC-13",
+    "DI-SC-20",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "authorization": "docs/contracts/semantic-v1/query-latency-v3.json",
+  "preflight": "reports/changes/04E/semantic-browser-citation/preflight-success-manifest.json",
+  "preflight_sha256": "d37d8679afc8f4ada5e58bb1b1783e4cd6298516ce692e0c44a5467f8a37120e",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json",
+  "profile_sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+  "maximum_provider_attempts": 4,
+  "purposes": [
+    "document",
+    "query",
+    "query",
+    "query"
+  ],
+  "source": "学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "source_license": "本次自写单段课程演示文本，非真实学生数据，生成一个普通DOCX；不使用正式盲测问题/数据调参。",
+  "source_documents": 1,
+  "source_chunks": 1,
+  "calls": [
+    "既有正对照title与同正文DOCX，原生解析后显式索引document一次",
+    "教师vector一次，必须精确原文1条",
+    "教师hybrid一次，必须精确原文1条",
+    "同班学生vector一次，必须精确原文1条"
+  ],
+  "other_checks": "原全部360/1440/原生200%/键盘、教师学生权限、外班404/空索引零发送、停网关语义失败及显式keyword、完整出处和原件SHA、tokens/USD/CNY核对保留。",
+  "single_use": "仅显式--citation-contract-v5；新attempt-v5/claim-v5均O_EXCL/父PID/完整输入绑定。保留v1..v4全部marker、失败、费用及七unknown；不同新job/attempt，绝不删除标记或直接重跑旧付费测试。",
+  "runtime": "新独占campus-wiring-*项目、随机凭据/CA/数据库/端口/网络；仅网关连独立真实模型外网并挂同一现有预算与只读绑定，其他服务原internal隔离。默认生产Compose/真实Firefox页面，无mock/合成解析或向量。",
+  "images": "新同轮七制品实际审计0HIGH/CRITICAL后用不可变ID/no-build/no-pull运行，当前默认9；只清理本轮随机项目/测试卷/七个准确审计tag，真实预算外部卷保留。",
+  "budgets": "query10/public11/document8/health3，正式p95仍6秒，原根600/180/300/600、子组590、Compose15、浏览器240秒不变；严格最多document1+query3共4发送。",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2850,
+    "held": 77824,
+    "breached": false,
+    "available": 19919326
+  },
+  "not_claimed": "不是正式100题质量/200权限/100查询性能，不证明OS kill或已发送模型停机，也不是精确已审8 HTTPS恢复/完整四段gate/阶段归档。",
+  "predecessor": {
+    "result": "output/semantic-default-browser/results-v4.json",
+    "marker": "output/semantic-default-browser/attempt-v4.json",
+    "claim": "output/semantic-default-browser/claim-v4.json",
+    "receipt": "output/semantic-default-browser/campus-wiring-0c7e350a978d/receipts.json",
+    "browser": "output/semantic-default-browser/campus-wiring-0c7e350a978d/results.json",
+    "result_sha256": "4781ea1f664f6f1d6eea9f69462c07734db9cc275d4724bb04e06663ed0d22a3",
+    "marker_sha256": "733b31f9635e95a56617d5bba53f3787316a616a3bd3971d16cef9fcbc4b009b",
+    "claim_sha256": "7dc8ede6f3f191578ab4f8e33ad9a4febcffd18d23718c9f8a1c1be6d247d934",
+    "receipt_sha256": "21631cebb4c907a333de6cbe2e7314531ac6f4a5337bc5961d70319fc94bd79c",
+    "browser_sha256": "f5a4ec9fedbc5a78f85e3dd77079042217cc5f0e5b2fbc52b01e25476580c78c"
+  },
+  "continuation": "修复已定位的验收脚本字段误用：公开Search.items为扁平出处，先用本轮真实响应及精确源离线双路径复验，通过错文档守卫红绿；新单次验收仅复用既有正对照输入完成原全部页面/权限/故障断言，不重复已测原title诊断、不改参数，原title0.6334阈值拒绝及v3/v4失败完整保留，不声称正式质量通过。",
+  "authorization_sha256": "c7f0fbc7e4d571697ed9298b6b48c544ffcc455054f5ec4d1fe45928ef457cf2",
+  "input_control": "docs/contracts/semantic-v1/browser-input-control-v1.json",
+  "input_control_sha256": "774869ea93882ade5591ba486ffbae23c3370414028290cdbfbddc5f842ec151"
+}

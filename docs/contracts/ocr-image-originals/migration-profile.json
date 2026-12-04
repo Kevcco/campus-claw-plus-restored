@@ -1,0 +1,29 @@
+{
+  "status": "frozen-prepared-migration",
+  "production_target": 6,
+  "prepared_target": 8,
+  "up_atomic_statements": 1,
+  "repair": "explicit only; accept exactly-before7 or exactly-after8 structure, immutable history1..7; record8/clean dirty only after full8 validation",
+  "test_down": "only explicitly named disposable fully empty Document/OCR tables; no production down CLI; leaves dirty8",
+  "files": {
+    "docs/contracts/ocr-image-originals/000008_image_originals.up.sql": "199e957668b21a8be09cbc08e92f7c5cf4eacd21f30b4a21f5e4b1649a5c7efd",
+    "docs/contracts/ocr-image-originals/000008_image_originals.down.sql": "64f75de2306f72be47d7325b0be0b5374d950a90a2c410a23068a411a83b4f6b",
+    "docs/contracts/ocr-image-originals/document-structure-v8.json": "139dd1c5840812a7e62eafc4aea9e7c7c7dd24054716feb4e777a9c4b40b4afc"
+  },
+  "published_sql": {
+    "000001_identity_users_classes.up.sql": "07947f4fd66c751eb549c07917266eb65d8e4e9352d26506fb8002b5e65e05c7",
+    "000003_identity_auth_audit.up.sql": "b83195b44f354ba2909b01a5aceb5b18954e04b075a68095039d4849e5f99c1e",
+    "000003_identity_auth_audit.down.sql": "2b2562162a904817521e01a0482d0665eaabfff88df0a86e71237c7fb08372b4",
+    "000001_identity_users_classes.down.sql": "4aeb5022ed2575818082d6e4880b2f83a524c7cc7038d7b49b3debadfdd532da",
+    "000002_identity_sessions.down.sql": "b44b4528eb1aa3bfddfea588249da54509871972f6febe26b2d448faf45a9773",
+    "000002_identity_sessions.up.sql": "c600e1133f8ace63565fca713e13dd33a187f670d10bc94b028d66db351baeb0",
+    "000004_materials_retrieval.up.sql": "6bad8d66dbfa671c3bc603467837580ff4336cd3417313b1556920e0299ae830",
+    "000004_materials_retrieval.down.sql": "d73567bd3c5318c1cde9f0f677e865982eb738004236437bdbdf258d8791bdac",
+    "000005_assignment_tasks.up.sql": "ad2f53dc0e9960b153fa9058c568e22d23150118d134dea5d293fcf1e7acd21c",
+    "000005_assignment_tasks.down.sql": "f0e9e62df01fcd6f3eddc9912dfa2fa21e22c2430e6146a4cc0b271fbf6f39eb",
+    "000006_documents.down.sql": "bcd282b537db970249565148410f67a18737d5350055df20dd6efd51c8db5756",
+    "000006_documents.up.sql": "ae898e2c8166ac8e201102e6077ad5cf71a89259fb16553d3f5a1a0380e022ef",
+    "000007_ocr_revisions.up.sql": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
+    "000007_ocr_revisions.down.sql": "3c13e03c8d8b4378db943a1d05ed47d684db105a3634f15601d10b2bdec410bc"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "images": [
+    {
+      "service": "admin",
+      "image": "sha256:10ec543a7d444b8199bf4a6420ae97bd8afbe09ece4729660dca8d6310a030f7",
+      "scan_sha256": "1930c31f09b6b6695bf955d936e9e20ce9ae055416864118da95ccf5724cf5d0",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "backend",
+      "image": "sha256:b6fd270e84150f9e21e14d475a99d728888345b775a6a7b459f435794b6eddb5",
+      "scan_sha256": "54dd7991f030b0a2a2215736dd9fdbf5ce36cd78a4f9de0a5f6fcde762f79641",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "frontend",
+      "image": "sha256:32dd45063550cffe2310916793836c7f3d4e93bc80dc28e84b1d0dd498c243ab",
+      "scan_sha256": "48d90c9539a3b6d41da41e22792afe6f9b4b5fbb0e16337fa97ed54aa8d73293",
+      "high": 0,
+      "critical": 0
+    }
+  ],
+  "scope": "Three exact delivery artifacts: frontend scanned fresh; backend and admin reuse two successful same-session scans of identical image IDs.",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-11-30T12:59:24.917853727Z",
+    "UpdatedAt": "2026-11-29T12:59:24.917854136Z",
+    "DownloadedAt": "2026-11-29T13:43:59.919630555Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "campus-image-public-94cb1cbbbbca",
+  "exit_code": 1,
+  "scope": "real identity SQL sessions, trusted HTTPS, MySQL8 and explicit image-original HTTP component; not production activation",
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    }
+  ],
+  "controlled_mutation": "disable only published-image original GET guard in ignored isolated backend copy",
+  "image_id": "sha256:e3035b32517ea066e641fbcf3887387bf11ead65866df569558b0c1e6c9c2c71",
+  "mysql_version": "8.4.13",
+  "error": "Actual OCR HTTPS/MySQL tests failed; see tests.txt\n\n1 !== 0\n",
+  "original_source_unchanged": true,
+  "cleanup": [
+    {
+      "resource": "campus-image-public-94cb1cbbbbca",
+      "ok": true
+    },
+    {
+      "resource": "campus-image-public-94cb1cbbbbca:probe",
+      "ok": true
+    }
+  ],
+  "secret_file_removed": true
+}

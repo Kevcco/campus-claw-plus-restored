@@ -1,0 +1,309 @@
+{
+  "exit_code": 1,
+  "scope": "whole v6 failed before backend OS kill; genuine active sent-query SIGTERM subcase completed; second document canceled during connection preparation before send",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "a6937d6fe991819b796ce0109f971cbf7a712b8fd73ea5b840eafe738495f88b"
+  },
+  "same_round_audits": {
+    "artifacts": 7,
+    "high_critical": 0
+  },
+  "active_gateway_stop": {
+    "exit_code": 0,
+    "facts": {
+      "gateway_sent": {
+        "ready": {
+          "event": "ready",
+          "counts": {
+            "canceled": 2,
+            "settled": 110,
+            "unknown": 7
+          }
+        },
+        "sent": {
+          "event": "sent",
+          "counts": {
+            "canceled": 2,
+            "sent": 1,
+            "settled": 110,
+            "unknown": 7
+          },
+          "observed_ns": 1795254235783052020
+        },
+        "signal_after_observation_ms": 100
+      },
+      "gateway_stop_ms": 573.1725999976334,
+      "gateway_exit": {
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    },
+    "query": {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "77f574e0a42e40baa408bf47da6beef2",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 503,
+      "reason": "billing_unconfirmed",
+      "duration_ms": 401.938,
+      "prompt_tokens": null,
+      "total_tokens": null,
+      "provider_cost_usd": null,
+      "budget_units": null,
+      "attempt_state": "unknown",
+      "model_timings": {
+        "elapsed_ms": 401.408,
+        "stage": "headers",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.053,
+        "connect_tls_ms": 0.41,
+        "send_ms": 5.806
+      }
+    },
+    "public_status": 503,
+    "public_duration_ms": 415.233,
+    "no_automatic_replay_after_restart": true
+  },
+  "not_reached": [
+    "backend SIGKILL",
+    "natural60s lease recovery",
+    "explicit retry and artifact reuse",
+    "final vector"
+  ],
+  "actual_calls": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "93cf85ea3b8241ebbe8449e11158ef41",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1782.284,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1781.428,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.059,
+        "connect_tls_ms": 0.53,
+        "send_ms": 7.302,
+        "headers_ms": 1197.651,
+        "body_ms": 554.949,
+        "response_bytes": 88370
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "77f574e0a42e40baa408bf47da6beef2",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 503,
+      "reason": "billing_unconfirmed",
+      "duration_ms": 401.938,
+      "prompt_tokens": null,
+      "total_tokens": null,
+      "provider_cost_usd": null,
+      "budget_units": null,
+      "attempt_state": "unknown",
+      "model_timings": {
+        "elapsed_ms": 401.408,
+        "stage": "headers",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.053,
+        "connect_tls_ms": 0.41,
+        "send_ms": 5.806
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "9c119e4530234c3fbf7d4db34225c666",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 503,
+      "reason": "model_unavailable",
+      "duration_ms": 2014.415,
+      "prompt_tokens": null,
+      "total_tokens": null,
+      "provider_cost_usd": null,
+      "budget_units": null,
+      "attempt_state": "canceled",
+      "model_timings": {
+        "elapsed_ms": 2013.775,
+        "stage": "connect_tls",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.049
+      }
+    }
+  ],
+  "storage": {
+    "vector_artifacts": 1,
+    "settled_build_intents": 1,
+    "uncertain_build_intents": 1
+  },
+  "offline_response_review": {
+    "exit_code": 0,
+    "actual_dual_path_responses": 7,
+    "scope": "offline shapes only; v6 overall exit1 and canceled second document preserved; no model calls"
+  },
+  "visual_review": {
+    "inspected": 7,
+    "scope": "DOCX1/source/index and DOCX2/source states only; no OS-recovery visual pass"
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2872,
+    "held": 77824,
+    "breached": false,
+    "available": 19919304
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2876,
+    "held": 81920,
+    "breached": false,
+    "available": 19915204
+  },
+  "unknown_attempts_preserved": 8,
+  "all_owned_resources_and_tags_cleaned": true,
+  "originals": {
+    "path": "reports/changes/04E/semantic-lifecycle/v6-failure-originals.zip",
+    "sha256": "e9b225137fb40cf4cf62f48bf4cf65d331d8c391338eeae1bd5aa55bc8d29006",
+    "members": [
+      {
+        "path": "output/semantic-default-browser/results-v6.json",
+        "sha256": "5f10bc7ba8f38447408225bd470521fd5d81a527b112119112f4144f5ddc70e8",
+        "bytes": 4507
+      },
+      {
+        "path": "output/semantic-default-browser/attempt-v6.json",
+        "sha256": "42faaa088bcca75e4eee087bb27a21a16621460babf156a7af0d8e04c902ab4a",
+        "bytes": 126
+      },
+      {
+        "path": "output/semantic-default-browser/claim-v6.json",
+        "sha256": "b021f26c1e87a0d14ad55cc01ad087db4813d09357b26121a5021bb262a2a886",
+        "bytes": 170
+      },
+      {
+        "path": "output/semantic-default-browser/audits-v6.txt",
+        "sha256": "0aa3d8074690507eb66bcab1a68206dfed4ff105b9ccb5d11f8333602d2048b7",
+        "bytes": 1935
+      },
+      {
+        "path": "output/semantic-default-browser/runtime-v6.txt",
+        "sha256": "29609448c3673d02b11cea3fc266d041c59480fa870e2b26a5c52878289c2434",
+        "bytes": 9556
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/backend.jsonl",
+        "sha256": "65a1d14ee68df7cd952ca757eca4a97945381a7707aad1e61df78d4672e21366",
+        "bytes": 12594
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/driver.txt",
+        "sha256": "b9221e32925d33c3d1cc70d862bca44499e75a943d6d232ed2de21f04b76cf50",
+        "bytes": 340
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/failure-0.png",
+        "sha256": "3218d1b0e0b2ff5a87a78f9398feaf5419e668095eb4c3b1e26ab4a3ab9bcc54",
+        "bytes": 40050
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/failure.txt",
+        "sha256": "b5c9239abb463d73b0a0778e02619e94479aa1926c6504fe4bdee9502e4b9633",
+        "bytes": 1759
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/gateway.jsonl",
+        "sha256": "c8547ad78f73bcbce8a95a356aeee2c98a7957f58ab42f7da8d2506025ddbe4e",
+        "bytes": 8608
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/index-ready-1440.png",
+        "sha256": "d7ad910b550be0f4d1216513d5a701cd7065bb9b2caf343637d0880d13564c7b",
+        "bytes": 50625
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/index-ready-360.png",
+        "sha256": "5750d0463a195ef42413191e3433b6814ea38dae3c439c39fdf3b86f2bd63d3c",
+        "bytes": 42198
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/index-ready.aria.txt",
+        "sha256": "79b2901137736763e401254bb6b16e79061f7223f4efb3597d234d462015d8fa",
+        "bytes": 1431
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/numeric-observations.json",
+        "sha256": "8cce1419727ec4f34618b906e66b091702961944ee327f6680d601c801cba0be",
+        "bytes": 901
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/offline-response-review.json",
+        "sha256": "c54b62dbf213339b5988f8acc78310f0c05ea0cd1f487ab94a306bfbd95577de",
+        "bytes": 163
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/parsed-original-1440.png",
+        "sha256": "a0cb6f587f2dd5f3c72375cc81b49a10bd4129590727e4c08979bc4cb5eb3717",
+        "bytes": 38792
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/parsed-original-360.png",
+        "sha256": "47f5c5b704e2987c70ac42589316cb313e8a4dd48db630978e8dc35e4405285a",
+        "bytes": 29854
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/parsed-original.aria.txt",
+        "sha256": "f8e935c05aab0eb44919c1cb4298a6fd027dca6b391470bf926f96665aae45b7",
+        "bytes": 863
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/receipts.json",
+        "sha256": "f8780861b0d3eadc14e3f8f60bdc8e523f6d4123b142fdb822bf3ab39625f419",
+        "bytes": 2456
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/results.json",
+        "sha256": "66c056b048035105f407fbddd6b94a167404e4fd16c5a56658b55d76e00c7c32",
+        "bytes": 12308
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/second-parsed-original-1440.png",
+        "sha256": "017d5483ba60a24a3fc75da92ab84bc926447fac39398bad4adfad7f1390deb8",
+        "bytes": 38759
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/second-parsed-original-360.png",
+        "sha256": "27412b0d98f3e5781a0459429b4195bb193252ff70c4619fb65abc9e16bf75d7",
+        "bytes": 29852
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/second-parsed-original.aria.txt",
+        "sha256": "58a554b2586670663a31d405f9af20a91c508f6684812c869c1acd50d893c671",
+        "bytes": 863
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-32e96fc270fb/storage-snapshot.json",
+        "sha256": "59462c93eb4683edfcd0434815862625b8afeeae94f0aa140e8d789cb9896c85",
+        "bytes": 90
+      }
+    ]
+  },
+  "progress": "33/40 C2/C3 unchecked; original v6 overall failure and all single-use markers retained"
+}

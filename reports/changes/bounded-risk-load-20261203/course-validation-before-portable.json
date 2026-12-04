@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-03",
+  "scope": "Bounded high-concurrency/authz/transaction verification and report rewrite; no business deployment or new full release gate.",
+  "documents": 10,
+  "local_links_checked": 45,
+  "npm_commands_checked": [
+    "audit",
+    "check",
+    "check:backend",
+    "check:document-parser",
+    "check:frontend-auth",
+    "check:model-budget",
+    "gate",
+    "secret-scan",
+    "typecheck",
+    "verify",
+    "verify:identity",
+    "verify:risk"
+  ],
+  "path_and_command_issues": [],
+  "openspec": {
+    "command": "npx.cmd --no-install openspec validate --all --strict",
+    "exit_code": 0,
+    "passed": 37,
+    "failed": 0
+  },
+  "risk_run": {
+    "command": "npm run verify:risk",
+    "run_id": "campus-risk-edabe7e76a20",
+    "exit_code": 0,
+    "duration_seconds": 138.79,
+    "measured_requests": 17453,
+    "errors": 0,
+    "source_hashes_verified": true,
+    "original_containers_unchanged": true,
+    "running_after": 8
+  },
+  "guard_selftests": {
+    "passed": 5,
+    "isolated_mutation_exit_code": 1,
+    "original_exit_code": 0
+  },
+  "render": {
+    "source": "report.md",
+    "source_sha256": "c6d1fbc88c456e308144fc7809c8a5b730ff56f0ace4a1296f2123ee5c723524",
+    "pages": 2,
+    "six_sections_present": true,
+    "rendered_images": [
+      "output/course-report-preview/page-1.png",
+      "output/course-report-preview/page-2.png"
+    ],
+    "pdf_sha256": "0713bd21caa75dbee9c5abbe55d58631340efa0ad0eb00fa37b786351ae80517"
+  },
+  "visual_review": "Both A4 pages inspected; all six sections, Chinese text and tables complete.",
+  "public_secret_scan": {
+    "command": "node scripts/check-public-secrets.mjs",
+    "status": "passed",
+    "exit_code": 0,
+    "files": 5728,
+    "bytes": 294947752,
+    "private_receipt": "output/public-secret-scan/campus-public-scan-b45ce04b72ff/results.json",
+    "document_hashes_match_scanned_inputs": true,
+    "receipt_note": "Generated validation/task completion receipts are finalized after the successful scan; source and report documents match the scanned inputs."
+  },
+  "artifacts": [
+    {
+      "path": "report.md",
+      "sha256": "c6d1fbc88c456e308144fc7809c8a5b730ff56f0ace4a1296f2123ee5c723524"
+    },
+    {
+      "path": "reports/course/ai-checklist.md",
+      "sha256": "d121893b0d6baa44d7e06eb063f6f5d65fe8425ec635249fae7c2a6494592469"
+    },
+    {
+      "path": "reports/course/code-guide.md",
+      "sha256": "32047b191a5bbc6927d78c6e1b8769bcbde2dccddfc9bc55f22299b68afc42b6"
+    },
+    {
+      "path": "reports/course/demo-plan.md",
+      "sha256": "29fda02c3da6b37beb83498775e9a0de76ee2cdc80c47e10ed54634f8ba29c96"
+    },
+    {
+      "path": "reports/course/load-results.md",
+      "sha256": "257c08cdb923045b979114e9166852f1c5bd55248bb62618555c3539654e7739"
+    },
+    {
+      "path": "reports/course/README.md",
+      "sha256": "2f2320eeb9f0a4c2b02df83e58b6750d2e474d8f4abdd1496a35969d9be48f9a"
+    },
+    {
+      "path": "reports/course/review-records.md",
+      "sha256": "d6f5735aa2567a53c99267be19b249c6d41cd0feea26d21263010871d7f0eb28"
+    },
+    {
+      "path": "reports/course/risk-checks.md",
+      "sha256": "599cecddaed3d3aec783006a82b56a3990b4ad3aabe0c72eb0827580b507d832"
+    },
+    {
+      "path": "reports/course/writing-references.md",
+      "sha256": "906a6527baed144e9d701f16a6e673c9297c25f9b5b3ddbe4845d7066e8d7f88"
+    },
+    {
+      "path": "reports/changes/bounded-risk-load-20261203/README.md",
+      "sha256": "c21436b8441e0852b1152397aae831acabd7a171200542a598a34d570f7d6842"
+    }
+  ],
+  "pending_user_metadata": [
+    "group number",
+    "other member names and actual responsibilities",
+    "video URL",
+    "whole-team historical AI generation declaration"
+  ],
+  "not_performed": [
+    "video recording/upload",
+    "classroom submission",
+    "git stage/commit/push",
+    "new full release gate"
+  ]
+}

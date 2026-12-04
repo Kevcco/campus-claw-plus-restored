@@ -1,0 +1,69 @@
+{
+  "time": "2026-11-18T19:57:56.066Z",
+  "source_dockerfile_sha256": "a274a353e18a4be9d7e1d26ebb1294b1192891bf2fc6c752b5043a79d8008aaf",
+  "results": [
+    {
+      "label": "build fixed MySQL 8.4.13 runtime",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 3.15kB 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [security-rpms 2/5] ADD --checksum=sha256:b9797c84ed7c9781e28193862de1b8b77004d6368dd7b7f8d9c1e6262e3d7600 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libblkid-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libblkid.rpm\n#5 DONE 0.0s\n\n#6 [security-rpms 3/5] ADD --checksum=sha256:be396370fc21d161cfb7fb5a9a30e2f12d79b344357c2b3e8938f0133d34a823 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libmount-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libmount.rpm\n#6 DONE 0.0s\n\n#7 [security-rpms 4/5] ADD --checksum=sha256:9ee663a54fceca0508a4f3bbf3ff358f741d00ce23cfcc433febd909fea28e29 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libsmartcols-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libsmartcols.rpm\n#7 DONE 0.0s\n\n#8 [security-rpms 5/5] ADD --checksum=sha256:06dc63b45e70613ab0bac449837bc29fe513a3d79a05a144851ca224f38b2d30 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libuuid-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libuuid.rpm\n#8 DONE 0.0s\n\n#9 [gosu 3/4] ADD --checksum=sha256:cd9719b775dbfedae53923c9b0dc792b66d42c51e0b36652ed6f747fbadc0164 https://codeload.github.com/tianon/gosu/tar.gz/refs/tags/1.19 /tmp/gosu.tar.gz\n#9 DONE 0.0s\n\n#10 [gosu 1/4] FROM docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#10 resolve docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb 0.0s done\n#10 DONE 0.0s\n\n#11 [security-rpms 1/5] FROM docker.io/library/mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902\n#11 resolve docker.io/library/mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 0.0s done\n#11 DONE 0.0s\n\n#12 [stage-2 2/6] RUN --network=none --mount=type=bind,from=security-rpms,source=/security-rpms,target=/security-rpms     test \"$(uname -m)\" = x86_64     && rpm -Kv /security-rpms/*.rpm > /tmp/campus-rpm-signatures     && cat /tmp/campus-rpm-signatures     && ! grep -E 'NOKEY|NOT OK|NOTTRUSTED' /tmp/campus-rpm-signatures     && test \"$(grep -c 'Signature, key ID 8d8b756f: OK' /tmp/campus-rpm-signatures)\" = 4     && rpm -Uvh /security-rpms/*.rpm     && for package in libblkid libmount libsmartcols libuuid; do         test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' \"$package\")\" = 2.37.4-28.0.1.el9_9.x86_64 || exit 1;        done     && rm /tmp/campus-rpm-signatures\n#12 CACHED\n\n#13 [gosu 2/4] WORKDIR /src\n#13 CACHED\n\n#14 [gosu 3/4] ADD --checksum=sha256:cd9719b775dbfedae53923c9b0dc792b66d42c51e0b36652ed6f747fbadc0164 https://codeload.github.com/tianon/gosu/tar.gz/refs/tags/1.19 /tmp/gosu.tar.gz\n#14 CACHED\n\n#15 [gosu 4/4] RUN tar -xzf /tmp/gosu.tar.gz --strip-components=1 -C /src     && GOTOOLCHAIN=local CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/gosu .\n#15 CACHED\n\n#16 [security-rpms 4/5] ADD --checksum=sha256:9ee663a54fceca0508a4f3bbf3ff358f741d00ce23cfcc433febd909fea28e29 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libsmartcols-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libsmartcols.rpm\n#16 CACHED\n\n#17 [stage-2 3/6] RUN microdnf remove -y mysql-shell     && microdnf clean all     && rm -rf -- /usr/lib/mysqlsh     && ! command -v mysqlsh     && test ! -d /usr/lib/mysqlsh     && mysqld --version | grep '8.4.13'     && mysql --version\n#17 CACHED\n\n#18 [stage-2 4/6] COPY --from=gosu /out/gosu /usr/local/bin/gosu\n#18 CACHED\n\n#19 [stage-2 5/6] COPY --from=gosu /src/LICENSE /usr/share/licenses/campus-gosu/LICENSE\n#19 CACHED\n\n#20 [security-rpms 5/5] ADD --checksum=sha256:06dc63b45e70613ab0bac449837bc29fe513a3d79a05a144851ca224f38b2d30 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libuuid-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libuuid.rpm\n#20 CACHED\n\n#21 [security-rpms 2/5] ADD --checksum=sha256:b9797c84ed7c9781e28193862de1b8b77004d6368dd7b7f8d9c1e6262e3d7600 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libblkid-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libblkid.rpm\n#21 CACHED\n\n#22 [security-rpms 3/5] ADD --checksum=sha256:be396370fc21d161cfb7fb5a9a30e2f12d79b344357c2b3e8938f0133d34a823 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libmount-2.37.4-28.0.1.el9_9.x86_64.rpm /security-rpms/libmount.rpm\n#22 CACHED\n\n#23 [stage-2 6/6] RUN gosu --version     && test \"$(gosu mysql id -u)\" = 999     && test \"$(gosu mysql id -g)\" = 999\n#23 CACHED\n\n#24 exporting to image\n#24 exporting layers 0.0s done\n#24 exporting manifest sha256:e909c1423e2eae4a2ca4bc2f15f66dd3e2234a4bca8d332ba57b87eb0714ef82 done\n#24 exporting config sha256:f2a997fb8ee21bedb2aaeccd21763afe555ed7e559072dac2b7d4fc4b75ba0c8 done\n#24 exporting attestation manifest sha256:8f87eeb37950201a29bc2285aff6588fe991f0faa4132e2ca51acbbcfa88f226 0.0s done\n#24 exporting manifest list sha256:538ae7d6606882e9924858a96dfad7f774f5bcb271aea05644d0b75b50e64b35 0.0s done\n#24 naming to docker.io/library/campus-mysql-audit-9214d3e0e986:verification\n#24 naming to docker.io/library/campus-mysql-audit-9214d3e0e986:verification done\n#24 unpacking to docker.io/library/campus-mysql-audit-9214d3e0e986:verification\n#24 unpacking to docker.io/library/campus-mysql-audit-9214d3e0e986:verification 0.5s done\n#24 DONE 0.8s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/dzwfb191cqn404z34v1e4dwr1\n"
+    },
+    {
+      "label": "record immutable built artifact",
+      "exit_code": 0,
+      "output": "sha256:538ae7d6606882e9924858a96dfad7f774f5bcb271aea05644d0b75b50e64b35\n"
+    },
+    {
+      "label": "MySQL version, mysqlsh removal, real gosu UID/GID drop",
+      "exit_code": 0,
+      "output": "/usr/sbin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)\nmysql  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)\n"
+    },
+    {
+      "label": "actual installed security RPM versions",
+      "exit_code": 0,
+      "output": "libblkid 2.37.4-28.0.1.el9_9 x86_64\nlibmount 2.37.4-28.0.1.el9_9 x86_64\nlibsmartcols 2.37.4-28.0.1.el9_9 x86_64\nlibuuid 2.37.4-28.0.1.el9_9 x86_64\n"
+    },
+    {
+      "label": "export artifact for scanner without Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL audit of fixed artifact",
+      "exit_code": 0,
+      "output": "2026-11-18T19:56:38Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-18T19:57:54Z\tINFO\t[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.\n2026-11-18T19:57:54Z\tINFO\tDetected OS\tfamily=\"oracle\" version=\"9.8\"\n2026-11-18T19:57:54Z\tINFO\t[oracle] Detecting vulnerabilities...\tos_version=\"9\" pkg_num=113\n2026-11-18T19:57:54Z\tINFO\tNumber of language-specific files\tnum=1\n2026-11-18T19:57:54Z\tINFO\t[gobinary] Detecting vulnerabilities...\n2026-11-18T19:57:54Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.\n"
+    },
+    {
+      "label": "record actual vulnerability database metadata",
+      "exit_code": 0,
+      "output": "{\"Version\":2,\"NextUpdate\":\"2026-11-19T19:07:09.820302589Z\",\"UpdatedAt\":\"2026-11-18T19:07:09.82030288Z\",\"DownloadedAt\":\"2026-11-18T19:30:39.961889307Z\"}\n"
+    },
+    {
+      "label": "remove own scanner if its client timed out",
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "image_id": "sha256:538ae7d6606882e9924858a96dfad7f774f5bcb271aea05644d0b75b50e64b35",
+    "scanner": "aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+    "raw_sha256": "0bd3df3fcd4f636991664fa6099f0d92c11a95c55984287e4446bf95d852ee86",
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "gosu_go": "1.27.3",
+    "security_rpms": [
+      "libblkid 2.37.4-28.0.1.el9_9 x86_64",
+      "libmount 2.37.4-28.0.1.el9_9 x86_64",
+      "libsmartcols 2.37.4-28.0.1.el9_9 x86_64",
+      "libuuid 2.37.4-28.0.1.el9_9 x86_64"
+    ],
+    "vulnerability_database": {
+      "Version": 2,
+      "NextUpdate": "2026-11-19T19:07:09.820302589Z",
+      "UpdatedAt": "2026-11-18T19:07:09.82030288Z",
+      "DownloadedAt": "2026-11-18T19:30:39.961889307Z"
+    }
+  },
+  "retained_tags": [
+    "campus-mysql-audit-9214d3e0e986:verification"
+  ],
+  "exit_code": 0
+}

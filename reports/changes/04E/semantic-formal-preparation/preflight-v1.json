@@ -1,0 +1,55 @@
+{
+  "status": "free-controller-preflight-passed-not-formal-evaluation",
+  "exit_code": 0,
+  "tests": {
+    "formal_protocol": 3,
+    "existing_keyword_fixture": 1,
+    "exact8_guards": 3,
+    "identity_entry_existing_plus_new": 0,
+    "zero_provider_guard": "actual red1/restored0",
+    "frozen_contract_groups": 9
+  },
+  "sources": [
+    {
+      "path": "scripts/semantic-formal-preparation.mjs",
+      "sha256": "8e0513516d06399d2e16a011e3473a00db4d55a7cec36dba590fb138e6e7127b"
+    },
+    {
+      "path": "scripts/semantic-formal-preparation.test.mjs",
+      "sha256": "7ad98072b485e4c8e544d1c7f3ce17ab5e7198eebbf7f06cada5194492816a91"
+    },
+    {
+      "path": "scripts/verify-semantic-formal-preparation.mjs",
+      "sha256": "a778cb9ca83312685a2105048b450bd86c58a286fdad9fae7ddc1ca2431221f4"
+    },
+    {
+      "path": "scripts/verify-identity-wiring.mjs",
+      "sha256": "26d0dd97894dd4f39b6de6e45057c5ce1b80e79d69e888b11be39c39b91ed320"
+    },
+    {
+      "path": "scripts/verify-semantic-keyword.py",
+      "sha256": "1ab0b1b0396c8c425b215ea58d053cba15eb8869aa182011eb46b0116ffac754"
+    },
+    {
+      "path": "scripts/semantic-keyword-baseline.mjs",
+      "sha256": "a58c7cbf8a6bc010ae1935b11fe59cfed9ab65f0cba0561bb5afadb46068dce7"
+    },
+    {
+      "path": "scripts/semantic_evaluation.py",
+      "sha256": "0ce01c92d911269efc350e847b2e8310199c536c0495511fbf02d650ce8e1f40"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/formal-runtime-v1.json",
+      "sha256": "155e938860a43493027fe16902afd20bf7918709e3c1ed407988c39741f95a94"
+    }
+  ],
+  "scope": "Only C3 executable/metadata/zero provider and checkpoint guards. No actual100 keyword corpus, embedding/quality/performance/permissions performed yet. C2 full gate remains exact prior source.",
+  "model_calls": 0,
+  "progress": "35/40",
+  "next": "current full secret scan, then single-use zero-model source preparation; real provider stage remains separately guarded",
+  "archive": {
+    "path": "preflight-v1-originals.zip",
+    "sha256": "fab29cc4084e0b7174371bbc80355fbccbc4a7bf0c16dc71d1e765c507fb95f1",
+    "bytes": 59209
+  }
+}

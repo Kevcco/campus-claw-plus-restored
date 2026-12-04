@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/runtime/missing_model.py", line 3, in <module>
+    with SelectedOCRServer(('127.0.0.1',0),os.environ.get('DOCUMENT_PARSER_TOKEN'))as server:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/runtime/ocr_v2_server.py", line 47, in __init__
+    verify_component()
+    ~~~~~~~~~~~~~~~~^^
+  File "/runtime/ocr_v2_server.py", line 36, in verify_component
+    verified_file(Path('/opt/tessdata')/name, digest, 16777216)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/runtime/ocr_v2_server.py", line 19, in verified_file
+    raise ValueError('OCR component unavailable')
+ValueError: OCR component unavailable

@@ -1,0 +1,299 @@
+{
+  "image_id": "sha256:16d39cd8f4ee27c918c105e7a16dfc8cc02d020689a20550597f535b862a1273",
+  "audit": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "raw_sha256": "0fae8842729dbe26b99e599bd9e14a8573420eb362ab230f85482bc4f3c48fd5",
+    "coverage": "actual OS inventory; official pinned CPython runtime verified by version/image/closed file probe, not a fabricated Python package finding"
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "uid": 65532,
+    "files": [
+      "budget.py",
+      "embeddings.py",
+      "gateway_core.py",
+      "gateway_http.py",
+      "gateway_main.py",
+      "google_embeddings.py",
+      "profile-v1.json",
+      "runtime_wallet.py",
+      "transport_pool.py"
+    ],
+    "ca_sha256": "5961c0a3c65459931c023e0075c09733f09aea4ca439cb85bc4a08bb4f3f568b"
+  },
+  "effective_config": {
+    "memory": 134217728,
+    "swap": 134217728,
+    "readonly": true,
+    "network": "none",
+    "pids": 32,
+    "cpu": 1000000000,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security": [
+      "no-new-privileges"
+    ],
+    "ports": {},
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=16m"
+    }
+  },
+  "missing_config_cases": 7,
+  "stop_ms": 215,
+  "process": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "stopped": true
+  },
+  "private_values_absent": true,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2792,
+    "held": 73728,
+    "available": 19923480,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2792,
+    "held": 73728,
+    "available": 19923480,
+    "breached": false
+  },
+  "exit_code": 0,
+  "owner": "小张",
+  "scope": "query-latency-v2用户授权新候选，真实扫描与network-none空闲PID1停机；不代活动模型、完整默认门禁或C3",
+  "model_calls": 0,
+  "retained_local_image_tar": {
+    "path": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/image.tar",
+    "sha256": "75aa534b2db0477066bc94c6fde17ddad423343fc5a9bf30009967f3ce6b67fb"
+  },
+  "context_sources": [
+    {
+      "path": "model-service/Dockerfile",
+      "name": "Dockerfile",
+      "sha256": "8c8a18bf038a2478d46621a24a8dc546dec4143437a589977d3267108fcdb2f8"
+    },
+    {
+      "path": "model-service/budget.py",
+      "name": "budget.py",
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "name": "embeddings.py",
+      "sha256": "e816db11ccad195c1eec780f149ae62f87b34cada197e74a9836505af9457ec7"
+    },
+    {
+      "path": "model-service/google_embeddings.py",
+      "name": "google_embeddings.py",
+      "sha256": "4a3ac58599c8f1fb2682ebbdb07618fb7be4948cc34379b827a6b45acce68c44"
+    },
+    {
+      "path": "model-service/transport_pool.py",
+      "name": "transport_pool.py",
+      "sha256": "8106d3758b76a40d98c5d938e35c3fa53b5d22f79f77bfddb6437c1b54a029ce"
+    },
+    {
+      "path": "model-service/runtime_wallet.py",
+      "name": "runtime_wallet.py",
+      "sha256": "8ac25439780fcad90760d5277dc0a79edaf82cc60485fbff85474b21d666a779"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "name": "gateway_core.py",
+      "sha256": "11ca5aa1c4872453ccc4c3bd00ee4cd0ca14c4a1b9e46ef827a0f02ccfc26e3f"
+    },
+    {
+      "path": "model-service/gateway_http.py",
+      "name": "gateway_http.py",
+      "sha256": "328ee7de07474b0a3d6bbb9b31be801d436cd7219ecad57c0cf810973577ea5a"
+    },
+    {
+      "path": "model-service/gateway_main.py",
+      "name": "gateway_main.py",
+      "sha256": "a3cf568d9d486d212a1d219728fc6add30b4d4d9ed92d55f709a0bc2ba0ef64c"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/profile-v1.json",
+      "name": "profile-v1.json",
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    }
+  ],
+  "members": [
+    {
+      "member": "1.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/1.txt",
+      "bytes": 1936,
+      "sha256": "499d43b3536b61e8c3904e5949e32566f6617c3224eff29ebfabf89c4814c125"
+    },
+    {
+      "member": "13.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/13.txt",
+      "bytes": 65,
+      "sha256": "e654eeece942e92b9a5d0e7c2952386097760d72e7d818709c92adb90456a106"
+    },
+    {
+      "member": "14.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/14.txt",
+      "bytes": 225,
+      "sha256": "0aa95a70e55a60d0439ab178740f728d1a585a4b9a29d71426feae9d7d8f61c3"
+    },
+    {
+      "member": "15.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/15.txt",
+      "bytes": 91,
+      "sha256": "39785f576cc8eafc0db10e5abd7b8206c08be5cebfb24e48d0e177609a3c0107"
+    },
+    {
+      "member": "16.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/16.txt",
+      "bytes": 388,
+      "sha256": "b76ef3a106df74692fcc027e82ee4296b27ff619553f6091159b83176b0e3a9c"
+    },
+    {
+      "member": "2.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/2.txt",
+      "bytes": 72,
+      "sha256": "86b3b251a2b85e9972f9a8c9d050bcf8d1db9e560dd32fb45e0bddddc6095e4b"
+    },
+    {
+      "member": "3.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/3.txt",
+      "bytes": 340,
+      "sha256": "a6054497c0606c6e4cc5d9f3563302922ee285709423d81d58c4995736f447e6"
+    },
+    {
+      "member": "4.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/4.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "5.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/5.txt",
+      "bytes": 653,
+      "sha256": "84ff684dc118fae139ef7641e8c3a8142471e63c5e1afeb5aeac96dabde189ee"
+    },
+    {
+      "member": "results.json",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/results.json",
+      "bytes": 6638,
+      "sha256": "a5e495df18e02e75cfb428b742b85b8a0a056fd540ce7284dc868ae00062b6d7"
+    },
+    {
+      "member": "runtime-logs.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/runtime-logs.txt",
+      "bytes": 343,
+      "sha256": "8b668812eaa1c0d826f910f815786dafadfd38d53322894e547124aa91588334"
+    },
+    {
+      "member": "scan.json",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-a640fa44ac9b/scan.json",
+      "bytes": 88924,
+      "sha256": "0fae8842729dbe26b99e599bd9e14a8573420eb362ab230f85482bc4f3c48fd5"
+    },
+    {
+      "member": "sources/model-service/Dockerfile",
+      "origin": "model-service/Dockerfile",
+      "bytes": 681,
+      "sha256": "8c8a18bf038a2478d46621a24a8dc546dec4143437a589977d3267108fcdb2f8"
+    },
+    {
+      "member": "sources/model-service/budget.py",
+      "origin": "model-service/budget.py",
+      "bytes": 9448,
+      "sha256": "f3ae9c722f9240234700b730ecb83aec907dac37858d04578320404190458350"
+    },
+    {
+      "member": "sources/model-service/embeddings.py",
+      "origin": "model-service/embeddings.py",
+      "bytes": 16150,
+      "sha256": "e816db11ccad195c1eec780f149ae62f87b34cada197e74a9836505af9457ec7"
+    },
+    {
+      "member": "sources/model-service/google_embeddings.py",
+      "origin": "model-service/google_embeddings.py",
+      "bytes": 4702,
+      "sha256": "4a3ac58599c8f1fb2682ebbdb07618fb7be4948cc34379b827a6b45acce68c44"
+    },
+    {
+      "member": "sources/model-service/transport_pool.py",
+      "origin": "model-service/transport_pool.py",
+      "bytes": 8395,
+      "sha256": "8106d3758b76a40d98c5d938e35c3fa53b5d22f79f77bfddb6437c1b54a029ce"
+    },
+    {
+      "member": "sources/model-service/runtime_wallet.py",
+      "origin": "model-service/runtime_wallet.py",
+      "bytes": 5080,
+      "sha256": "8ac25439780fcad90760d5277dc0a79edaf82cc60485fbff85474b21d666a779"
+    },
+    {
+      "member": "sources/model-service/gateway_core.py",
+      "origin": "model-service/gateway_core.py",
+      "bytes": 8839,
+      "sha256": "11ca5aa1c4872453ccc4c3bd00ee4cd0ca14c4a1b9e46ef827a0f02ccfc26e3f"
+    },
+    {
+      "member": "sources/model-service/gateway_http.py",
+      "origin": "model-service/gateway_http.py",
+      "bytes": 6514,
+      "sha256": "328ee7de07474b0a3d6bbb9b31be801d436cd7219ecad57c0cf810973577ea5a"
+    },
+    {
+      "member": "sources/model-service/gateway_main.py",
+      "origin": "model-service/gateway_main.py",
+      "bytes": 4981,
+      "sha256": "a3cf568d9d486d212a1d219728fc6add30b4d4d9ed92d55f709a0bc2ba0ef64c"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/profile-v1.json",
+      "origin": "docs/contracts/semantic-v1/profile-v1.json",
+      "bytes": 2617,
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    },
+    {
+      "member": "sources/scripts/verify-model-gateway.mjs",
+      "origin": "scripts/verify-model-gateway.mjs",
+      "bytes": 9555,
+      "sha256": "8678b7beaff31708f6c7a830961ca537d9dddc5108ca2031aeb8caafef3dad46"
+    },
+    {
+      "member": "sources/scripts/model-gateway-context.mjs",
+      "origin": "scripts/model-gateway-context.mjs",
+      "bytes": 2465,
+      "sha256": "7f8c250c2a987e40cbd67fe3c4bb658a6b183626b0b96e96ae68a58eaaaffc99"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/transport-pool-v1.json",
+      "origin": "docs/contracts/semantic-v1/transport-pool-v1.json",
+      "bytes": 2622,
+      "sha256": "fa84ae5f6021081443bfe5d471dbd5ba81675d637a831adf35c6a2ec54ecca48"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/runtime-timing-v1.json",
+      "origin": "docs/contracts/semantic-v1/runtime-timing-v1.json",
+      "bytes": 1740,
+      "sha256": "05fca14450bf4b303cb26c044348e993cd6c40fc2b3e04269427ce1cde58c4e7"
+    },
+    {
+      "member": "sources/docs/contracts/semantic-v1/query-latency-v2.json",
+      "origin": "docs/contracts/semantic-v1/query-latency-v2.json",
+      "bytes": 5509,
+      "sha256": "c6e43f1bc19d95565c4770f574e46606385e25f5c111da13b767fc6a62e1b7c9"
+    }
+  ],
+  "archive": {
+    "path": "originals.zip",
+    "sha256": "e8ef0f36e6dafe05399617df9fbfeb25f9df31b943c7d478ad142ff06cea1985"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "owner": "小张",
+  "status": "verified-prepared9-component-only",
+  "scenarios": [
+    "DI-SC-15",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "exit_code": 0,
+  "default": {
+    "target": 8,
+    "current": 35,
+    "active_blank_keys": 17,
+    "artifacts": 6
+  },
+  "available_target": 9,
+  "mysql_version": "8.4.13",
+  "real_migration_groups": 4,
+  "ddl_interruption_boundaries": 12,
+  "controlled_structure_guard": {
+    "red": 1,
+    "restored": 0
+  },
+  "backup8": {
+    "file": "backup8.sql",
+    "bytes": 2568633,
+    "sha256": "1d2955ef4f02baa7437db3d899f398149f0ec3808a6b979b95a21cff2c2a3a41"
+  },
+  "backup9": {
+    "file": "backup9.sql",
+    "bytes": 2583886,
+    "sha256": "8d5ade952f7485c32d8e072f1896c12e67f50a09259d3c6a4f331907533b7966"
+  },
+  "rollback_source": {
+    "archive_sha256": "5a19ac321c3b058fa391eb9709556340036cfd77df1b3d76993b7866824f6d8b",
+    "source_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+    "go_version": "1.27.4",
+    "exact_retained_schema8": true
+  },
+  "restore_ms": 10642,
+  "metadata_regression_tests": 27,
+  "schema_openapi_semantic_groups": 9,
+  "model_calls": 0,
+  "scope": "准确available9/逐DDL中断/前缀repair/实际备份和独立恢复8与9；保留旧TXT、PDF、原202、真实OCR修订/来源和PNG/JPEG原字节。旧8源码内原迁移逻辑实际拒绝9。不是使用已审镜像的HTTPS回退、默认9接线、公开vector/hybrid、C2/C3完成或持有人部署。",
+  "remaining": [
+    "模型网关/私有绑定nonce启动验证",
+    "持久索引与公开HTTP/页面",
+    "默认9原子接线及新运行检查纳入完整门禁",
+    "使用实际已审制品的HTTPS9→隔离8恢复",
+    "正式100题/200对抗/性能/费用",
+    "最终新完整gate及远端后置收口"
+  ],
+  "archive": {
+    "path": "reports/changes/04E/semantic-migration9/originals.zip",
+    "sha256": "93f35bf78b0da919380f04108da5e9e0c0069d5eac996f55bd77bb5a72c1cae9",
+    "members": 26
+  },
+  "members": [
+    {
+      "path": "backend/internal/integration/ocrmigration/semantic_test.go",
+      "bytes": 1508,
+      "sha256": "97e7913acebc8e53ff8ab3872c5a866e916b648eb3be0d5a266907bea1123ed4"
+    },
+    {
+      "path": "backend/internal/integration/semanticmigration/migration_test.go",
+      "bytes": 10455,
+      "sha256": "33c5122d617e30c58eb5c191a0927359cf07a7134943fc885e68e356dd42aa8f"
+    },
+    {
+      "path": "backend/internal/migrations/semantic.go",
+      "bytes": 4000,
+      "sha256": "e6b88eba25a509db4ff680d852d7dba4234bbd9d55376c8912c530d3ffee2102"
+    },
+    {
+      "path": "backend/internal/migrations/semantic_test.go",
+      "bytes": 968,
+      "sha256": "7515356a1a729dc8c4e2a8a221a1e14b234894d8317c7d4004d5a9f73a8e1c71"
+    },
+    {
+      "path": "backend/internal/migrations/semantic_testonly.go",
+      "bytes": 1312,
+      "sha256": "ad4a1bcac5f94a24d908627782476ac6ec8e9342edd449c1eaa2c4919115d215"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/01-go.txt",
+      "bytes": 203,
+      "sha256": "b103807f854de1c35947e3ebc8e319dd69815850044b2d7fdc016811983b0cd1"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/02-go.txt",
+      "bytes": 2806,
+      "sha256": "5af7c47e887ce2be7ad7ae2c9a24eab701f6f53ad63f54014320185f23cb5e5d"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/03-go.txt",
+      "bytes": 294,
+      "sha256": "8ec9954b86d4f79868c250b20a359188d9b07da0b02cf925de3be7bbc4c7ffd0"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/04-go.txt",
+      "bytes": 236,
+      "sha256": "a32d8b0dda9078698ddcc5ed1b9bd2a7cb739ea20f11f65d1d7bafb844afd597"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/05-go.txt",
+      "bytes": 221,
+      "sha256": "3feb5ec412b43d536bbfd502c20539828c3f50ec20642df6e00c3e1022879f56"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/06-go.txt",
+      "bytes": 221,
+      "sha256": "8391e5d0923d22c0d6788aa801d297ec7dcebe95487448c81023161f7baf99af"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/07-go.txt",
+      "bytes": 228,
+      "sha256": "73b8ab077dc31392fb45a4369596d5431448c77adcfee891fc06f6a49770dd0d"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/08-go.txt",
+      "bytes": 238,
+      "sha256": "9827b39b2860a62fc794bebea3894e851cc231b3868f2d8430839813d903ed9f"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/09-go.txt",
+      "bytes": 221,
+      "sha256": "87c5c8e08a1d34ee7c0fdeb0e6fcfd0b2cfc649ed266ef8278bb43fd67f13778"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/10-go.txt",
+      "bytes": 229,
+      "sha256": "e0dd2e20946200fe4a20f0661e651d6ac95843ef847e68d402ae241fa5c4afee"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/11-go.txt",
+      "bytes": 239,
+      "sha256": "5dc2ac2ded7e584553971e29db7214c0018eb7d534886909666dfaadd2079eac"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/12-go.txt",
+      "bytes": 237,
+      "sha256": "1dad6481b97450af599a5f3484f89be0368235b3f690a1c4e3656d8455bd84d6"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/mysql-logs.txt",
+      "bytes": 4647,
+      "sha256": "ddf635e5dc1d776d3c3bcc96585e789bb8e27b85420679ac57310bcf4d0a7f13"
+    },
+    {
+      "path": "output/semantic-migration/campus-semantic-migration-8f2db9d557e8/results.json",
+      "bytes": 62021,
+      "sha256": "95af04742e0a690b186520dd92a76eac8baeff28ab80a932348586583b4b47bc"
+    },
+    {
+      "path": "output/semantic-migration-preparation/contracts-final.txt",
+      "bytes": 203,
+      "sha256": "72bfdf26e7e9ba1edaa04c2a9004569e254c46a5bd2e932fec8129c456fff8ee"
+    },
+    {
+      "path": "output/semantic-migration-preparation/contracts-first.txt",
+      "bytes": 2970,
+      "sha256": "af806c3af6a58c2631122fdd236800763a94cf6933aac24ea445ec142001b545"
+    },
+    {
+      "path": "output/semantic-migration-preparation/metadata-regression-final.txt",
+      "bytes": 3224,
+      "sha256": "6a6374d55af1d9f94986b31a5b0ffffb34582db03aeec8118ee22159b9875cae"
+    },
+    {
+      "path": "output/semantic-migration-preparation/review-rebinding.json",
+      "bytes": 2157,
+      "sha256": "0d46c37f6ba5b9466354fb1e258151514f05eee2f3e0c408fa138f9b045f771b"
+    },
+    {
+      "path": "output/semantic-migration-preparation/run-final.txt",
+      "bytes": 709,
+      "sha256": "ed56480c5ac01cad6ffadc9ed7d06ba6a98223e2fa0669398d58639b9046231b"
+    },
+    {
+      "path": "output/semantic-migration-preparation/run-first.txt",
+      "bytes": 709,
+      "sha256": "f391da0082e774e7df9528c78d4d0eb69ac57819a65b036a4fd370526c9f2abf"
+    },
+    {
+      "path": "scripts/check-semantic-migration.mjs",
+      "bytes": 12321,
+      "sha256": "cef52b066475f219673f27c85539311a1633b974a106afe25113f5e42a39d524"
+    }
+  ]
+}

@@ -19,7 +19,7 @@
       "consumers": [
         "backend"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "仅TCP，同库名；非root最小DML；TLS验证CA和主机名；拒绝skip-verify、preferred及multiStatements",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -34,7 +34,7 @@
         "migration",
         "initializer"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "离线最小DDL账号；与MYSQL_DSN同TCP目标、库名和证书验证；仅工具连接可启用multiStatements，服务进程不读取",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -50,7 +50,7 @@
         "migration",
         "initializer"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "只读CA文件，验证服务端证书链和主机名；不可读/无效即失败",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -64,7 +64,7 @@
       "consumers": [
         "backend"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "单个精确HTTPS origin，不含用户信息/路径/查询/片段，不允许null或通配；运行时Origin匹配失败403",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -78,7 +78,7 @@
       "consumers": [
         "backend"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "有限代理对等端CIDR，拒绝IPv4/IPv6的/0及空项；Nginx覆写单一X-Real-IP，仅信任登记对等端提供的合法单一IP；否则用直连源",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -92,7 +92,7 @@
       "consumers": [
         "nginx"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "只读证书链，SAN匹配可信origin主机；客户端必须信任且证书有效",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -106,7 +106,7 @@
       "consumers": [
         "nginx"
       ],
-      "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+      "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
       "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
       "validation": "只读最小权限私钥，与证书匹配；不进入Git/镜像/日志，不自动生成",
       "missing_behavior": "使用该键的进程遇缺失、空白或非法值必须启动失败且非零退出；不得打印值",
@@ -215,6 +215,160 @@
       "missing_behavior": "缺失、空白或非法启动非零，日志不回显值；服务暂不可达不阻断已有身份/TXT/健康",
       "timeout": "仅认证恒定时间比较，无网络操作",
       "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "name": "DOCUMENT_OCR_URL",
+      "owner": "04E",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "backend",
+        "compose"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "status": "active",
+      "validation": "恰好http://document-ocr:8092，无尾斜线/额外路径/查询/用户信息/代理/重定向",
+      "missing_behavior": "使用进程启动非零，不回显值",
+      "timeout": "连接1秒/健康总500ms/识别总190秒；不改变公共业务5秒或MySQL健康3秒",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "name": "DOCUMENT_OCR_TOKEN",
+      "owner": "04E",
+      "required": true,
+      "secret": true,
+      "consumers": [
+        "backend",
+        "document-ocr",
+        "compose"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "status": "active",
+      "validation": "独立32随机字节canonical无填充base64url，恰好43ASCII字符；不复用解析令牌",
+      "missing_behavior": "使用进程启动非零，不回显值",
+      "timeout": "仅本地验证和恒定时间比较",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence"
+    },
+    {
+      "name": "MODEL_GATEWAY_URL",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "backend"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "精确http://model-gateway:8093，无userinfo/query/fragment/其他端口、路径或重定向",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "连接500ms；query1500ms/document8000ms，公开语义总2000ms"
+    },
+    {
+      "name": "MODEL_GATEWAY_TOKEN",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": true,
+      "consumers": [
+        "backend",
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "32随机字节的小写64位hex；恒定时间Bearer比较，不出日志/前端",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_SERVICE_EMBEDDING_BASE_URL",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "精确https://openrouter.ai/api/v1",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_SERVICE_EMBEDDING_API_KEY",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": true,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "16..4096个ASCII可打印非空白字符，只经私有env文件载入；启动失败不回显值",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_SERVICE_EMBEDDING_MODEL",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "精确qwen/qwen3-embedding-8b",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_SERVICE_BUDGET_CURRENCY",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "精确CNY",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_SERVICE_BUDGET_TOTAL_LIMIT",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": false,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "十进制20；必须与既有外部账本上限相同，不能改值初始化新余额",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
+    },
+    {
+      "name": "MODEL_BUDGET_EXPECTED_IDENTITY",
+      "owner": "04E",
+      "status": "active",
+      "required": true,
+      "secret": true,
+      "consumers": [
+        "model-gateway"
+      ],
+      "introduced_by": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "activation_change": "openspec/changes/2026-11-13-materials-document-intelligence",
+      "validation": "仅由既有系统用户私有绑定经拥有者检查导出到私有运行env；与同一外部账本identity逐事务相同，不接受客户端值或自动adopt",
+      "missing_behavior": "所属进程缺失/空白/非法配置启动非零，不回显私有值；不自动初始化或adopt账本",
+      "timeout": "启动配置/逐事务核对；所属RPC沿用冻结时限"
     }
   ],
   "planned": [
@@ -230,7 +384,7 @@
     },
     {
       "owner": "04E",
-      "purpose": "B OCR/C嵌入配置，精确键在各阶段冻结；A解析URL/认证已单列frozen但未激活",
+      "purpose": "C嵌入配置，真实模型/价格/出站与精确键在C冻结；B OCR两个键已原子激活",
       "names_frozen": false
     }
   ],
@@ -261,6 +415,58 @@
         "无userinfo/query/fragment/redirect/环境代理，禁止用户URL"
       ],
       "removal": "停用私有解析服务时移除本精确例外"
+    },
+    {
+      "url": "http://document-ocr:8092",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "精确origin及GET /health、POST /internal/ocr",
+        "仅backend/OCR独占internal网络，无宿主端口/数据库或模型服务秘密/互联网",
+        "无userinfo/query/fragment/redirect/环境代理，禁止用户URL"
+      ],
+      "removal": "停用私有OCR服务时移除此精确例外"
+    },
+    {
+      "url": "http://model-gateway:8093",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "精确origin及GET /internal/health、POST /internal/embeddings，恒定时间内部鉴权",
+        "仅backend/gateway独占internal semantic_model；backend无公网、网关无data/proxy/MySQL权限",
+        "无userinfo/query/fragment/redirect/环境代理/用户URL，模型秘密仅网关"
+      ],
+      "removal": "停用语义检索时移除本精确例外"
+    },
+    {
+      "url": "https://openrouter.ai:443/api/v1/embeddings",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "固定qwen/qwen3-embedding-8b与nebius/bf16，无fallback",
+        "仅网关，经严格CA/SAN/SNI/Host及公网地址固定，无代理或重定向",
+        "同一CNY20账本/价格上界/预留后单次发送；数据仅授权title+LF+quote或固定instruction+query，非账号/答案/金标准"
+      ],
+      "removal": "停用固定模型供应链时移除"
+    },
+    {
+      "url": "https://dns.google:443/resolve",
+      "enabled": true,
+      "required_approvals": [
+        "04E"
+      ],
+      "constraints": [
+        "对端固定8.8.8.8且严格dns.google CA/SAN/SNI/Host",
+        "仅openrouter.ai/A及edns_client_subnet=0.0.0.0/0，公网结果按TTL至多60秒缓存",
+        "仅网关，不开放通用DNS/URL/代理/重定向"
+      ],
+      "removal": "停用固定DoH解析时移除"
     }
   ],
   "frozen": []

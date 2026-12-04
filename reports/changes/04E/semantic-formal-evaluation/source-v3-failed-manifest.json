@@ -1,0 +1,99 @@
+{
+  "exit_code": 1,
+  "scope": "Source index only; formal queries0, no quality/performance result",
+  "job": {
+    "job_id": "3",
+    "state": "failed",
+    "processed": 386,
+    "total": 1000,
+    "failure_reason": "model_timeout",
+    "can_retry": true
+  },
+  "prior_artifacts_reused": 12,
+  "new_settled_documents": 374,
+  "settled_artifacts_total": 386,
+  "actual_gateway_document_calls": 375,
+  "new_unknown": 1,
+  "last_call": {
+    "event": "request_complete",
+    "service": "model-gateway",
+    "request_id": "c2d70a7c15be4868ab9bf016bffb9345",
+    "operation": "embeddings",
+    "purpose": "document",
+    "status": 504,
+    "reason": "model_timeout",
+    "duration_ms": 8010.505,
+    "prompt_tokens": null,
+    "total_tokens": null,
+    "provider_cost_usd": null,
+    "budget_units": null,
+    "attempt_state": "unknown",
+    "model_timings": {
+      "elapsed_ms": 8009.89,
+      "stage": "body",
+      "operation_budget_seconds": 8,
+      "dns_ms": 0.043,
+      "connect_tls_ms": 0.39,
+      "send_ms": 8.377,
+      "headers_ms": 1242.746,
+      "response_bytes": 8196
+    }
+  },
+  "tokens_confirmed_this_run": 40292,
+  "charged_this_run_micro_cny": 4193,
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 7234,
+    "held": 86016,
+    "breached": false,
+    "available": 19906750
+  },
+  "unknown_attempts_retained": 9,
+  "dns_failure_count": 0,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:a37b9f386c0129dba234d00c5f41aa75889858c46e47c9cabaa74e3d178f295b",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:7c4b565660357586ce55240bbbc4186c9e4b6c9c94a53c42c3c5dc36c52f84d2",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:b337ff813c7283e5a0cac3481868ea02bf60ae46b1fbbc29995df5850a83cf44",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f1736010eaea8720f596b1bc15cd55bd8ac70e4276572b94933aa7d588265168",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:6593dcdec5951f74f80caba88135f95477614828c8546982b6f4e5bc0836fdc6",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:e78ec42d9d5fe359615cf422cf5409dca158ecab1a8c1c4ab7a6a8bf13df9e77",
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:3e8fa6e0e2000c482a4f6ecb0b9569d2586e13e74d4d7629b840fd18f8d55987",
+      "ok": true
+    }
+  ],
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 15800031,
+    "sha256": "9fc7fa6eb040c25da79910159da8074471ccc319a7b06ce1fc3b206ae25a3850",
+    "not_public": true
+  },
+  "private_bytes_excluded": true,
+  "archive": "source-v3-failed-originals.zip",
+  "archive_sha256": "85150c4301a6054a374af661b7a5df6d0b8219b44447113abe739119821f593e"
+}

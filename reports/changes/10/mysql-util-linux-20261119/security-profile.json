@@ -1,0 +1,28 @@
+{
+  "status": "owner-frozen",
+  "owner": "小张/zwh9616",
+  "frozen_date": "2026-11-19",
+  "scenario": "IDF-SC-14/17/18 and delivery-observability B4.3",
+  "base": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "mysql_version": "8.4.13-1.el9",
+  "architecture": "x86_64",
+  "advisory": "https://linux.oracle.com/errata/ELSA-2026-97522.html",
+  "cves": ["CVE-2026-13595", "CVE-2026-53613"],
+  "version": "2.37.4-28.0.1.el9_9",
+  "packages": [
+    {"name":"libblkid","bytes":107504,"sha256":"b9797c84ed7c9781e28193862de1b8b77004d6368dd7b7f8d9c1e6262e3d7600"},
+    {"name":"libmount","bytes":136832,"sha256":"be396370fc21d161cfb7fb5a9a30e2f12d79b344357c2b3e8938f0133d34a823"},
+    {"name":"libsmartcols","bytes":61831,"sha256":"9ee663a54fceca0508a4f3bbf3ff358f741d00ce23cfcc433febd909fea28e29"},
+    {"name":"libuuid","bytes":26098,"sha256":"06dc63b45e70613ab0bac449837bc29fe513a3d79a05a144851ca224f38b2d30"}
+  ],
+  "source_prefix": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/",
+  "verification": [
+    "Download exact official RPMs using Docker ADD checksum; mismatch fails the build.",
+    "Verify each RPM signature and digest with the key already trusted by the pinned Oracle base; fail on NOKEY or NOT OK.",
+    "Install only these four RPMs with dependency checking enabled, without network or force/nodeps flags; assert exact installed versions and architecture.",
+    "Keep package metadata, MySQL version, official entrypoint, UID/GID 999 and original migration/TLS contracts.",
+    "Original HIGH/CRITICAL scan has no ignores; actual patched image must pass before runtime suites run.",
+    "Preserve failing original scan, signed package proof and actual final scan. A scan does not establish exploitability or release acceptance."
+  ],
+  "scope": "Existing MySQL security maintenance only. No schema, services, ports, active keys, model calls or provider budget changes. amd64 is the verified deployment target; other architectures require separately pinned packages."
+}

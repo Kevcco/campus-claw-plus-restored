@@ -7,10 +7,6 @@ import unicodedata
 import zipfile
 from xml.etree import ElementTree as ET
 
-from pypdf import PdfReader
-from pypdf.errors import DependencyError, PdfReadError, PdfStreamError
-from pypdf.generic import ContentStream
-
 MAX_INPUT = 10 * 1024 * 1024
 MAX_EXPANDED = 32 * 1024 * 1024
 MAX_BODY = 2 * 1024 * 1024
@@ -73,11 +69,22 @@ class Text:
 
 
 def pdf(data):
+    # DOCX and its failure paths must not pay for an unused PDF dependency.
+    from pypdf import PdfReader
+    from pypdf.errors import DependencyError, PdfReadError, PdfStreamError
+    from pypdf.generic import ContentStream
+    try:
+        return _pdf(data, PdfReader, DependencyError, ContentStream)
+    except (PdfReadError, PdfStreamError):
+        raise Rejected('corrupt') from None
+
+
+def _pdf(data, reader_type, dependency_error, content_stream_type):
     if not data.startswith(b'%PDF-') or not data.rstrip().endswith(b'%%EOF'):
         raise Rejected('corrupt')
     try:
-        reader = PdfReader(io.BytesIO(data), strict=True)
-    except DependencyError:
+        reader = reader_type(io.BytesIO(data), strict=True)
+    except dependency_error:
         # PdfReader tries the empty password while opening AES files. Reject
         # encryption consistently without installing/executing optional crypto.
         raise Rejected('encrypted') from None
@@ -111,7 +118,7 @@ def pdf(data):
         objects = resources.get('/XObject', {})
         objects = objects.get_object() if hasattr(objects, 'get_object') else objects
         found = False
-        for operands, operator in ContentStream(contents, reader).operations:
+        for operands, operator in content_stream_type(contents, reader).operations:
             if operator == b'INLINE IMAGE':
                 found = True
                 continue
@@ -280,6 +287,6 @@ def extract(data, format):
         return failed('resource_limit')
     except NotImplementedError:
         return failed('unsupported_content')
-    except (PdfReadError, PdfStreamError, zipfile.BadZipFile, ET.ParseError, UnicodeError,
+    except (zipfile.BadZipFile, ET.ParseError, UnicodeError,
             ValueError, KeyError, IndexError, TypeError, RecursionError, OverflowError):
         return failed('corrupt')

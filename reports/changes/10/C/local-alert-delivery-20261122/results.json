@@ -1,0 +1,437 @@
+{
+  "exit_code": 0,
+  "source": "campus-wiring-7d9d84fe9c3f",
+  "target": null,
+  "alert": {
+    "events": [
+      {
+        "project": "campus-wiring-7d9d84fe9c3f",
+        "dependency": "mysql",
+        "state": "firing",
+        "consecutive": 3,
+        "received_utc_epoch": 1795352736.6159537
+      },
+      {
+        "project": "campus-wiring-7d9d84fe9c3f",
+        "dependency": "mysql",
+        "state": "recovered",
+        "consecutive": 3,
+        "received_utc_epoch": 1795352756.3967307
+      }
+    ],
+    "deliveries": [
+      {
+        "id": "681563864a6bbad8a3459262b64647ad",
+        "message": {
+          "project": "campus-wiring-7d9d84fe9c3f",
+          "dependency": "mysql",
+          "state": "firing",
+          "consecutive": 3
+        },
+        "attempts": [
+          {
+            "delay_seconds": 0,
+            "time_utc_epoch": 1795352736.614719,
+            "http_status": 204,
+            "result": "acknowledged"
+          }
+        ],
+        "status": "delivered"
+      },
+      {
+        "id": "0c7af8408b76b713bb954d558e434492",
+        "message": {
+          "project": "campus-wiring-7d9d84fe9c3f",
+          "dependency": "mysql",
+          "state": "recovered",
+          "consecutive": 3
+        },
+        "attempts": [
+          {
+            "delay_seconds": 0,
+            "time_utc_epoch": 1795352756.3747845,
+            "http_status": 204,
+            "result": "acknowledged"
+          }
+        ],
+        "status": "delivered"
+      }
+    ],
+    "failure_cases": {
+      "not_configured": {
+        "id": "92f9d9811ccb8b84c51ee8a45d9cad60",
+        "message": {
+          "project": "campus-wiring-7d9d84fe9c3f",
+          "dependency": "mysql",
+          "state": "firing",
+          "consecutive": 3
+        },
+        "attempts": [
+          {
+            "delay_seconds": 0,
+            "time_utc_epoch": 1795352738.068643,
+            "result": "not_configured"
+          },
+          {
+            "delay_seconds": 1,
+            "time_utc_epoch": 1795352739.0731144,
+            "result": "not_configured"
+          },
+          {
+            "delay_seconds": 2,
+            "time_utc_epoch": 1795352741.0776863,
+            "result": "not_configured"
+          },
+          {
+            "delay_seconds": 4,
+            "time_utc_epoch": 1795352745.0822515,
+            "result": "not_configured"
+          }
+        ],
+        "status": "manual_action_required",
+        "handoff": {
+          "assigned_role": "\u5f53\u5468\u503c\u73ed\u8d1f\u8d23\u4eba",
+          "action": "\u6838\u5bf9\u672c\u673a\u63a5\u6536\u7aef\u914d\u7f6e\u3001\u76d1\u542c\u72b6\u6001\u548c\u63a5\u6536\u8bb0\u5f55\uff0c\u6309\u4e8b\u4ef6\u7f16\u53f7\u786e\u8ba4\u540e\u4eba\u5de5\u5904\u7f6e\u3002",
+          "automatic_retries_remaining": 0
+        }
+      },
+      "unavailable": {
+        "id": "471f981e9a805efded1f6281fc554759",
+        "message": {
+          "project": "campus-wiring-7d9d84fe9c3f",
+          "dependency": "mysql",
+          "state": "firing",
+          "consecutive": 3
+        },
+        "attempts": [
+          {
+            "delay_seconds": 0,
+            "time_utc_epoch": 1795352738.0705078,
+            "result": "unavailable"
+          },
+          {
+            "delay_seconds": 1,
+            "time_utc_epoch": 1795352741.1267343,
+            "result": "unavailable"
+          },
+          {
+            "delay_seconds": 2,
+            "time_utc_epoch": 1795352745.196404,
+            "result": "unavailable"
+          },
+          {
+            "delay_seconds": 4,
+            "time_utc_epoch": 1795352751.2424698,
+            "result": "unavailable"
+          }
+        ],
+        "status": "manual_action_required",
+        "handoff": {
+          "assigned_role": "\u5f53\u5468\u503c\u73ed\u8d1f\u8d23\u4eba",
+          "action": "\u6838\u5bf9\u672c\u673a\u63a5\u6536\u7aef\u914d\u7f6e\u3001\u76d1\u542c\u72b6\u6001\u548c\u63a5\u6536\u8bb0\u5f55\uff0c\u6309\u4e8b\u4ef6\u7f16\u53f7\u786e\u8ba4\u540e\u4eba\u5de5\u5904\u7f6e\u3002",
+          "automatic_retries_remaining": 0
+        }
+      },
+      "restored": {
+        "id": "629fa3c81ed05b3276ceaf0543bf2c42",
+        "message": {
+          "project": "campus-wiring-7d9d84fe9c3f",
+          "dependency": "mysql",
+          "state": "firing",
+          "consecutive": 3
+        },
+        "attempts": [
+          {
+            "delay_seconds": 0,
+            "time_utc_epoch": 1795352738.0702622,
+            "result": "unavailable"
+          },
+          {
+            "delay_seconds": 1,
+            "time_utc_epoch": 1795352741.1265068,
+            "http_status": 204,
+            "result": "acknowledged"
+          }
+        ],
+        "status": "delivered"
+      }
+    },
+    "health_samples": [
+      {
+        "status": 200,
+        "duration_ms": 21.678
+      },
+      {
+        "status": 200,
+        "duration_ms": 5.097
+      },
+      {
+        "status": 503,
+        "duration_ms": 6.646
+      },
+      {
+        "status": 503,
+        "duration_ms": 8.914
+      },
+      {
+        "status": 503,
+        "duration_ms": 21.043
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.602
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.802
+      },
+      {
+        "status": 503,
+        "duration_ms": 23.065
+      },
+      {
+        "status": 503,
+        "duration_ms": 20.394
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.211
+      },
+      {
+        "status": 503,
+        "duration_ms": 6.148
+      },
+      {
+        "status": 503,
+        "duration_ms": 6.6
+      },
+      {
+        "status": 503,
+        "duration_ms": 7.155
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.608
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.371
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.849
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.689
+      },
+      {
+        "status": 503,
+        "duration_ms": 22.552
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.108
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.752
+      },
+      {
+        "status": 503,
+        "duration_ms": 8.345
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.721
+      },
+      {
+        "status": 503,
+        "duration_ms": 21.472
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.227
+      },
+      {
+        "status": 503,
+        "duration_ms": 5.439
+      },
+      {
+        "status": 503,
+        "duration_ms": 22.187
+      },
+      {
+        "status": 503,
+        "duration_ms": 9.157
+      },
+      {
+        "status": 503,
+        "duration_ms": 20.258
+      },
+      {
+        "status": 503,
+        "duration_ms": 24.364
+      },
+      {
+        "status": 503,
+        "duration_ms": 10.979
+      },
+      {
+        "status": 503,
+        "duration_ms": 21.403
+      },
+      {
+        "status": 503,
+        "duration_ms": 7.796
+      },
+      {
+        "status": 503,
+        "duration_ms": 6.356
+      },
+      {
+        "status": 503,
+        "duration_ms": 8.362
+      },
+      {
+        "status": 200,
+        "duration_ms": 15.586
+      },
+      {
+        "status": 200,
+        "duration_ms": 5.48
+      },
+      {
+        "status": 200,
+        "duration_ms": 5.381
+      }
+    ],
+    "outage_me": 503,
+    "outage_homepage": 200,
+    "recovered_me": 200
+  },
+  "runtime_steps": {
+    "campus-wiring-7d9d84fe9c3f": [
+      {
+        "label": "issue fresh disposable TLS certificates",
+        "exit_code": 0,
+        "duration_ms": 986.797,
+        "expected": 0
+      },
+      {
+        "label": "inventory network IDs",
+        "exit_code": 0,
+        "duration_ms": 126.751,
+        "expected": 0
+      },
+      {
+        "label": "inventory occupied prefixes",
+        "exit_code": 0,
+        "duration_ms": 217.549,
+        "expected": 0
+      },
+      {
+        "label": "create owned internal HTTPS proxy",
+        "exit_code": 0,
+        "duration_ms": 119.841,
+        "expected": 0
+      },
+      {
+        "label": "validate exact current9/7-role formal Compose",
+        "exit_code": 0,
+        "duration_ms": 324.925,
+        "expected": 0
+      },
+      {
+        "label": "start independent formal MySQL",
+        "exit_code": 0,
+        "duration_ms": 10633.276,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 3713.706,
+        "expected": 0
+      },
+      {
+        "label": "exact current9 admin validates restored checkpoint",
+        "exit_code": 0,
+        "duration_ms": 1033.382,
+        "expected": 0
+      },
+      {
+        "label": "start audited current9 HTTPS/real gateway in bounded resources",
+        "exit_code": 0,
+        "duration_ms": 12241.915,
+        "expected": 0
+      },
+      {
+        "label": "resolve formal frontend",
+        "exit_code": 0,
+        "duration_ms": 258.219,
+        "expected": 0
+      },
+      {
+        "label": "resolve loopback HTTPS",
+        "exit_code": 0,
+        "duration_ms": 91.714,
+        "expected": 0
+      },
+      {
+        "label": "apply own exact HTTPS origin",
+        "exit_code": 0,
+        "duration_ms": 6609.609,
+        "expected": 0
+      },
+      {
+        "label": "resolve actual formal service instances",
+        "exit_code": 0,
+        "duration_ms": 259.785,
+        "expected": 0
+      },
+      {
+        "label": "inspect only own formal resources",
+        "exit_code": 0,
+        "duration_ms": 120.948,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 316.259,
+        "expected": 0
+      },
+      {
+        "label": "stop only source fixture MySQL",
+        "exit_code": 0,
+        "duration_ms": 3900.54,
+        "expected": 0
+      },
+      {
+        "label": "restart source fixture MySQL",
+        "exit_code": 0,
+        "duration_ms": 454.641,
+        "expected": 0
+      },
+      {
+        "label": "remove only own formal test project and test volume",
+        "exit_code": 0,
+        "duration_ms": 4821.822,
+        "expected": 0
+      },
+      {
+        "label": "verify exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 91.34,
+        "expected": 0
+      },
+      {
+        "label": "remove exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 257.815,
+        "expected": 0
+      }
+    ]
+  }
+}

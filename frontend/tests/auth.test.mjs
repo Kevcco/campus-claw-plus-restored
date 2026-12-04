@@ -57,6 +57,28 @@ test('FEF-SC-03/09 uniform 401, Retry-After and malformed CSRF are fail closed',
   assert.equal(invalid.client.snapshot().principal, undefined)
 })
 
+test('FPS-SC-04/05 shortcut uses the session flow and shares the manual login write lock and cooldown', async () => {
+  const localCsrf = 'z'.repeat(43)
+  const { client, calls } = fixture(err(429, 'RATE_LIMITED', { 'Retry-After': '30' }))
+  await Promise.all([client.loginWithSeed('student-b', localCsrf), client.login('u', 'p'),
+    client.loginWithSeed('teacher', localCsrf)])
+  await client.login('u', 'p')
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].path, '/local-seed/login')
+  assert.deepEqual(JSON.parse(calls[0].body), { alias: 'student-b' })
+  assert.equal(calls[0].headers['X-Local-CSRF'], localCsrf)
+  assert.ok(client.snapshot().error.retryAt > Date.now())
+  const success = fixture(json(session('2', 'student')), json(csrf))
+  await success.client.loginWithSeed('student-b', localCsrf)
+  assert.equal(success.client.snapshot().principal.class_id, '2')
+  assert.equal(success.calls[1].path, '/api/v1/auth/csrf')
+  assert.equal(success.calls[1].headers['X-Local-CSRF'], undefined)
+  const expired = fixture(new Response(null, { status: 403 }))
+  await expired.client.loginWithSeed('teacher', localCsrf)
+  assert.equal(expired.client.snapshot().phase, 'anonymous')
+  assert.match(expired.client.snapshot().error.message, /本机授权/)
+})
+
 test('FEF-SC-04/05 recover order, one refresh and one replay, no logout after contention', async () => {
   const { client, calls, paths } = fixture(...loginResponses(), err(401, 'UNAUTHENTICATED'),
     json(csrf), json(session()), json(csrf), err(401, 'UNAUTHENTICATED'))
@@ -130,4 +152,15 @@ test('FEF-SC-09 malformed response cannot install identity or leak the response 
   await client.login('u', 'p')
   assert.equal(client.snapshot().principal, undefined)
   assert.match(client.snapshot().error.message, /服务响应异常/)
+})
+
+test('CTE demo login submits only alias and policy, then uses ordinary session handling',async()=>{
+ const {client,calls}=fixture(...loginResponses('student'))
+ await client.loginWithDemo('student',false)
+ assert.equal(calls[0].path,'/api/v1/auth/demo-login')
+ assert.equal(calls[0].headers['X-Demo-Login'],'1')
+ assert.deepEqual(JSON.parse(calls[0].body),{alias:'student',remember_device:false})
+ assert.equal(client.snapshot().phase,'authenticated')
+ assert.equal(client.snapshot().principal.role,'student')
+ assert.doesNotMatch(JSON.stringify(client.snapshot()),/mock-access|password/)
 })

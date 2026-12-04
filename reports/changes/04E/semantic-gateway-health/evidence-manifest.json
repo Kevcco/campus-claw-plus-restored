@@ -1,0 +1,146 @@
+{
+  "owner": "小张",
+  "exit_code": 0,
+  "scope": "actual Go fixed RPC adapter to exact previously audited Python image; health/auth only, no model dispatch/default activation",
+  "image_id": "sha256:ba8a63b330820f980314d5cd3f5a8e418b94aa7df695d03023f668439127bcbb",
+  "actual_probe": "Go适配器经自有internal网络、固定model-gateway服务名和真实Python镜像；正确token成功、随机错误token拒绝、随后正确token仍成功",
+  "model_calls": 0,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "private_values_absent": true,
+  "private_configuration_unchanged": true,
+  "process": {
+    "exit_code": 0,
+    "oom_killed": false
+  },
+  "isolation": {
+    "internal_network": "campus-semantic-health-37988e549916-rpc",
+    "ports": 0,
+    "backend_has_model_credentials": false,
+    "metadata_readonly": true
+  },
+  "cleanup": [
+    {
+      "resource": "campus-semantic-health-37988e549916-client",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-health-37988e549916-gateway",
+      "status": 0
+    },
+    {
+      "resource": "campus-semantic-health-37988e549916-rpc",
+      "status": 0
+    }
+  ],
+  "source_unchanged": true,
+  "originals_sha256": "ec08e454b1791c22954de549e6616cf828038c87afc2b20025674d8c90df0b23",
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/results.json",
+      "bytes": 59436,
+      "sha256": "6a54124cb82135d202b461ffbdd04b080292122923b12fd6fe44fb90438e6249"
+    },
+    {
+      "member": "gateway-logs.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/gateway-logs.txt",
+      "bytes": 1065,
+      "sha256": "74c511f48df308cb5bed7f02011d9c041be2b6e1913e435f4747a01804832b68"
+    },
+    {
+      "member": "executed-health-test.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semanticclient/live_health_test.go",
+      "bytes": 976,
+      "sha256": "d5244150e71589ba02ab3a47f86227b615f38cfd5cf085dad9608a8c476ae833"
+    },
+    {
+      "member": "executed-harness/check-semantic-gateway-health.mjs",
+      "origin": "scripts/check-semantic-gateway-health.mjs",
+      "bytes": 9098,
+      "sha256": "b4949a836177d039bb10e1dea6a0acffea0e76c630a21877ab812c3eedb67d6b"
+    },
+    {
+      "member": "audited-image-evidence.json",
+      "origin": "reports/changes/04E/model-gateway-runtime/evidence-manifest.json",
+      "bytes": 7965,
+      "sha256": "c9b613cc122a016e520c6bf9f616e43fbad181fb23a93472979d26f08523ce66"
+    },
+    {
+      "member": "2.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/2.txt",
+      "bytes": 72,
+      "sha256": "4e9ed403fa7a221a48dd992ba93ffb85d62c2721789bf607f5b71545094688f0"
+    },
+    {
+      "member": "7.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/7.txt",
+      "bytes": 173,
+      "sha256": "ce74b53d8debea544af625fe802910c720683205a33be6f7dbe0fa93e8caead8"
+    },
+    {
+      "member": "8.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/8.txt",
+      "bytes": 1087,
+      "sha256": "0f71ea973403b43f7ee7fd4e27cad1493a8ab9f57209c03453078aedfeb7a221"
+    },
+    {
+      "member": "10.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/10.txt",
+      "bytes": 283,
+      "sha256": "513c2b716baa519742b8ee28a9f84fdec3df1eb249bd96b2603b21665ca8cbf6"
+    },
+    {
+      "member": "executed-source/backend/internal/semanticclient/client.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semanticclient/client.go",
+      "bytes": 10065,
+      "sha256": "58a5ca865c9a23725a816a6db29f309bbad18d82b2d81bb8ba5ccb0cd36f36d9"
+    },
+    {
+      "member": "executed-source/backend/internal/semanticclient/client_test.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semanticclient/client_test.go",
+      "bytes": 9849,
+      "sha256": "f79305023af23d8836a9113fcb262245b90db7e7402a4ce61faa31ba9fdab368"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/embedding.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semantic/embedding.go",
+      "bytes": 1076,
+      "sha256": "c46091148147e3be7d7c230bf5956f29b9b1d01c7d1e064941465730e11ec033"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/source.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semantic/source.go",
+      "bytes": 8238,
+      "sha256": "bf27f9686597ba30ff2f2a916d53961974f7b8c38ef8a6d0fbf5d3e83ef57698"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/search.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-37988e549916/backend/internal/semantic/search.go",
+      "bytes": 4598,
+      "sha256": "20604399a54cb4f727e474281b74b17e090f664ea499cde1e0cd4b585d120d43"
+    }
+  ],
+  "remaining": [
+    "活动模型请求时的PID1取消/完整实际出站网络",
+    "真实embedding/持久索引构建",
+    "公开HTTP/页面/默认9与七服务",
+    "新完整gate/扫描/C3"
+  ]
+}

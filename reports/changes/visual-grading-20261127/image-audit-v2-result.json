@@ -1,0 +1,79 @@
+{
+  "success": true,
+  "images": [
+    {
+      "service": "admin",
+      "image": "sha256:ad138e52d0459ff6e11aca1213ed119fb738460e7949039147923febfb89444e",
+      "scan_sha256": "9ea25eb1539e068221f7f88aa0dbabe56b372b95940bed71987dac8e36f794fe",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "backend",
+      "image": "sha256:afc84b938253960cd7c26785940bec7f1d281f7aa9eb20ff4f4f1f22fd0e35ca",
+      "scan_sha256": "2f8781c9110303a2bd3eb3be095f89a4199fe06eb38d010b4b81029ada5120a6",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "document-ocr",
+      "image": "sha256:ef2fea8c040f1e079a04174c7ac054b5305750745e83be0910bc53bbdf0c8f5b",
+      "scan_sha256": "30f70c72172dfc0dfb72ad46e7c6712fdf368b268ed546a058a9e28545bedfaa",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "document-parser",
+      "image": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+      "scan_sha256": "eb6b4d2ef4dba7904b56143890f8d12a350c11a2c9ee39b5b329a9b1d2ed5523",
+      "high": 0,
+      "critical": 0,
+      "reused_from": "image-audit-v1"
+    },
+    {
+      "service": "frontend",
+      "image": "sha256:eda334ae55da94f03fcf18e50211e50773f04b44349ad2705f4df7a0f21817d7",
+      "scan_sha256": "556ef863cd7ffcd720bf04eb09d161f63ead717e2ab4b9916b90a25e936f53f5",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "mcp",
+      "image": "sha256:cc3c53e4119fbe05a3978f816b9231c8686ec34a89cb505e38d241435b9e5194",
+      "scan_sha256": "9198a5c562d7a1350489e77527826d6fe9f9ff75e977193519d0008dcc5222f9",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "model-gateway",
+      "image": "sha256:50fea557c554c250525bb2202c7bad8571f0f00d5edb571928fb946888ebe155",
+      "scan_sha256": "f28a5f5556c8b89cff7433a9e694fcee8206b8bb2a302d70b0dafe0d248f93e9",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "mysql",
+      "image": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+      "scan_sha256": "bb773956c8f20ebbd43398410e142b46ccc42dbf5deb714ce38abc60023bd5f2",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "units",
+      "image": "sha256:3f2ffdcea417be5cc04dffedc7f283e9bc9898e5df889a3f00b0d538cfb32a66",
+      "scan_sha256": "f11779885f6b96dda5ab8abda123b3fb31dfe3bd6d1ab33794875d35817140a2",
+      "high": 0,
+      "critical": 0
+    }
+  ],
+  "scope": "Four unchanged exact artifacts reuse earlier same-session successful scans; changed frontend and remaining artifacts scanned now.",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-11-28T13:04:37.454241698Z",
+    "UpdatedAt": "2026-11-27T13:04:37.454241928Z",
+    "DownloadedAt": "2026-11-27T13:55:04.545038448Z"
+  }
+}

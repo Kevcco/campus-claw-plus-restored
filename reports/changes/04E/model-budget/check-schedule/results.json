@@ -1,0 +1,30 @@
+{
+  "scenario": "DO-SC-04/14 and DI-SC-14",
+  "red": 1,
+  "mutation": "one worker only in ignored isolated copy; actual IPC overlap test must fail",
+  "green": 0,
+  "tests": 25,
+  "original_source_unchanged": true,
+  "sources": [
+    {
+      "path": "scripts/check-batch-runner.mjs",
+      "sha256": "773b682e06057e5294da6292d39cdbe376c8abc3381203974b3119e55044d7db"
+    },
+    {
+      "path": "scripts/check-batch-runner.test.mjs",
+      "sha256": "180311006468297f7ed91d9b0f9dd9c499f8a398ed8956bcac352a24cec95964"
+    },
+    {
+      "path": "scripts/check-storage-integration.mjs",
+      "sha256": "2b04be8cc51c92dbf7748ce203f9ae7ed3f0eaf28db3619d21ae2354919c4ae5"
+    },
+    {
+      "path": "scripts/gate-runner.mjs",
+      "sha256": "9b9e3005ab82e88e320a9f92cbc8aa9677c53824feea61cd8cb3eb88405efe6d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "0c2dd2e59eb964d799d9af878a7601c80f809affa0e71c023ad330914831f431"
+    }
+  ]
+}

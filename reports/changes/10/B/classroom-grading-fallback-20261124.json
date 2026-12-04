@@ -1,0 +1,70 @@
+{
+  "command": "node scripts/run-local-delivery-drill.mjs --classroom-grading-fallback",
+  "scenarios": [
+    "AGE-SC-02",
+    "GR-SC-01",
+    "GR-SC-02",
+    "LP-SC-01"
+  ],
+  "run_id": "b210c01790e1",
+  "finished_at_utc": "2026-11-24T12:52:20.047252+00:00",
+  "exit_code": 0,
+  "first_run": {
+    "run_id": "f387d4ef4df1",
+    "exit_code": 1,
+    "failure": "Fixture argument was forwarded to generation_main; gateway refused CLI arguments before credential validation.",
+    "results_sha256": "cca9ec3fe109ad048d2bf3499d8603710241431723f333f42b305199bb16e493"
+  },
+  "raw_evidence_sha256": {
+    "run.json": "dac8640958a81a0d44c5e71cb562965cb9dc2c4da3187c88247f800d6bb62224",
+    "results.json": "18f8d58cb812b83ecfa42b0f1ca00858c435defe2dc6ee6d881e10fc97cd5881"
+  },
+  "verification_source_sha256": {
+    "run-local-delivery-drill.mjs": "3a2f70454d1634ce13d024fada1e4e543316b46cbb25e9a17b3718c4b4f4a7e5",
+    "local_delivery_drill.py": "48a49b3813bee66bf5e78fc3bf1152fc74dbaf29841d7fabbac16ea304f264e2",
+    "local_delivery_classroom.py": "ec458e92be27342b127ae6068e3be4680ff403b912813e292a419636a8a14e8e",
+    "local_delivery_generation.py": "53b878897dd8f976ba5457ea64defcc677ae17e8af4102ab106e26e09ccc0a56"
+  },
+  "runtime": "Independent schema 9 MySQL, trusted loopback HTTPS, actual Firefox, internal network, synthetic supplier",
+  "input": {
+    "score_hundredths": 10001,
+    "max_score_hundredths": 10000
+  },
+  "outcome": {
+    "task": "failed",
+    "dispatches": 1,
+    "suggestions": 0,
+    "teacher_saved_and_published_in_firefox": true,
+    "student_correction_version": 1
+  },
+  "published_score": 55,
+  "synthetic_ledger": {
+    "settled_chat": 4,
+    "synthetic_charge_micro_cny": 720,
+    "held": 0,
+    "real_provider_calls": 0
+  },
+  "runtime_images": {
+    "backend": "sha256:5e546b616b6379d7a7df7212ba8df37f0630df03973826bc5c719308dc6680d8",
+    "document-ocr": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+    "document-parser": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+    "frontend": "sha256:bcabb8979890bf43204ced3eb8db60d432aa8a4a7256cbb66c6f0df088a7a1ab",
+    "mcp": "sha256:594a44299883d59df0c5d43c48796f665d026882c40cba411726bfd81c6e6075",
+    "model-gateway": "sha256:3ac834a776ba8cec8cef639f4afcf4db723c3b717f23964c6cf62e562b8c3222",
+    "mysql": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+    "admin": "sha256:31bf81aa827c81985dd9496df996059cede4677084effee549cad64343740845"
+  },
+  "scan_roles": [
+    "admin",
+    "backend",
+    "frontend",
+    "mcp",
+    "model-gateway"
+  ],
+  "retained_roles": [
+    "document-ocr",
+    "document-parser",
+    "mysql"
+  ],
+  "project_cleanup": "campus-wiring-9295f4ee6c6b"
+}

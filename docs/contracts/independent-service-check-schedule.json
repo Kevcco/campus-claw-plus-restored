@@ -1,0 +1,26 @@
+{
+  "maximum_suites": 2,
+  "exclusive_suites": ["check:model-budget", "check:embedding-component"],
+  "root_timeout_ms": 900000,
+  "storage_suite_timeout_ms": 240000,
+  "other_suite_timeout_ms": 600000,
+  "dispatch_order": [
+    "check:semantic-contract",
+    "check:model-budget",
+    "check:embedding-component",
+    "check:ocr-migration",
+    "check:ocr-image-public",
+    "check:ocr-image-migration",
+    "check:ocr-public",
+    "check:development-calibration",
+    "check:ocr-image-storage",
+    "check:document-storage-contract",
+    "check:ocr-revisions",
+    "check:semantic-probe",
+    "check:ocr-service",
+    "check:semantic-source",
+    "check:semantic-evaluation"
+  ],
+  "scope": "All original seven storage and eight post-storage checks, each once, after application/spec/parser completion. Isolated databases and owned fixtures have no shared mutable state. No parser/embedding overlap. Original commands, assertions, deadlines and cleanup retained.",
+  "ordering_reason": "Same membership and dispatch order, max two, all original limits. Drain sibling suites around model-budget and embedding-component because each runs concurrent actual platform/container groups internally. Shared budget150s and embedding45s deadlines are unchanged."
+}

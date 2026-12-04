@@ -1,0 +1,41 @@
+{
+  "method": "official minimal body, container standard HTTPS, system DNS",
+  "model": "qwen3-vl-plus",
+  "call_limit": 1,
+  "added_parameter": {
+    "max_tokens": 256
+  },
+  "request_sha256": "2e26dbee783d1b79f5a008546bbfc7b3b9745f8a8c93e2ffba561e7c4f38ce93",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 109965,
+    "held": 646752,
+    "breached": false,
+    "available": 19243283
+  },
+  "reserved_ceiling_micro_cny": 32560,
+  "curl_exit_code": 0,
+  "http_status": 200,
+  "response_sha256": "1cb4cd87eeb0cbcd1ab3c6d2586f09004118e5348434b65f822288c82091a069",
+  "provider_request_id": "56732597-758a-9210-9caf-3cdf85897f24",
+  "usage": {
+    "input_tokens": 182,
+    "output_tokens": 15
+  },
+  "cost_micro_cny": 332,
+  "answer": "376 / 100 = 3.76",
+  "finish_reason": "stop",
+  "answer_complete": true,
+  "success": true,
+  "duration_ms": 1599,
+  "ledger_state": "settled",
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 110297,
+    "held": 646752,
+    "breached": false,
+    "available": 19242951
+  }
+}

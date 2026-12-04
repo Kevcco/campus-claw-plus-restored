@@ -1,0 +1,28 @@
+{
+  "model": "qwen3-vl-plus",
+  "scope": "synthetic visual capability only, not grading quality",
+  "image_sha256": "65fc14b9a29356e04d5f1e4db4bca51495c47ab4d7f2dd91e260a4540c2083a3",
+  "expected_number": "649676",
+  "call_limit": 1,
+  "batch_ceiling_micro_cny": 32560,
+  "source_sha256": "7159b855e43ebcfa2611dfc9184ce2ae4685050cd0cef4e7a64463a149ee3c0e",
+  "budget_before": [
+    20000000,
+    104892,
+    581632,
+    0
+  ],
+  "reserved_ceiling_micro_cny": 32560,
+  "attempted": true,
+  "completed": false,
+  "error_class": "ValueError",
+  "duration_ms": 73,
+  "budget_after": [
+    20000000,
+    104892,
+    581632,
+    0
+  ],
+  "number_correct": false,
+  "success": false
+}

@@ -20,12 +20,12 @@ type documentQuery interface {
 	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
 }
 
-func documentScan(row interface{ Scan(...any) error }) (d documents.Document, e error) {
+func documentScan(row interface{ Scan(...any) error }, images bool) (d documents.Document, e error) {
 	var created, updated time.Time
 	e = row.Scan(&d.ID, &d.Title, &d.Format, &d.Version, &d.Status, &d.Size, &d.Attempts, &d.Pages, &d.Failure, &created, &updated)
 	d.Created = created.UTC().Format("2006-01-02T15:04:05.000Z")
 	d.Updated = updated.UTC().Format("2006-01-02T15:04:05.000Z")
-	if e == nil && !documents.ValidDocument(d) {
+	if e == nil && !documents.ValidDocumentWithImages(d, images) {
 		e = identity.ErrUnavailable
 	}
 	return
@@ -46,16 +46,19 @@ func documentError(ctx context.Context, e error) error {
 		return identity.ErrUnavailable
 	}
 }
-func documentFilter(p identity.Principal) string {
+func documentFilter(p identity.Principal, images bool) string {
 	f := " WHERE class_id=?"
 	if p.Role == "student" {
+		if images {
+			return f + " AND (status='ready' OR (status='needs_ocr' AND format IN ('pdf','png','jpeg')))"
+		}
 		f += " AND status='ready'"
 	}
 	return f
 }
-func visibleDocument(ctx context.Context, q documentQuery, p identity.Principal, id string) (out documents.Detail, e error) {
+func visibleDocument(ctx context.Context, q documentQuery, p identity.Principal, id string, images bool) (out documents.Detail, e error) {
 	out.Locations = []documents.Location{}
-	row := q.QueryRowContext(ctx, "SELECT "+documentColumns+",body,original_bytes,original_digest FROM documents"+documentFilter(p)+" AND id=?", p.ClassID, id)
+	row := q.QueryRowContext(ctx, "SELECT "+documentColumns+",body,original_bytes,original_digest FROM documents"+documentFilter(p, images)+" AND id=?", p.ClassID, id)
 	var created, updated time.Time
 	var digest []byte
 	d := &out.Document
@@ -65,6 +68,11 @@ func visibleDocument(ctx context.Context, q documentQuery, p identity.Principal,
 	}
 	d.Created = created.UTC().Format("2006-01-02T15:04:05.000Z")
 	d.Updated = updated.UTC().Format("2006-01-02T15:04:05.000Z")
+	if images && d.Status != "ready" && p.Role == "student" {
+		if e = publishedImageVisible(ctx, q, p.ClassID, id); e != nil {
+			return documents.Detail{}, e
+		}
+	}
 	hash := sha256.Sum256(out.Raw)
 	if len(out.Raw) != d.Size || string(hash[:]) != string(digest) {
 		return out, identity.ErrUnavailable
@@ -87,7 +95,7 @@ func visibleDocument(ctx context.Context, q documentQuery, p identity.Principal,
 	if e != nil {
 		return out, documentError(ctx, e)
 	}
-	if !documents.ValidDetail(out) {
+	if !documents.ValidDetailWithImages(out, images) {
 		return out, identity.ErrUnavailable
 	}
 	return out, nil
@@ -98,20 +106,23 @@ func (s *Store) GetDocument(ctx context.Context, p identity.Principal, id string
 		return out, documentError(ctx, e)
 	}
 	defer tx.Rollback()
-	out, e = visibleDocument(ctx, tx, p, id)
+	out, e = visibleDocument(ctx, tx, p, id, s.ImageOriginals)
 	if e != nil {
 		return out, e
 	}
 	return out, documentError(ctx, tx.Commit())
 }
 func (s *Store) ListDocuments(ctx context.Context, p identity.Principal, page, size int) (out documents.Page, e error) {
+	if s.ImageOriginals && p.Role == "student" {
+		return s.listPublishedImageDocuments(ctx, p, page, size)
+	}
 	out = documents.Page{Items: []documents.Document{}, Page: page, PageSize: size}
 	tx, e := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
 	if e != nil {
 		return out, documentError(ctx, e)
 	}
 	defer tx.Rollback()
-	f := documentFilter(p)
+	f := documentFilter(p, s.ImageOriginals)
 	if e = tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM documents"+f, p.ClassID).Scan(&out.Total); e != nil {
 		return out, documentError(ctx, e)
 	}
@@ -125,7 +136,7 @@ func (s *Store) ListDocuments(ctx context.Context, p identity.Principal, page, s
 		return out, documentError(ctx, e)
 	}
 	for rows.Next() {
-		d, err := documentScan(rows)
+		d, err := documentScan(rows, s.ImageOriginals)
 		if err != nil {
 			e = err
 			break
@@ -157,11 +168,11 @@ func (s *Store) ReplayDocument(ctx context.Context, p identity.Principal, key st
 	if e != nil {
 		return nil, false, e
 	}
-	a, found, e := (&documentqueue.Store{DB: s.DB}).Replay(ctx, input)
+	a, found, e := (&documentqueue.Store{DB: s.DB, ImageOriginals: s.ImageOriginals}).Replay(ctx, input)
 	if e != nil {
 		return nil, found, documentError(ctx, e)
 	}
-	if found && !documents.ValidSnapshot(a.Body, strconv.FormatUint(a.ID, 10), u) {
+	if found && !documents.ValidSnapshotWithImages(a.Body, strconv.FormatUint(a.ID, 10), u, s.ImageOriginals) {
 		return nil, true, identity.ErrUnavailable
 	}
 	return a.Body, found, nil
@@ -171,11 +182,11 @@ func (s *Store) CreateDocument(ctx context.Context, p identity.Principal, key st
 	if e != nil {
 		return nil, e
 	}
-	a, e := (&documentqueue.Store{DB: s.DB, Hook: s.DocumentHook}).Enqueue(ctx, input)
+	a, e := (&documentqueue.Store{DB: s.DB, Hook: s.DocumentHook, ImageOriginals: s.ImageOriginals}).Enqueue(ctx, input)
 	if e != nil {
 		return nil, documentError(ctx, e)
 	}
-	if !documents.ValidSnapshot(a.Body, strconv.FormatUint(a.ID, 10), u) {
+	if !documents.ValidSnapshotWithImages(a.Body, strconv.FormatUint(a.ID, 10), u, s.ImageOriginals) {
 		return nil, identity.ErrUnavailable
 	}
 	return a.Body, nil
@@ -248,7 +259,7 @@ func (s *Store) SearchDocuments(ctx context.Context, p identity.Principal, query
 		v := c.citation
 		d, ok := cache[v.ID]
 		if !ok {
-			d, e = visibleDocument(ctx, tx, p, v.ID)
+			d, e = visibleDocument(ctx, tx, p, v.ID, s.ImageOriginals)
 			if e != nil {
 				return out, e
 			}

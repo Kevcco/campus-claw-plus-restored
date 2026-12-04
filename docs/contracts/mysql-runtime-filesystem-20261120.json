@@ -1,0 +1,165 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-expected-maintenance-filesystem",
+  "date": "2026-11-20",
+  "source_base": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "runtime_config": {
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "GOSU_VERSION=1.19",
+      "MYSQL_MAJOR=8.4",
+      "MYSQL_VERSION=8.4.13-1.el9",
+      "MYSQL_SHELL_VERSION=8.4.10-1.el9"
+    ],
+    "User": null,
+    "WorkingDir": "/",
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "mysqld"
+    ],
+    "ExposedPorts": {
+      "3306/tcp": {},
+      "33060/tcp": {}
+    },
+    "Volumes": {
+      "/var/lib/mysql": {}
+    },
+    "StopSignal": null,
+    "Healthcheck": null,
+    "OnBuild": null,
+    "Shell": null,
+    "Labels": null
+  },
+  "final_filesystem_layers": 1,
+  "expected_inventory": {
+    "identities": 120,
+    "before_sha256": "d9aaa621acc116b96d6c250d07feaa17366576c753fb686bafb6decd6988f166",
+    "after_sha256": "a9c3134407bc1bc7f4f2319f346785dadae2122fbfe8a25f975313b825807fe6",
+    "allowed_changes": [
+      {
+        "before": [
+          "lang-pkgs",
+          "gobinary",
+          "stdlib",
+          "v1.27.3",
+          null,
+          null,
+          null
+        ],
+        "after": [
+          "lang-pkgs",
+          "gobinary",
+          "stdlib",
+          "v1.27.4",
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "krb5-libs",
+          "1.21.1",
+          "10.0.1.el9_8.1",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "krb5-libs",
+          "1.21.1",
+          "10.0.1.el9_9.2",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libblkid",
+          "2.37.4",
+          "28.0.1.el9_9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libblkid",
+          "2.37.4",
+          "28.0.1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libmount",
+          "2.37.4",
+          "28.0.1.el9_9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libmount",
+          "2.37.4",
+          "28.0.1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libsmartcols",
+          "2.37.4",
+          "28.0.1.el9_9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libsmartcols",
+          "2.37.4",
+          "28.0.1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libuuid",
+          "2.37.4",
+          "28.0.1.el9_9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libuuid",
+          "2.37.4",
+          "28.0.1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  },
+  "rule": "全部有效文件/属性/许可证/元数据与runtime stage相同；只允许五RPM与Go版本的明确更新。旧完整文件系统合同及其历史实测保留，不把旧hash/0漏洞写成新制品证明。",
+  "security_contract": "docs/contracts/mysql-security-maintenance-20261120.json"
+}

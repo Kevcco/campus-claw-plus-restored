@@ -1,0 +1,12 @@
+{
+  "status": "owner-frozen-local-component",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": ["DI-SC-23", "DI-SC-24"],
+  "request_price_usd_per_million_input_tokens": "0.01",
+  "user_price_cny_per_million_input_tokens": "10",
+  "budget_micro_cny_per_usd": 10000000,
+  "rule": "可信原生cost须同时不超过本次provider.max_price的0.01USD/百万输入Token与用户10CNY/百万输入Token。任一越界都先记录实际可信费用，再永久阻断共享账本的后续发送；即使实际金额仍小于整段40960Token预留也不能继续。判定比较原生Decimal金额，不比较向上取整后的微元，合法小额取整不构成超价。",
+  "no_receipt": "缺失/不可信回执仍完整保留unknown预留，不推算为0，不自动重发。",
+  "scope": "修正既有组件实际单价检查与请求上界的一致性，不新增额度、付费调用、默认服务或配置；真实20CNY账本及既有费用/占用不改。"
+}

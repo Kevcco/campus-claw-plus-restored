@@ -1,0 +1,371 @@
+{
+  "scope": "Local 5.4 follow-up with simulated charges only",
+  "source_before_and_after": "b895a0be2696b7df9bff2b12d4bbbf6a9f46e158ddde87cf4e13d02c520354a2",
+  "gate": {
+    "time": "2026-11-22T18:35:36.372Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 601091
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "gate_results_sha256": "68e78723d5082872dc4230bd3f3e3ce5d0b9f3dc35b759d1f56d8dd1162ab322",
+  "storage": {
+    "started": "2026-11-22T18:30:15.071Z",
+    "finished": "2026-11-22T18:34:42.538Z",
+    "results": [
+      {
+        "name": "check:document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 65095
+      },
+      {
+        "name": "check:ocr-revisions",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 46639
+      },
+      {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 115832
+      },
+      {
+        "name": "check:ocr-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 59141
+      },
+      {
+        "name": "check:ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 63676
+      },
+      {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 104899
+      },
+      {
+        "name": "check:ocr-image-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 59377
+      }
+    ],
+    "exit_code": 0
+  },
+  "active_at_check_deadline": [
+    "check:semantic-contract",
+    "check:model-budget"
+  ],
+  "gate_cleanup": {
+    "owned_sql_container_removed": true,
+    "owned_probe_image_removed": true,
+    "private_database_env_removed": true,
+    "synthetic_budget_volumes_removed": 2
+  },
+  "targeted": {
+    "standalone_budget": {
+      "source_unchanged": true,
+      "normal_cases": 10,
+      "normal_groups": [
+        {
+          "exit_code": 0,
+          "elapsed_ms": 116256
+        },
+        {
+          "exit_code": 0,
+          "elapsed_ms": 131854
+        }
+      ],
+      "red": 1,
+      "restored": 0,
+      "exit_code": 0
+    },
+    "all_six_previously_unstarted": {
+      "exitCode": 0,
+      "results": [
+        {
+          "name": "check:embedding-component",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 200467
+        },
+        {
+          "name": "check:ocr-service",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 12421
+        },
+        {
+          "name": "check:semantic-probe",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 39549
+        },
+        {
+          "name": "check:development-calibration",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 41126
+        },
+        {
+          "name": "check:semantic-source",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 2914
+        },
+        {
+          "name": "check:semantic-evaluation",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 3487
+        }
+      ],
+      "notRun": []
+    },
+    "original_order": {
+      "start": "2026-11-22T18:17:47.820Z",
+      "finished": "2026-11-22T18:21:17.097Z",
+      "concurrency": 2,
+      "original_checks": [
+        "check:model-budget",
+        "check:ocr-service",
+        "check:semantic-source",
+        "check:semantic-evaluation",
+        "check:embedding-component",
+        "check:semantic-probe",
+        "check:development-calibration",
+        "check:semantic-contract"
+      ],
+      "dispatch_order": [
+        "check:semantic-contract",
+        "check:model-budget",
+        "check:embedding-component",
+        "check:ocr-service",
+        "check:semantic-probe",
+        "check:development-calibration",
+        "check:semantic-source",
+        "check:semantic-evaluation"
+      ],
+      "exitCode": 1,
+      "results": [
+        {
+          "name": "check:semantic-contract",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 209259
+        },
+        {
+          "name": "check:model-budget",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 176395
+        }
+      ],
+      "notRun": [
+        "check:embedding-component",
+        "check:ocr-service",
+        "check:semantic-probe",
+        "check:development-calibration",
+        "check:semantic-source",
+        "check:semantic-evaluation"
+      ]
+    },
+    "alternative_order": {
+      "order": [
+        "check:semantic-contract",
+        "check:embedding-component",
+        "check:model-budget",
+        "check:ocr-service",
+        "check:semantic-probe",
+        "check:development-calibration",
+        "check:semantic-source",
+        "check:semantic-evaluation"
+      ],
+      "elapsed_ms": 392419,
+      "exitCode": 1,
+      "results": [
+        {
+          "name": "check:semantic-contract",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 183559
+        },
+        {
+          "name": "check:embedding-component",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 241539
+        },
+        {
+          "name": "check:model-budget",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 208852
+        }
+      ],
+      "notRun": [
+        "check:ocr-service",
+        "check:semantic-probe",
+        "check:development-calibration",
+        "check:semantic-source",
+        "check:semantic-evaluation"
+      ]
+    },
+    "sql_regression": {
+      "identical_receipts": 62,
+      "actual_negative_cases": 16,
+      "mutation": "short vector rejected must reject",
+      "red_exit_code": 1,
+      "green_exit_code": 0
+    },
+    "paid_calls": 0
+  },
+  "second_diagnostic_order": {
+    "order": [
+      "check:model-budget",
+      "check:ocr-service",
+      "check:semantic-probe",
+      "check:development-calibration",
+      "check:semantic-source",
+      "check:semantic-evaluation",
+      "check:semantic-contract",
+      "check:embedding-component"
+    ],
+    "elapsed_ms": 162179,
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check:model-budget",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 161179
+      },
+      {
+        "name": "check:ocr-service",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 9580
+      },
+      {
+        "name": "check:semantic-probe",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 75051
+      },
+      {
+        "name": "check:development-calibration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 77497
+      }
+    ],
+    "notRun": [
+      "check:semantic-source",
+      "check:semantic-evaluation",
+      "check:semantic-contract",
+      "check:embedding-component"
+    ]
+  },
+  "diagnostic_embedding_failure": {
+    "case": "test_real_header_drip_cannot_extend_absolute_deadline",
+    "expected": "unknown",
+    "actual": "sent",
+    "fixture": "simulated Windows budget",
+    "standalone_component_exit_code": 0
+  },
+  "receipts": [
+    {
+      "file": "output/model-budget-lifecycle/check-bf7818844cab/results.json",
+      "sha256": "ac466bdf5eaae2c7abb42f3c1e373493fc52165a51e0918051e00806741ce248"
+    },
+    {
+      "file": "output/semantic-storage-contract/campus-semantic-ddl-3ea078359ed6/results.json",
+      "sha256": "58c53663e8a20c90c9bea9fed7a5e58d360260e497ec87d698bc3afa1c49cca6"
+    },
+    {
+      "file": "output/semantic-storage-contract/campus-semantic-ddl-720518e3bedb/results.json",
+      "sha256": "c2229bbbadab222e5668e9dcbc1a5bf6c3b179e3b74cb38f302a7aaf0fe775f2"
+    },
+    {
+      "file": "output/semantic-storage-contract/campus-semantic-ddl-1fe171b16988/results.json",
+      "sha256": "984f6493f557edff6759ff1bc98312e855790ab7d5ae5c1be280a9f231794c71"
+    },
+    {
+      "file": "output/delivery-gate/budget-timing-20261123-015328/six-pending.json",
+      "sha256": "ea55b42ab8562246032fcd1ca7f1c44a850ff64b688d56a2809f554ce094a9fa"
+    },
+    {
+      "file": "output/delivery-gate/budget-timing-20261123-015328/final-post.json",
+      "sha256": "e5369c9a103d91953efa792b18286919c2bb40ef3769a7c77ec3b271d2616673"
+    },
+    {
+      "file": "output/delivery-gate/budget-timing-20261123-015328/order-trial.json",
+      "sha256": "bf72721160d27e668bcb7f44f0e2cf3a21a0d43b7d2034be12a1d6d533506afa"
+    },
+    {
+      "file": "output/delivery-gate/budget-timing-20261123-015328/budget-first.json",
+      "sha256": "fabe5ba6801e2e735bc257aa69cb9eee57c7e69b6f5cc0337af09ab7e482fd28"
+    }
+  ],
+  "paid_provider_requests": 0,
+  "standalone_verify": {
+    "name": "verify",
+    "exitCode": 124,
+    "reason": "timeout",
+    "signal": null,
+    "durationMs": 600914,
+    "parser_limit_ms": 180000,
+    "parser_actual_ms": 180336,
+    "audit_prerequisite": "passed",
+    "completed_https_login_and_revocation": true,
+    "cleanup": {
+      "containers": 8,
+      "networks": 8,
+      "volumes": 3,
+      "temporary_tags": 8,
+      "audited_tags_checked": 7,
+      "retained_resources_checked": 5,
+      "private_fixture_directories_removed": 2
+    }
+  }
+}

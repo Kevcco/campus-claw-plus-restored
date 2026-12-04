@@ -128,7 +128,7 @@ func TestOCRMigrationFreshAndUpgrade(t *testing.T) {
 		if err := e.Up(ctx, 7); err != nil {
 			t.Fatal("up7", err)
 		}
-		if e.Up(ctx, 7) != nil || e.Check(ctx, 7) != nil || e.Check(ctx, 6) == nil || migrations.Target != 6 {
+		if e.Up(ctx, 7) != nil || e.Check(ctx, 7) != nil || e.Check(ctx, 6) == nil || migrations.Target != 9 {
 			t.Fatal("exact version gate")
 		}
 		if old {

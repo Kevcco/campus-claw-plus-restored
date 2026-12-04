@@ -1,5 +1,7 @@
 # 后端开发规范
 
+2026-11-19本机OCR默认接线候选：按用户仅本机授权与[冻结运行合同](../contracts/ocr-runtime-activation.json)，本工作树源代码已切精确Target8、35 current、17空active及六服务；正在同步页面/校验器并执行真实恢复与默认HTTPS验收，尚不能记B完成或本候选完整gate通过。持有人数据库和既有预览未升级，旧SQL1..8不改，公开健康仍仅3秒真实MySQL Ping；无付费项目模型调用、CNY20保持，不提交/推送/访问远端。以下较早的默认6/28/15/五服务均为历史阶段；05:03 gate只证明此前6的兼容基线，不代本候选验收。
+
 2026-11-15本批04E公开接线：前置#52/#53/#54/#55已获Kevcco实际批准并正常合入，精确main d874b66完整CI43675360843及原件已核验。本候选将已批准#45的六个Document操作原子转current（共28），提供真实PDF/Word列表、上传、解析状态、关键词出处、原文及原件下载；沿用#49样板方向，用户本轮明确授权继续真实页面。持久异步解析保持Target6/15空active/五服务，持有人库未自动升级，生产进程不执行DDL。OCR与语义检索仍列后续任务。本批最终门禁、浏览器、远端批准和main复验以共享表为准；下面较早日期的候选状态属于历史记录。
 当前运行已接入MySQL、六个身份、六个TXT资料、六个Document资料、九个作业/提交/任务操作及健康，共28个current操作；不引入模型或成绩。00只落实[公共合同](../contracts/README.md)与检查；G2及自身规约批准后，各业务按OpenAPI3.1和唯一2020-12 Schema实施。health仅采用MySQL up/down合同；planned操作禁止假实现。
 | 条目 | 规则/示例 | 检查 |
@@ -29,7 +31,7 @@
 
 ## 01身份阶段的冻结与启用
 
-2026-11-06 公共修订见 [identity-public-contracts D1—D3](../../openspec/changes/2026-11-06-identity-public-contracts/design.md)。历史skeleton仅空依赖健康、active HTTP_PORT；当前默认入口已激活identity阶段，[七个身份键与五个接线键](../contracts/config-register.json) 和 [identity 阶段](../contracts/identity-phase.json) 现已同步默认入口；部署实测与最终终审状态见共享表。01 引入 MySQL 的同一受审实现提交必须同步实现、探针、Schema/OpenAPI 当前引用、配置激活/空样例、规范和全部用例，不能同时接受两种成功载荷。
+2026-11-06 公共修订见 [identity-public-contracts D1—D3](../../openspec/changes/archive/2026-11-06-identity-public-contracts/design.md)。历史skeleton仅空依赖健康、active HTTP_PORT；当前默认入口已激活identity阶段，[七个身份键与五个接线键](../contracts/config-register.json) 和 [identity 阶段](../contracts/identity-phase.json) 现已同步默认入口；部署实测与最终终审状态见共享表。01 引入 MySQL 的同一受审实现提交必须同步实现、探针、Schema/OpenAPI 当前引用、配置激活/空样例、规范和全部用例，不能同时接受两种成功载荷。
 
 启用后健康每请求真实 Ping、3 秒总预算，up 为200、down/超时为503，保留服务端标识和日志且不泄露连接信息；业务数据库5秒预算/503与504边界另按01规约。HTTPS和DB均验证可信证书，后台不读取离线迁移凭据；七键按使用进程验证必填/空白/非法，失败非零。MySQL初始化/卷/TLS接线输入随01子包先登记后使用，真实值不入Git/镜像/日志。真实数据库、证书和迁移恢复仍需01执行验收，合同用例不能替代。
 
@@ -71,3 +73,5 @@
 本节替代下方历史04E段落中“生产未接线/13 active/四默认服务/Target5”的本分支现状描述；main实际状态、验证/待审及最终依赖以共享表和[本批报告](../../reports/changes/04E/document-runtime-2026-11-14.md)为准。候选实施不表示已获审或可绕过#52/#53/#54真实批准。
 
 04E公开边界：六操作复用fresh session/可信班级，教师写及全状态、学生只读ready，跨班/不存在404。未知/重复参数拒绝；PDF扩展与%PDF-、DOCX扩展与ZIP签名匹配；文件10MiB、multipart总10551296字节、整体5秒含读取/鉴权/事务。TXT/Document上传和重试共享每用户Unix分钟12次额度；原202重放先鉴权查快照，新上传500ms私有预检后才事务入队，私有35秒解析不占公共事务。原件固定附件名/no-store/nosniff，读出复算SHA；搜索仅本班ready、二进制字面匹配、RR快照回查同版本持久正文与Unicode码点位置，损坏503而非空成功。无用户URL或解析器凭据进入前端。
+
+2026-11-16读取期限规则：资料HTTP业务5秒必须含认证/body/SQL，控制器读取截止需保留到net/http处理未读body结束，不在handler defer中提前清零；服务器在下一请求重设期限。保持连接且不带Connection: close的慢body必须得到504，不能仅验证主动关闭连接的客户端。原始TLS响应/关闭开销另记录，不改原业务期限或健康3秒。

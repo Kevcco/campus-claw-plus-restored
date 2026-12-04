@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-26",
+  "scope": "Assignment upload, extraction, submission, grading, publication and student visibility; local only",
+  "change": "improve-assignment-submission-workspace",
+  "tasks": {
+    "complete": 17,
+    "total": 18
+  },
+  "gate": {
+    "time": "2026-11-26T11:56:06.403Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 422792
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 12274
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 111032
+      },
+      {
+        "name": "verify",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 600688
+      }
+    ],
+    "notRun": []
+  },
+  "runtime_stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exit_code": 0,
+      "duration_ms": 117726
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exit_code": 0,
+      "duration_ms": 295500
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exit_code": 0,
+      "duration_ms": 323326
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exit_code": 0,
+      "duration_ms": 58485
+    },
+    {
+      "name": "retained 8 artifact audit",
+      "exit_code": 0,
+      "duration_ms": 27538
+    },
+    {
+      "name": "retained 8 HTTPS recovery",
+      "exit_code": 0,
+      "duration_ms": 118764
+    }
+  ],
+  "schema8_https_restore_ms": 37625.196,
+  "separate_owned_image_cleanup": {
+    "ok": true,
+    "resources": 9
+  },
+  "real_grading": {
+    "success": true,
+    "model_submission_attempts": 1,
+    "budget_before": [
+      20000000,
+      98964,
+      581632,
+      0
+    ],
+    "recognized_files": [
+      {
+        "type": "image/jpeg",
+        "characters": 12
+      },
+      {
+        "type": "text/plain",
+        "characters": 22
+      },
+      {
+        "type": "image/png",
+        "characters": 0
+      }
+    ],
+    "task_status": "succeeded",
+    "duration_ms": 4627,
+    "suggested_score": 10000,
+    "max_score": 10000,
+    "teacher_publish_student_auto_refresh_and_reload": true,
+    "published_score": 10000,
+    "own_test_resources_removed": true,
+    "existing_answers_and_publications_preserved": true,
+    "budget_after": [
+      20000000,
+      100980,
+      581632,
+      0
+    ]
+  },
+  "targeted_evidence": {
+    "files-green-v2.log": {
+      "bytes": 10111,
+      "sha256": "2b4ff0ff5d6322ee8b5d216c4e7b1a551f228331a6ddefffbe54dc9ec5a2f177"
+    },
+    "grading-green.log": {
+      "bytes": 1553,
+      "sha256": "229259cd5a55bf854909673a8fc4d09720a04bc79202eb461fd7dbad27824315"
+    },
+    "units.log": {
+      "bytes": 1737,
+      "sha256": "d0100f05bb798be8277ae06b98e6518781aa143945f80a095afd67f3812b8744"
+    },
+    "mutation-red.log": {
+      "bytes": 216,
+      "sha256": "9111ed025ba44f099b4a50238ed993bdbf883dcaf28d9ab578424255e0b9bbdb"
+    },
+    "mutation-restored.log": {
+      "bytes": 81,
+      "sha256": "97adb0f928a5ef3673ecda5a2035bcd54fcbd4eccfdd884bb56d34f63fb0ff7a"
+    },
+    "ocr-isolated.log": {
+      "bytes": 2005,
+      "sha256": "d2fcee03219cd327e4f4553e9fc7fa272c2fd3710ff56f0332d08e4e9ac31565"
+    },
+    "generation.log": {
+      "bytes": 427,
+      "sha256": "5b501e11c0cf85965a4cb665316e6b242447622a0121529673a7d499b4298138"
+    },
+    "wiring.log": {
+      "bytes": 103,
+      "sha256": "223e06d17dfb6c32bd67ca7c62b915cb03e0a1189bad193f723662e346b75b55"
+    },
+    "mcp.log": {
+      "bytes": 625,
+      "sha256": "573145b1868d3fa18c10e3699276ba440d416c43b19d70d0bada37c3c04c410e"
+    },
+    "browser-faults-v2.log": {
+      "bytes": 271,
+      "sha256": "4ab2e1310e951972c65ceed4261c72035cd18fea0a3ec8bbfde93e7c350edfc8"
+    },
+    "current-browser-v2.log": {
+      "bytes": 426,
+      "sha256": "f7362aef3e3bc4e0b0ece902a4df33707e90fabf054c3a4f88b402a329e6ce56"
+    },
+    "docx-browser.log": {
+      "bytes": 351,
+      "sha256": "70dbfe47baf4eb2079e1dd36d802d769c50ad9c541311700fa77c92e72cf5467"
+    },
+    "real-chain-v3.log": {
+      "bytes": 745,
+      "sha256": "acc1089b02eb7f6bcfc94f8dd29be34158c2508e312c6b94af0b470af499e7dd"
+    },
+    "history-bindings-v2.log": {
+      "bytes": 3008,
+      "sha256": "8e3d457c91445e53beaef54cb4dff061b4d0028bc287acae0eff8c51fc6b2ee4"
+    }
+  },
+  "qualification": "Runtime scenarios passed; gate verify reached its 600-second limit during final image cleanup. Separate cleanup success does not make this a passing complete gate."
+}

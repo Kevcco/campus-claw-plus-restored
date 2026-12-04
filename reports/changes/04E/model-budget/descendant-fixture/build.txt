@@ -1,0 +1,54 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 816B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 126B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 181B done
+#4 DONE 0.0s
+
+#5 [dependencies 1/4] FROM docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#5 resolve docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 0.0s done
+#5 DONE 0.0s
+
+#6 [dependencies 2/4] WORKDIR /build
+#6 CACHED
+
+#7 [dependencies 3/4] COPY requirements.lock .
+#7 CACHED
+
+#8 [dependencies 4/4] RUN python -m pip install --no-cache-dir --require-hashes --no-deps --target=/packages -r requirements.lock
+#8 CACHED
+
+#9 [stage-1 3/5] RUN rm -rf /usr/local/lib/python3.14/ensurepip     /usr/local/lib/python3.14/site-packages/pip     /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip*
+#9 CACHED
+
+#10 [stage-1 4/5] COPY --from=dependencies /packages /usr/local/lib/python3.14/site-packages
+#10 CACHED
+
+#11 [stage-1 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 5/5] COPY core.py runner.py worker.py server.py health.py /app/
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:20c78fc8bb50465c22be58c3b5e71f3e50a57c2e729a5fddd2abaf1b58bcfc00 done
+#13 exporting config sha256:ab75b7e89359b3c6220342622e5e456e81ebf61b04d00e9a6c0616b30b0ec884 done
+#13 exporting attestation manifest sha256:36f2795a42ee21978ef210127b0d6b9c3d1629b6f7c52ff847f3327afc8e7729 0.0s done
+#13 exporting manifest list sha256:a9b77e8c9a36baaf45f1cb6d3c96213d28d272aa437dbbb1d609c4060c5ac84f
+#13 exporting manifest list sha256:a9b77e8c9a36baaf45f1cb6d3c96213d28d272aa437dbbb1d609c4060c5ac84f 0.0s done
+#13 naming to docker.io/library/campus-parser-descendant-61d2ad8b8411:probe done
+#13 unpacking to docker.io/library/campus-parser-descendant-61d2ad8b8411:probe 0.0s done
+#13 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/tm3tt17yf6q691pvs56q75drp

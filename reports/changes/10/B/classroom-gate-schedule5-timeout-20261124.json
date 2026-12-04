@@ -1,0 +1,36 @@
+{
+  "time": "2026-11-24T10:05:23.706Z",
+  "node": "v25.2.1",
+  "exitCode": 124,
+  "results": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 483753
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 10255
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 108319
+    },
+    {
+      "name": "verify",
+      "exitCode": 124,
+      "reason": "timeout",
+      "signal": null,
+      "durationMs": 600750
+    }
+  ],
+  "notRun": []
+}

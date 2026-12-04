@@ -1,0 +1,151 @@
+{
+  "date_local": "2026-11-23",
+  "stage": {
+    "name": "check:model-budget",
+    "exitCode": 0,
+    "reason": "passed",
+    "signal": null,
+    "durationMs": 177935
+  },
+  "lifecycle": {
+    "cases": 10,
+    "original_group_cap_ms": 150000,
+    "groups": [
+      {
+        "name": "normal-0",
+        "exitCode": 0,
+        "durationMs": 117832
+      },
+      {
+        "name": "normal-1",
+        "exitCode": 0,
+        "durationMs": 132288
+      }
+    ],
+    "broken_binding_guard_exit": 1,
+    "restored_binding_guard_exit": 0
+  },
+  "helper_checks": {
+    "runs_observed": 72,
+    "successful_runs": 64,
+    "remaining_helpers": 0,
+    "exit_code": 0,
+    "successful_attached_runs": 4,
+    "interrupted_helper_removed": true,
+    "synthetic_volume_removed": true,
+    "paid_calls": 0
+  },
+  "receipt_sha256": {
+    "scripts/model-budget-project.mjs": "7364249367a93052f37e5913941b8a1184fca9577dc401efd62ede1ff1178e81",
+    "scripts/model-budget-project.test.mjs": "b2dfeee18e01a4bb2481125b22061cb55d7e264c62567db6c3f092a2f671a99a",
+    "output/model-budget-lifecycle/check-4103592382fb/results.json": "f5abb94599542861cc89eff25cf8d0bf64a9076ba6635a6cb76cb2f7e7c81a6d",
+    "output/delivery-gate/budget-attachment-1795413201995/budget-stage.json": "b975c9f7f74fef3af81b80dc69074cc05554845284e0fbcb5fe65aeba93e2616",
+    "output/delivery-gate/budget-attachment-1795413201995/abnormal-cleanup.json": "4ddc67bfc63c84ed8bf76c204a868609db1fe496d9bd98d185fb73360d793e6f"
+  },
+  "actual_provider_calls": 0,
+  "gate14": {
+    "time": "2026-11-23T06:08:19.927Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 600482
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ],
+    "source": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "6dc3dfa1f95b1bb72ec3ef653f464c3e5b9aeaa6c301ca6e2bb441c506099d6c"
+    },
+    "source_stable": true,
+    "storage": [
+      {
+        "name": "check:document-storage-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 49198
+      },
+      {
+        "name": "check:ocr-revisions",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 46162
+      },
+      {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 67394
+      },
+      {
+        "name": "check:ocr-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 44938
+      },
+      {
+        "name": "check:ocr-image-storage",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 49995
+      },
+      {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 80832
+      },
+      {
+        "name": "check:ocr-image-public",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 52923
+      }
+    ],
+    "budget_normal": [
+      {
+        "name": "normal-0",
+        "exitCode": 0,
+        "durationMs": 85764
+      },
+      {
+        "name": "normal-1",
+        "exitCode": 0,
+        "durationMs": 94650
+      }
+    ],
+    "embedding_pending_at_cutoff": true,
+    "owned_keys_removed": 2
+  },
+  "embedding": {
+    "name": "embedding component",
+    "exitCode": 0,
+    "reason": "passed",
+    "signal": null,
+    "durationMs": 81176,
+    "cases": 62,
+    "red_cases": 7,
+    "restored_cases": 7,
+    "native_and_linux_overlap": true,
+    "cleanup_containers": 17,
+    "fixture_keys_removed": true,
+    "result_path": "output/embedding-component/campus-embedding-component-03ea728d1eba/results.json",
+    "result_sha256": "2ba66ad0df3b6799e02614b1356c984ce4edafb573399cc99e1b88f4ffde33c5"
+  }
+}

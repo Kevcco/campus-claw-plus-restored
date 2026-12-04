@@ -1,0 +1,288 @@
+{
+  "owner": "小张",
+  "time": "2026-11-20T09:23:33.494758+00:00",
+  "exit_code": 0,
+  "scope": "真实NewSemantic构造器、独立DML账号和严格MySQL TLS；原生Go解析/构建/RPC/20秒心跳/取消与进程内重启，解析及模型服务响应为合成，非真实模型/PID1/SIGKILL/默认HTTPS",
+  "normal_groups": 3,
+  "restored_groups": 3,
+  "tls_guard_groups": 1,
+  "normal_dual_path_responses": 65,
+  "actual_runtime": {
+    "normal": {
+      "startup": {
+        "ddl_refused": true,
+        "old_schema": 8,
+        "project_model_calls": 0,
+        "schema": 9,
+        "ssl_cipher_present": true,
+        "system_database_refused": true,
+        "tables_after": 37,
+        "tables_before": 37,
+        "wrong_ca_refused": true,
+        "wrong_san_refused": true
+      },
+      "pipeline": {
+        "document_rpcs": 1,
+        "parser_and_gateway": "synthetic protocol fixtures; native Go clients/worker/SQL are real",
+        "project_model_calls": 0,
+        "query_rpcs": 1
+      },
+      "lifecycle": {
+        "active_close_ms": 7,
+        "actual_heartbeat_elapsed_ms": 19954,
+        "cancelled_rpcs": 1,
+        "lease_extension_us": 20003000,
+        "project_model_calls": 0,
+        "restart_automatic_rpcs": 0,
+        "retry_document_rpcs": 8,
+        "retry_total": 18,
+        "saved_before_stop": 10,
+        "scope": "real constructor/20s clock/SQL/Go RPC cancellation and graceful in-process restart; not SIGKILL/PID1 or a native provider"
+      }
+    },
+    "tls-restored": {
+      "startup": {
+        "ddl_refused": true,
+        "old_schema": 8,
+        "project_model_calls": 0,
+        "schema": 9,
+        "ssl_cipher_present": true,
+        "system_database_refused": true,
+        "tables_after": 37,
+        "tables_before": 37,
+        "wrong_ca_refused": true,
+        "wrong_san_refused": true
+      },
+      "pipeline": {
+        "document_rpcs": 1,
+        "parser_and_gateway": "synthetic protocol fixtures; native Go clients/worker/SQL are real",
+        "project_model_calls": 0,
+        "query_rpcs": 1
+      },
+      "lifecycle": {
+        "active_close_ms": 3,
+        "actual_heartbeat_elapsed_ms": 19989,
+        "cancelled_rpcs": 1,
+        "lease_extension_us": 20002000,
+        "project_model_calls": 0,
+        "restart_automatic_rpcs": 0,
+        "retry_document_rpcs": 8,
+        "retry_total": 18,
+        "saved_before_stop": 10,
+        "scope": "real constructor/20s clock/SQL/Go RPC cancellation and graceful in-process restart; not SIGKILL/PID1 or a native provider"
+      }
+    }
+  },
+  "retained_failures": {
+    "document-id": "新测试误读上传202为document_id，原Document合同使用id；修正测试",
+    "sql-column": "新测试误把公开total当SQL列名，实际持久列source_count；修正测试，不改生产复用逻辑",
+    "empty-response-export": "启动组无语义响应时导出null使检查器拒绝迭代；修正测试初始化为空数组，前三个原生Go组在该轮已通过，但整轮仍记失败"
+  },
+  "checks": {
+    "foundation": 0,
+    "gate_rules": 0,
+    "tagged_go_vet": 0,
+    "gofmt_list_empty": true
+  },
+  "budget": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "project_model_calls": 0,
+  "defaults": {
+    "schema": 8,
+    "current_operations": 35,
+    "blank_active_config_keys": 17,
+    "artifacts": 6,
+    "tasks": "33/40"
+  },
+  "remaining": [
+    "真实网关第七制品的活动请求停机、独占网络与真实模型索引/查询",
+    "真实OS进程kill及未知发送恢复，不能以进程内close代替",
+    "页面接入与默认schema9/current37/active25/七制品原子激活、已审制品HTTPS恢复8",
+    "本批原完整gate/最终全公共源扫描及C3正式质量/200越权/性能",
+    "远端与五提案整体收口仍未完成，不提交或访问远端"
+  ],
+  "source_files": [
+    {
+      "path": "backend/internal/integration/semanticruntime/runtime_test.go",
+      "sha256": "d0bb1e530c3ac803df688febfa9a2319b225175c7deeedeba3d0f8b29cae8974"
+    },
+    {
+      "path": "scripts/check-semantic-runtime.mjs",
+      "sha256": "a36c751cdf3677704020837650dc802ac53519e0bbc9e0c50bc3920192e124f4"
+    },
+    {
+      "path": "package.json",
+      "sha256": "aff0ca45a6166275c8f225a5a6310f270f9b16752d0f2e6b31d7cc906b66336a"
+    }
+  ],
+  "members": [
+    {
+      "member": "current/results.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/results.json",
+      "bytes": 61668,
+      "sha256": "73ea44321c9868a65dad72725026cf9bf1b9b7499dfba5f1676c66be2daff25c"
+    },
+    {
+      "member": "current/normal.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/normal.txt",
+      "bytes": 552,
+      "sha256": "9a02234ba5d30d6bc3adad2be3fa2c8a99796b65d4659271401271100ee48451"
+    },
+    {
+      "member": "current/normal-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "35cf439510eec7543c56fc8399476c0ebd5c95f6ee6d708b8964d2dedc34853b"
+    },
+    {
+      "member": "current/responses/normal/semantic-runtime-lifecycle.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/normal/semantic-runtime-lifecycle.json",
+      "bytes": 10137,
+      "sha256": "eb652947e043a2a5667ba87cf60eda285b763b386804b4c4be3645484538b0e8"
+    },
+    {
+      "member": "current/responses/normal/semantic-runtime-pipeline.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/normal/semantic-runtime-pipeline.json",
+      "bytes": 9235,
+      "sha256": "dc11a2653168cdf8fb5f5b2162c2c95ab6707b261df23f81e365bb500d3f3e56"
+    },
+    {
+      "member": "current/responses/normal/semantic-runtime-startup.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/normal/semantic-runtime-startup.json",
+      "bytes": 241,
+      "sha256": "d6551bc9798fc2b6c7f882438551adf7ef5e92de85f315e88ca2ef80a71243d7"
+    },
+    {
+      "member": "current/tls-red.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/tls-red.txt",
+      "bytes": 285,
+      "sha256": "fd1fc257cbe5994cb237d0852451427370134c9356d923e263330a5e9a5ca0be"
+    },
+    {
+      "member": "current/tls-red-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/tls-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "ff051a23ec328319fd8dde4ccaa7f3a14792aae94fe790a7b5ec73314ff3c4f7"
+    },
+    {
+      "member": "current/tls-restored.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/tls-restored.txt",
+      "bytes": 552,
+      "sha256": "48b782c26a3df5131c82b2995a049ea3099b677d817df57ded4625f7bfc79c05"
+    },
+    {
+      "member": "current/tls-restored-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/tls-restored-mysql-state.json",
+      "bytes": 262,
+      "sha256": "ec542463d8ade1e758d811abfeda3b308303f7876ab73ae8a58ec65945054791"
+    },
+    {
+      "member": "current/responses/tls-restored/semantic-runtime-lifecycle.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/tls-restored/semantic-runtime-lifecycle.json",
+      "bytes": 10138,
+      "sha256": "1554b6c87337e3919a958ec8d28ba28b7713c1e677ef9cc17ae7abadc819959b"
+    },
+    {
+      "member": "current/responses/tls-restored/semantic-runtime-pipeline.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/tls-restored/semantic-runtime-pipeline.json",
+      "bytes": 9235,
+      "sha256": "b73dcebe3f19fd3f395a5ba0c61ce773ada00045e50646925bb77ccf6ec7cb27"
+    },
+    {
+      "member": "current/responses/tls-restored/semantic-runtime-startup.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-b1df9399579a/evidence/tls-restored/semantic-runtime-startup.json",
+      "bytes": 241,
+      "sha256": "d6551bc9798fc2b6c7f882438551adf7ef5e92de85f315e88ca2ef80a71243d7"
+    },
+    {
+      "member": "retained-failures/document-id/normal.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-04ccf8a682f2/normal.txt",
+      "bytes": 655,
+      "sha256": "24825321eed97da690f464450ac25c6d32d8d8fce941f50edcaf75631d8b7ffe"
+    },
+    {
+      "member": "retained-failures/document-id/normal-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-04ccf8a682f2/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "2c9c95c2062f1a0ee517a2e7dfc3b8446a1caccccf57ffb2fdb47f565272109a"
+    },
+    {
+      "member": "retained-failures/document-id/results.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-04ccf8a682f2/results.json",
+      "bytes": 60642,
+      "sha256": "35416ea5d3f56cb4aaea844e5bccb5fffb846f52d46d30a2b1201d1fc0245b3e"
+    },
+    {
+      "member": "retained-failures/sql-column/normal.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-f4b798b703ae/normal.txt",
+      "bytes": 634,
+      "sha256": "9a39a02a258be6b736eab42fdfca4b8b1dc055ef099413aa489c6f03c5208f40"
+    },
+    {
+      "member": "retained-failures/sql-column/normal-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-f4b798b703ae/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "197b06dc1721919ad284a2c4cd7eceae83893e866b5e3e4f8de718462a65b42e"
+    },
+    {
+      "member": "retained-failures/sql-column/results.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-f4b798b703ae/results.json",
+      "bytes": 60642,
+      "sha256": "9d3f14635b64b2d80e15cef9dba07501059cb2cd9db44fbb23756321d2c2b4b6"
+    },
+    {
+      "member": "retained-failures/empty-response-export/normal.txt",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-a6a207fb05dd/normal.txt",
+      "bytes": 552,
+      "sha256": "0431c52f71e632b7a0f6151479e95d366c17b1e44633ffee7154b33b38c3f6d5"
+    },
+    {
+      "member": "retained-failures/empty-response-export/normal-mysql-state.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-a6a207fb05dd/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "4cc44f49abef9ec56d6511ddc5d80519173bc811165d773d07c0f0d62581a5f0"
+    },
+    {
+      "member": "retained-failures/empty-response-export/results.json",
+      "origin": "output/semantic-runtime/campus-semantic-runtime-a6a207fb05dd/results.json",
+      "bytes": 60642,
+      "sha256": "fb2d9db56e64f863c2703e4b824ca9bab4f4f0da149262f50ecf97bc3392c824"
+    },
+    {
+      "member": "regressions/foundation.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-runtime-foundation.txt",
+      "bytes": 300,
+      "sha256": "144aee2f09b9f05f933b7dd5e6326fdd559ee37c7d512c4289725f4b64fe01eb"
+    },
+    {
+      "member": "regressions/gate-rules.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-runtime-gate-rules.txt",
+      "bytes": 1768,
+      "sha256": "41f8eb0f07a55973b40c128248f5f1fda70dc4ca9cae793aadf038e3fa849505"
+    },
+    {
+      "member": "regressions/vet.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-runtime-vet.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "regressions/budget-status.json",
+      "origin": "output/runtime-wallet-preparation/semantic-runtime-budget-status.json",
+      "bytes": 127,
+      "sha256": "543adfa02290d474f28d2852b003c5060c6f2584fd0f4efe6b66fef323c981a2"
+    }
+  ],
+  "archive": {
+    "path": "reports/changes/04E/semantic-runtime/originals.zip",
+    "bytes": 82574,
+    "sha256": "9a9fb4d253374a63a2c8a3a30af9cb47e77f35f53c07af98e3cd4794dae88923"
+  }
+}

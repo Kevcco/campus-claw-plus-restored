@@ -1,0 +1,7 @@
+{
+  "status": "owner-approved-2026-11-29",
+  "scope": "Only the whole check and verify waits change; every child and business timeout remains unchanged.",
+  "limits_ms": {"check": 900000, "audit": 180000, "secret-scan": 300000, "verify": 900000},
+  "previous_limits_ms": {"check": 600000, "audit": 180000, "secret-scan": 300000, "verify": 600000},
+  "historical_receipts": "Validate historical evidence using its original limits; do not rewrite old failures."
+}

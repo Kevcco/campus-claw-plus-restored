@@ -1,0 +1,136 @@
+{
+  "status": "owner-frozen-local-candidate",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-15",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "runtime_activation": false,
+  "current_target": 8,
+  "candidate_target": 9,
+  "files": {
+    "000009_semantic_index.up.sql": "3e4b76a75bd62e726adcf7e0dd96350952ff418f5fd8f9436dd05fcdbf6a3d81",
+    "000009_semantic_index.down.sql": "0e53092bcf4630490f0346c6e8721be2a9ece70499999a6288995bb1b6490736"
+  },
+  "baseline_sql": {
+    "backend/internal/migrations/sql/000001_identity_users_classes.down.sql": "4aeb5022ed2575818082d6e4880b2f83a524c7cc7038d7b49b3debadfdd532da",
+    "backend/internal/migrations/sql/000001_identity_users_classes.up.sql": "07947f4fd66c751eb549c07917266eb65d8e4e9352d26506fb8002b5e65e05c7",
+    "backend/internal/migrations/sql/000002_identity_sessions.down.sql": "b44b4528eb1aa3bfddfea588249da54509871972f6febe26b2d448faf45a9773",
+    "backend/internal/migrations/sql/000002_identity_sessions.up.sql": "c600e1133f8ace63565fca713e13dd33a187f670d10bc94b028d66db351baeb0",
+    "backend/internal/migrations/sql/000003_identity_auth_audit.down.sql": "2b2562162a904817521e01a0482d0665eaabfff88df0a86e71237c7fb08372b4",
+    "backend/internal/migrations/sql/000003_identity_auth_audit.up.sql": "b83195b44f354ba2909b01a5aceb5b18954e04b075a68095039d4849e5f99c1e",
+    "backend/internal/migrations/sql/000004_materials_retrieval.down.sql": "d73567bd3c5318c1cde9f0f677e865982eb738004236437bdbdf258d8791bdac",
+    "backend/internal/migrations/sql/000004_materials_retrieval.up.sql": "6bad8d66dbfa671c3bc603467837580ff4336cd3417313b1556920e0299ae830",
+    "backend/internal/migrations/sql/000005_assignment_tasks.down.sql": "f0e9e62df01fcd6f3eddc9912dfa2fa21e22c2430e6146a4cc0b271fbf6f39eb",
+    "backend/internal/migrations/sql/000005_assignment_tasks.up.sql": "ad2f53dc0e9960b153fa9058c568e22d23150118d134dea5d293fcf1e7acd21c",
+    "backend/internal/migrations/sql/000006_documents.down.sql": "bcd282b537db970249565148410f67a18737d5350055df20dd6efd51c8db5756",
+    "backend/internal/migrations/sql/000006_documents.up.sql": "ae898e2c8166ac8e201102e6077ad5cf71a89259fb16553d3f5a1a0380e022ef",
+    "backend/internal/migrations/sql/000007_ocr_revisions.down.sql": "3c13e03c8d8b4378db943a1d05ed47d684db105a3634f15601d10b2bdec410bc",
+    "backend/internal/migrations/sql/000007_ocr_revisions.up.sql": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
+    "backend/internal/migrations/sql/000008_image_originals.down.sql": "64f75de2306f72be47d7325b0be0b5374d950a90a2c410a23068a411a83b4f6b",
+    "backend/internal/migrations/sql/000008_image_originals.up.sql": "199e957668b21a8be09cbc08e92f7c5cf4eacd21f30b4a21f5e4b1649a5c7efd"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "kind": "append-composite-unique",
+      "table": "document_chunks",
+      "sha256": "b87a228aeb630da670fb97f9faff2a62ca97075e89103ec71b8ac03b99dcd8e8"
+    },
+    {
+      "step": 2,
+      "kind": "create-table",
+      "table": "semantic_profiles",
+      "sha256": "97901598ca2ac31a7ec1a1c79eead94bb392e82c5a06c84f260ac2b8a8075f21"
+    },
+    {
+      "step": 3,
+      "kind": "create-table",
+      "table": "semantic_source_epochs",
+      "sha256": "a501814c1dce513242eb1d1917ae2efc0930b98ab7ed01eead810d9bad46b2ff"
+    },
+    {
+      "step": 4,
+      "kind": "create-table",
+      "table": "semantic_generations",
+      "sha256": "4d64fb92e6b5503b801bfc391b519ee2647f3e232e18c5efe884b390baab4103"
+    },
+    {
+      "step": 5,
+      "kind": "create-table",
+      "table": "semantic_index_heads",
+      "sha256": "5433d666b9a90ba553fabde9f9ed7ad8063a6dd484822ca1d18eaf1239837417"
+    },
+    {
+      "step": 6,
+      "kind": "create-table",
+      "table": "semantic_index_jobs",
+      "sha256": "1c7e6cd6912b42aefe139148f3ef1ba25fe4d603bd384863d0aa9788b51a3db1"
+    },
+    {
+      "step": 7,
+      "kind": "create-table",
+      "table": "semantic_embedding_attempts",
+      "sha256": "2a09f7c588ad6dfc977ab3ef69470a89320f86a0635ba80e202a969f601d4dd7"
+    },
+    {
+      "step": 8,
+      "kind": "create-table",
+      "table": "semantic_vector_artifacts",
+      "sha256": "beec36a72275a3197c5a2f7b6a1275aa9f894b29b9b94d5ce096915ea6b144f5"
+    },
+    {
+      "step": 9,
+      "kind": "create-table",
+      "table": "semantic_generation_items",
+      "sha256": "3bf66a34291ac5f956cca8365f5ae9f795c132233a11d8a8d122cc62e44a83d2"
+    },
+    {
+      "step": 10,
+      "kind": "create-table",
+      "table": "semantic_rebuild_keys",
+      "sha256": "882976e4bf65450319aa5b79be6c386f714fb7acc7303af1fbe9e670039880f5"
+    },
+    {
+      "step": 11,
+      "kind": "create-table",
+      "table": "semantic_query_quota",
+      "sha256": "e4c0e966fe6877cc7f4328fff930c2caac18c8c19699716b9e5dd1c65d744a76"
+    }
+  ],
+  "tables": [
+    "semantic_profiles",
+    "semantic_source_epochs",
+    "semantic_generations",
+    "semantic_index_heads",
+    "semantic_index_jobs",
+    "semantic_embedding_attempts",
+    "semantic_vector_artifacts",
+    "semantic_generation_items",
+    "semantic_rebuild_keys",
+    "semantic_query_quota"
+  ],
+  "structure_rule": "实际探针须保存SHOW CREATE TABLE十张新表与既有document_chunks，候选精确列/类型/NULL/默认/索引/复合FK/CHECK/生成列全部比较。应用层仍检查finite/unit向量/SHA、源清单、published/ready、当前租约与可信会话，不能用SQL探针替代。",
+  "migration_rule": "C2先追加准确backend嵌入000009/manifest/available登记与prepared9执行器，默认server/admin精确Target8、35 current、17空active及六制品保持；C2真实网关/索引/HTTP实现与验收就绪后再原子切Target9。旧1..8字节保持。迁移开始标dirty9，每个DDL提交前后只在准确完整前缀结构匹配时继续；逐11步真实中断后普通启动/migrate拒绝，显式前向repair9逐项核对完整前缀与剩余步骤，结构漂移/非前缀拒绝且保持dirty；全部完成后才清dirty。运行server不执行DDL。",
+  "restore_rule": "先保留已验Target8源码和实际server/admin制品；停写并取得真实8一致备份，校验原件与SHA后升级隔离9。旧8制品必须拒绝9。真实修复/dirty/漂移后在独立MySQL库恢复8备份，用已验8程序和真实HTTPS验证账号/旧资料/作业/OCR/原件/出处；新9库与账本保持，不回滚真实预算或覆盖持有人库。",
+  "retained_schema8": "reports/changes/10/security-maintenance-20261120/schema8-retention.json",
+  "downgrade": "down只供十张新表全部空的显式可丢弃测试库；额外唯一索引只能在无新表数据并完成检查后移除。无生产force/down命令，不把down当持有人回退。",
+  "isolation": "候选DDL探针只创建自己标记的临时MySQL容器/tmpfs数据库及随机测试密码，不读持有人或模型配置；精确清理自身容器/标签/临时env。备份恢复/运行迁移仍另需真实C2证据。",
+  "structure_snapshot": {
+    "path": "docs/contracts/semantic-v1/structure-v1.json",
+    "sha256": "45cb8a990245d1d7e0742af355c919c9aea18113cb92a09da26721e8fb2254a0"
+  },
+  "retained_schema8_selection": {
+    "status": "owner-frozen-local-C2-rollback-baseline",
+    "source_sha256": "5a19ac321c3b058fa391eb9709556340036cfd77df1b3d76993b7866824f6d8b",
+    "source_fingerprint": "a1f9739c3ad40f24777ddb93e50f12d9ce6e342a577780f5bee7bfe5d3ac978a",
+    "go_version": "1.27.4",
+    "nginx_version": "1.30.7",
+    "retention_sha256": "442521ad708a24fe4f361060250a259d7799134f3b7321a90ef6bd9252a94c52",
+    "history": "旧schema8留存保持原件；HEAD d005b5e为schema6，不能作为8回退。正式迁移/HTTPS隔离恢复证据另验，不以留存包替代。"
+  }
+}

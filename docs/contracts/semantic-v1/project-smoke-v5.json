@@ -1,0 +1,36 @@
+{
+  "status": "user-authorized-query-wait-verified-body-new-smoke",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "authorization": "docs/contracts/semantic-v1/query-latency-v2.json",
+  "purpose": "真实Go默认9、持久索引、已审Python网关和既有模型服务的实际联验，不是正式质量评测",
+  "maximum_provider_attempts": 3,
+  "calls": [
+    "一个自有来源document",
+    "同一来源的一次vector查询",
+    "同一来源的一次hybrid查询"
+  ],
+  "source": "新的自写来源：学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json，精确当前冻结模型/供应商/维度/融合与无答案阈值，全部不调参",
+  "limits": "用户明确允许延长等待后的首次三操作联验：query模型5秒/公开6秒，document原8秒/重建监督12秒，原query建连0.5秒/document2秒和完整gate时限不改。",
+  "budget": "同一已有CNY20项目账本，旧charged/四笔unknown及全部held保留；既有10CNY每百万输入token价格上界；不初始化、adopt、重置或释放unknown",
+  "replay": "仅显式--query-connection-v5，O_EXCL创建attempt-v5.json，新的独占数据库/来源/job/attempt；上轮真实模型document与query均已结算，但Go被原2秒后台读提前取消。本轮在真实TLS空请求与空chunked延迟2.2秒正常、原慢正文2秒拒绝均通过后，只为已修复的HTTP等待链路执行一次新验证。旧付费记录/所有marker和六笔unknown原额保留，不复用attempt或自动重发。",
+  "isolation": "新独占数据与RPC内网，原生Go调用方只持URL/内部token，无模型密钥/预算身份及公网；网关仅RPC内网与独立模型外网，无数据网/SQL权限/宿主端口。真实网关挂原项目预算及只读绑定。",
+  "evidence": "真实状态码、来源引用、原生tokens/实际微CNY费用、预算前后、向量持久数量和准确制品/网络/清理。主张范围受实际结果约束；不冒称默认Nginx/浏览器/C3、OS kill或正式100题已完成。",
+  "preflight": "准确5秒新镜像已通过真实审计与绑定/启动/空闲停机，不发模型探针；原TLS池及解析规则保持。",
+  "image_proof": "reports/changes/04E/model-gateway-runtime-v5/evidence-manifest.json",
+  "image_proof_sha256": "6e61524670dcdfa54be9f61aaef324c1f05668ad4b25db30ecdc2b72e1e5135d",
+  "transport_contract": "docs/contracts/semantic-v1/transport-pool-v1.json",
+  "transport_contract_sha256": "fa84ae5f6021081443bfe5d471dbd5ba81675d637a831adf35c6a2ec54ecca48",
+  "authorization_sha256": "86ddd864daf444e2635034db2dfbbfdc0bf23868660d918bebd44254ce36e446",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2800,
+    "held": 73728,
+    "breached": false,
+    "available": 19923472
+  },
+  "preceding_result": "output/semantic-project/campus-semantic-project-f6e811aea153/results.json",
+  "preceding_result_sha256": "f34a69d6417d5b24bd0d44467beb3e04981c93fed0945df8e542b6ae1e451059"
+}

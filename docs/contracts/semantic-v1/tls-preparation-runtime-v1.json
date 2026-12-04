@@ -1,0 +1,54 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-tls-preparation-default-context-v1",
+  "authorization": "docs/contracts/semantic-v1/tls-preparation-v1.json",
+  "before": [
+    {
+      "path": "compose.yaml",
+      "sha256": "d40b854539be1a54173fcbe31d270535a13f23cceb368a4e7e47ae9d1ada810a"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "8f474f89ba3fd328e2e126acbacb6ed1245bebaca3b14f14fdc71b5166fa0641"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "78fd970ad3dbc1e83f28b6058819e404367850517254425d89035f5081f6aa71"
+    }
+  ],
+  "previous_inputs": [
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-compose.yaml",
+      "sha256": "d40b854539be1a54173fcbe31d270535a13f23cceb368a4e7e47ae9d1ada810a"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-service-batches.json",
+      "sha256": "8f474f89ba3fd328e2e126acbacb6ed1245bebaca3b14f14fdc71b5166fa0641"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/semantic-tls-preparation/before-document-integration.json",
+      "sha256": "78fd970ad3dbc1e83f28b6058819e404367850517254425d89035f5081f6aa71"
+    }
+  ],
+  "after": [
+    {
+      "path": "compose.yaml",
+      "sha256": "1bd77f7a4e7f30745ffdf42c3e7bf4996be1f45df9fad3436efc862f04f7a589"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "sha256": "5c98d333bbfbab9d39720c920c626181042578c4dc8754cf1facef6e50d07d41"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "b07c3eba214bffe6ada240eb81fc51ec82970c05f1e10df753f7082262f85658"
+    }
+  ],
+  "new_context": "output/model-gateway-default-runtime/context-8519518c27eb",
+  "digest": "8519518c27eb37f6767f07ebd6efb85ba7b8ff38efafc18b5341cf594786a9ee",
+  "public_files": 10
+}

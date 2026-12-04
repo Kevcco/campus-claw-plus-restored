@@ -1,0 +1,118 @@
+{
+  "owner": "小张",
+  "date": "2026-11-20",
+  "status": "user-authorized-query-wait-v2",
+  "change": "2026-11-13-materials-document-intelligence",
+  "authorization": "用户针对真实查询504与headers阶段诊断，明确选择：保留当前模型供应商，允许适当延长查询等待时间。",
+  "budgets_ms": {
+    "query_model": 5000,
+    "public_semantic_search": 6000,
+    "document_model": 8000,
+    "query_connect": 500,
+    "document_connect": 2000,
+    "public_other": 5000,
+    "public_mysql_health": 3000,
+    "private_probe": 500,
+    "public_request_read": 2000
+  },
+  "performance": {
+    "fixed_cpu": 4,
+    "fixed_memory_gib": 8,
+    "documents": 100,
+    "chunks": 1000,
+    "warmed_continuous_queries": 100,
+    "p95_upper_ms": 6000,
+    "formal_executions": 0
+  },
+  "unchanged": "模型qwen/qwen3-embedding-8b、供应商nebius/bf16、4096维、封存profile及开发77组阈值不变；所有质量/无答案/200权限/出处要求、30次配额、原check600/audit180/secret300/verify600秒/15秒停止保持。只有query模型与其公开搜索/性能等待目标调整，keyword及其他管理写读原5秒、健康原3秒、document原8秒不改。",
+  "reason": "真实新查询在headers阶段1509ms被原1.5秒中止，DNS0.047ms/TLS借用0.354ms/发送5.3ms。没有收到响应头，不能推断供应商纯计算耗时；用户明确优先继续使用现服务。",
+  "baseline_budget": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2792,
+    "held": 73728,
+    "available": 19923480,
+    "breached": false
+  },
+  "billing": "旧六笔unknown及所有费用/预留保持，不释放/初始化/reset；任何新诊断均为显式单次计划、不同attempt，绝不自动重发费用不明的请求。",
+  "history": "原1.5/2秒失败与准确制品、原marker/合同及本次变更前输入在output/query-latency-v2/before留存。旧报告和旧冻结合同的时限是当时快照，不倒改为已通过；本补充优先于它们对后续当前运行时限的描述。",
+  "validation": "先同步现有proposal/design/spec/tasks/acceptance及公开私有机器合同/摘要，再实施Go与Python；旧更短调用者期限仍生效、取消/滴流/unknown与费用不变。新默认5秒真实本机TLS延迟成功与较短deadline失败、跨层固定上限及准确新制品/原门禁分别实测；不凭延长时限假勾C2/C3。",
+  "previous_inputs": [
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/proposal.md",
+      "sha256": "41674a9158cc42b0b98e83390636f90cb02d8859e01c0324805cb980fab529b1"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/design.md",
+      "sha256": "13225bb4955b28758e052b3d51c87269f7391c629e96963362f85005cd22866c"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/tasks.md",
+      "sha256": "4e618f4df348ad87b41f6b08909b1d8421cc4ae508977eab255faa3040c5ed84"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/acceptance.md",
+      "sha256": "fd4fc5d22fe52124626365a41d098d41bbf7b2a0e4985174fd4ed0d6c0376ccf"
+    },
+    {
+      "path": "openspec/changes/2026-11-13-materials-document-intelligence/specs/materials-document-intelligence/spec.md",
+      "sha256": "63a488991a34aad3718da7d9c81af95d0888877acf2c3037bd8f4fd541c2c816"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/runtime.json",
+      "sha256": "6560092a2d57d3774d708bf71fbbff29efed4577cbde4f582528aa4406a05d33"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/architecture.json",
+      "sha256": "f1965196a3b93a8682183c895b661ed4a7e123835664ff1aa4a8c20ea39845c9"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.public.json",
+      "sha256": "8c92cdc863f348182296ca7e1390c466a69e27221b5c85cf9639cec0176a9b45"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.private.json",
+      "sha256": "961113304a1399b134d832bd6c15bc1fc03ede660fbcc10c5bc478388b276478"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/contract-lock.json",
+      "sha256": "d6e0b0d8975510e25123235bea4c951279162240307d079b78e39b653db79284"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/profile-v1.json",
+      "sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2"
+    },
+    {
+      "path": "docs/contracts/openapi.yaml",
+      "sha256": "2aa405ea2831d9be5fe30a7ac7eccf4654469c228fb6ca85daa4efa1134c6e4d"
+    },
+    {
+      "path": "docs/contracts/semantic-runtime-activation.json",
+      "sha256": "fa7d88a1ccacae17510435b85592ac63a7d819946bf579eec4d019cab5388e31"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "sha256": "975d2ddd6c7eb308dec9e08a7052b5f480c45d139ce63f688db6378aad5e8870"
+    },
+    {
+      "path": "model-service/embeddings.py",
+      "sha256": "464e295d8fefc41b1919a0f8dd47ba652be9b176a224a2153253e28709d18191"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "sha256": "9f3c11197f46d50332546c0179b4839ed5e1ba44099f4b41f5bb63b5a3404f5e"
+    },
+    {
+      "path": "backend/internal/semantic/search.go",
+      "sha256": "20604399a54cb4f727e474281b74b17e090f664ea499cde1e0cd4b585d120d43"
+    },
+    {
+      "path": "backend/internal/httpserver/semantic.go",
+      "sha256": "eaf2f9104d76844d32810eda2c4a45b3e8b3503af44a1cad6b5d72458b83771a"
+    },
+    {
+      "path": "backend/internal/semanticclient/client.go",
+      "sha256": "8aa58ccbb98a5f24012f6bef15ec311c427ea155f36fba39afc5996a10671c78"
+    }
+  ]
+}

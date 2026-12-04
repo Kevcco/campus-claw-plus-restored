@@ -1,2 +1,5 @@
-* text=auto eol=lf
+# Preserve the exact bytes of versioned SQL, fixtures and acceptance evidence.
+# Their SHA-256 bindings must survive a checkout on another operating system.
+# Editors still use LF for new text through .editorconfig.
+* -text
 backend/vendor/** -whitespace linguist-vendored=true

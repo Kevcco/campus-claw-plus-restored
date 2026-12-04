@@ -1,0 +1,30 @@
+{
+  "status": "owner-frozen-explicit-transport-pool-C2-smoke",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "authorization": "docs/contracts/local-development-scope.json",
+  "purpose": "真实Go默认9、持久索引、已审Python网关和既有模型服务的实际联验，不是正式质量评测",
+  "maximum_provider_attempts": 3,
+  "calls": [
+    "一个自有来源document",
+    "同一来源的一次vector查询",
+    "同一来源的一次hybrid查询"
+  ],
+  "source": "自写文本：语义检索运行验收：同一班级的课程资料可以由教师发布，学生只能读取本班已发布内容。无用户或学生原始数据；测试解析协议返回该确定文本，解析能力不作为本轮验收结论。",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json，精确当前冻结模型/供应商/维度/融合与无答案阈值，全部不调参",
+  "limits": "document原8秒、query原1.5秒、公开业务原2秒；重建监督等待最多12秒（含1秒worker轮询），不延长模型RPC或放宽C3。",
+  "budget": "同一已有CNY20项目账本，旧charged/四笔unknown及全部held保留；既有10CNY每百万输入token价格上界；不初始化、adopt、重置或释放unknown",
+  "replay": "仅显式--transport-pool-v3选择本计划；准确前次报告SHA/marker/无费用变化和旧资源实际不存在验证后，O_EXCL创建attempt-v3.json，只执行一次最多3个不同原生模型attempt。没有后续自动重试。",
+  "isolation": "新独占数据与RPC内网，原生Go调用方只持URL/内部token，无模型密钥/预算身份及公网；网关仅RPC内网与独立模型外网，无数据网/SQL权限/宿主端口。真实网关挂原项目预算及只读绑定。",
+  "evidence": "真实状态码、来源引用、原生tokens/实际微CNY费用、预算前后、向量持久数量和准确制品/网络/清理。主张范围受实际结果约束；不冒称默认Nginx/浏览器/C3、OS kill或正式100题已完成。",
+  "predecessor_report": "output/semantic-project/campus-semantic-project-c909ca9f1574/results.json",
+  "predecessor_report_sha256": "73fc46ea0e5ddfbf418d03e289b728f953449916526ebe2e9c3da9f20d9e1457",
+  "predecessor_reason": "v2唯一document RPC已在发送前canceled，原账本只允许prepared→canceled；旧收费/held逐字段不变，旧容器已清理。保留v1/v2 marker与全部失败/canceled记录，不复用attempt、不自动重发。旧absent专用守卫不放宽，新的canceled专用守卫拒绝sent/unknown/settled或任何预算/资源漂移。",
+  "preflight": "准确新镜像已通过无配置/凭据/账本的真实外网TLS与三次借用；7.272秒准备包含一次2秒握手超时，三次借用0.052–0.110ms，不当冷启动或C3证明。旧DNS诊断与失败原件保留。",
+  "image_proof": "reports/changes/04E/model-gateway-runtime-v3/evidence-manifest.json",
+  "image_proof_sha256": "67e0360481f7d48525c082db4b86af9f6df9c1ebe870792daec0b2768fd546a6",
+  "transport_contract": "docs/contracts/semantic-v1/transport-pool-v1.json",
+  "transport_contract_sha256": "fa84ae5f6021081443bfe5d471dbd5ba81675d637a831adf35c6a2ec54ecca48",
+  "transport_preflight": "output/runtime-wallet-preparation/campus-model-pool-7f2fd8a8fe16/results.json",
+  "transport_preflight_sha256": "b65db21a11b78c6021032506de37cc8d552f78fcff8bef4987f1ddccd9cf1ae3"
+}

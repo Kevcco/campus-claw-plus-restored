@@ -1,0 +1,29 @@
+{
+  "scope": "Readonly local preparation only; no model inference, no billing limit modified",
+  "chat": {
+    "service": "chat",
+    "method": "GET",
+    "billing_operation": false,
+    "credential_valid": true,
+    "resolver": "authenticated public DNS, chosen address pinned",
+    "tls_ca_and_san_checked": true,
+    "redirect_followed": false,
+    "public_addresses_validated": true,
+    "http_status": 200,
+    "configured_model_listed": true,
+    "catalog_count": 2
+  },
+  "embedding": {
+    "time": "2026-11-18T14:16:55.085330+00:00",
+    "service": "embedding",
+    "method": "GET",
+    "billing_operation": false,
+    "credential_valid": true,
+    "transport": "existing configured loopback proxy, fixed official HTTPS origin",
+    "network_settings_changed": false,
+    "tls_ca_and_san_checked": true,
+    "redirect_followed": false,
+    "scope": "Only current-key authentication metadata, no account/usage/label fields persisted",
+    "http_status": 200
+  }
+}

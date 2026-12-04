@@ -1,0 +1,55 @@
+{
+  "change": "add-personal-model-credentials",
+  "cve": "CVE-2026-124709",
+  "previous_contract": "docs/contracts/frontend-libxml-security-20261127.json",
+  "previous_contract_sha256": "7af0bf8e474c9f21250a0183d6de96e5aa0f2ba18a2ec6a1696c4b516199dea6",
+  "source_before_sha256": "29ebd021428a15a843b46402236c174324e2a6f2b67149b55bf6a8ed274c350b",
+  "source_after_sha256": "f4c3999d0491f8b311016519824e4beb59533ae004de9ae0ff53f783ba95598b",
+  "source_before": "RUN apk add --no-cache --upgrade libxslt=1.1.43-r4",
+  "source_after": "RUN apk add --no-cache --upgrade libxslt=1.1.43-r4 libcrypto3=3.5.9-r2 libssl3=3.5.9-r2",
+  "inventory_count": 71,
+  "inventory_before_sha256": "e22a02dae0ea44e88e5f4872cb09ff16c61b8918618ebc12b863804a372e586e",
+  "inventory_sha256": "311bf707505a9aec8a30f9f7f7e41f908f119108e44c8ed338984a30f93eb043",
+  "allowed_changes": [
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "libcrypto3",
+        "3.5.9-r0",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "libcrypto3",
+        "3.5.9-r2",
+        null,
+        null,
+        "x86_64"
+      ]
+    },
+    {
+      "before": [
+        "os-pkgs",
+        "alpine",
+        "libssl3",
+        "3.5.9-r0",
+        null,
+        null,
+        "x86_64"
+      ],
+      "after": [
+        "os-pkgs",
+        "alpine",
+        "libssl3",
+        "3.5.9-r2",
+        null,
+        null,
+        "x86_64"
+      ]
+    }
+  ]
+}

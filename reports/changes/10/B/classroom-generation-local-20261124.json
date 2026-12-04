@@ -1,0 +1,438 @@
+{
+  "executed_at_utc": "2026-11-24T05:49:10.6847639Z",
+  "command": "node scripts/run-local-delivery-drill.mjs --audited-classroom-generation",
+  "scope": "Exact scanned deployed candidate with a fixture replacing the provider connection and a disposable wallet",
+  "result": {
+    "exit_code": 0,
+    "source": "campus-wiring-dc8b5c3b6b86",
+    "target": null,
+    "audited_classroom": {
+      "running_images": {
+        "backend": "sha256:9d5c627c9db68d8fd1589b7011b7e1143e9aea4c233eba9b57659c848837be95",
+        "document-ocr": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+        "document-parser": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+        "frontend": "sha256:023825505ab883680c911b916085735bc69c240d9230c01350a48058cf0194c6",
+        "mcp": "sha256:51e8c378d3e54781cc7d68b346cdbbb791b6e1bd11dee11e5223a536a254ae92",
+        "model-gateway": "sha256:f54e3c14db8b809640c31ec5a1cfde86615c98a15ac430176f67ff1d56c1efc6",
+        "mysql": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1"
+      },
+      "offline_admin_image": "sha256:229ea143847def7f710a0237c08fdc938a481eb44419a4297aca6f0e6d0a56c9",
+      "health": 200,
+      "tool": [
+        200,
+        503,
+        200
+      ],
+      "tool_denials": [
+        401,
+        404
+      ],
+      "audit_read_write": true,
+      "audit_class_isolation": true,
+      "published_score": 55,
+      "publication_blocked_recovered_and_retried": true,
+      "trusted_firefox_student_login_correction_and_tool": true,
+      "after_outage_homepage_and_grade": 200,
+      "sensitive_text_in_logs": false,
+      "generation_exercised": true,
+      "generation": {
+        "provider_fixture_sends": [
+          "error-explanation",
+          "grading",
+          "guided-solving",
+          "materials_question"
+        ],
+        "ledger": {
+          "settled_chat": 4,
+          "synthetic_charge_micro_cny": 720,
+          "held": 0,
+          "real_provider_calls": 0
+        },
+        "advice_score": 100,
+        "published_score": 55,
+        "public_repeat_status": 429
+      }
+    },
+    "runtime_steps": {
+      "campus-wiring-dc8b5c3b6b86": [
+        {
+          "label": "issue fresh disposable TLS certificates",
+          "exit_code": 0,
+          "duration_ms": 1917.085,
+          "expected": 0
+        },
+        {
+          "label": "inventory network IDs",
+          "exit_code": 0,
+          "duration_ms": 338.199,
+          "expected": 0
+        },
+        {
+          "label": "inventory occupied prefixes",
+          "exit_code": 0,
+          "duration_ms": 949.036,
+          "expected": 0
+        },
+        {
+          "label": "create owned internal HTTPS proxy",
+          "exit_code": 0,
+          "duration_ms": 776.483,
+          "expected": 0
+        },
+        {
+          "label": "validate exact current9/7-role formal Compose",
+          "exit_code": 0,
+          "duration_ms": 1078.191,
+          "expected": 0
+        },
+        {
+          "label": "start independent formal MySQL",
+          "exit_code": 0,
+          "duration_ms": 24425.172,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 5676.462,
+          "expected": 0
+        },
+        {
+          "label": "exact current9 admin validates restored checkpoint",
+          "exit_code": 0,
+          "duration_ms": 1828.891,
+          "expected": 0
+        },
+        {
+          "label": "start audited current9 HTTPS/real gateway in bounded resources",
+          "exit_code": 0,
+          "duration_ms": 17769.827,
+          "expected": 0
+        },
+        {
+          "label": "resolve formal frontend",
+          "exit_code": 0,
+          "duration_ms": 547.86,
+          "expected": 0
+        },
+        {
+          "label": "resolve loopback HTTPS",
+          "exit_code": 0,
+          "duration_ms": 192.03,
+          "expected": 0
+        },
+        {
+          "label": "apply own exact HTTPS origin",
+          "exit_code": 0,
+          "duration_ms": 8314.157,
+          "expected": 0
+        },
+        {
+          "label": "resolve actual formal service instances",
+          "exit_code": 0,
+          "duration_ms": 534.347,
+          "expected": 0
+        },
+        {
+          "label": "inspect only own formal resources",
+          "exit_code": 0,
+          "duration_ms": 243.251,
+          "expected": 0
+        },
+        {
+          "label": "inventory network IDs",
+          "exit_code": 0,
+          "duration_ms": 197.091,
+          "expected": 0
+        },
+        {
+          "label": "inventory occupied prefixes",
+          "exit_code": 0,
+          "duration_ms": 414.822,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 527.199,
+          "expected": 0
+        },
+        {
+          "label": "validate audited classroom overlays",
+          "exit_code": 0,
+          "duration_ms": 537.805,
+          "expected": 0
+        },
+        {
+          "label": "reject missing candidate tables",
+          "exit_code": 2,
+          "duration_ms": 3742.121,
+          "expected": 2
+        },
+        {
+          "label": "install assistant-install with candidate offline admin",
+          "exit_code": 0,
+          "duration_ms": 2235.311,
+          "expected": 0
+        },
+        {
+          "label": "install assignment-grading-install with candidate offline admin",
+          "exit_code": 0,
+          "duration_ms": 2163.463,
+          "expected": 0
+        },
+        {
+          "label": "install grade-review-install with candidate offline admin",
+          "exit_code": 0,
+          "duration_ms": 2035.843,
+          "expected": 0
+        },
+        {
+          "label": "reject missing public audit tables",
+          "exit_code": 2,
+          "duration_ms": 3451.349,
+          "expected": 2
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 843.593,
+          "expected": 0
+        },
+        {
+          "label": "reject missing backend MCP token",
+          "exit_code": 2,
+          "duration_ms": 3737.5,
+          "expected": 2
+        },
+        {
+          "label": "reject missing independent MCP token",
+          "exit_code": 2,
+          "duration_ms": 3346.674,
+          "expected": 2
+        },
+        {
+          "label": "start audited classroom, real tool and same-origin frontend",
+          "exit_code": 0,
+          "duration_ms": 19463.324,
+          "expected": 0
+        },
+        {
+          "label": "resolve owned audited classroom instances",
+          "exit_code": 0,
+          "duration_ms": 587.913,
+          "expected": 0
+        },
+        {
+          "label": "inspect owned audited classroom",
+          "exit_code": 0,
+          "duration_ms": 220.729,
+          "expected": 0
+        },
+        {
+          "label": "inspect the owned tool network",
+          "exit_code": 0,
+          "duration_ms": 185.109,
+          "expected": 0
+        },
+        {
+          "label": "inspect gateway network isolation",
+          "exit_code": 0,
+          "duration_ms": 203.73,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 699.868,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 686.527,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 608.555,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 635.304,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 604.72,
+          "expected": 0
+        },
+        {
+          "label": "bounded formal owned SQL",
+          "exit_code": 0,
+          "duration_ms": 576.951,
+          "expected": 0
+        },
+        {
+          "label": "stop only MCP",
+          "exit_code": 0,
+          "duration_ms": 964.543,
+          "expected": 0
+        },
+        {
+          "label": "check graceful MCP exit",
+          "exit_code": 0,
+          "duration_ms": 244.44,
+          "expected": 0
+        },
+        {
+          "label": "restart only MCP",
+          "exit_code": 0,
+          "duration_ms": 5856.056,
+          "expected": 0
+        },
+        {
+          "label": "reconcile all four isolated generation attempts",
+          "exit_code": 0,
+          "duration_ms": 4123.978,
+          "expected": 0
+        },
+        {
+          "label": "collect closed model-gateway observations",
+          "exit_code": 0,
+          "duration_ms": 1757.099,
+          "expected": 0
+        },
+        {
+          "label": "collect closed backend observations",
+          "exit_code": 0,
+          "duration_ms": 1947.088,
+          "expected": 0
+        },
+        {
+          "label": "remove only own formal test project and test volume",
+          "exit_code": 0,
+          "duration_ms": 7535.863,
+          "expected": 0
+        },
+        {
+          "label": "verify exact owned formal proxy",
+          "exit_code": 0,
+          "duration_ms": 178.878,
+          "expected": 0
+        },
+        {
+          "label": "remove exact owned formal proxy",
+          "exit_code": 0,
+          "duration_ms": 385.577,
+          "expected": 0
+        }
+      ]
+    }
+  },
+  "run": {
+    "run_id": "0adcde78e739",
+    "exit_code": 0,
+    "synthetic_wallets": [
+      {
+        "settled_chat": 4,
+        "synthetic_charge_micro_cny": 720,
+        "held": 0,
+        "real_provider_calls": 0
+      }
+    ],
+    "cleanup": [
+      {
+        "project": "campus-wiring-dc8b5c3b6b86",
+        "ok": true
+      }
+    ],
+    "classroom_scans": {
+      "backend": {
+        "image_id": "sha256:9d5c627c9db68d8fd1589b7011b7e1143e9aea4c233eba9b57659c848837be95",
+        "linux_config": "sha256:1e51052481366f5c24053a1210b71d6c9c62f13ecfddafb1fd0e88350bf0f585",
+        "high_critical": 0,
+        "report_sha256": "951a71d944716486e92f0c85cad54a7ea2cae18ebe5268f1c221313ae4985c81"
+      },
+      "admin": {
+        "image_id": "sha256:229ea143847def7f710a0237c08fdc938a481eb44419a4297aca6f0e6d0a56c9",
+        "linux_config": "sha256:a57034b12f93ea905e8acf9d90fed95843b445e0ed36e273105bef63e4e9dae8",
+        "high_critical": 0,
+        "report_sha256": "10135902b101ff7e563e05bebd376c5e051819a55d018c4bc2b960131b33b34b"
+      },
+      "frontend": {
+        "image_id": "sha256:023825505ab883680c911b916085735bc69c240d9230c01350a48058cf0194c6",
+        "linux_config": "sha256:f547c7955dad1ab4f732b95697d8aa490fedf20bd9ac04b751f4b1fbc2e68aa3",
+        "high_critical": 0,
+        "report_sha256": "86bcdd07625ef09d6be38a0411867b39c6777a00098d2fc54f9cac6dca331dc5"
+      },
+      "mcp": {
+        "image_id": "sha256:51e8c378d3e54781cc7d68b346cdbbb791b6e1bd11dee11e5223a536a254ae92",
+        "linux_config": "sha256:475237091ce077c5c8a9bc9c6f337c151fbbf98004ded2f27c65d6e6d013c3d0",
+        "high_critical": 0,
+        "report_sha256": "a616a82011368e9e9b654503fb3c6123592bda0e639356fbfb9be184d0e9eef9"
+      },
+      "model-gateway": {
+        "image_id": "sha256:f54e3c14db8b809640c31ec5a1cfde86615c98a15ac430176f67ff1d56c1efc6",
+        "linux_config": "sha256:2524464eea6ba287734224d05a690f04856113ca2109aaa29a3b54f4cb0722be",
+        "high_critical": 0,
+        "report_sha256": "0e8ecc8a31292244d68afae6754b620bc1bc366d8b5233ea4f418cd91c21e2cc"
+      }
+    },
+    "retained_unchanged": [
+      {
+        "role": "mysql",
+        "image_id": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+        "report_sha256": "407ccae805efc165b68e3da1a1f3ee0002bad9afcd3f0c4fea779fa19438995f"
+      },
+      {
+        "role": "document-parser",
+        "image_id": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+        "report_sha256": "d60d71a95f86b74d5682e78bc2e0306a60de16ee5923c9d5272f64f7734cc78c"
+      },
+      {
+        "role": "document-ocr",
+        "image_id": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+        "report_sha256": "e391bf8cf0fc005baf5363e654754d27707ac526ea4e3fd3ffe3db52a8940181"
+      }
+    ]
+  },
+  "source_sha256": [
+    {
+      "file": "scripts/run-local-delivery-drill.mjs",
+      "sha256": "905e52dae15f17172ab6f3a26804e64ef0c41a1b34ece6c7e10c98cd5d2e4e52"
+    },
+    {
+      "file": "scripts/local_delivery_drill.py",
+      "sha256": "153bf885dd2589b6795254f9a5758822b5ddffad194868128570d4bc190f1769"
+    },
+    {
+      "file": "scripts/local_delivery_classroom.py",
+      "sha256": "d43215830189d49bf112c1abfa96e5c3d9e1d66ff230c47ceb9bd62684b6e333"
+    },
+    {
+      "file": "scripts/local_delivery_generation.py",
+      "sha256": "d7f768ddb61786bdddfe825dc82d0240573c5391d1133eabc0cbd16d4fa518db"
+    },
+    {
+      "file": "compose.assistant.yaml",
+      "sha256": "14fafb8627b7038e2461905de3d9ca38ef30875327aaf6c2b0075f9217739a94"
+    },
+    {
+      "file": "compose.classroom-tools.yaml",
+      "sha256": "6eff2f11e0397565d75330328c1c214e06779c3e52ac2a790fd83638155c9292"
+    },
+    {
+      "file": "compose.audited-classroom.yaml",
+      "sha256": "7409fe2ac7e8db314cd411742cf2bac2672a40a768fa2c939df56fd7df8e2c80"
+    },
+    {
+      "file": "docs/contracts/assistant-v1/deepseek-flash.profile.json",
+      "sha256": "895de6056d196592ac2e5cae6288907f69627c6443f31b8c20241f7dc8450f92"
+    }
+  ]
+}

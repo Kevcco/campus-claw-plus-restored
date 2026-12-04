@@ -1,0 +1,19 @@
+{
+  "owner": "小张",
+  "status": "frozen-explicit-component",
+  "date": "2026-11-18",
+  "authority": "用户授权chat和embedding合计人民币20元，当前组件不接默认服务或付费请求",
+  "currency": "CNY",
+  "money_units_per_yuan": 1000000,
+  "maximum_limit_units": 20000000,
+  "services": ["chat", "embedding"],
+  "ledger": "单个私有SQLite文件，显式一次初始化，不按服务/进程/密钥重置；后续缺失/损坏/配置不一致拒绝",
+  "transaction": "BEGIN IMMEDIATE，WAL/FULL，聚合已结算+所有预留不得超过固定限额",
+  "attempt": "prepared预留后，send授权至多一次；重复attempt一律拒绝，真实调用前持久标记sent",
+  "uncertain": "进程崩溃、超时、5xx或无可验证账单保持全额预留，不按时间自动释放或重试",
+  "release": "仅prepared允许明确取消；sent/unknown必须实际账单结算",
+  "receipt": "仅非负整数CNY微元、至多一次；超出预留如实记实际费用并永久阻断新调用，不隐瞒超支",
+  "pricing_boundary": "调用方必须先证明输入/输出/价格/币种换算的费用上界；本账本不代替供应商报价或账户消费限额",
+  "data": "仅随机attempt标识、服务枚举、预留和费用/状态；不存提示词、答案、URL、模型密钥或学生标识",
+  "runtime_activation": false
+}

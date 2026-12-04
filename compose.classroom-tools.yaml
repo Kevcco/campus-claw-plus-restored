@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build:
+      args:
+        CAMPUS_LEARNING_UI: "1"
+    volumes:
+      - ./deploy/identity/learning-nginx.conf.template:/etc/nginx/templates/nginx.conf.template:ro
+  backend:
+    command: ["--classroom-tools"]
+    env_file:
+      - ${MCP_PRIVATE_DIR:?Provide MCP_PRIVATE_DIR}/mcp.env
+    environment:
+      MCP_SERVICE_IP: ${MCP_SERVICE_IP:?Provide MCP_SERVICE_IP}
+      MCP_ENABLED_CLASS_ID: ${MCP_ENABLED_CLASS_ID:?Provide MCP_ENABLED_CLASS_ID}
+    networks:
+      - classroom_tools
+  mcp:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.mcp
+    env_file:
+      - ${MCP_PRIVATE_DIR:?Provide MCP_PRIVATE_DIR}/mcp.env
+    networks:
+      classroom_tools:
+        ipv4_address: ${MCP_SERVICE_IP:?Provide MCP_SERVICE_IP}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 5s
+
+networks:
+  classroom_tools:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${MCP_NETWORK_SUBNET:?Provide MCP_NETWORK_SUBNET}

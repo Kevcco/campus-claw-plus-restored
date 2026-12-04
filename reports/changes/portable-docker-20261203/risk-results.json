@@ -1,0 +1,1252 @@
+{
+  "schema": 1,
+  "run_id": "campus-risk-45ef3b53450e",
+  "started_utc": "2026-12-03T06:39:42.521354+00:00",
+  "command": "python scripts/campus.py check",
+  "success": true,
+  "model_calls": 0,
+  "limits": {
+    "go_mib": 1536,
+    "mysql_mib": 1024,
+    "cpu_each": 2,
+    "swap_extra_mib": 0,
+    "docker_stop_mib": 1536,
+    "host_stop_mib": 1024,
+    "total_timeout_seconds": 600
+  },
+  "workload_limits": {
+    "concurrency": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "warmup_seconds": 2,
+    "measure_seconds": 15,
+    "p95_ms": 2000,
+    "p99_ms": 5000,
+    "errors": 0
+  },
+  "phases": [
+    {
+      "name": "prep",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "oom_killed": false
+    }
+  ],
+  "cleanup": [
+    {
+      "resource": "campus-risk-45ef3b53450e-prep",
+      "removed": true
+    },
+    {
+      "resource": "campus-risk-45ef3b53450e-run",
+      "removed": true
+    },
+    {
+      "resource": "campus-risk-45ef3b53450e-db",
+      "removed": true
+    },
+    {
+      "resource": "campus-risk-45ef3b53450e-cache",
+      "removed": true
+    },
+    {
+      "resource": "campus-risk-45ef3b53450e",
+      "removed": true
+    }
+  ],
+  "guard_selftests": {
+    "exit_code": 0,
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+  },
+  "admission": {
+    "docker_available_mib": 6001,
+    "docker_total_mib": 7803,
+    "host_available_mib": 2230,
+    "host_total_mib": 16108,
+    "running_containers": 8
+  },
+  "mysql_image": "sha256:f64d6930682636487a66e2faf95f2a833eb6956eebf2c081c8597501cc14d334",
+  "mysql_source_sha256": "8345e2b4fb62d40e4f1022d9459265459e3a422ce1972f9c10de4c775a5f1768",
+  "preparation_seconds": 2.463,
+  "go_image": "golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf",
+  "source_hashes": {
+    "backend/internal/integration/risk_load_test.go": "70b86bfbca77298d6b9ef6a61eda255940f0702438de6e6e5acda4b44d87167a",
+    "backend/internal/integration/assignment_business_test.go": "1ced281b11cece55221e2bef9a674f75be542515eba326864a27a2fac5573c92",
+    "backend/internal/integration/identity_test.go": "8e382fa40850af50682dc6ac7d8c3e063ab23ed357c7102b3b48d8e0bdd6480f",
+    "backend/internal/integration/fixture/main.go": "1abb1b14dfa13878c1c3eb939c358598d2c5d23fa60064c1f4af1f81eb60bf8e",
+    "scripts/verify_risk.py": "9625d471bc157f906c90f968cfc67f6ee1a2fb702e30fde83ea6c00959949dbc",
+    "scripts/verify-risk.mjs": "3a153f22a99e114783ba31114e66d8f502868abed6b42c2f42ad7af931d1f544",
+    "scripts/test_verify_risk.py": "4008247f68bc602a31cc7f49c91fee38e45482126abb1c5820b69c11d3c866a6",
+    "scripts/portable_support.py": "85efc05864dafa4d490048e3d57e185213c0648139dc9f6eb77a5eb25775be92",
+    "scripts/portable_images.py": "a2b80126854a2a170668c0345ba7330b59eae5541bee6f9f05781225bac8e9e3",
+    "scripts/campus.py": "0521e3d4930555982c7a2498c4b01ae8446ac6bc2fb114b46af786599612a6ba",
+    "deploy/identity/mysql/Dockerfile": "8345e2b4fb62d40e4f1022d9459265459e3a422ce1972f9c10de4c775a5f1768"
+  },
+  "passed_tests": [
+    "TestATRealHTTPAuthorizationInputsAndIdempotency",
+    "TestATBusinessWritePointRollbackAndControlledDeadline",
+    "TestRiskHistogramBoundaries",
+    "TestRiskBoundedHTTPSLoad"
+  ],
+  "load": {
+    "closed_loop": true,
+    "go_version": "go1.27.4",
+    "gomaxprocs": 2,
+    "histogram_resolution_ms": 1,
+    "log_sink": "discard only in load fixture",
+    "measurement_seconds": 15,
+    "model_calls": 0,
+    "passed": true,
+    "schema": 1,
+    "stages": [
+      {
+        "concurrency": 25,
+        "elapsed_seconds": 15.042014021,
+        "scheduled_seconds": 15,
+        "total": {
+          "requests": 9202,
+          "errors": 0,
+          "error_rate": 0,
+          "rps": 611.753185919996,
+          "p50_ms": 40,
+          "p95_ms": 76,
+          "p99_ms": 93,
+          "max_ms": 134.524
+        },
+        "cases": {
+          "cross-class-denied": {
+            "requests": 2300,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 152.90505625037935,
+            "p50_ms": 17,
+            "p95_ms": 37,
+            "p99_ms": 49,
+            "max_ms": 95.309
+          },
+          "idempotent-replay": {
+            "requests": 2304,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 153.17097808733655,
+            "p50_ms": 62,
+            "p95_ms": 89,
+            "p99_ms": 104,
+            "max_ms": 134.524
+          },
+          "own-submission": {
+            "requests": 2299,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 152.83857579114007,
+            "p50_ms": 40,
+            "p95_ms": 61,
+            "p99_ms": 78,
+            "max_ms": 97.055
+          },
+          "own-task": {
+            "requests": 2299,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 152.83857579114007,
+            "p50_ms": 40,
+            "p95_ms": 62,
+            "p99_ms": 75,
+            "max_ms": 123.128
+          }
+        },
+        "burst_requests": 25,
+        "burst_errors": 0,
+        "burst_table_delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rows_unchanged_during_load": true,
+        "go_heap_alloc_bytes": 13206712,
+        "passed": true
+      },
+      {
+        "concurrency": 50,
+        "elapsed_seconds": 15.064282747,
+        "scheduled_seconds": 15,
+        "total": {
+          "requests": 9286,
+          "errors": 0,
+          "error_rate": 0,
+          "rps": 616.4249673187577,
+          "p50_ms": 73,
+          "p95_ms": 164,
+          "p99_ms": 222,
+          "max_ms": 364.095
+        },
+        "cases": {
+          "cross-class-denied": {
+            "requests": 2321,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 154.07305073732894,
+            "p50_ms": 46,
+            "p95_ms": 119,
+            "p99_ms": 167,
+            "max_ms": 257.676
+          },
+          "idempotent-replay": {
+            "requests": 2322,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 154.1394329220499,
+            "p50_ms": 110,
+            "p95_ms": 202,
+            "p99_ms": 265,
+            "max_ms": 364.095
+          },
+          "own-submission": {
+            "requests": 2320,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 154.00666855260798,
+            "p50_ms": 68,
+            "p95_ms": 145,
+            "p99_ms": 191,
+            "max_ms": 290.932
+          },
+          "own-task": {
+            "requests": 2323,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 154.20581510677084,
+            "p50_ms": 70,
+            "p95_ms": 142,
+            "p99_ms": 182,
+            "max_ms": 291.137
+          }
+        },
+        "burst_requests": 50,
+        "burst_errors": 0,
+        "burst_table_delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rows_unchanged_during_load": true,
+        "go_heap_alloc_bytes": 17006992,
+        "passed": true
+      },
+      {
+        "concurrency": 100,
+        "elapsed_seconds": 15.130777647,
+        "scheduled_seconds": 15,
+        "total": {
+          "requests": 8534,
+          "errors": 0,
+          "error_rate": 0,
+          "rps": 564.0159547048825,
+          "p50_ms": 154,
+          "p95_ms": 388,
+          "p99_ms": 525,
+          "max_ms": 928.276
+        },
+        "cases": {
+          "cross-class-denied": {
+            "requests": 2137,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 141.23530527353338,
+            "p50_ms": 117,
+            "p95_ms": 334,
+            "p99_ms": 448,
+            "max_ms": 723.217
+          },
+          "idempotent-replay": {
+            "requests": 2137,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 141.23530527353338,
+            "p50_ms": 219,
+            "p95_ms": 478,
+            "p99_ms": 627,
+            "max_ms": 928.276
+          },
+          "own-submission": {
+            "requests": 2131,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 140.83876253528294,
+            "p50_ms": 142,
+            "p95_ms": 345,
+            "p99_ms": 462,
+            "max_ms": 755.745
+          },
+          "own-task": {
+            "requests": 2129,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 140.70658162253278,
+            "p50_ms": 141,
+            "p95_ms": 338,
+            "p99_ms": 463,
+            "max_ms": 700.728
+          }
+        },
+        "burst_requests": 100,
+        "burst_errors": 0,
+        "burst_table_delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rows_unchanged_during_load": true,
+        "go_heap_alloc_bytes": 47334288,
+        "passed": true
+      },
+      {
+        "concurrency": 200,
+        "elapsed_seconds": 15.231381534,
+        "scheduled_seconds": 15,
+        "total": {
+          "requests": 9124,
+          "errors": 0,
+          "error_rate": 0,
+          "rps": 599.0264231536122,
+          "p50_ms": 282,
+          "p95_ms": 750,
+          "p99_ms": 1038,
+          "max_ms": 1998.748
+        },
+        "cases": {
+          "cross-class-denied": {
+            "requests": 2285,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 150.01922149342437,
+            "p50_ms": 231,
+            "p95_ms": 677,
+            "p99_ms": 938,
+            "max_ms": 1595.082
+          },
+          "idempotent-replay": {
+            "requests": 2290,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 150.347491124701,
+            "p50_ms": 403,
+            "p95_ms": 875,
+            "p99_ms": 1193,
+            "max_ms": 1998.748
+          },
+          "own-submission": {
+            "requests": 2276,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 149.4283361571264,
+            "p50_ms": 257,
+            "p95_ms": 673,
+            "p99_ms": 911,
+            "max_ms": 1305.723
+          },
+          "own-task": {
+            "requests": 2273,
+            "errors": 0,
+            "error_rate": 0,
+            "rps": 149.23137437836044,
+            "p50_ms": 256,
+            "p95_ms": 703,
+            "p99_ms": 903,
+            "max_ms": 1181.324
+          }
+        },
+        "burst_requests": 200,
+        "burst_errors": 0,
+        "burst_table_delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rows_unchanged_during_load": true,
+        "go_heap_alloc_bytes": 95920688,
+        "passed": true
+      }
+    ],
+    "warmup_seconds": 2,
+    "workload": "HTTPS/TLS real auth and MySQL; 25% each own submission, own task, denied cross-class, idempotent replay"
+  },
+  "source_unchanged": true,
+  "final_container_states": [
+    {
+      "name": "campus-risk-45ef3b53450e-run",
+      "oom_killed": false,
+      "exit_code": 0
+    },
+    {
+      "name": "campus-risk-45ef3b53450e-db",
+      "oom_killed": false,
+      "exit_code": 0
+    }
+  ],
+  "original_containers_unchanged": true,
+  "running_after": 8,
+  "cleanup_errors": [],
+  "samples": [
+    {
+      "seconds": 1.154,
+      "docker_available_mib": 6012,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2216,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 27922432,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 31686656,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.671,
+      "docker_available_mib": 5799,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1919,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 201764864,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 8.195,
+      "docker_available_mib": 6019,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2005,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 170934272,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 11.684,
+      "docker_available_mib": 6010,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1980,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 204623872,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 15.157,
+      "docker_available_mib": 6028,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1932,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 154992640,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 18.616,
+      "docker_available_mib": 6017,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1990,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 162254848,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 22.086,
+      "docker_available_mib": 5948,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1969,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 275992576,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 336658432,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 25.548,
+      "docker_available_mib": 6016,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1903,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 269316096,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 350347264,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 29.045,
+      "docker_available_mib": 6007,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1811,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 294760448,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 398938112,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 32.508,
+      "docker_available_mib": 6018,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1849,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 312455168,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 398938112,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 35.993,
+      "docker_available_mib": 5977,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1802,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 405561344,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 422932480,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 39.466,
+      "docker_available_mib": 6016,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2161,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-prep",
+          "current_bytes": 387026944,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 460701696,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 44.867,
+      "docker_available_mib": 5888,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2090,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 152465408,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 156217344,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 13332480,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 17063936,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 48.526,
+      "docker_available_mib": 5813,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2022,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 234942464,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 238321664,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 13164544,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 17530880,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 52.162,
+      "docker_available_mib": 6015,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1985,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 26456064,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 255537152,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 13479936,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 17715200,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 55.799,
+      "docker_available_mib": 5774,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1990,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 231550976,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 255537152,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 61448192,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 65916928,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 59.435,
+      "docker_available_mib": 5697,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1932,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 290263040,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 294039552,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 67883008,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 71614464,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 63.137,
+      "docker_available_mib": 5730,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1955,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 298287104,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 302788608,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 32677888,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 66.805,
+      "docker_available_mib": 5722,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1960,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 298823680,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 303190016,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 35422208,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 70.443,
+      "docker_available_mib": 5728,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1979,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299175936,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 303304704,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 35213312,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 74.073,
+      "docker_available_mib": 5732,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1976,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299581440,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 303304704,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 35221504,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 77.711,
+      "docker_available_mib": 5730,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1975,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 298942464,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 303304704,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 36188160,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 81.385,
+      "docker_available_mib": 5723,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1972,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299122688,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304431104,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 38412288,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 85.067,
+      "docker_available_mib": 5707,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1992,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299515904,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304431104,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 42954752,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 88.731,
+      "docker_available_mib": 5720,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1990,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299843584,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304431104,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 43438080,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 92.384,
+      "docker_available_mib": 5708,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2022,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299143168,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304431104,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 43454464,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 96.032,
+      "docker_available_mib": 5720,
+      "docker_total_mib": 7803,
+      "host_available_mib": 2019,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299507712,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304500736,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 43184128,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 99.765,
+      "docker_available_mib": 5707,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1977,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300363776,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304500736,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 57446400,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 103.573,
+      "docker_available_mib": 5707,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1846,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299446272,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304500736,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 56651776,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 107.314,
+      "docker_available_mib": 5701,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1742,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300318720,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304500736,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 63086592,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 111.167,
+      "docker_available_mib": 5698,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1695,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299761664,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304500736,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 63836160,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 114.833,
+      "docker_available_mib": 5699,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1660,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300613632,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304611328,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 63909888,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 78176256,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 118.613,
+      "docker_available_mib": 5679,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1749,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299847680,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304611328,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 78372864,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 82223104,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 122.289,
+      "docker_available_mib": 5640,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1667,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300060672,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304926720,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 114716672,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 119681024,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 125.951,
+      "docker_available_mib": 5650,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1667,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300371968,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304926720,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 115630080,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 120172544,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 129.624,
+      "docker_available_mib": 5642,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1687,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 301174784,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304926720,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 127983616,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 132812800,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 133.349,
+      "docker_available_mib": 5624,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1684,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 300519424,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304926720,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        {
+          "name": "campus-risk-45ef3b53450e-run",
+          "current_bytes": 128045056,
+          "limit_bytes": 1610612736,
+          "peak_bytes": 132812800,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    },
+    {
+      "seconds": 136.916,
+      "docker_available_mib": 5747,
+      "docker_total_mib": 7803,
+      "host_available_mib": 1683,
+      "host_total_mib": 16108,
+      "containers": [
+        {
+          "name": "campus-risk-45ef3b53450e-db",
+          "current_bytes": 299974656,
+          "limit_bytes": 1073741824,
+          "peak_bytes": 304926720,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 139.824,
+  "finished_utc": "2026-12-03T06:42:04.811148+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,270 @@
+{
+  "date_local": "2026-11-23",
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "31239b58c4407516461cf63a0b5e2a901831263c53175d6c1297bb84e1f830a5"
+  },
+  "source_stable": true,
+  "probe": {
+    "scope": "Isolated existing MySQL integration case; versions 1 through 9 checked with default drift and restoration at every version; AT phases measured on a temporary go test overlay",
+    "phases": {
+      "connect": 11,
+      "migrations": 5060,
+      "seed": 269,
+      "sessions": 223
+    },
+    "cleanup": [
+      true,
+      true,
+      true
+    ],
+    "exit_code": 0,
+    "test_ms": 5830,
+    "statements": [
+      {
+        "kind": "other",
+        "count": 223,
+        "ms": 2193
+      },
+      {
+        "kind": "ddl",
+        "count": 39,
+        "ms": 1947
+      },
+      {
+        "kind": "definition",
+        "count": 457,
+        "ms": 162
+      }
+    ],
+    "versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "source_sha256": "708988b374f2c69d8c85e80341bf338c9df24a1f94d7a4133aa4aa92767c8937"
+  },
+  "manifest_sql_files": 18,
+  "mysql_regression": {
+    "stage": {
+      "name": "original real MySQL regression",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 427800
+    },
+    "integration_cases": 39,
+    "integration_seconds": 121.305,
+    "mysql": "8.4.13",
+    "interruption_boundaries": 12,
+    "independent_schema_restores": [
+      8,
+      9
+    ],
+    "restore_ms": 21621,
+    "cleanup": [
+      {
+        "name": "remove test container and its anonymous volume",
+        "exit_code": 0
+      },
+      {
+        "name": "remove test network",
+        "exit_code": 0
+      },
+      {
+        "name": "remove only own MySQL image tag",
+        "exit_code": 0
+      }
+    ],
+    "source_unchanged": true
+  },
+  "gate": {
+    "time": "2026-11-23T04:41:58.327Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 591867
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "storage": [
+    {
+      "name": "check:document-storage-contract",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 55338
+    },
+    {
+      "name": "check:ocr-revisions",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 43138
+    },
+    {
+      "name": "check:ocr-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 83222
+    },
+    {
+      "name": "check:ocr-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 51425
+    },
+    {
+      "name": "check:ocr-image-storage",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 50517
+    },
+    {
+      "name": "check:ocr-image-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 76311
+    },
+    {
+      "name": "check:ocr-image-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 50773
+    }
+  ],
+  "post_storage": {
+    "start": "2026-11-23T04:39:00.284Z",
+    "finished": "2026-11-23T04:41:58.256Z",
+    "concurrency": 2,
+    "original_checks": [
+      "check:model-budget",
+      "check:ocr-service",
+      "check:semantic-source",
+      "check:semantic-evaluation",
+      "check:embedding-component",
+      "check:semantic-probe",
+      "check:development-calibration",
+      "check:semantic-contract"
+    ],
+    "dispatch_order": [
+      "check:semantic-contract",
+      "check:model-budget",
+      "check:embedding-component",
+      "check:ocr-service",
+      "check:semantic-probe",
+      "check:development-calibration",
+      "check:semantic-source",
+      "check:semantic-evaluation"
+    ],
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check:semantic-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 177960
+      },
+      {
+        "name": "check:model-budget",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 164174
+      }
+    ],
+    "notRun": [
+      "check:embedding-component",
+      "check:ocr-service",
+      "check:semantic-probe",
+      "check:development-calibration",
+      "check:semantic-source",
+      "check:semantic-evaluation"
+    ]
+  },
+  "simulated_budget_groups": [
+    {
+      "name": "normal-0",
+      "exitCode": 0,
+      "durationMs": 141753,
+      "reason": "passed"
+    },
+    {
+      "name": "normal-1",
+      "exitCode": 124,
+      "durationMs": 150717,
+      "reason": "timeout"
+    }
+  ],
+  "separate_dependency_audit": [
+    {
+      "name": "audit",
+      "exitCode": 1,
+      "reason": "failed",
+      "signal": null,
+      "durationMs": 11475
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 10351
+    }
+  ],
+  "model_provider_requests": 0,
+  "evidence": {
+    "backend/internal/migrations/structure.go": "708988b374f2c69d8c85e80341bf338c9df24a1f94d7a4133aa4aa92767c8937",
+    "backend/internal/migrations/manifest.json": "b78fc171f518b697287d9ebb6dce36f304c44ef2eba0b818368eb8a1c26a3424",
+    "reports/changes/10/C/local-public-audit-gate/before/structure.go.txt": "0465343f2948a59b05179b2bd540ad048b661107779b123bdbfcfa287e2dcc90",
+    "scripts/public-audit-history.mjs": "23379307309e3ffee9a96be83100b084f16d456e3968074b6ef944fa0eae1920",
+    "scripts/semantic-formal-preparation.test.mjs": "a014ef3016c2fe13b208eb0f99f49304cafce961704b85b3e486f66d7c1378f6",
+    "output/delivery-gate/migration-catalogue-1795407993894/probe.mjs": "e612dcacd538f8a5d8d89aec774bae0c5b8f723275daaedf89836774c6044deb",
+    "output/delivery-gate/migration-catalogue-1795407993894/probe.txt": "892c02c399331844a9ad4c7db0fca062140cb6f9caf58af009d27f583a05a811",
+    "output/delivery-gate/migration-catalogue-1795407993894/sql-timing.json": "422469cf4f37ab43eed74e8efc8b2c492baca48401e043b888d65941dbf2670d",
+    "output/delivery-gate/audit54-20261123-123035/gate-results.json": "939b1b3fba363c531658f320b0bd27229051b28e159dbe22cfc8c350d3c9d915",
+    "output/delivery-gate/audit54-20261123-123035/mysql-stage.json": "c2a4cc9a459a9475126ffb1d827d103cce93d31779e1473a28a8f7b6153a1c2d",
+    "output/identity/results.json": "5e3ce8f836f917628100a30a964e49567115d1afa5487ceb1946e3577b29eb3a",
+    "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\semantic-migration\\campus-semantic-migration-d42fa33bc506/results.json": "884df284d55d9150a17f6db96fd1e1c81196bf10ee8af3877540a46fb702046e"
+  },
+  "separate_simulated_budget": {
+    "stage": {
+      "name": "simulated budget lifecycle",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 184046
+    },
+    "cases": 10,
+    "broken_guard_exit": 1,
+    "restored_guard_exit": 0,
+    "normal_groups_ms": [
+      132372,
+      146987
+    ],
+    "receipt": "output/model-budget-lifecycle/check-c9203b7c81c1/results.json"
+  }
+}

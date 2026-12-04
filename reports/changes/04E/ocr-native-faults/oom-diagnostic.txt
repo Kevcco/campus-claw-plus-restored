@@ -1,0 +1,7 @@
+{"request_id": "ece61ef3ef5a46b68567788a072235be", "path": "/internal/ocr", "status": 422, "duration_ms": 1906}
+{"diagnostic": "native fault response", "mode": "oom", "status": 422, "result": {"status": "failed", "reason": "corrupt"}, "oom_kills": 1}
+Traceback (most recent call last):
+  File "/runtime/fault_test.py", line 13, in <module>
+    assert (r.status,result.get('reason'))==expected,(r.status,result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (422, {'status': 'failed', 'reason': 'corrupt'})

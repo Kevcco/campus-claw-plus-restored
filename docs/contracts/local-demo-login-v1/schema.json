@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.local/contracts/local-demo-login-v1/schema.json",
+  "$defs": {
+    "Login": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "remember_device"
+      ],
+      "properties": {
+        "alias": {
+          "type": "string",
+          "enum": [
+            "student",
+            "student-b",
+            "teacher",
+            "teacher-b"
+          ]
+        },
+        "remember_device": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aliases"
+      ],
+      "properties": {
+        "aliases": {
+          "const": [
+            "student",
+            "student-b",
+            "teacher",
+            "teacher-b"
+          ]
+        }
+      }
+    }
+  }
+}

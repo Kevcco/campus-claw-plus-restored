@@ -1,0 +1,96 @@
+{
+  "success": true,
+  "origin": "https://localhost:32821/app",
+  "scope": "Existing two P1 changes; new product-journey proposal remains parked",
+  "same_invocation_gate": false,
+  "gate_mode": "same-source-stage-resume",
+  "gate_source_unchanged": true,
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 811083
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 15830
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 165080
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 669391
+    }
+  ],
+  "preserved_failures": [
+    "gate-v1",
+    "gate-v2",
+    "gate-v3",
+    "gate-v4",
+    "gate-v5",
+    "final-artifact-audit-v2",
+    "final-artifact-audit-v3"
+  ],
+  "recovery8_ms": 49110.364,
+  "independent_new_tables_recovery_seconds": 53.77,
+  "process_interruption_seconds": 62.392,
+  "preexisting_logical_snapshot_unchanged": true,
+  "encrypted_backup_bytes": 42865468,
+  "healthy_services": 8,
+  "original_roles_browser": {
+    "success": true,
+    "origin": "https://localhost:32821",
+    "paid_calls": 0,
+    "business_writes": 0,
+    "roles": [
+      "teacher",
+      "student"
+    ]
+  },
+  "cleanup": {
+    "success": true,
+    "own_stack_removed": true,
+    "own_image_tags_removed": 4,
+    "shared_budget_volumes_preserved": true,
+    "private_markers_and_backups_retained": true
+  },
+  "prior_environments": {
+    "success": true,
+    "restored_demos": 58,
+    "restored_previews": 8,
+    "all_running_and_healthy": true,
+    "ids_and_mounts_unchanged": true
+  },
+  "docker_relocation": {
+    "success": true,
+    "database_tables_checked": 63,
+    "budget_unchanged": true,
+    "healthy_services": 8,
+    "storage": "F:\\DockerData\\Docker",
+    "original_D_copy_retained": true,
+    "filesystem_readonly_final_exit": 0
+  },
+  "final_budget": {
+    "total_micro_cny": 20000000,
+    "charged_micro_cny": 1819964,
+    "held_micro_cny": 646752,
+    "available_micro_cny": 17533284,
+    "new_held_micro_cny": 0
+  },
+  "automatic_grading_approved": false,
+  "original_paid_failures_and_unknown_holds_retained": true,
+  "no_staging_commit_or_remote": true
+}

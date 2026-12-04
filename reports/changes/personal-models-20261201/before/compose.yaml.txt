@@ -1,0 +1,291 @@
+name: campus-claw-plus
+services:
+  mysql:
+    build:
+      context: ./deploy/identity/mysql
+    entrypoint:
+      - /bin/sh
+      - /wiring/mysql-entrypoint.sh
+    command:
+      - mysqld
+      - --require-secure-transport=ON
+      - --ssl-ca=/run/mysql-tls/ca.pem
+      - --ssl-cert=/run/mysql-tls/server.pem
+      - --ssl-key=/run/mysql-tls/server.key
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /input/root-password
+    volumes:
+      - type: bind
+        source: ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}
+        target: /input
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./deploy/identity/mysql-entrypoint.sh:/wiring/mysql-entrypoint.sh:ro
+      - mysql-data:/var/lib/mysql
+    tmpfs:
+      - /run/mysql-tls
+      - /docker-entrypoint-initdb.d
+    networks:
+      - data
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - --protocol=tcp
+        - --host=127.0.0.1
+        - --silent
+      interval: 2s
+      timeout: 2s
+      retries: 45
+      start_period: 10s
+    stop_grace_period: 15s
+  admin:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.identity
+      target: admin
+    env_file:
+      - ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/admin.env
+    volumes:
+      - type: bind
+        source: ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/ca.pem
+        target: /fixtures/ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    profiles:
+      - tools
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/backend.env
+      - ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/model-backend.env
+    environment:
+      HTTP_PORT: ${HTTP_PORT:?Fill HTTP_PORT in the root .env}
+      AUTH_TRUSTED_PROXY_CIDRS: ${IDENTITY_PROXY_IP:?Provide IDENTITY_PROXY_IP}/32
+      DOCUMENT_PARSER_URL: ${DOCUMENT_PARSER_URL:?Provide DOCUMENT_PARSER_URL}
+      DOCUMENT_PARSER_TOKEN: ${DOCUMENT_PARSER_TOKEN:?Provide DOCUMENT_PARSER_TOKEN}
+      DOCUMENT_OCR_URL: ${DOCUMENT_OCR_URL:?Provide DOCUMENT_OCR_URL}
+      DOCUMENT_OCR_TOKEN: ${DOCUMENT_OCR_TOKEN:?Provide DOCUMENT_OCR_TOKEN}
+    volumes:
+      - type: bind
+        source: ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/ca.pem
+        target: /fixtures/ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+      - proxy
+      - document_parse
+      - document_ocr
+      - semantic_model
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD
+        - /server
+        - --healthcheck
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  frontend:
+    build:
+      context: ./frontend
+    entrypoint:
+      - /docker-entrypoint.sh
+    command:
+      - nginx
+      - -g
+      - daemon off;
+    environment:
+      IDENTITY_HTTPS_HOST: ${IDENTITY_HTTPS_HOST:?Provide IDENTITY_HTTPS_HOST}
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      NGINX_ENVSUBST_FILTER: ^(IDENTITY_HTTPS_HOST|HTTP_PORT)$$
+      HTTP_PORT: ${HTTP_PORT:?Fill HTTP_PORT in the root .env}
+    ports:
+      - 127.0.0.1:${IDENTITY_HTTPS_PORT:?Provide IDENTITY_HTTPS_PORT}:443
+    volumes:
+      - ./deploy/identity/nginx.conf.template:/etc/nginx/templates/nginx.conf.template:ro
+      - ./deploy/identity/production-proxy.conf.template:/etc/nginx/templates/identity-proxy.conf.template:ro
+      - type: bind
+        source: ${HTTPS_CERT_FILE:?Provide HTTPS_CERT_FILE}
+        target: /run/https/cert.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HTTPS_KEY_FILE:?Provide HTTPS_KEY_FILE}
+        target: /run/https/key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      ingress: {}
+      proxy:
+        ipv4_address: ${IDENTITY_PROXY_IP:?Provide IDENTITY_PROXY_IP}
+        aliases:
+          - ${IDENTITY_HTTPS_HOST:?Provide IDENTITY_HTTPS_HOST}
+    depends_on:
+      backend:
+        condition: service_healthy
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD
+        - nginx
+        - -t
+      interval: 5s
+      timeout: 2s
+      retries: 5
+  document-parser:
+    build:
+      context: ./document-parser
+    entrypoint:
+      - python
+      - -B
+      - -I
+      - /app/server.py
+    environment:
+      DOCUMENT_PARSER_TOKEN: ${DOCUMENT_PARSER_TOKEN:?Provide DOCUMENT_PARSER_TOKEN}
+    networks:
+      - document_parse
+    read_only: true
+    user: 65532:65532
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+    pids_limit: 32
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -B
+        - -I
+        - /app/health.py
+      interval: 2s
+      timeout: 1s
+      retries: 15
+      start_period: 2s
+  document-ocr:
+    build:
+      context: ./output/ocr-default-runtime/production/context-f322fe18275a
+    environment:
+      DOCUMENT_OCR_TOKEN: ${DOCUMENT_OCR_TOKEN:?Provide DOCUMENT_OCR_TOKEN}
+    networks:
+      - document_ocr
+    read_only: true
+    user: 65532:65532
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+    pids_limit: 32
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -B
+        - -I
+        - /app/ocr_health.py
+      interval: 2s
+      timeout: 1s
+      retries: 15
+      start_period: 2s
+  model-gateway:
+    build:
+      context: output/model-gateway-default-runtime/context-e41aa9b09add
+    env_file:
+      - ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/model-gateway.env
+    networks:
+      - semantic_model
+      - semantic_egress
+    read_only: true
+    user: 65532:65532
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1
+    pids_limit: 32
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    volumes:
+      - type: volume
+        source: model-budget
+        target: /ledger
+        volume:
+          nocopy: true
+      - type: volume
+        source: model-binding
+        target: /run/model-budget
+        read_only: true
+        volume:
+          nocopy: true
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -I
+        - -B
+        - /app/gateway_main.py
+        - --probe
+      interval: 2s
+      timeout: 1s
+      retries: 15
+      start_period: 2s
+volumes:
+  mysql-data: {}
+  model-budget:
+    external: true
+    name: campusclaw-model-budget-v1
+  model-binding:
+    external: true
+    name: campusclaw-model-runtime-binding-v1
+networks:
+  ingress:
+    driver: bridge
+  data:
+    internal: true
+  proxy:
+    external: true
+    name: ${IDENTITY_PROXY_NETWORK:?Provide IDENTITY_PROXY_NETWORK}
+  document_parse:
+    internal: true
+  document_ocr:
+    internal: true
+  semantic_model:
+    internal: true
+  semantic_egress:
+    driver: bridge

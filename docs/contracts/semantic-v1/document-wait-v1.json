@@ -1,0 +1,88 @@
+{
+  "status": "user-authorized-document-wait-v1",
+  "date": "2026-11-22",
+  "authorization": "User explicitly accepted proposed document20 seconds; retain query10/public11 and formal p95<=6",
+  "budgets_ms": {
+    "document_model": 20000,
+    "go_rpc_transport_ceiling": 21000,
+    "query_model": 10000,
+    "public_query": 11000,
+    "document_connect": 2000,
+    "query_connect": 500,
+    "health": 3000,
+    "other_business": 5000
+  },
+  "unchanged": [
+    "model",
+    "supplier",
+    "profile",
+    "rank",
+    "quality",
+    "100-question gold",
+    "20CNY",
+    "unknown holds",
+    "query no replay",
+    "original gate caps",
+    "calibration_batch8*n"
+  ],
+  "budget_before": {
+    "charged": 8982,
+    "held": 102400,
+    "available": 19888618,
+    "limit_units": 20000000
+  },
+  "uncertain_retained": 13,
+  "before": [
+    {
+      "path": "model-service/embeddings.py",
+      "snapshot": "reports/changes/04E/document-wait/before-model-service__embeddings.py",
+      "sha256": "17a898c33b5b90e438fda50674277ea615e3e9de2d8ee800849fac470b56554c"
+    },
+    {
+      "path": "model-service/gateway_core.py",
+      "snapshot": "reports/changes/04E/document-wait/before-model-service__gateway_core.py",
+      "sha256": "d5c3607f2c062fbe22cef984847cb9e3a378ab79d64c288ccef634a75e043653"
+    },
+    {
+      "path": "backend/internal/semanticclient/client.go",
+      "snapshot": "reports/changes/04E/document-wait/before-backend__internal__semanticclient__client.go",
+      "sha256": "53d64a2dcc1a340e8e1407d03a7840358376b845921b6e73fb3cc390deb3f12b"
+    },
+    {
+      "path": "backend/internal/semanticclient/client_test.go",
+      "snapshot": "reports/changes/04E/document-wait/before-backend__internal__semanticclient__client_test.go",
+      "sha256": "66d69a9f487f45ff1268e39d5a9ef943b01cfc16ab2183baacd6a9fbc60a3ef0"
+    },
+    {
+      "path": "backend/internal/semanticclient/query_wait_test.go",
+      "snapshot": "reports/changes/04E/document-wait/before-backend__internal__semanticclient__query_wait_test.go",
+      "sha256": "4df0002260114d9cdf8db5ad96e661b6037b590eafe29652dbe79994a368be59"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/runtime.json",
+      "snapshot": "reports/changes/04E/document-wait/before-docs__contracts__semantic-v1__runtime.json",
+      "sha256": "90b22b97ae9d7b9f6170e1eb57e9ec9e35417258c6fe3b0e80bcf91d1c427a8e"
+    },
+    {
+      "path": "docs/contracts/semantic-v1/openapi.private.json",
+      "snapshot": "reports/changes/04E/document-wait/before-docs__contracts__semantic-v1__openapi.private.json",
+      "sha256": "4a8ad16057e17c9efe08c09eb29d949935738d2843810005dc85a61b4749ff4f"
+    },
+    {
+      "path": "compose.yaml",
+      "snapshot": "reports/changes/04E/document-wait/before-compose.yaml",
+      "sha256": "1bd77f7a4e7f30745ffdf42c3e7bf4996be1f45df9fad3436efc862f04f7a589"
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "snapshot": "reports/changes/04E/document-wait/before-deploy__service-batches.json",
+      "sha256": "5c98d333bbfbab9d39720c920c626181042578c4dc8754cf1facef6e50d07d41"
+    },
+    {
+      "path": "docs/contracts/document-integration.json",
+      "snapshot": "reports/changes/04E/document-wait/before-docs__contracts__document-integration.json",
+      "sha256": "b07c3eba214bffe6ada240eb81fc51ec82970c05f1e10df753f7082262f85658"
+    }
+  ],
+  "formal_queries_sent": 0
+}

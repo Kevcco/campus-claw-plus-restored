@@ -1,0 +1,63 @@
+{
+  "scope": "格式导入修复后完整gate在check601086ms超时；后三段未跑，不使用旧SQL/迁移/公开接口摘要",
+  "exit_code": 124,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "4e1a1a4c2dde8dd4f1cff69223e5fbd63c6e5196d3e884e97c7c01bf24676700"
+  },
+  "not_run": [
+    "audit",
+    "secret-scan",
+    "verify"
+  ],
+  "excluded": [
+    "previous OCR image migration result",
+    "previous image public result",
+    "previous integration-checks result",
+    "previous audits and verify result"
+  ],
+  "all_owned_cleanup": true,
+  "archive": {
+    "file": "check-timeout-originals.zip",
+    "bytes": 22877,
+    "sha256": "7b4bebd7a75c70ab56da6ac21cf34c06d3907a70349475400a6367da8b540c70",
+    "entries": [
+      {
+        "path": "output/document-parser/check/results.json",
+        "bytes": 41483,
+        "sha256": "9ba42aad7b936c88d4ac91cdda23fbd4904cb0a24cc23685e275dbd1dab8e64c"
+      },
+      {
+        "path": "output/document-parser/check/tests.json",
+        "bytes": 7160,
+        "sha256": "dce8f1ecb3dd2eb3af6779e2a81e00b901ef1c831a990b1bcd97a64e5b35aa53"
+      },
+      {
+        "path": "output/verification/gate-results.json",
+        "bytes": 299,
+        "sha256": "cf2178be3fc9445b6d0d491b42ac15680c3ae12a16a58dd4e632153b740ec346"
+      },
+      {
+        "path": "output/verification/lazy-pdf-gate/cleanup.json",
+        "bytes": 922,
+        "sha256": "721fc6c88cbd405f4fcbd8f810e1dc0b30ee336b5d899819437ca7b0f4077e23"
+      },
+      {
+        "path": "output/verification/lazy-pdf-gate/gate.txt",
+        "bytes": 44663,
+        "sha256": "c5cad3ff1553a6133bc9e4543735128bc463a070384e8549ac5b121a7e09691e"
+      },
+      {
+        "path": "output/verification/lazy-pdf-gate/source-after.json",
+        "bytes": 147,
+        "sha256": "11ff15e8f90ccdf0d31708068bdb94ef461208fd01674f62c5e652c981c590e9"
+      },
+      {
+        "path": "output/verification/lazy-pdf-gate/source.json",
+        "bytes": 147,
+        "sha256": "11ff15e8f90ccdf0d31708068bdb94ef461208fd01674f62c5e652c981c590e9"
+      }
+    ]
+  }
+}

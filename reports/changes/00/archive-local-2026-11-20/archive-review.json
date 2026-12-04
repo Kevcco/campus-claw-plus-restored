@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-20",
+  "status": "archived-local",
+  "scope": "00 public business contract closure only; no new remote review/CI or downstream runtime completion",
+  "archive": "openspec/changes/archive/2026-11-04-business-contracts",
+  "main_spec": "openspec/specs/business-contracts/spec.md",
+  "tasks_complete": 19,
+  "tasks_total": 19,
+  "requirements": 7,
+  "scenarios": 20,
+  "bootstrap_modified_requirements": 2,
+  "bootstrap_other_requirements_unchanged": 7,
+  "bootstrap_scenarios_preserved": 23,
+  "cold_read_records_verified": 5,
+  "cold_read_manifest": "reports/changes/00/cold-read-local-2026-11-19/manifest.json",
+  "cold_read_records": {
+    "first-output.md": {
+      "bytes": 2892,
+      "sha256": "523b331770e2aa6af88e5695959a5a53a095e2db1a54b392a17df1ed6795ad19"
+    },
+    "input.txt": {
+      "bytes": 222,
+      "sha256": "d1cf46b3edd3a7e51ff16a9b3df63b4ec1d34007db2b33f1a9e69a98e84e502f"
+    },
+    "reviewed-source.zip": {
+      "bytes": 27248,
+      "sha256": "ce7bebf753ba07474a5f3bac18d332db472b462c9482b0e9647c9f9142cb9126"
+    },
+    "second-followup.txt": {
+      "bytes": 144,
+      "sha256": "4222fa949e2a6cb8cd8a0d9368f87f0d4bdc65b8e1a120b5b3a2dc245c21d298"
+    },
+    "second-output.md": {
+      "bytes": 2574,
+      "sha256": "b1a9a30af0d150127c6770e88c584778f19db40141ff9b9b8bb0a85c5e2fa20d"
+    }
+  },
+  "cold_read_metadata_only_differences": {
+    "review_heading_before": "### D0 三条用户主路径与独立阅读入口（2026-11-06补缺，待小张审查）",
+    "review_heading_after": "### D0 三条用户主路径与独立阅读入口（2026-11-06补缺）",
+    "added_status_paragraph": "2026-11-19状态：#13历史真实批准及合入已核对；小张[本机准确源核对](../../../reports/changes/00/local-owner-review-2026-11-19.md)后，用户授权的无历史上下文[独立阅读复验](../../../reports/changes/00/cold-read-local-2026-11-19/README.md)实际通过。下面补缺语义保持；首次失败仍保留，不代表后续08/09已实现或00已归档。",
+    "all_other_nonblank_design_lines_identical": true
+  },
+  "historical_merge_evidence": "reports/changes/proposal-closeout-2026-11-18/historical-verification.json",
+  "historical_main_integration": "reports/changes/00/main-integration-2026-11-05.md",
+  "original_main_secret_failure_retained": "reports/changes/10/A/main-secret-scan-recovery-2026-11-07.md",
+  "original_artifacts": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a08047dcdac0dd253523541df7ae20de4903ab5e6894afe95ed1ff269079bd22"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c6b3bde9838e2c119c50826c1b12bd967983665e7f8934d5979ceb0912a1a94c"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "f5f121a8e18c4dbcfabd08ff5c5ad160b3975e9aedfe4a367e4533c008f43d7c"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "f36eb50ac2f1cf840c4d1bf9b23b7073803f68640a6bcaef7a2d8ee14d04d7d1"
+    },
+    {
+      "path": "specs/business-contracts/spec.md",
+      "sha256": "c3354094ceb0f21b2a6c61157c262cf445475fec0a43d72bb157007b2fc6927a"
+    },
+    {
+      "path": "specs/project-bootstrap/spec.md",
+      "sha256": "bfeb4f21d0fbbe9d66a000d636ce1ab869a2e5779b04758072bfad0c6e0bc093"
+    }
+  ],
+  "protected_implementation_inputs": 696,
+  "protected_manifest_sha256": "9a0abbce6c77ed265ee270c46809d338c35a3d1d060ee70ffd25296388756c59",
+  "contracts_passed": 49,
+  "strict_items_passed": 13,
+  "local_links_checked": 108,
+  "files": [
+    {
+      "path": "contracts.txt",
+      "sha256": "f1003fbfd39307e1aa723086cca9f3e0127dd72836663e64909f3864c3a6fbd1"
+    },
+    {
+      "path": "specs.txt",
+      "sha256": "b29325e5260cb9f97907436149f5744f08873b010ac94d56260bad53bc463263"
+    },
+    {
+      "path": "foundation.txt",
+      "sha256": "144aee2f09b9f05f933b7dd5e6326fdd559ee37c7d512c4289725f4b64fe01eb"
+    },
+    {
+      "path": "sync-review.json",
+      "sha256": "9263cfac7e39af0db2074ff3c18f39eee78f3b42068c22d14eae8b0ac7330bda"
+    },
+    {
+      "path": "archive-move.json",
+      "sha256": "07f9243240d0545192a8de428a2b23e2ae1c89c2ca62d4de7b146d00208a2cf1"
+    },
+    {
+      "path": "secret-scan.txt",
+      "sha256": "4418ab601575d5861db10ca3a639284cb5929e6400ced98fa65931ef541b3e7c"
+    },
+    {
+      "path": "root-scan-summary.json",
+      "sha256": "8a0bb893e146ec7fba4eb066535c9cbec12685fa518689c841edc7576e04f73a"
+    }
+  ],
+  "secret_scan_exit_code": 0,
+  "root_public_scan": {
+    "files": 4226,
+    "bytes": 266768545,
+    "directory": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\public-secret-scan\\campus-public-scan-48c46ce071dc"
+  }
+}

@@ -2,7 +2,7 @@
   "version": 1,
   "current_phase": "identity",
   "activation_change": "openspec/changes/archive/2026-11-04-identity-foundation",
-  "introduced_by": "openspec/changes/2026-11-06-identity-public-contracts",
+  "introduced_by": "openspec/changes/archive/2026-11-06-identity-public-contracts",
   "health": {
     "path": "/health",
     "method": "get",
@@ -102,6 +102,57 @@
       ],
       "checksum": "ae898e2c8166ac8e201102e6077ad5cf71a89259fb16553d3f5a1a0380e022ef",
       "down_checksum": "bcd282b537db970249565148410f67a18737d5350055df20dd6efd51c8db5756"
+    },
+    {
+      "number": "000007",
+      "name": "ocr_revisions",
+      "owner": "04E",
+      "status": "available",
+      "depends_on": [
+        "000001",
+        "000002",
+        "000003",
+        "000004",
+        "000005",
+        "000006"
+      ],
+      "checksum": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
+      "down_checksum": "3c13e03c8d8b4378db943a1d05ed47d684db105a3634f15601d10b2bdec410bc"
+    },
+    {
+      "number": "000008",
+      "name": "image_originals",
+      "owner": "04E",
+      "status": "available",
+      "depends_on": [
+        "000001",
+        "000002",
+        "000003",
+        "000004",
+        "000005",
+        "000006",
+        "000007"
+      ],
+      "checksum": "199e957668b21a8be09cbc08e92f7c5cf4eacd21f30b4a21f5e4b1649a5c7efd",
+      "down_checksum": "64f75de2306f72be47d7325b0be0b5374d950a90a2c410a23068a411a83b4f6b"
+    },
+    {
+      "number": "000009",
+      "name": "semantic_index",
+      "owner": "04E",
+      "status": "available",
+      "depends_on": [
+        "000001",
+        "000002",
+        "000003",
+        "000004",
+        "000005",
+        "000006",
+        "000007",
+        "000008"
+      ],
+      "checksum": "3e4b76a75bd62e726adcf7e0dd96350952ff418f5fd8f9436dd05fcdbf6a3d81",
+      "down_checksum": "0e53092bcf4630490f0346c6e8721be2a9ece70499999a6288995bb1b6490736"
     }
   ],
   "previous_phase": "skeleton"

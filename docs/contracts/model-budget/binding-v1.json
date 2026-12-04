@@ -1,0 +1,16 @@
+{
+  "status": "owner-frozen-explicit-component",
+  "owner": "小张",
+  "date": "2026-11-19",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": ["DI-SC-23", "DI-SC-24"],
+  "extends": "docs/contracts/model-budget/profile.json",
+  "sql_version": 1,
+  "identity": "Ledger optionally receives an expected32-lowercase-hex identity. Every transaction must compare the actual durable identity; replacement with another20CNY ledger is refused even if its schema/currency/limit/balances look valid. Existing isolated component tests may omit the binding; every real provider caller must require it.",
+  "receipt_block": "settle may explicitly force a permanent breach after recording a trusted actual receipt whose billing violates the frozen input unit-price ceiling, even if its amount is below the pre-reserved whole-request upper bound. Only a boolean internal flag is accepted. Actual charge is recorded once; never hidden or released as a failed request.",
+  "deadline": "Provider callers supply an absolute monotonic deadline to every ledger operation. SQLite lock waits are bounded by the remaining deadline, statement progress and precommit checks refuse expiry. Existing isolated callers retain their original5-second storage wait. Cleanup gets at most0.1second beyond the transport deadline; if storage remains unavailable, durable sent/prepared credit stays held, never released or automatically replayed. This is application timing, not a claim that an unresponsive OS/filesystem can be forcibly interrupted.",
+  "unchanged": "Single20CNY shared chat/embedding balance, explicit once-only initialization, BEGIN IMMEDIATE/WAL/FULL, exact durable aggregate checks, at-most-once send, no uncertain-charge release/expiry/replay, no reinitialization or SQL format change.",
+  "future_runtime": "One external protected project volume plus separately pinned private binding; never per fixture/preview/provider. Database backup/restore, index rebuild and Compose cleanup must not initialize, delete or roll back this ledger. Actual volume provisioning/default gateway activation remains separate work.",
+  "runtime_activation": false,
+  "model_requests": false
+}

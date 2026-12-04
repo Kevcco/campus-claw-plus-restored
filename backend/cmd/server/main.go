@@ -23,7 +23,13 @@ func run() int {
 		logger.Error(err.Error(), "module", "config", "request_id", nil)
 		return 2
 	}
-	if len(os.Args) > 1 {
+	publicAudit := len(os.Args) == 2 && os.Args[1] == "--public-audit"
+	assistant := len(os.Args) == 2 && os.Args[1] == "--assistant"
+	grading := len(os.Args) == 2 && os.Args[1] == "--assignment-grading"
+	review := len(os.Args) == 2 && os.Args[1] == "--grade-review"
+	toolsEnabled := len(os.Args) == 2 && os.Args[1] == "--classroom-tools"
+	auditedClassroom := len(os.Args) == 2 && os.Args[1] == "--audited-classroom"
+	if len(os.Args) > 1 && !publicAudit && !assistant && !grading && !review && !toolsEnabled && !auditedClassroom {
 		if len(os.Args) != 2 || os.Args[1] != "--healthcheck" {
 			logger.Error("unsupported command argument", "module", "config", "request_id", nil)
 			return 2
@@ -36,7 +42,26 @@ func run() int {
 	}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
-	handler, closeDB, err := runtimeapp.New(ctx, os.LookupEnv, logger)
+	assemble := runtimeapp.New
+	if publicAudit {
+		assemble = runtimeapp.NewPublicAudit
+	}
+	if assistant {
+		assemble = runtimeapp.NewAssistant
+	}
+	if grading {
+		assemble = runtimeapp.NewAssignmentGrading
+	}
+	if review {
+		assemble = runtimeapp.NewGradeReview
+	}
+	if toolsEnabled {
+		assemble = runtimeapp.NewClassroomTools
+	}
+	if auditedClassroom {
+		assemble = runtimeapp.NewAuditedClassroom
+	}
+	handler, closeDB, err := assemble(ctx, os.LookupEnv, logger)
 	if err != nil {
 		logger.Error("identity startup failed; check required configuration, TLS and offline migrations", "module", "config", "request_id", nil)
 		return 2

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "scanner": "gitleaks 8.30.1",
+  "scope": "Exact archived source (including nested archives) plus all regular files from every layer and image configuration of the three retained images; project prefix scan also applied",
+  "scans": [
+    {
+      "name": "source",
+      "findings": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "prefix",
+      "findings": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "backend",
+      "findings": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "admin",
+      "findings": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "frontend",
+      "findings": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "original_source_files": 4039,
+  "source_members_reused_from_git": 3849,
+  "historical_members": 190,
+  "private_database_or_tls_keys_included": false,
+  "tests": {
+    "node_gate": 17,
+    "python_preparation": 4
+  },
+  "relocated_findings": "Four already-reviewed public SHA256 lines acquired new archive paths; exact outer/member/line bindings recorded separately, original review untouched"
+}

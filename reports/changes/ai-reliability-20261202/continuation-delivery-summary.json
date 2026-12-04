@@ -1,0 +1,60 @@
+{
+  "success": true,
+  "local_only": true,
+  "changes": {
+    "add-teacher-instruction-workflow": "5/5",
+    "add-evidence-based-review-rechecks": "4/4",
+    "organize-classroom-course-contexts": "5/5",
+    "improve-ai-evidence-and-grading-reliability": "8/11"
+  },
+  "gate": {
+    "check": 475.617,
+    "audit": 10.269,
+    "secret-scan": 120.818,
+    "verify": 492.82
+  },
+  "old_tables_unchanged": 75,
+  "new_tables": 6,
+  "deployed_pages": 23,
+  "deployed_layout_checks": 92,
+  "candidate_unique_layout_checks": 47,
+  "restore_seconds": 24.076,
+  "exact_artifacts_scanned": 7,
+  "critical_or_high_vulnerabilities": 0,
+  "only_original_services_running": 8,
+  "unrelated_containers_preserved": 123,
+  "budget": {
+    "confirmed_micro_cny": 2666084,
+    "unknown_held_micro_cny": 2455504,
+    "available_micro_cny": 14878412
+  },
+  "automatic_grading_enabled": false,
+  "new_formal_quality_complete": false,
+  "owner_final_experience_signed": false,
+  "receipts": {
+    "gate": {
+      "path": "output/ai-reliability-20261202/gate-v4/result.json",
+      "sha256": "16769f8a801e29dd2ec6585fb3d820ea4f03a45322ca19cb3b5b04d32ad661a1"
+    },
+    "deployment": {
+      "path": "output/ai-reliability-20261202/continuation-v1/deployment-v2/result.json",
+      "sha256": "5813e51dbfdcc296cd9242cd25c4b2c54230864d6bcbcfb1d53425c2162ee735"
+    },
+    "pages": {
+      "path": "output/ai-reliability-20261202/continuation-v1/deployed-pages-v1/result.json",
+      "sha256": "ac495395a65666cba2f8266ffa1e10df296aba430b3ed525409bc42bb4ca5d86"
+    },
+    "resources": {
+      "path": "output/ai-reliability-20261202/continuation-v1/delivery-resource-result.json",
+      "sha256": "ddfd8ea25ee302afd0d41066730fbb2602c9c2be7c765fa0cb20f86093188c3a"
+    },
+    "restore": {
+      "path": "output/ai-reliability-20261202/continuation-v1/restore-v1/result.json",
+      "sha256": "ffb340459c599bc6f501b60e9ede090a90c54637e9547f14b93b3b5cf82ae19e"
+    },
+    "images": {
+      "path": "output/ai-reliability-20261202/continuation-v1/artifact-audit-v1/image-audit-v2/result.json",
+      "sha256": "0deb33c982b83f8863bbdd17596a1651d575abd1a3c05c74c7e24842f6a5c462"
+    }
+  }
+}

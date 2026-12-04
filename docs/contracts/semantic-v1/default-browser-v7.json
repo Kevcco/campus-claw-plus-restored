@@ -1,0 +1,69 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-local-default-browser-v7",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-11",
+    "DI-SC-13",
+    "DI-SC-20",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "authorization": "docs/contracts/semantic-v1/query-latency-v3.json",
+  "preflight": "reports/changes/04E/semantic-process-recovery/preflight-success-manifest.json",
+  "preflight_sha256": "722b271d39d7ae55c1e6bfd0a639637c119214967e2b2b410518f5a9017eacad",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json",
+  "profile_sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+  "maximum_provider_attempts": 4,
+  "purposes": [
+    "document",
+    "document",
+    "document",
+    "query"
+  ],
+  "source": "学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "source_license": "本次自写单段课程演示文本，非真实学生数据，生成一个普通DOCX；不使用正式盲测问题/数据调参。",
+  "source_documents": 2,
+  "source_chunks": 2,
+  "calls": [
+    "DOCX1显式索引document一次，保留真实结算artifact与已返回连接",
+    "DOCX2解析后，在基线ready返回15秒内显式重建document一次，sent后100ms再SIGKILL后端",
+    "自然60秒租约/零自动发送后，显式新job仅补缺失document一次",
+    "恢复后vector一次，必须两份资料精确原文出处"
+  ],
+  "other_checks": "真实backend SIGKILL137/非OOM；回执send_ms<=100结合sent事件后100ms延迟证明实际发送早于信号；原artifact/head保持，原60秒租约自然到期、worker_interrupted/can_retry和零自动发送，显式新job/attempt复用既有结算、仅补缺失artifact；最终两条出处与全部tokens/USD/CNY核对。",
+  "single_use": "仅显式--process-recovery-v7；新attempt-v7/claim-v7 O_EXCL/父PID/完整源码与前轮付费结果绑定。保留v1..v6全部marker、失败、费用及8unknown；不重复已验query SIGTERM，不重跑v6，不自动重试。",
+  "runtime": "新独占campus-wiring-*项目、随机凭据/CA/数据库/端口/网络；仅网关连独立真实模型外网并挂同一现有预算与只读绑定，其他服务原internal隔离。默认生产Compose/真实Firefox页面，无mock/合成解析或向量。",
+  "images": "新同轮七制品实际审计0HIGH/CRITICAL后用不可变ID/no-build/no-pull运行，当前默认9；只清理本轮随机项目/测试卷/七个准确审计tag，真实预算外部卷保留。",
+  "budgets": "query10/public11/document8/health3，p95仍6秒，连接2秒不改；原根600/180/300/600、子组590/Compose15/driver240秒不变；自然60秒租约观察>=61秒，已有连接复用窗口<=15秒，最多document3+query1=4发送。",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2876,
+    "held": 81920,
+    "breached": false,
+    "available": 19915204
+  },
+  "not_claimed": "不是C3/正式100质量/200越权/100性能、准确8 HTTPS恢复或04E归档；刚通过的完整gate绑定前轮准确源码，新验证执行器最后仍需纳入当前完整门禁。",
+  "predecessor": {
+    "result": "output/semantic-default-browser/results-v6.json",
+    "marker": "output/semantic-default-browser/attempt-v6.json",
+    "claim": "output/semantic-default-browser/claim-v6.json",
+    "receipt": "output/semantic-default-browser/campus-wiring-32e96fc270fb/receipts.json",
+    "browser": "output/semantic-default-browser/campus-wiring-32e96fc270fb/results.json",
+    "result_sha256": "5f10bc7ba8f38447408225bd470521fd5d81a527b112119112f4144f5ddc70e8",
+    "marker_sha256": "42faaa088bcca75e4eee087bb27a21a16621460babf156a7af0d8e04c902ab4a",
+    "claim_sha256": "b021f26c1e87a0d14ad55cc01ad087db4813d09357b26121a5021bb262a2a886",
+    "receipt_sha256": "f8780861b0d3eadc14e3f8f60bdc8e523f6d4123b142fdb822bf3ab39625f419",
+    "browser_sha256": "66c056b048035105f407fbddd6b94a167404e4fd16c5a56658b55d76e00c7c32"
+  },
+  "continuation": "独立补尚未进入的OS kill，不重做已验query停机；v6整轮1与第二document连接准备失败/canceled原件保持。新计划利用刚成功返回的已验证连接窗口完成下一document，未放宽document/连接时限；新项目/job/attempt与准确失败收费/unknown绑定。",
+  "authorization_sha256": "c7f0fbc7e4d571697ed9298b6b48c544ffcc455054f5ec4d1fe45928ef457cf2",
+  "input_control": "docs/contracts/semantic-v1/browser-input-control-v1.json",
+  "input_control_sha256": "774869ea93882ade5591ba486ffbae23c3370414028290cdbfbddc5f842ec151",
+  "lifecycle": "docs/contracts/semantic-v1/runtime-process-recovery-v1.json",
+  "lifecycle_sha256": "f40abc1a7ce53d0630f2e797ab0d1711470877223d0d4d53dceaf399aa70ffb9"
+}

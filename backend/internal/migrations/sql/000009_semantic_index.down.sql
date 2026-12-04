@@ -1,0 +1,11 @@
+DROP TABLE semantic_query_quota;
+DROP TABLE semantic_rebuild_keys;
+DROP TABLE semantic_generation_items;
+DROP TABLE semantic_vector_artifacts;
+DROP TABLE semantic_embedding_attempts;
+DROP TABLE semantic_index_jobs;
+DROP TABLE semantic_index_heads;
+DROP TABLE semantic_generations;
+DROP TABLE semantic_source_epochs;
+DROP TABLE semantic_profiles;
+ALTER TABLE document_chunks DROP INDEX uq_semantic_parsed_source;

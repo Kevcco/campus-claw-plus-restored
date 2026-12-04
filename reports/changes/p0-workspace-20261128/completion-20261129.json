@@ -1,0 +1,108 @@
+{
+  "status": "P0 local delivery complete; P1 remains pending",
+  "date": "2026-11-29",
+  "origin": "https://localhost:32821/app",
+  "gate": {
+    "marker": "gate-v11",
+    "limits_ms": {
+      "check": 900000,
+      "audit": 180000,
+      "secret-scan": 300000,
+      "verify": 900000
+    },
+    "stages": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 439477
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 5737
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 117377
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 524114
+      }
+    ],
+    "all_stages_passed": true,
+    "source_unchanged": true
+  },
+  "deployment": {
+    "success": true,
+    "healthy_services": 8,
+    "preexisting_logical_snapshot_unchanged": true,
+    "encrypted_backup_bytes": 42845036,
+    "new_tables": [
+      "assistant_skill_versions",
+      "assistant_skill_trials",
+      "assistant_feedback_reads",
+      "assistant_turn_skills"
+    ],
+    "old_credentials_and_port_preserved": true,
+    "unrelated_configuration_unchanged": true
+  },
+  "original_account_browser": {
+    "success": true,
+    "origin": "https://localhost:32821",
+    "paid_calls": 0,
+    "business_writes": 0,
+    "roles": [
+      "teacher",
+      "student"
+    ],
+    "old_api_data_unchanged": true,
+    "budget_unchanged": true
+  },
+  "restore": {
+    "new_tables_rto_seconds": 26.83,
+    "exact8_https_rto_ms": 42415.702,
+    "exact8_exit_code": 0
+  },
+  "owned_cleanup": {
+    "success": true,
+    "containers_removed": 8,
+    "owned_database_and_networks_removed": true,
+    "shared_budget_volumes_preserved": true,
+    "removed_image_references": 3,
+    "budget_unchanged": true,
+    "paid_markers_and_failed_receipts_preserved": true
+  },
+  "gate_cleanup_pending": false,
+  "prior_environments_restored": {
+    "success": true,
+    "restored_demos": 58,
+    "restored_previews": 8,
+    "all_running_and_healthy": true,
+    "ids_and_mounts_unchanged": true
+  },
+  "budget_micro_cny": {
+    "limit": 20000000,
+    "charged": 982017,
+    "held": 646752,
+    "available": 18371231,
+    "new_paid_calls_this_resume": 0
+  },
+  "pending": [
+    "P1 external MCP connections",
+    "P1 multi-step agent",
+    "P1 automatic grading route quality approval",
+    "Owner visual experience feedback"
+  ],
+  "no_staging_commit_or_remote": true
+}

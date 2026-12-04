@@ -1,0 +1,636 @@
+{
+  "time": "2026-11-18T16:17:47.404Z",
+  "run_id": "campus-di-53cac3dc9b91",
+  "scope": "04E core/private HTTP/client/probe component tests; five-service production wiring is validated separately",
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "127bdd702307cc3b1d1e985eeed5b2c4425e8ddb02fca7d853e76ee22e863388"
+  },
+  "exit_code": 1,
+  "image_id": "sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14",
+  "private_client": {
+    "time": "2026-11-18T16:17:53.363Z",
+    "image_id": "sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14",
+    "scope": "standalone real client/server interoperability probe; default service, persistence and public HTTP acceptance are validated separately",
+    "exit_code": 0,
+    "actual": {
+      "documents": [
+        {
+          "file": "clear-01.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-02.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-03.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-04.pdf",
+          "format": "pdf",
+          "locations": 2,
+          "status": "ready"
+        },
+        {
+          "file": "clear-05.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-06.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-07.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-08.pdf",
+          "format": "pdf",
+          "locations": 2,
+          "status": "ready"
+        },
+        {
+          "file": "clear-09.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-10.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-11.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-12.pdf",
+          "format": "pdf",
+          "locations": 2,
+          "status": "ready"
+        },
+        {
+          "file": "clear-13.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-14.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-15.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-16.pdf",
+          "format": "pdf",
+          "locations": 2,
+          "status": "ready"
+        },
+        {
+          "file": "clear-17.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-18.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-19.pdf",
+          "format": "pdf",
+          "locations": 1,
+          "status": "ready"
+        },
+        {
+          "file": "clear-20.pdf",
+          "format": "pdf",
+          "locations": 2,
+          "status": "ready"
+        },
+        {
+          "file": "clear-01.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-02.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-03.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-04.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-05.docx",
+          "format": "docx",
+          "locations": 8,
+          "status": "ready"
+        },
+        {
+          "file": "clear-06.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-07.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-08.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-09.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-10.docx",
+          "format": "docx",
+          "locations": 8,
+          "status": "ready"
+        },
+        {
+          "file": "clear-11.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-12.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-13.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-14.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-15.docx",
+          "format": "docx",
+          "locations": 9,
+          "status": "ready"
+        },
+        {
+          "file": "clear-16.docx",
+          "format": "docx",
+          "locations": 3,
+          "status": "ready"
+        },
+        {
+          "file": "clear-17.docx",
+          "format": "docx",
+          "locations": 83,
+          "status": "ready"
+        },
+        {
+          "file": "clear-18.docx",
+          "format": "docx",
+          "locations": 4,
+          "status": "ready"
+        },
+        {
+          "file": "clear-19.docx",
+          "format": "docx",
+          "locations": 5,
+          "status": "ready"
+        },
+        {
+          "file": "clear-20.docx",
+          "format": "docx",
+          "locations": 8,
+          "status": "ready"
+        }
+      ],
+      "locations": 195,
+      "wrong_auth_rejected": true
+    },
+    "outage": {
+      "health": false,
+      "reason": "worker_interrupted",
+      "unavailable": true
+    },
+    "network_internal": true,
+    "no_host_ports": true,
+    "safe_logs": true,
+    "probe_sha256": "3dfe63aca9a531b7c11618291bfc3b225d6282a0a8a8033b432346149d37d5c7",
+    "cleanup": [
+      {
+        "kind": "probe",
+        "ok": true,
+        "already_removed": true
+      },
+      {
+        "kind": "server",
+        "ok": true,
+        "already_removed": true
+      },
+      {
+        "kind": "build",
+        "ok": true,
+        "already_removed": true
+      },
+      {
+        "kind": "network",
+        "ok": true
+      }
+    ],
+    "secret_file_removed": true,
+    "finished_at": "2026-11-18T16:19:44.783Z",
+    "results": [
+      {
+        "label": "compile actual Go client probe",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "label": "create exclusive internal parser network",
+        "exit_code": 0,
+        "stdout": "a744fc358422fb74846a56a2c0078981d6820e4090c4e144f53299dffa0c889a\n",
+        "stderr": ""
+      },
+      {
+        "label": "start actual private server",
+        "exit_code": 0,
+        "stdout": "f39c24fe131d5a8b8a10244f13b50b8027ad9b0da03202222d8e935136068698\n",
+        "stderr": ""
+      },
+      {
+        "label": "inspect actual internal isolation",
+        "exit_code": 0,
+        "stdout": "true\n",
+        "stderr": ""
+      },
+      {
+        "label": "inspect no published parser port",
+        "exit_code": 0,
+        "stdout": "{}\n",
+        "stderr": ""
+      },
+      {
+        "label": "40 real Go HTTP Python extractions",
+        "exit_code": 0,
+        "stdout": "{\"documents\":[{\"file\":\"clear-01.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-02.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-03.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-04.pdf\",\"format\":\"pdf\",\"locations\":2,\"status\":\"ready\"},{\"file\":\"clear-05.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-06.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-07.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-08.pdf\",\"format\":\"pdf\",\"locations\":2,\"status\":\"ready\"},{\"file\":\"clear-09.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-10.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-11.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-12.pdf\",\"format\":\"pdf\",\"locations\":2,\"status\":\"ready\"},{\"file\":\"clear-13.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-14.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-15.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-16.pdf\",\"format\":\"pdf\",\"locations\":2,\"status\":\"ready\"},{\"file\":\"clear-17.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-18.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-19.pdf\",\"format\":\"pdf\",\"locations\":1,\"status\":\"ready\"},{\"file\":\"clear-20.pdf\",\"format\":\"pdf\",\"locations\":2,\"status\":\"ready\"},{\"file\":\"clear-01.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-02.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-03.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-04.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-05.docx\",\"format\":\"docx\",\"locations\":8,\"status\":\"ready\"},{\"file\":\"clear-06.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-07.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-08.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-09.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-10.docx\",\"format\":\"docx\",\"locations\":8,\"status\":\"ready\"},{\"file\":\"clear-11.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-12.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-13.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-14.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-15.docx\",\"format\":\"docx\",\"locations\":9,\"status\":\"ready\"},{\"file\":\"clear-16.docx\",\"format\":\"docx\",\"locations\":3,\"status\":\"ready\"},{\"file\":\"clear-17.docx\",\"format\":\"docx\",\"locations\":83,\"status\":\"ready\"},{\"file\":\"clear-18.docx\",\"format\":\"docx\",\"locations\":4,\"status\":\"ready\"},{\"file\":\"clear-19.docx\",\"format\":\"docx\",\"locations\":5,\"status\":\"ready\"},{\"file\":\"clear-20.docx\",\"format\":\"docx\",\"locations\":8,\"status\":\"ready\"}],\"locations\":195,\"wrong_auth_rejected\":true}\n",
+        "stderr": ""
+      },
+      {
+        "label": "read controlled private logs",
+        "exit_code": 0,
+        "stdout": "{\"request_id\": \"edbd46f261b545b38758c3529de1e2f6\", \"path\": \"/health\", \"status\": 200, \"duration_ms\": 2}\n{\"request_id\": \"878b41469ce34ef4b70d9a7e7cef26f2\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 4522}\n{\"request_id\": \"2a90dcf84cd341b78a48f5d1a5b9433a\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3557}\n{\"request_id\": \"2a905874ebb745c58dffe841dffa318f\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3311}\n{\"request_id\": \"5dbbe610aef54ce297cd2fed7f4f298c\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3539}\n{\"request_id\": \"49730c0fa273433686bba8e9581d985e\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2440}\n{\"request_id\": \"6ea92237bc344ef4a25f66e7d439429d\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3178}\n{\"request_id\": \"720a725d213447f19d7ba34dd3a6715e\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2688}\n{\"request_id\": \"152ffc4cb3354401ad5113b20f0a45e9\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3420}\n{\"request_id\": \"077ce0bec09b4493868c450649edd9a7\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2654}\n{\"request_id\": \"8ce19527be954879a6806a4d9516afab\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2631}\n{\"request_id\": \"a5082f4fa443482594a180f71f7378c7\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3366}\n{\"request_id\": \"79438509c1ee4b1fb15889e72899917c\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2934}\n{\"request_id\": \"d9a65088e9cb49babc1bdf2a77bea82c\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 3196}\n{\"request_id\": \"1551dd3eb02b4aea9f1a1a156e698b07\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2479}\n{\"request_id\": \"ac46fdbc73e34b98ab1d9db79f0a7ae8\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1950}\n{\"request_id\": \"a4ae7ff52c83459887c65eb5d25ef5f2\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1534}\n{\"request_id\": \"74d2825e91fd404295618c2d6689c164\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1347}\n{\"request_id\": \"dadd1b4c5faf4024ad9e159dbe4f76d0\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1760}\n{\"request_id\": \"523ce0a11acd41b0a6f58779731f43da\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1193}\n{\"request_id\": \"9b04c3eb9c70414582efd5726367be06\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1721}\n{\"request_id\": \"3135d4874dae4dea8558947d19a20aed\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1516}\n{\"request_id\": \"baf1df6a0c244d36b5f13d7e84a8c2c2\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1259}\n{\"request_id\": \"115df1cdfb684e9aad407b2ea6895994\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2356}\n{\"request_id\": \"29dd0e5a54194056b56c36601d6dfb8b\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2415}\n{\"request_id\": \"ab14d8f5ba5e4d93ab00866f2f6cb188\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2384}\n{\"request_id\": \"70717923bf634a2fa546fd8fe92c21e7\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2315}\n{\"request_id\": \"1f0ff18fa75d4a30a074b59833b0c0c1\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2118}\n{\"request_id\": \"9d81b9c82f154b438f4e6a54da22facb\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2056}\n{\"request_id\": \"7c8e5dc244a443f4b0ae73b50c7dec42\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2335}\n{\"request_id\": \"689941cd0b404cd79abaf9446cb85b07\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1900}\n{\"request_id\": \"12cbc861827e4a2dbcaa956e8da9e503\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2057}\n{\"request_id\": \"b15cfa34381549df91e31014114f44cd\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1158}\n{\"request_id\": \"460e4776061741978f26d053f5e1277d\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1483}\n{\"request_id\": \"fcba1a1ee4f947e29ca9284acaf722b1\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1835}\n{\"request_id\": \"8fff2ade60ea41cf9a8235704107758d\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 2265}\n{\"request_id\": \"ddf3583f2c3d46b08fda1e175f199db2\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1409}\n{\"request_id\": \"46c6fe0b06604145a29d9fdc1342eaf8\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1042}\n{\"request_id\": \"4bf099a9b06f4c5fb5de20b500797be9\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1083}\n{\"request_id\": \"a83604e43db74078a74a8cb398e57ead\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 1365}\n{\"request_id\": \"ff07d605b24c4d7e934079dd7cb7c4ca\", \"path\": \"/v1/parse\", \"status\": 200, \"duration_ms\": 997}\n{\"request_id\": \"8604959406784049966c77e940cf2ac9\", \"path\": \"/health\", \"status\": 401, \"duration_ms\": 1}\n{\"request_id\": \"8ba9e649b11345c593b21813294b24af\", \"path\": \"/v1/parse\", \"status\": 401, \"duration_ms\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "label": "stop only owned parser",
+        "exit_code": 0,
+        "stdout": "campus-parser-client-86d4e7790d8e-server\n",
+        "stderr": ""
+      },
+      {
+        "label": "actual parser disappearance",
+        "exit_code": 0,
+        "stdout": "{\"health\":false,\"reason\":\"worker_interrupted\",\"unavailable\":true}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "private_http": {
+    "scope": "private adapter component only; no default Compose, DB or queue activation",
+    "documents": [
+      {
+        "file": "clear-01.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-02.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-03.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-04.pdf",
+        "status": 200,
+        "locations": 2
+      },
+      {
+        "file": "clear-05.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-06.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-07.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-08.pdf",
+        "status": 200,
+        "locations": 2
+      },
+      {
+        "file": "clear-09.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-10.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-11.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-12.pdf",
+        "status": 200,
+        "locations": 2
+      },
+      {
+        "file": "clear-13.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-14.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-15.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-16.pdf",
+        "status": 200,
+        "locations": 2
+      },
+      {
+        "file": "clear-17.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-18.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-19.pdf",
+        "status": 200,
+        "locations": 1
+      },
+      {
+        "file": "clear-20.pdf",
+        "status": 200,
+        "locations": 2
+      },
+      {
+        "file": "clear-01.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-02.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-03.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-04.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-05.docx",
+        "status": 200,
+        "locations": 8
+      },
+      {
+        "file": "clear-06.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-07.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-08.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-09.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-10.docx",
+        "status": 200,
+        "locations": 8
+      },
+      {
+        "file": "clear-11.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-12.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-13.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-14.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-15.docx",
+        "status": 200,
+        "locations": 9
+      },
+      {
+        "file": "clear-16.docx",
+        "status": 200,
+        "locations": 3
+      },
+      {
+        "file": "clear-17.docx",
+        "status": 200,
+        "locations": 83
+      },
+      {
+        "file": "clear-18.docx",
+        "status": 200,
+        "locations": 4
+      },
+      {
+        "file": "clear-19.docx",
+        "status": 200,
+        "locations": 5
+      },
+      {
+        "file": "clear-20.docx",
+        "status": 200,
+        "locations": 8
+      }
+    ],
+    "groups": 7,
+    "safe_logs": true,
+    "exit_code": 0
+  },
+  "private_health": {
+    "exit_code": 0,
+    "groups": 3,
+    "safe_logs": true,
+    "scope": "actual fixed loopback probe, busy liveness, total timeout and bad startup processes"
+  },
+  "error": "Independent component check failed",
+  "component_errors": [
+    "actual bounded acceptance failed; see output/document-parser/scan/results.json"
+  ],
+  "cleanup": [
+    {
+      "resource": "campus-di-53cac3dc9b91-run",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-di-53cac3dc9b91-run-core",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-di-53cac3dc9b91-run-http",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-di-53cac3dc9b91-run-health",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "resource": "campus-di-53cac3dc9b91:check",
+      "exit_code": 0,
+      "ok": true
+    }
+  ],
+  "finished_at": "2026-11-18T16:20:54.047Z",
+  "results": [
+    {
+      "label": "build pinned candidate",
+      "duration_ms": 3858,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 816B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 126B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 181B done\n#4 DONE 0.0s\n\n#5 [dependencies 1/4] FROM docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67\n#5 resolve docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 0.0s done\n#5 DONE 0.0s\n\n#6 [dependencies 3/4] COPY requirements.lock .\n#6 CACHED\n\n#7 [stage-1 2/5] WORKDIR /app\n#7 CACHED\n\n#8 [stage-1 3/5] RUN rm -rf /usr/local/lib/python3.14/ensurepip     /usr/local/lib/python3.14/site-packages/pip     /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip*\n#8 CACHED\n\n#9 [dependencies 2/4] WORKDIR /build\n#9 CACHED\n\n#10 [dependencies 4/4] RUN python -m pip install --no-cache-dir --require-hashes --no-deps --target=/packages -r requirements.lock\n#10 CACHED\n\n#11 [stage-1 4/5] COPY --from=dependencies /packages /usr/local/lib/python3.14/site-packages\n#11 CACHED\n\n#12 [stage-1 5/5] COPY core.py runner.py worker.py server.py health.py /app/\n#12 CACHED\n\n#13 exporting to image\n#13 exporting layers done\n#13 exporting manifest sha256:20c78fc8bb50465c22be58c3b5e71f3e50a57c2e729a5fddd2abaf1b58bcfc00 done\n#13 exporting config sha256:ab75b7e89359b3c6220342622e5e456e81ebf61b04d00e9a6c0616b30b0ec884 done\n#13 exporting attestation manifest sha256:16d1274c25f6d1287afb5479a29d1daa6015308603f22c882fd36a9b4d40ca21 0.0s done\n#13 exporting manifest list sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14\n#13 exporting manifest list sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14 0.0s done\n#13 naming to docker.io/library/campus-di-53cac3dc9b91:check done\n#13 unpacking to docker.io/library/campus-di-53cac3dc9b91:check 0.0s done\n#13 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/niosgrjlwv676htmt9zhqu9tu\n"
+    },
+    {
+      "label": "record immutable image",
+      "duration_ms": 1313,
+      "exit_code": 0,
+      "stdout": "sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14\n",
+      "stderr": ""
+    },
+    {
+      "label": "private HTTP adapter real corpus and boundary tests",
+      "duration_ms": 112382,
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"private adapter component only; no default Compose, DB or queue activation\", \"documents\": [{\"file\": \"clear-01.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-02.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-03.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-04.pdf\", \"status\": 200, \"locations\": 2}, {\"file\": \"clear-05.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-06.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-07.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-08.pdf\", \"status\": 200, \"locations\": 2}, {\"file\": \"clear-09.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-10.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-11.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-12.pdf\", \"status\": 200, \"locations\": 2}, {\"file\": \"clear-13.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-14.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-15.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-16.pdf\", \"status\": 200, \"locations\": 2}, {\"file\": \"clear-17.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-18.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-19.pdf\", \"status\": 200, \"locations\": 1}, {\"file\": \"clear-20.pdf\", \"status\": 200, \"locations\": 2}, {\"file\": \"clear-01.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-02.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-03.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-04.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-05.docx\", \"status\": 200, \"locations\": 8}, {\"file\": \"clear-06.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-07.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-08.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-09.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-10.docx\", \"status\": 200, \"locations\": 8}, {\"file\": \"clear-11.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-12.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-13.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-14.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-15.docx\", \"status\": 200, \"locations\": 9}, {\"file\": \"clear-16.docx\", \"status\": 200, \"locations\": 3}, {\"file\": \"clear-17.docx\", \"status\": 200, \"locations\": 83}, {\"file\": \"clear-18.docx\", \"status\": 200, \"locations\": 4}, {\"file\": \"clear-19.docx\", \"status\": 200, \"locations\": 5}, {\"file\": \"clear-20.docx\", \"status\": 200, \"locations\": 8}], \"groups\": 7, \"safe_logs\": true, \"exit_code\": 0}\n",
+      "stderr": "test_absolute_read_budgets_and_extra_body (__main__.RpcTests.test_absolute_read_budgets_and_extra_body) ... ok\ntest_busy_is_immediate_health_stays_live (__main__.RpcTests.test_busy_is_immediate_health_stays_live) ... ok\ntest_failure_mapping_over_http (__main__.RpcTests.test_failure_mapping_over_http) ... ok\ntest_header_and_body_framing (__main__.RpcTests.test_header_and_body_framing) ... ok\ntest_health_and_auth_before_body (__main__.RpcTests.test_health_and_auth_before_body) ... ok\ntest_real_corpus_over_http (__main__.RpcTests.test_real_corpus_over_http) ... ok\ntest_token_startup_validation (__main__.RpcTests.test_token_startup_validation) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 104.748s\n\nOK\n"
+    },
+    {
+      "label": "actual authenticated health and startup process tests",
+      "duration_ms": 5746,
+      "exit_code": 0,
+      "stdout": "{\"exit_code\": 0, \"groups\": 3, \"safe_logs\": true, \"scope\": \"actual fixed loopback probe, busy liveness, total timeout and bad startup processes\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "actual bounded acceptance",
+      "duration_ms": 180189,
+      "exit_code": null,
+      "error": "Command failed: docker run --rm --name campus-di-53cac3dc9b91-run-core --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 512m --memory-swap 512m --cpus 1 --pids-limit 32 --tmpfs /tmp:rw,noexec,nosuid,size=64m --mount type=bind,source=C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\document-parser,target=/tests,readonly --entrypoint python sha256:b5fc27dd42d21ff0a237b42706c95eeb62a3bc3a445709abb3b5ca726a196a14 -B -I /tests/test_core.py\ntest_01_frozen_acceptance_quality_and_locations (__main__.ParserTests.test_01_frozen_acceptance_quality_and_locations) ... ok\ntest_02_pdf_failures_and_scan_states (__main__.ParserTests.test_02_pdf_failures_and_scan_states) ... ok\ntest_03_input_and_page_boundaries (__main__.ParserTests.test_03_input_and_page_boundaries) ... ok\ntest_04_zip_security (__main__.ParserTests.test_04_zip_security) ... ",
+      "stdout": "",
+      "stderr": "test_01_frozen_acceptance_quality_and_locations (__main__.ParserTests.test_01_frozen_acceptance_quality_and_locations) ... ok\ntest_02_pdf_failures_and_scan_states (__main__.ParserTests.test_02_pdf_failures_and_scan_states) ... ok\ntest_03_input_and_page_boundaries (__main__.ParserTests.test_03_input_and_page_boundaries) ... ok\ntest_04_zip_security (__main__.ParserTests.test_04_zip_security) ... "
+    }
+  ]
+}

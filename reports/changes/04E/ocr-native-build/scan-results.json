@@ -1,0 +1,35 @@
+{
+  "run_id": "campus-native-audit-cbe651bfd6c0",
+  "image_id": "sha256:64fa04a29ab922c9a442aa941089ab9cebacd49baa3c220903da98da6f860cae",
+  "exit_code": 0,
+  "scope": "actual candidate native-payload OS and recognized Python packages; manual compiled/embedded native audit remains separate",
+  "results": [
+    {
+      "label": "resolve exact candidate",
+      "exit_code": 0
+    },
+    {
+      "label": "export candidate without scanner socket",
+      "exit_code": 0
+    },
+    {
+      "label": "scan exact candidate",
+      "exit_code": 0
+    },
+    {
+      "label": "record actual database metadata",
+      "exit_code": 0
+    }
+  ],
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-11-18T19:04:24.303580799Z",
+    "UpdatedAt": "2026-11-17T19:04:24.303581049Z",
+    "DownloadedAt": "2026-11-18T03:50:46.662386181Z"
+  },
+  "raw_sha256": "edb65c7c9cf6f8eb6504c55095e3420eea361c017aa3d6b05532a61cb776272b",
+  "os_packages": 40,
+  "HIGH": 0,
+  "CRITICAL": 0,
+  "cleanup": true
+}

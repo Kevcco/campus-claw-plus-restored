@@ -1,0 +1,202 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a203b9-8697-7416-8d52-7b9cce155438",
+  "CreatedAt": "2026-11-22T14:46:59.991275665Z",
+  "ArtifactID": "sha256:2636541a2d54724501d8a6ed44a2df9db535ce2f504c0571420ced1e3eaaa67d",
+  "ArtifactName": "/report/audit-backend.tar",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 9332736,
+    "ImageID": "sha256:3b73c72d5c9f235088bd759fd8fdee9d2168d7810d42f39d851b38f6d57381f3",
+    "DiffIDs": [
+      "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+    ],
+    "RepoTags": [
+      "campus-delivery-audit-c24f34aa4464:verification"
+    ],
+    "Reference": "campus-delivery-audit-c24f34aa4464:verification",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-11-22T14:46:45.469173689Z",
+      "history": [
+        {
+          "created": "2026-11-22T14:46:45.469173689Z",
+          "created_by": "COPY /out/server /server # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-22T14:46:45.469173689Z",
+          "created_by": "USER 65532:65532",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-22T14:46:45.469173689Z",
+          "created_by": "HEALTHCHECK {Test:[CMD /server --healthcheck] Interval:5s Timeout:3s StartPeriod:5s StartInterval:0s Retries:5}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-22T14:46:45.469173689Z",
+          "created_by": "ENTRYPOINT [\"/server\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+        ]
+      },
+      "config": {
+        "Healthcheck": {
+          "Test": [
+            "CMD",
+            "/server",
+            "--healthcheck"
+          ],
+          "Interval": 5000000000,
+          "Timeout": 3000000000,
+          "StartPeriod": 5000000000,
+          "Retries": 5
+        },
+        "Entrypoint": [
+          "/server"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "User": "65532:65532",
+        "WorkingDir": "/"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 9332736,
+        "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+        "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "server",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/zwh9616/campus-claw-plus/backend",
+          "Name": "github.com/zwh9616/campus-claw-plus/backend",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/zwh9616/campus-claw-plus/backend",
+            "UID": "f0ef367fb1f25564"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "filippo.io/edwards25519@v1.2.0",
+            "github.com/go-sql-driver/mysql@v1.10.1",
+            "github.com/golang-migrate/migrate/v4@v4.20.1",
+            "golang.org/x/crypto@v0.58.0",
+            "golang.org/x/sys@v0.49.0",
+            "stdlib@v1.27.4"
+          ],
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.4",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.4",
+            "UID": "fc57e5e3ecf0cee3"
+          },
+          "Version": "v1.27.4",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "filippo.io/edwards25519@v1.2.0",
+          "Name": "filippo.io/edwards25519",
+          "Identifier": {
+            "PURL": "pkg:golang/filippo.io/edwards25519@v1.2.0",
+            "UID": "df638f7c542031c2"
+          },
+          "Version": "v1.2.0",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-sql-driver/mysql@v1.10.1",
+          "Name": "github.com/go-sql-driver/mysql",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-sql-driver/mysql@v1.10.1",
+            "UID": "d67eaadb13eb5b40"
+          },
+          "Version": "v1.10.1",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/golang-migrate/migrate/v4@v4.20.1",
+          "Name": "github.com/golang-migrate/migrate/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/golang-migrate/migrate/v4@v4.20.1",
+            "UID": "6af8630e72d64f2f"
+          },
+          "Version": "v4.20.1",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.58.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.58.0",
+            "UID": "4ea6a99a4a60da6c"
+          },
+          "Version": "v0.58.0",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.49.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.49.0",
+            "UID": "75e22e6e123b5140"
+          },
+          "Version": "v0.49.0",
+          "Layer": {
+            "Digest": "sha256:a2c41926b545e5ce0fd0e607a34bd987a04fdd19211b631bc37b9cc63c3fdba2",
+            "DiffID": "sha256:1d4b831ed9e31bf68ba40345bfcda322a6353338731c224407f2902a8a09532e"
+          },
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    }
+  ]
+}

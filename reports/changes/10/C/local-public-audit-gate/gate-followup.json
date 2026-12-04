@@ -1,0 +1,250 @@
+{
+  "gate_attempts": [
+    {
+      "local_run": "audit54-20261123-010446",
+      "source_before_and_after": "605aba597c363420ad8211516f22d0b9a19dcc59747278ba066a8ec69c2f5de8",
+      "gate_results_sha256": "1cafc511494666028bdd71cf81f5a7150bbe05e2744b27867f16361bf6a20418",
+      "gate": {
+        "time": "2026-11-22T17:15:36.084Z",
+        "node": "v25.2.1",
+        "exitCode": 124,
+        "results": [
+          {
+            "name": "check",
+            "exitCode": 124,
+            "reason": "timeout",
+            "signal": null,
+            "durationMs": 600724
+          }
+        ],
+        "notRun": [
+          "audit",
+          "secret-scan",
+          "verify"
+        ]
+      },
+      "timeout_cleanup": {
+        "private_files_removed": 3,
+        "public_suite_own_cleanup": true,
+        "owned_container_removed": true,
+        "owned_tag_removed": true
+      }
+    },
+    {
+      "local_run": "audit54-20261123-012750",
+      "source_before_and_after": "d518332d984070d49542f4aa47f8c88b4c78e1a120b37cb6518adc3bcde9c247",
+      "gate_results_sha256": "7e8d7e198ca9aae7be23addc2817109e0c8f57620322b1020b5f7d0ff5331777",
+      "gate": {
+        "time": "2026-11-22T17:38:03.203Z",
+        "node": "v25.2.1",
+        "exitCode": 124,
+        "results": [
+          {
+            "name": "check",
+            "exitCode": 124,
+            "reason": "timeout",
+            "signal": null,
+            "durationMs": 601139
+          }
+        ],
+        "notRun": [
+          "audit",
+          "secret-scan",
+          "verify"
+        ]
+      },
+      "timeout_cleanup": {
+        "owned_database_removed": true,
+        "owned_tag_removed": true,
+        "private_db_env_removed": true,
+        "owned_synthetic_volumes_removed": 2
+      }
+    }
+  ],
+  "sql_and_parser_source": "605aba597c363420ad8211516f22d0b9a19dcc59747278ba066a8ec69c2f5de8",
+  "sql_stage": {
+    "name": "scripts/verify-identity.mjs",
+    "exitCode": 0,
+    "reason": "passed",
+    "signal": null,
+    "durationMs": 528862
+  },
+  "sql_receipt_sha256": "63dbb07ba7ae2826da86fde669e5e03ff4119a174b53c656f829773ae341908a",
+  "identity_test_seconds": 179.833,
+  "schema9_interruption_points": 12,
+  "schema8_and_9_restore_ms": 22119,
+  "sql_cleanup": true,
+  "parser": {
+    "binary_sha256": "72cfdc4ebb2eb6b7b4418927aab24a3e6f727b008a737e06d41b120a0fc1db3c",
+    "accepted_documents": 40,
+    "actual_locations": 195,
+    "negative_classes": 25,
+    "exit_code": 0
+  },
+  "final_runner_file_digests": {
+    "scripts/verify-identity.mjs": "e62ec838a8f2f78f54a5d6e47f528e1cfcdf002ecf91b24fb17b1d2935a19187",
+    "scripts/check-document-parser-client.mjs": "a2fd61963c7876779ebb1876dbdf5fa9341d4e67b9b14a6f46fbec087dc205c1",
+    "scripts/ocr-migration-test-client.mjs": "e5db773b1d15bac8326a4f1d7c8d53050fdff17bc70b471db984a90e5a09b0d9",
+    "scripts/check-ocr-migration.mjs": "5869d19e27614fc03a98f0091076fef8729e4d3d07158294133dbcef9a077a13",
+    "scripts/check-ocr-image-migration.mjs": "1ff1fc7976a60832b9330288ee52e5e28e1e440b032a01a445cdf357d494c144",
+    "scripts/contracts/identity-phase.test.mjs": "f1977597d33fc5d24e9267e0a3905576d44448feb72112b30b1bdfb03fe72ad1",
+    "scripts/contracts/document-integration.test.mjs": "344054c4ea5fbfc8d0bd3f28b81ed7a1ec0d9eb36cd0cbbce57988f27fefa291",
+    "scripts/service-batches.test.mjs": "d308e6f752b24f18d61ab5f2ee3efe879765633ef4dc493f4834f2c69056768c"
+  },
+  "ocr_migrations": [
+    {
+      "name": "ocr-migration",
+      "suite": {
+        "name": "check:ocr-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 90467
+      },
+      "test_groups": [
+        "TestOCRMigrationFreshAndUpgrade",
+        "TestOCRMigrationSixInterruptionsAndDrift",
+        "TestOCRMigrationExactStructureAndHistory",
+        "TestOCRMigrationEmptyDownNeverPretendsRollback"
+      ],
+      "backup_stages": [
+        "prepare6",
+        "upgrade7",
+        "restored6",
+        "restored7",
+        "source7"
+      ],
+      "restore_ms": 10654,
+      "exit_code": 0,
+      "single_build": true,
+      "evidence_sha256": "90809b8bd6f06da96f2f4b805b83045194210c73687fa310bc77024f0d60c709"
+    },
+    {
+      "name": "ocr-image-migration",
+      "suite": {
+        "name": "check:ocr-image-migration",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 87484
+      },
+      "test_groups": [
+        "TestImageMigration8FreshAndUpgrade",
+        "TestImageMigration8AtomicInterruptionAndRepair",
+        "TestImageMigration8EmptyReverseStaysDirty"
+      ],
+      "backup_stages": [
+        "prepare6",
+        "upgrade7",
+        "source7",
+        "upgrade8",
+        "restored6",
+        "restored7",
+        "restored8",
+        "source8"
+      ],
+      "restore_ms": 13982,
+      "exit_code": 0,
+      "single_build": true,
+      "evidence_sha256": "968f8f49fe181c8017c4ce0af3984be2248763238c2ab2c314478b4d9cd4488e"
+    }
+  ],
+  "client_guard": {
+    "original_failure_preserved": true,
+    "changed_executable_rejected": true,
+    "builds": 1,
+    "executions": 2,
+    "cleanup": true,
+    "exit_code": 0
+  },
+  "storage_in_final_gate": [
+    {
+      "name": "check:document-storage-contract",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 65316
+    },
+    {
+      "name": "check:ocr-revisions",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 49305
+    },
+    {
+      "name": "check:ocr-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 97709
+    },
+    {
+      "name": "check:ocr-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 50750
+    },
+    {
+      "name": "check:ocr-image-storage",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 50863
+    },
+    {
+      "name": "check:ocr-image-migration",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 95356
+    },
+    {
+      "name": "check:ocr-image-public",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 54207
+    }
+  ],
+  "post_storage_standalone": {
+    "status": {
+      "name": "check:post-storage",
+      "exitCode": 1,
+      "reason": "failed",
+      "signal": null,
+      "durationMs": 199131
+    },
+    "stages": [
+      {
+        "name": "check:semantic-contract",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 197798
+      },
+      {
+        "name": "check:model-budget",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 160254
+      }
+    ],
+    "not_run": [
+      "check:embedding-component",
+      "check:ocr-service",
+      "check:semantic-probe",
+      "check:development-calibration",
+      "check:semantic-source",
+      "check:semantic-evaluation"
+    ],
+    "normal_budget_lifecycle_ms": 150000,
+    "cleanup": {
+      "only_owned_test_volumes": true,
+      "removed": 2,
+      "exit_code": 0
+    }
+  }
+}

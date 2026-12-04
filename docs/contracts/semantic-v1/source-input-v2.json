@@ -1,0 +1,15 @@
+{
+  "status": "owner-frozen-local-C2-supplement",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "runtime_activation": false,
+  "scenarios": ["DI-SC-18", "DI-SC-22", "DI-SC-23", "DI-SC-24"],
+  "reason": "现有解析片段最大2000码点/重叠200，已发布OCR片段最大4096码点/重叠1999；标题最多200码点。合法OCR的title+LF+quote最多17185个UTF-8字节，旧12288单输入上限会误拒绝有效来源。保留原片段、正文、位置和封存profile，不截断、不静默遗漏。",
+  "limits": {"query_utf8_bytes": 12288, "document_utf8_bytes": 17185, "legacy_and_calibration_utf8_bytes": 12288, "batch_utf8_bytes": 131072, "batch_inputs": 16, "request_bytes": 1048576},
+  "application": "私有Schema、语义校验、Go适配器、Python网关和Embedding Client逐层使用同一purpose边界；只有显式document允许17185。直接input_bound未给purpose和离线calibration_batch仍12288；query仍须固定instruction与规范化q1..2000。新边界不增加默认配置或公开操作。",
+  "money": "每输入仍按完整40960Token保守预留4096微CNY，16输入最多65536；同一20CNY账本、原生费用/价格双上界和unknown持有规则完全保持。不得扩大模型context或提高价格/预算/自动重试。17185字节小于原完整context，不按猜测的字符数减少预留。",
+  "time": "query模型1.5秒/document8秒/公开语义2秒与原完整gate时限、128MiB网关资源均保持。",
+  "citation": "真实Go来源manifest必须符合既有Source单源合同；已核对OCR引用包含精确受保护url=/api/v1/documents/{id}/ocr-revisions/{revision}。这是补齐已有合同必需字段，不新增公开附件或修改原文。真实SQL导出的manifest须经Schema/OpenAPI双路径与manifest语义检查，不仅测试构造的fixture。",
+  "validation": "最长全非BMP title200/quote4096成功且字节精确17185，17186拒绝；旧query/legacy/calibration12289仍拒绝；总131072与16输入上界、无效Unicode/控制符保持。Windows/Linux真实客户端与网关组件/Go适配器、费用/截止/取消守卫及实际新镜像须复验；旧ba8已审镜像与历史原件保留，不冒充覆盖新代码。",
+  "profile": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c"
+}

@@ -1,0 +1,615 @@
+{
+  "scope": "Existing two P1 changes only; new journey proposal parked",
+  "complete": false,
+  "deployed": true,
+  "formal_cases": 40,
+  "formal_cells": 160,
+  "quality_scope": "same-author frozen gold, synthetic worksheets and licensed human ink; not independent school-wide validity",
+  "automatic_approved": false,
+  "oracle_A_input_mismatch": "formal-05; retain original; A comparative result not valid",
+  "paths": {
+    "A": {
+      "coverage": 1.0,
+      "suggestions": 32,
+      "readable_expected": 32,
+      "mae": 10.9375,
+      "within_5_all_readable": 0.8125,
+      "major_errors_over_20": 6,
+      "manual_correct": 8,
+      "manual_expected": 8,
+      "criterion_error_f1": 0.8947368421052632,
+      "p95_ms_all_cells": 3340
+    },
+    "B": {
+      "coverage": 0.46875,
+      "suggestions": 15,
+      "readable_expected": 32,
+      "mae": 8.333333333333334,
+      "within_5_all_readable": 0.40625,
+      "major_errors_over_20": 2,
+      "manual_correct": 4,
+      "manual_expected": 8,
+      "criterion_error_f1": 0.6,
+      "p95_ms_all_cells": 3257
+    },
+    "C": {
+      "coverage": 0.96875,
+      "suggestions": 31,
+      "readable_expected": 32,
+      "mae": 3.225806451612903,
+      "within_5_all_readable": 0.9375,
+      "major_errors_over_20": 1,
+      "manual_correct": 8,
+      "manual_expected": 8,
+      "criterion_error_f1": 0.95,
+      "p95_ms_all_cells": 10289
+    },
+    "D": {
+      "coverage": 0.96875,
+      "suggestions": 31,
+      "readable_expected": 32,
+      "mae": 4.838709677419355,
+      "within_5_all_readable": 0.90625,
+      "major_errors_over_20": 2,
+      "manual_correct": 8,
+      "manual_expected": 8,
+      "criterion_error_f1": 0.95,
+      "p95_ms_all_cells": 7030
+    }
+  },
+  "restore": {
+    "success": true,
+    "budget_before": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ],
+    "cleanup_pending": false,
+    "credential_key_encrypted_restored": true,
+    "restored_credentials_decrypted": 1,
+    "route_table_restored": true,
+    "rto_seconds": 53.77,
+    "encrypted_bytes": 137151516,
+    "plaintext_bytes": 137151190,
+    "snapshot_sha256": "0fdc4f6225c05011cef1218135517e6215f3a306a894312b2bb26ab9c664a8a6",
+    "all_tables_and_rows_exact": true,
+    "raw_dump_identical": false,
+    "column_semantics_identical": true,
+    "comparison_note": "Only redundant explicit utf8mb4 on utf8mb4_0900_bin column DDL normalized; all data and other DDL exact.",
+    "p1_table_rows": {
+      "assistant_external_connections": 3,
+      "assistant_memory_corrections": 1,
+      "assistant_agent_steps": 34,
+      "assistant_external_consents": 1
+    },
+    "negative_constraints_rejected": 4,
+    "invalid_backups_rejected": 3,
+    "additive_install_idempotent": true,
+    "budget_after": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ]
+  },
+  "process": {
+    "success": true,
+    "real_backend_sigkill": true,
+    "fixture": "Durable admitted step before provider send; no paid request replayed",
+    "seconds": 62.392,
+    "history_failed": true,
+    "step_interrupted": true,
+    "attempt_unchanged": true,
+    "isolation": true,
+    "budget_before": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ],
+    "budget_after": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ]
+  },
+  "browser_grading": {
+    "success": true,
+    "model_sends": 0,
+    "viewports": [
+      [
+        "teacher",
+        "formal-01",
+        360
+      ],
+      [
+        "teacher",
+        "formal-01",
+        1440
+      ],
+      [
+        "teacher",
+        "formal-01",
+        1920
+      ],
+      [
+        "teacher",
+        "formal-08",
+        360
+      ],
+      [
+        "teacher",
+        "formal-08",
+        1440
+      ],
+      [
+        "teacher",
+        "formal-08",
+        1920
+      ],
+      [
+        "student",
+        "formal-01",
+        360
+      ],
+      [
+        "student",
+        "formal-01",
+        1440
+      ],
+      [
+        "student",
+        "formal-01",
+        1920
+      ],
+      [
+        "student",
+        "formal-08",
+        360
+      ],
+      [
+        "student",
+        "formal-08",
+        1440
+      ],
+      [
+        "student",
+        "formal-08",
+        1920
+      ]
+    ],
+    "budget_before": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ],
+    "budget_after": [
+      20000000,
+      1652903,
+      646752,
+      0
+    ],
+    "page_errors": [],
+    "publication_and_student_readback": true,
+    "correction_refresh": true
+  },
+  "assistant_review": {
+    "success": true,
+    "initial_two_tools_predicate_overcredited": true,
+    "initial_failure_retained": true,
+    "refinement_v1_failed": true,
+    "refinement_v2_tool_steps_completed": 2,
+    "refinement_v2_memory_saved_and_acknowledged": true,
+    "memory_automated_phrase_predicate_false_negative": "Reply uses 保存了 instead of 已保存; warehouse source and system receipt both verified offline without resending.",
+    "negative_parentheses_tool_failure_honestly_disclosed": true,
+    "formal_quality_claim": false,
+    "budget_after": [
+      20000000,
+      1261912,
+      646752,
+      0
+    ]
+  },
+  "stability": {
+    "groups": [
+      {
+        "id": "formal-01",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-01",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-01",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-02",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-02",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-02",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-03",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-03",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-03",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-04",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-04",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-04",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-05",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": false,
+        "score_range": 100.0,
+        "passes": false
+      },
+      {
+        "id": "formal-05",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-05",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-06",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-06",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-06",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-07",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-07",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": false,
+        "score_range": 50.0,
+        "passes": false
+      },
+      {
+        "id": "formal-07",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-08",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-08",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-08",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-09",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-09",
+        "path": "C",
+        "all_three_valid": false,
+        "class_consistent": false,
+        "score_range": 0.0,
+        "passes": false
+      },
+      {
+        "id": "formal-09",
+        "path": "D",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-10",
+        "path": "B",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": null,
+        "passes": true
+      },
+      {
+        "id": "formal-10",
+        "path": "C",
+        "all_three_valid": true,
+        "class_consistent": true,
+        "score_range": 0.0,
+        "passes": true
+      },
+      {
+        "id": "formal-10",
+        "path": "D",
+        "all_three_valid": false,
+        "class_consistent": false,
+        "score_range": 0.0,
+        "passes": false
+      }
+    ],
+    "budget_after": [
+      20000000,
+      1819964,
+      646752,
+      0
+    ],
+    "execution_complete": true
+  },
+  "final_paid_budget": {
+    "total_micro_cny": 20000000,
+    "charged_micro_cny": 1819964,
+    "held_micro_cny": 646752,
+    "available_micro_cny": 17533284,
+    "new_held_micro_cny": 0
+  },
+  "artifact_audit": {
+    "success": true,
+    "images": [
+      {
+        "service": "admin",
+        "image": "sha256:91bb4a82584b83b9f67806cf9bc1630d91d61c9d59b4cba67d758fc2a3276067",
+        "scan_sha256": "4f62a7ff042f8a374d4db4386492173ba5e7fe02158a6aedda9a71fa8783980f",
+        "high": 0,
+        "critical": 0
+      },
+      {
+        "service": "backend",
+        "image": "sha256:b562551fdccca3eb8021c34caebea0bf4e44b5d78c3e5f88d27e4fdb3e2eab8c",
+        "scan_sha256": "23ae5913cd20d1cff9f3e065584428085befdb23f28f6898529f9a32ab342720",
+        "high": 0,
+        "critical": 0
+      },
+      {
+        "service": "frontend",
+        "image": "sha256:32df3d7c35198400f32f9fb0d13964b3e00e370bdb0fae0277c219746602997c",
+        "scan_sha256": "f7105cdf4098fb539d7f1dc00cc5617fa73e3fc396ef0049253ae2be362406a2",
+        "high": 0,
+        "critical": 0
+      },
+      {
+        "service": "model-gateway",
+        "image": "sha256:248234aa7df5cba4aa44ceb546c3184e74b399eae6479fe5bd23b490dd774135",
+        "scan_sha256": "82892eff1c1f55e0b85c71073db689c8b59053d747afde17983a174433083c0c",
+        "high": 0,
+        "critical": 0
+      }
+    ],
+    "scope": "Four changed exact artifacts scanned; other five classroom images unchanged.",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-11-30T12:59:24.917853727Z",
+      "UpdatedAt": "2026-11-29T12:59:24.917854136Z",
+      "DownloadedAt": "2026-11-29T13:43:59.919630555Z"
+    }
+  },
+  "technical_delivery_complete": true,
+  "remaining": [
+    "Owner page experience for learning task1.1",
+    "Grading task2.4 automatic admission quality thresholds not met"
+  ],
+  "delivery": {
+    "success": true,
+    "origin": "https://localhost:32821/app",
+    "scope": "Existing two P1 changes; new product-journey proposal remains parked",
+    "same_invocation_gate": false,
+    "gate_mode": "same-source-stage-resume",
+    "gate_source_unchanged": true,
+    "stages": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 811083
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 15830
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 165080
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 669391
+      }
+    ],
+    "preserved_failures": [
+      "gate-v1",
+      "gate-v2",
+      "gate-v3",
+      "gate-v4",
+      "gate-v5",
+      "final-artifact-audit-v2",
+      "final-artifact-audit-v3"
+    ],
+    "recovery8_ms": 49110.364,
+    "independent_new_tables_recovery_seconds": 53.77,
+    "process_interruption_seconds": 62.392,
+    "preexisting_logical_snapshot_unchanged": true,
+    "encrypted_backup_bytes": 42865468,
+    "healthy_services": 8,
+    "original_roles_browser": {
+      "success": true,
+      "origin": "https://localhost:32821",
+      "paid_calls": 0,
+      "business_writes": 0,
+      "roles": [
+        "teacher",
+        "student"
+      ]
+    },
+    "cleanup": {
+      "success": true,
+      "own_stack_removed": true,
+      "own_image_tags_removed": 4,
+      "shared_budget_volumes_preserved": true,
+      "private_markers_and_backups_retained": true
+    },
+    "prior_environments": {
+      "success": true,
+      "restored_demos": 58,
+      "restored_previews": 8,
+      "all_running_and_healthy": true,
+      "ids_and_mounts_unchanged": true
+    },
+    "docker_relocation": {
+      "success": true,
+      "database_tables_checked": 63,
+      "budget_unchanged": true,
+      "healthy_services": 8,
+      "storage": "F:\\DockerData\\Docker",
+      "original_D_copy_retained": true,
+      "filesystem_readonly_final_exit": 0
+    },
+    "final_budget": {
+      "total_micro_cny": 20000000,
+      "charged_micro_cny": 1819964,
+      "held_micro_cny": 646752,
+      "available_micro_cny": 17533284,
+      "new_held_micro_cny": 0
+    },
+    "automatic_grading_approved": false,
+    "original_paid_failures_and_unknown_holds_retained": true,
+    "no_staging_commit_or_remote": true
+  }
+}

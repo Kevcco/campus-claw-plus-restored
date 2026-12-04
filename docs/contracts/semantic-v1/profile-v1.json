@@ -1,0 +1,64 @@
+{
+  "status": "owner-frozen-model-ranking-profile-only",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "profile_sha256": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+  "identity": {
+    "version": "semantic-qwen8b-nebius-bf16-v1",
+    "model": "qwen/qwen3-embedding-8b",
+    "provider": "nebius/bf16",
+    "dimensions": 4096,
+    "storage": "mysql-f32le-exact-v1",
+    "normalization": "L2-f32",
+    "similarity": "exact-cosine-f64",
+    "document_input": "title+LF+authoritative quote",
+    "query_instruction": "Instruct: Given a course question, retrieve passages from the course materials that directly support its answer.\nQuery:",
+    "fusion": {
+      "method": "equal-RRF",
+      "k": 60,
+      "candidate_limit": 100
+    },
+    "no_answer": {
+      "cosine": 0.65,
+      "top1_minus_top10": 0.08
+    },
+    "query_vector_cache": false,
+    "source_version": "ready-parsed-v1/published-reviewed-ocr-v2+"
+  },
+  "accepted_response_models": [
+    "qwen/qwen3-embedding-8b",
+    "Qwen/Qwen3-Embedding-8B"
+  ],
+  "calibration": {
+    "cohort": "development",
+    "documents": 6,
+    "document_chunks": 338,
+    "questions": 20,
+    "trials": 77,
+    "selection_mode": "hybrid",
+    "selection_file_sha256": "2c3d4e99b6bb333adb900126fc5a5229abbdd7867852867c9e87a630f640f049",
+    "question_set_sha256": "53627a6c1170deff06efd0c4a1003f85c3b907fac30411b3c49a193a7fada821",
+    "input_plan_sha256": "ac149b52e25479822a36b40657479e4e61f3a0cad9c06db42f29a62bfc61f1fd",
+    "vectors_sha256": "bf2017abed0eae11299e8db640fe3fcefd39f9f8f7cec080fdce840f007c2d8e",
+    "native_parent_sha256": "d807ff8b70fd87c0d99d94d8b813e36339221a38f80f314f287c6206dfdc965a",
+    "ranking_calibration_ms": 1966.99,
+    "hybrid_metrics": {
+      "answerability_f1": 0.8181818181818182,
+      "recall_at_5": 0.64,
+      "mrr_at_10": 0.85,
+      "true_answer": 9,
+      "missed_answer": 1,
+      "false_answer": 3,
+      "correct_empty": 7
+    },
+    "formal_executions": 0
+  },
+  "scope": "仅冻结已按原77组规则由独立开发集选择的模型/输入/融合/无答案阈值；开发结果不是正式100题质量通过。完整C1.2机器接口/SQL9/配置仍待，默认服务/当前35操作/Target8不变。正式题不能反向选择参数。",
+  "fees": "90个选定批次的原生tokens/USD及SQL实际费用已核对；四笔旧unknown继续完整held，不把不明费用算0，也不把旧8秒失败改通过。所有调用保留同一20CNY额度。"
+}

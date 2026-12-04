@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { AuthError } from '../auth/client'
 
 export function navigate(path: string, replace = false) {
-  if (location.pathname !== path) {
+  if (location.pathname + location.search + location.hash !== path) {
     if (replace) history.replaceState(null, '', path)
     else history.pushState(null, '', path)
   }

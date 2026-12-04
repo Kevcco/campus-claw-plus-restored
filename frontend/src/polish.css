@@ -1,0 +1,36 @@
+.login-content { max-width: 440px; }
+.login-content h1 { margin-bottom: 24px; }
+.experience-accounts { margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--color-divider); }
+.experience-accounts h2 { margin-bottom: 4px; }
+.experience-accounts p { color: var(--color-text-muted); font-size: 14px; }
+.experience-accounts > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.experience-accounts button { padding: 8px 12px; }
+.workspace-resources { display: block; background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: 8px; }
+.workspace-resources article { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 24px; border: 0; border-radius: 0; background: transparent; }
+.workspace-resources article + article { border-top: 1px solid var(--color-divider); }
+.workspace-resources article h2, .workspace-resources article p { margin: 0; }
+.workspace-resources article p { grid-column: 1; }
+.workspace-resources .workspace-links { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+.materials-page .material-search { padding: 16px; border: 1px solid var(--color-divider); border-radius: 8px; background: var(--color-surface); }
+.workspace-account { margin-top: 24px; }
+.account-identity, .materials-page .material-upload-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.materials-page .material-title-row { gap: 12px 24px; }
+.materials-page .document-tabs { border-right: 0; background: transparent; }
+.materials-page .material-back { margin-bottom: 12px; }
+.system-header { flex-wrap: wrap; gap: 8px 24px; }
+.system-brand, .workspace-intro { min-width: 0; overflow-wrap: anywhere; }
+@media (width < 900px) {
+  .workspace-resources article { display: block; }
+  .workspace-resources article p { margin: 8px 0 16px; }
+  .workspace-resources .workspace-links > a.system-primary { width: auto; }
+}
+@media (width < 768px) {
+  .account-identity, .materials-page .material-upload-form { padding: 16px; }
+  .experience-accounts button { max-width: 100%; }
+}

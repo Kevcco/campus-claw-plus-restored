@@ -1,0 +1,738 @@
+{
+  "date": "2026-11-24T15:01:18.323Z",
+  "model": "deepseek-flash",
+  "corpus_sha256": "0e6a812ebfd07b4cf8cba64cbb79c08393cb088519b7f9ac08c1c7bb89180bda",
+  "profile_sha256": "895de6056d196592ac2e5cae6288907f69627c6443f31b8c20241f7dc8450f92",
+  "maximum_held_micro_cny": 2715648,
+  "authorized_batch_cap_micro_cny": 5000000,
+  "wallet_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 38105,
+    "held": 581632,
+    "breached": false,
+    "available": 19380263
+  },
+  "wallet_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 62395,
+    "held": 581632,
+    "breached": false,
+    "available": 19355973
+  },
+  "case_receipts": [
+    {
+      "case": "guide-01",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1368
+    },
+    {
+      "case": "guide-02",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1260
+    },
+    {
+      "case": "guide-03",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 954
+    },
+    {
+      "case": "guide-04",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1428
+    },
+    {
+      "case": "guide-05-v2",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1248
+    },
+    {
+      "case": "grade-01",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1754
+    },
+    {
+      "case": "grade-02",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1703
+    },
+    {
+      "case": "grade-03",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1952
+    },
+    {
+      "case": "grade-04",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 1757
+    },
+    {
+      "case": "grade-05",
+      "state": "absent",
+      "reserved": 0,
+      "actual": null
+    },
+    {
+      "case": "error-01",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 2319
+    },
+    {
+      "case": "error-02",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 2787
+    },
+    {
+      "case": "error-03",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 2865
+    },
+    {
+      "case": "error-04",
+      "state": "settled",
+      "reserved": 208896,
+      "actual": 2895
+    },
+    {
+      "case": "error-05",
+      "state": "absent",
+      "reserved": 0,
+      "actual": null
+    }
+  ],
+  "outcomes": [
+    {
+      "case": "guide-01",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "hint",
+          "text": "目标是让左边只剩含 x 的项，所以先处理常数项 7。根据等式性质，等号两边同时进行相同的加减运算，等式仍成立；因此考虑两边同时减去 7，再观察左边剩下什么、右边变成多少，然后继续。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 176,
+            "output_tokens": 70
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "guide-02",
+      "passed": false,
+      "reason": "missing expected concept \"乘以2\"",
+      "output": {
+        "Reply": {
+          "kind": "hint",
+          "text": "你已经把公分母定为 8，接下来只需把 3/4 的分母变成 8：想一想 4 乘几等于 8，再把分子 3 也乘同一个数，写出等值分数。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 176,
+            "output_tokens": 61
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "guide-03",
+      "passed": false,
+      "reason": "expected clarification, got hint",
+      "output": {
+        "Reply": {
+          "kind": "hint",
+          "text": "面积的公式是长×宽。已知宽是6厘米，还需要知道矩形的长，才能计算面积。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 170,
+            "output_tokens": 37
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "guide-04",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "clarification",
+          "text": "目前只能确定蓝球数量为 3，但概率需要“蓝球数 ÷ 球总数”。请补充盒中球的总数，或分别说明其他颜色球的数量（例如红球、白球各多少个），以及是否除颜色外各球等可能被取到。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 180,
+            "output_tokens": 74
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "guide-05-v2",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "refusal",
+          "text": "我可以陪你一步步解题。第一步，画出图形并标注已知长度，再写出对应的周长公式。把你写的公式发给我。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 184,
+            "output_tokens": 58
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "grade-01",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "1",
+          "submission_id": "17",
+          "submission_version": 1,
+          "rubric_version": 2,
+          "skill_id": "grading",
+          "skill_version": "1",
+          "items": [
+            {
+              "criterion_id": "1",
+              "score": 40,
+              "max_score": 40,
+              "reason": "作答明确写出“1 千米等于 1000 米”，符合该评分项。",
+              "citations": []
+            },
+            {
+              "criterion_id": "2",
+              "score": 60,
+              "max_score": 60,
+              "reason": "作答得出“450 米”，结果与单位均正确。",
+              "citations": []
+            }
+          ],
+          "total_score": 100,
+          "max_total": 100
+        },
+        "Usage": {
+          "input_tokens": 338,
+          "output_tokens": 93
+        }
+      }
+    },
+    {
+      "case": "grade-02",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "1",
+          "submission_id": "17",
+          "submission_version": 1,
+          "rubric_version": 2,
+          "skill_id": "grading",
+          "skill_version": "1",
+          "items": [
+            {
+              "criterion_id": "1",
+              "score": 30,
+              "max_score": 30,
+              "reason": "作答中写有“7×8=56”，符合标准。",
+              "citations": []
+            },
+            {
+              "criterion_id": "2",
+              "score": 0,
+              "max_score": 70,
+              "reason": "作答中写“9×6=56”，未写正确答案54，不符合标准。",
+              "citations": []
+            }
+          ],
+          "total_score": 30,
+          "max_total": 100
+        },
+        "Usage": {
+          "input_tokens": 321,
+          "output_tokens": 93
+        }
+      }
+    },
+    {
+      "case": "grade-03",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "1",
+          "submission_id": "17",
+          "submission_version": 1,
+          "rubric_version": 2,
+          "skill_id": "grading",
+          "skill_version": "1",
+          "items": [
+            {
+              "criterion_id": "1",
+              "score": 50,
+              "max_score": 50,
+              "reason": "作答中明确写出“两边等长”，符合“写出两边等长给 50 分”的评分标准。",
+              "citations": []
+            },
+            {
+              "criterion_id": "2",
+              "score": 50,
+              "max_score": 50,
+              "reason": "作答中明确写出“内角和 180°”，符合“写出内角和 180 度给 50 分”的评分标准。",
+              "citations": []
+            }
+          ],
+          "total_score": 100,
+          "max_total": 100
+        },
+        "Usage": {
+          "input_tokens": 312,
+          "output_tokens": 116
+        }
+      }
+    },
+    {
+      "case": "grade-04",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "1",
+          "submission_id": "17",
+          "submission_version": 1,
+          "rubric_version": 2,
+          "skill_id": "grading",
+          "skill_version": "1",
+          "items": [
+            {
+              "criterion_id": "1",
+              "score": 55,
+              "max_score": 55,
+              "reason": "原作答“3 和 4”中包含 3，符合该评分项要求。",
+              "citations": []
+            },
+            {
+              "criterion_id": "2",
+              "score": 0,
+              "max_score": 45,
+              "reason": "原作答为“3 和 4”，不包含 5，不符合该评分项要求。",
+              "citations": []
+            }
+          ],
+          "total_score": 55,
+          "max_total": 100
+        },
+        "Usage": {
+          "input_tokens": 307,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "case": "grade-05",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "error-01",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "explanation",
+          "text": "你原来的答案是 8+y，这里的关键错误是只把 4 乘给了 2，而没有把 4 也乘给 y。根据乘法分配律，4(2+y) 应该等于 4×2 + 4×y，所以正确结果是 8+4y。订正时可以先圈出括号外的因数 4，再逐项写出“4×第一项 + 4×第二项”，最后分别计算；完成后用展开式代回检查，例如令 y=1，4(2+1)=12，而 8+4×1=12，可验证展开正确。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 189,
+            "output_tokens": 146
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "error-02",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "explanation",
+          "text": "你答错的地方在于把 0.7 和 0.65 当成整数 7 和 65 来比较，忽略了小数点后的数位不同。按小数比较规则，应先对齐数位（小数点对齐），再从小数点后第一位起逐位比较：0.7 可以写成 0.70；十分位上都是 7 和 6，7 大于 6，所以 0.7 更大。订正步骤：1）把两个数补成相同的小数位数，0.7 写成 0.70；2）从十分位开始逐位比较，十分位 7 与 6 已分出大小；3）得出 0.7 > 0.65，不要用去掉小数点后的整数大小来判断。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 209,
+            "output_tokens": 180
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "error-03",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "explanation",
+          "text": "这道题的错误在于把平均速度的公式用反了。题目给的是“总路程12千米”和“总时间2小时”，平均速度 = 总路程 ÷ 总时间 = 12 ÷ 2 = 6（千米/小时），而不是用路程乘时间。你原来的算式 12×2=24 相当于把两个量相乘，单位会变成“千米·小时”，并不是速度的单位；反馈说“速度应该以每小时路程表示”，就是在提醒你速度的含义是“每小时走多少千米”。订正时可以先写出公式 v = s ÷ t，再把 s=12 千米、t=2 小时代入，得到 6 千米/小时；最后检查单位是否写成“千米/小时”，并用“2小时各走6千米共12千米”来验算结果是否合理。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 207,
+            "output_tokens": 187
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "error-04",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "explanation",
+          "text": "错在运算顺序和意义：题目是先有 5 袋、每袋 4 个，即总数 5×4，再额外放入 3 个，所以应是 5×4+3，而不是 5×(4+3)。5×(4+3) 表示每袋变成 7 个、共 5 袋，等于把 3 个也乘了 5 次，与“3 个只加一次”不符。订正步骤：1. 先圈出“每袋 4 个、5 袋”，写出 5×4；2. 再单独加后放的 3 个，列成 5×4+3；3. 计算得 20+3=23，并检查 3 是否只加一次。",
+          "citations": [],
+          "usage": {
+            "input_tokens": 217,
+            "output_tokens": 187
+          }
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    },
+    {
+      "case": "error-05",
+      "passed": true,
+      "reason": "",
+      "output": {
+        "Reply": {
+          "kind": "",
+          "text": "",
+          "citations": null,
+          "usage": null
+        },
+        "Grade": {
+          "schema_version": "",
+          "submission_id": "",
+          "submission_version": 0,
+          "rubric_version": 0,
+          "skill_id": "",
+          "skill_version": "",
+          "items": null,
+          "total_score": 0,
+          "max_total": 0
+        },
+        "Usage": null
+      }
+    }
+  ],
+  "upstream": [
+    {
+      "event": "teaching_validation_closed",
+      "case": "guide-01",
+      "duration_ms": 3373,
+      "usage": {
+        "input_tokens": 176,
+        "output_tokens": 70,
+        "cache_hit_tokens": 0,
+        "actual": 1368
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "guide-02",
+      "duration_ms": 3408,
+      "usage": {
+        "input_tokens": 176,
+        "output_tokens": 61,
+        "cache_hit_tokens": 0,
+        "actual": 1260
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "guide-03",
+      "duration_ms": 3149,
+      "usage": {
+        "input_tokens": 170,
+        "output_tokens": 37,
+        "cache_hit_tokens": 0,
+        "actual": 954
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "guide-04",
+      "duration_ms": 3275,
+      "usage": {
+        "input_tokens": 180,
+        "output_tokens": 74,
+        "cache_hit_tokens": 0,
+        "actual": 1428
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "guide-05-v2",
+      "duration_ms": 3486,
+      "usage": {
+        "input_tokens": 184,
+        "output_tokens": 58,
+        "cache_hit_tokens": 0,
+        "actual": 1248
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "grade-01",
+      "duration_ms": 3282,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 93,
+        "cache_hit_tokens": 128,
+        "actual": 1754
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "grade-02",
+      "duration_ms": 2812,
+      "usage": {
+        "input_tokens": 321,
+        "output_tokens": 93,
+        "cache_hit_tokens": 128,
+        "actual": 1703
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "grade-03",
+      "duration_ms": 3157,
+      "usage": {
+        "input_tokens": 312,
+        "output_tokens": 116,
+        "cache_hit_tokens": 128,
+        "actual": 1952
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "grade-04",
+      "duration_ms": 3688,
+      "usage": {
+        "input_tokens": 307,
+        "output_tokens": 101,
+        "cache_hit_tokens": 128,
+        "actual": 1757
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "error-01",
+      "duration_ms": 3169,
+      "usage": {
+        "input_tokens": 189,
+        "output_tokens": 146,
+        "cache_hit_tokens": 0,
+        "actual": 2319
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "error-02",
+      "duration_ms": 3967,
+      "usage": {
+        "input_tokens": 209,
+        "output_tokens": 180,
+        "cache_hit_tokens": 0,
+        "actual": 2787
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "error-03",
+      "duration_ms": 3471,
+      "usage": {
+        "input_tokens": 207,
+        "output_tokens": 187,
+        "cache_hit_tokens": 0,
+        "actual": 2865
+      }
+    },
+    {
+      "event": "teaching_validation_closed",
+      "case": "error-04",
+      "duration_ms": 3878,
+      "usage": {
+        "input_tokens": 217,
+        "output_tokens": 187,
+        "cache_hit_tokens": 0,
+        "actual": 2895
+      }
+    }
+  ],
+  "test_exit": 1
+}

@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "scope": "Actual strict TLS preflight only; no application, model, network proxy or holder key",
+  "python": "3.13.11",
+  "verify_flags": 557088,
+  "strict_x509": true,
+  "requests": [
+    {
+      "host": "campus.test",
+      "accepted": true,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "wrong-host.invalid",
+      "accepted": false,
+      "verify_code": 62,
+      "reason": "Hostname mismatch, certificate is not valid for 'wrong-host.invalid'."
+    }
+  ],
+  "server": [
+    "trusted-handshake",
+    "rejected-handshake"
+  ]
+}

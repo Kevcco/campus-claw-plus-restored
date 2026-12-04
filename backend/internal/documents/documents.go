@@ -78,8 +78,9 @@ type Repository interface {
 	SearchDocuments(context.Context, identity.Principal, string, int) (Search, error)
 }
 type Service struct {
-	Repo    Repository
-	Healthy func(context.Context) bool
+	Repo           Repository
+	Healthy        func(context.Context) bool
+	ImageOriginals bool // Explicit prepared8 candidate; false in default assembly.
 }
 
 func Readable(p identity.Principal) error { return materials.Readable(p) }
@@ -112,11 +113,14 @@ func (s *Service) Create(ctx context.Context, p identity.Principal, key string, 
 	if !materials.ValidKey(key) {
 		return nil, identity.ErrInvalid
 	}
+	if IsImage(u.Format) && !s.ImageOriginals {
+		return nil, identity.ErrInvalid
+	}
 	prior, found, e := s.Repo.ReplayDocument(ctx, p, key, u)
 	if e != nil || found {
 		return prior, e
 	}
-	if s.Healthy == nil || !s.Healthy(ctx) {
+	if !IsImage(u.Format) && (s.Healthy == nil || !s.Healthy(ctx)) {
 		// A concurrent commit can make the snapshot available during preflight.
 		prior, found, e = s.Repo.ReplayDocument(ctx, p, key, u)
 		if e != nil || found {
@@ -217,6 +221,9 @@ func ValidDetail(d Detail) bool {
 	return end == len(text)
 }
 func ValidSnapshot(raw []byte, id string, u Upload) bool {
+	return ValidSnapshotWithImages(raw, id, u, false)
+}
+func ValidSnapshotWithImages(raw []byte, id string, u Upload, images bool) bool {
 	// The credential decoder deliberately forbids every null. This contract has
 	// two nullable fields; retain its duplicate/Unicode checks on a map, then
 	// independently require the exact case-sensitive, non-null scalar fields.
@@ -231,7 +238,11 @@ func ValidSnapshot(raw []byte, id string, u Upload) bool {
 		}
 	}
 	var d Document
-	return json.Unmarshal(raw, &d) == nil && ValidDocument(d) && d.ID == id && d.Title == u.Title && d.Format == u.Format && d.Size == len(u.Raw) && d.Status == "queued" && d.Attempts == 0 && d.Created == d.Updated
+	status := "queued"
+	if IsImage(u.Format) {
+		status = "needs_ocr"
+	}
+	return json.Unmarshal(raw, &d) == nil && ValidDocumentWithImages(d, images) && d.ID == id && d.Title == u.Title && d.Format == u.Format && d.Size == len(u.Raw) && d.Status == status && d.Attempts == 0 && d.Created == d.Updated
 }
 func CheckCitation(c Citation, d Detail, ordinal int) bool {
 	if !ValidDetail(d) || d.Document.Status != "ready" || c.ID != d.Document.ID || c.Version != d.Document.Version || c.Title != d.Document.Title || !materials.ValidID(c.ChunkID) || c.URL != "/api/v1/documents/"+c.ID || ordinal < 1 {

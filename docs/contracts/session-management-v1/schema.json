@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.local/contracts/session-management-v1/schema.json",
+  "$defs": {
+    "LoginOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "username",
+        "password",
+        "remember_device"
+      ],
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "remember_device": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RevokeOthers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "password"
+      ],
+      "properties": {
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "Session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "current",
+        "mode",
+        "device",
+        "created_at",
+        "last_rotated_at",
+        "idle_expires_at",
+        "absolute_expires_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "current": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "session",
+            "remember",
+            "legacy"
+          ]
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_rotated_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idle_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "absolute_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Sessions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "as_of",
+        "current",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "current",
+              "mode",
+              "device",
+              "created_at",
+              "last_rotated_at",
+              "idle_expires_at",
+              "absolute_expires_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "current": {
+                "type": "boolean"
+              },
+              "mode": {
+                "enum": [
+                  "session",
+                  "remember",
+                  "legacy"
+                ]
+              },
+              "device": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "created_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_rotated_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "idle_expires_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "absolute_expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "current": {
+          "$ref": "#/$defs/Session"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "page_size": {
+          "const": 20
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

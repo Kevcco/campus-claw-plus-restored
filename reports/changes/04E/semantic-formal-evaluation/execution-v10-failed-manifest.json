@@ -1,0 +1,90 @@
+{
+  "exit_code": 1,
+  "scope": "Actual source1000 complete; formal vector45 valid and46th transport502, all original records retained; primary hybrid0 and official performance0. No query replay.",
+  "source_job": {
+    "state": "ready",
+    "index_version": "8c22b8e089e00b37af5fd408d43b03ab09328e7a057e33ff6ad71f5be1e4ce5c",
+    "profile_id": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c",
+    "job": {
+      "job_id": "10",
+      "state": "succeeded",
+      "processed": 1000,
+      "total": 1000,
+      "failure_reason": null,
+      "can_retry": false
+    }
+  },
+  "new_document_calls": 450,
+  "query_provider_calls": 49,
+  "query_warmups": 3,
+  "formal_valid_vector": 45,
+  "formal_failed_vector": 1,
+  "formal_hybrid": 0,
+  "last_public": {
+    "method": "get",
+    "status": 502,
+    "duration_ms": 10391.138,
+    "request_id": null,
+    "tls_version": "TLSv1.3",
+    "body": null
+  },
+  "last_provider": {
+    "event": "request_complete",
+    "service": "model-gateway",
+    "request_id": "6acf64729c284eadaf0a5f2cde53452e",
+    "operation": "embeddings",
+    "purpose": "query",
+    "status": 200,
+    "reason": "ok",
+    "duration_ms": 9779.289,
+    "prompt_tokens": 41,
+    "total_tokens": 41,
+    "provider_cost_usd": "4.1E-7",
+    "budget_units": 5,
+    "attempt_state": "settled",
+    "model_timings": {
+      "elapsed_ms": 9778.74,
+      "stage": "complete",
+      "operation_budget_seconds": 10,
+      "dns_ms": 0.047,
+      "connect_tls_ms": 0.579,
+      "send_ms": 6.927,
+      "headers_ms": 9516.868,
+      "body_ms": 218.803,
+      "response_bytes": 88628
+    }
+  },
+  "confirmed_tokens": 52559,
+  "new_charge_micro_cny": 5482,
+  "new_unknown": 0,
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 14464,
+    "held": 102400,
+    "breached": false,
+    "available": 19883136
+  },
+  "uncertain_retained": 13,
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "cleanup": [
+    {
+      "owned_runtime": true,
+      "ok": true
+    },
+    {
+      "newly_loaded_image": "sha256:f4fe8e268d773bbe5b6c24e1ec825788229a86929f279adbc6d65232d6cfde16",
+      "ok": true
+    }
+  ],
+  "private_checkpoint": {
+    "private_file": "private/final9.sql",
+    "bytes": 37446823,
+    "sha256": "0dbb7a6f4f90aae6b71fc84dbe5f525467330b81f46669f8caa42f7fe1e2081e",
+    "not_public": true
+  },
+  "archive": "execution-v10-failed-originals.zip",
+  "archive_sha256": "faa36b3dfa7e74f181a9598c3bca5c0d46545b02f714cd78f2f30b5a876c28ec",
+  "full_gate_pending": true
+}

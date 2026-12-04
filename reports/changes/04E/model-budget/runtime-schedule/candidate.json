@@ -1,0 +1,13 @@
+{
+  "scope": "candidate verification scheduling only, all original programs/assertions and timeout values retained",
+  "owner": "\u5c0f\u5f20",
+  "maximum_parallel_suites": 2,
+  "normal_tests": 20,
+  "normal_exit_code": 0,
+  "isolated_SQL_before_offline_mutation_exit_code": 1,
+  "sources": {
+    "scripts/runtime-batch-runner.mjs": "70fca251d798e640b507e97bc831a3fd19458d12886bf4801db0c6a7a49a336f",
+    "scripts/runtime-batch-runner.test.mjs": "f9308ba1715244718f60f79b6667945b5191208d1a22e2a6fd92fc1f3df1ae59",
+    "scripts/verify-service-batches.mjs": "1706a6a3be335713ded2875c89485690ab20210697c206404ab15cd7cbf3fe2a"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "owner": "小张",
+  "status": "frozen-isolated-font-package",
+  "date": "2026-11-19",
+  "runtime_activation": false,
+  "scope": "DI-SC-19：将准确源码组件包装为如实登记版本的本地签名APK；不是官方Alpine包，不代表SDK/运行镜像或B验收完成",
+  "base_image": "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+  "input_directory": "output/ocr-sdk-build/runs/campus-sdk-2c222c40fef0/result",
+  "source_sha256": "9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64",
+  "library_sha256": "012aaaf1a2d22e3a1d316db5ef80e93c14ca663e587faf1503001ee1e3e51c11",
+  "library_bytes": 1050496,
+  "license_sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+  "package": {
+    "name": "freetype",
+    "version": "2.15.0-r0",
+    "arch": "x86_64",
+    "license": "FTL",
+    "url": "https://freetype.org/",
+    "origin": "freetype",
+    "maintainer": "CampusClawPlus isolated source build (not official Alpine)",
+    "description": "FreeType 2.15.0 from the hash-pinned official release source",
+    "build-time": "1795021200",
+    "depends": "so:libc.musl-x86_64.so.1 so:libz.so.1 so:libbz2.so.1 so:libpng16.so.16 so:libbrotlidec.so.1",
+    "provides": "so:libfreetype.so.6=6"
+  },
+  "payload": [
+    "usr/lib/libfreetype.so.6",
+    "usr/share/licenses/freetype/FTL.TXT"
+  ],
+  "signing": "每次在忽略的独占运行目录生成临时RSA3072私钥；只读挂入无网络打包容器，不进构建上下文/镜像/日志/报告，结束删除准确私钥文件。APK与公钥可留证，身份如实为本地构建，不冒称官方签名。未来运行镜像仅新增此单次公钥及准确已验证APK，不使用allow-untrusted/force或伪造包数据库。",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 134217728,
+    "pids": 32,
+    "deadline_ms": 30000
+  },
+  "isolation": "打包容器root仅用于生成root拥有的包内文件；read-only/cap-drop ALL/no-new-privileges、独占128MiB临时目录；只读挂载本组件字体/合同/脚本/单次签名材料，不挂用户密钥、数据库或其它配置。",
+  "verification": "原APK工具验证准确签名和内容；空信任目录以及字节篡改都必须真实非零；字体摘要/许可/版本不符先拒绝。后续真实安装、包数据库版本、动态装载、镜像漏洞和OCR质量另验。",
+  "installation_probe": {
+    "scope": "独占字体安装组件，不装SDK/不加默认服务；小张先冻结准确四官方包及本地包/公钥，再执行",
+    "package_directory": "output/ocr-font-package/campus-font-bce4362fc111",
+    "package_sha256": "badb805973b553e0ed94e6a0d0409df0cef794db523ce7a38da180e9aee45385",
+    "public_key_sha256": "526bf108524cd1da0ab45781ab1ec31a9aba6c2a8f397455862d61b6080869b6",
+    "official_inputs": [
+      {
+        "group": "apks",
+        "file": "zlib-1.4-r0.apk",
+        "bytes": 56761,
+        "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb",
+        "urls": [
+          "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-1.4-r0.apk"
+        ],
+        "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/zlib-1.4-r0.apk",
+        "package": "zlib",
+        "version": "1.4-r0",
+        "license": "Zlib",
+        "aports_commit": "bdf501c870a92a05c097857401f69c48c4810384"
+      },
+      {
+        "group": "apks",
+        "file": "brotli-libs-1.2.1-r0.apk",
+        "bytes": 429435,
+        "sha256": "62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c",
+        "urls": [
+          "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/brotli-libs-1.2.1-r0.apk"
+        ],
+        "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/brotli-libs-1.2.1-r0.apk",
+        "package": "brotli-libs",
+        "version": "1.2.1-r0",
+        "license": "MIT",
+        "aports_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4"
+      },
+      {
+        "group": "apks",
+        "file": "libpng-1.6.59-r0.apk",
+        "bytes": 95872,
+        "sha256": "d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7",
+        "urls": [
+          "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpng-1.6.59-r0.apk"
+        ],
+        "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpng-1.6.59-r0.apk",
+        "package": "libpng",
+        "version": "1.6.59-r0",
+        "license": "Libpng",
+        "aports_commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b"
+      },
+      {
+        "file": "libbz2-1.0.8-r6.apk",
+        "sha256": "2737e2b23ed08d4911ee62cd0163b5f4bf0379cacf4dc35b23a00209584c98fd",
+        "bytes": 35467,
+        "runtime": true,
+        "package": "libbz2",
+        "version": "1.0.8-r6",
+        "license": "bzip2-1.0.6",
+        "aports_commit": "33283848034c9885d984c8e8697c645c57324938",
+        "urls": [
+          "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libbz2-1.0.8-r6.apk",
+          "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/libbz2-1.0.8-r6.apk"
+        ],
+        "legacy_cache": "output/ocr-native-build/apks/libbz2-1.0.8-r6.apk"
+      }
+    ],
+    "verification": "离线官方原信任根加准确单次本地公钥正常安装，无allow-untrusted/force；真实包数据库为2.15.0-r0且无2.14.3，非root动态装载FT_Library_Version及库SHA准确；独占镜像/容器清理"
+  }
+}

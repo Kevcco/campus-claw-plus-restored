@@ -1,0 +1,21 @@
+{
+  "status": "owner-recorded-user-price-ceiling-not-runtime-activation",
+  "date": "2026-11-19",
+  "owner": "小张",
+  "service": "embedding",
+  "currency": "CNY",
+  "maximum_per_million_input_tokens": "10.00",
+  "interpretation": "用户回复所答问题明确以人民币/百万输入Token为单位；将其10元回复记录为embedding输入单价上限，而非新的总预算。",
+  "shared_total_limit_cny": "20.00",
+  "shared_with": ["chat", "embedding"],
+  "does_not": [
+    "创建另一份embedding预算或重置已有账本",
+    "把用户允许单价当成供应商实际报价",
+    "替代固定模型/供应商路由、可信汇率和Token/费用上界证明",
+    "允许失败重试绕过预留或释放已发送的不确定费用",
+    "启用模型接口、账户付费或改变账户限额"
+  ],
+  "activation_rule": "C1.2接线前同时冻结并执行：供应商真实报价及固定路由价格限制、换算后输入单价不超过10CNY/百万Token、发送前可证明的单次费用预留、chat和embedding共用同一持久20CNY账本；缺证据/超上限拒绝，已发送无可信费用回执保留全部预留。",
+  "project_inference_calls_at_recording": 0,
+  "runtime_activation": false
+}

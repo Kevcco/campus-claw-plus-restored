@@ -1,0 +1,29 @@
+import type { Principal } from '../auth/client'
+import { Link } from './ui'
+
+export function WorkspaceOverview({ principal }: { principal: Principal }) {
+  const teacher = principal.role === 'teacher'
+  return <div className="workspace-home">
+    <header className="workspace-intro">
+      <p className="system-subtitle">{teacher ? '教师' : '学生'} · 班级 {principal.class_id}</p>
+      <h1>班级工作台</h1>
+      <p className="muted">{teacher ? '管理本班资料，布置作业并查看提交。' : '查找本班资料，完成作业并回看提交。'}</p>
+    </header>
+    <section className="workspace-resources" aria-label="班级资料入口">
+      <article>
+        <h2>本班资料</h2>
+        <p>{teacher ? '浏览本班资料，按关键词查找原文，也可以上传新的资料。' : '浏览本班资料，搜索正文并核对出处。'}</p>
+        <div className="workspace-links">
+          <Link className="system-primary" to="/app/materials">查看资料</Link>
+        </div>
+      </article>
+    </section>
+    <section className="workspace-resources" aria-label="班级作业入口"><article><h2>本班作业</h2>
+      <p>{teacher ? '布置本班作业，查看学生提交和任务状态。' : '阅读作业要求，提交答案，回看原答案和任务状态。'}</p>
+      <div className="workspace-links"><Link className="system-primary" to="/app/assignments">查看作业</Link></div>
+    </article></section>
+    <section className="workspace-account"><div><h2>账号与班级</h2>
+      <p className="muted">{teacher ? '查看身份、切换任教班级或退出。' : '查看所属班级或退出。'}</p>
+    </div><Link to="/app/account">管理账号与班级</Link></section>
+  </div>
+}

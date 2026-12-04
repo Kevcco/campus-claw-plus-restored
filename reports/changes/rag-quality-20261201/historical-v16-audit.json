@@ -1,0 +1,62 @@
+{
+  "source_sha256": "bf08db135e712daa1f0916d2b36ed050203a0bc16e854cad19dd3ba872e18c85",
+  "manifest_sha256": "7fcb40e5d4fb487c460cb3c542206a0a8d8d60911f007334347f1ea85fd205f9",
+  "scope": "Historical v16 only; no current-quality claim or formal query replay",
+  "public_queries": 200,
+  "warmups": 6,
+  "gateway_queries_including_warmups": 206,
+  "timeouts_by_stage": {
+    "headers": 64
+  },
+  "stage_timings_ms": {
+    "dns_ms": {
+      "samples": 206,
+      "median": 0.041,
+      "maximum": 0.13
+    },
+    "connect_tls_ms": {
+      "samples": 206,
+      "median": 0.2855,
+      "maximum": 0.994
+    },
+    "send_ms": {
+      "samples": 206,
+      "median": 6.115,
+      "maximum": 16.701
+    },
+    "headers_ms": {
+      "samples": 142,
+      "median": 3379.7695000000003,
+      "maximum": 9904.585
+    },
+    "body_ms": {
+      "samples": 142,
+      "median": 52.6415,
+      "maximum": 343.259
+    },
+    "elapsed_ms": {
+      "samples": 206,
+      "median": 5339.099,
+      "maximum": 10020.231
+    }
+  },
+  "public_modes": {
+    "vector": {
+      "queries": 100,
+      "success": 86,
+      "http": {
+        "200": 86,
+        "504": 14
+      }
+    },
+    "hybrid": {
+      "queries": 100,
+      "success": 50,
+      "http": {
+        "200": 50,
+        "504": 50
+      }
+    }
+  },
+  "conclusion": "All 64 timeout observations stop awaiting provider headers. Timing cannot distinguish upstream queue/inference from path latency. connect_tls is pooled lease acquisition, not full handshake duration."
+}

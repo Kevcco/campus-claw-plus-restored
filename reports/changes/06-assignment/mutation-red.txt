@@ -1,0 +1,41 @@
+✔ AFF-SC-01/02 contracts preserve original text and 19-digit string IDs (3.7107ms)
+✔ AFF-SC-01/03 field and encoded byte boundaries fail before transport (21.9114ms)
+✔ AFF-SC-05 malformed responses, wrong resources and unknown routes are rejected (1.6201ms)
+✔ AFF-SC-01/02/04 nine operations use fixed paths, methods, versions and private credentials (2.9343ms)
+✔ AFF-SC-01/05 role guards prevent any write request (0.8746ms)
+✔ AFF-SC-03 duplicate writes are blocked; uncertain submission only replays explicitly with original payload/key (0.7463ms)
+✔ AFF-SC-03/04 documented errors are sanitized, conflict codes retained as conflicts, cooldown blocks requests (4.1944ms)
+✔ AFF-SC-05 read 401 recovers once; write 401 never resends automatically (1.562ms)
+✔ AFF-SC-05 caller cancellation and cleared context reject delayed responses (0.9032ms)
+✖ AFF-SC-04 valid state actions and invalid task semantics (3.5064ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.1774
+
+✖ failing tests:
+
+test at frontend\tests\assignments.test.mjs:102:1
+✖ AFF-SC-04 valid state actions and invalid task semantics (3.5064ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!canRetry({...failed,attempt:3}))
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/frontend/tests/assignments.test.mjs:105:79)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

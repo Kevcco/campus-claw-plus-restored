@@ -1,0 +1,54 @@
+{
+  "run_id": "campus-image-migration-58998eee40ac",
+  "exit_code": 1,
+  "scope": "actual prepared8 atomic ALTER/before7-after8 dirty repair/drift/empty down; actual source6/7/8 independent dump restores; production Target6 unchanged",
+  "image_id": "sha256:0852aed16e61ff2fe5e4ffc1cd5a7bc4afa8fe3e134f16ad5742ef0c58e194cf",
+  "mysql_version": "8.4.13",
+  "migration_groups": [
+    "TestImageMigration8FreshAndUpgrade",
+    "TestImageMigration8AtomicInterruptionAndRepair",
+    "TestImageMigration8EmptyReverseStaysDirty",
+    "TestOCRMigrationFreshAndUpgrade",
+    "TestOCRMigrationSixInterruptionsAndDrift",
+    "TestOCRMigrationExactStructureAndHistory",
+    "TestOCRMigrationEmptyDownNeverPretendsRollback"
+  ],
+  "error": "create actual populated source6 failed; see original stage log\n\n1 !== 0\n",
+  "cleanup": [
+    {
+      "resource": "campus-image-migration-58998eee40ac",
+      "ok": true
+    },
+    {
+      "resource": "campus-image-migration-58998eee40ac:probe",
+      "ok": true
+    }
+  ],
+  "private_files_removed": true,
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned temporary MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    },
+    {
+      "label": "embedded7 and8 migration/interruptions/strict drift/empty down",
+      "exit_code": 0
+    },
+    {
+      "label": "create actual populated source6",
+      "exit_code": 1
+    }
+  ]
+}

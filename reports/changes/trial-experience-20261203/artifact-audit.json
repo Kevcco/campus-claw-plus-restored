@@ -1,0 +1,56 @@
+{
+  "success": true,
+  "images": [
+    {
+      "service": "backend",
+      "image": "sha256:0c5af8f6c58b87255dad5f82311d6f367a10ef9558f9f723fbcb2238fb017b99",
+      "scan_sha256": "6380dd4e4432ae31c24db4cb3cb2bfe499ee50832e0e80ba8c1e733d1ae5ecd6",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "admin",
+      "image": "sha256:73a38489ea987ce2924fbf834e3f0753ec186a35378bf4649d3f6df0926a6ea3",
+      "scan_sha256": "6a0fd912cad15fa97e853c8f5b351384898cd0b20237b8cf5dd2ad45e0e0ee0c",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "frontend",
+      "image": "sha256:6e17186d1771743506bdcce9f15686b009a3decc95823cac3e8d2a3e9080e7cf",
+      "scan_sha256": "1083cc5c55974f5067b98076debdca043fc5f6e18e74f9cc24189b62eba1bdc5",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "model-gateway",
+      "image": "sha256:bd375f04c93c8c90e845d836cbeb8cec3e086470bab4004a2219a50e4f8f31bd",
+      "scan_sha256": "756c963306f21e97838135b2feca8fef323124259ac82f8dfceefa73d9409bdb",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "mysql",
+      "image": "sha256:adc4768d88e88f257b92e818d6a7ae880a0920ac40a09aa42a639eac36f9e7be",
+      "scan_sha256": "9b60d32d14797562f451c2229e4eb756ece7b671145fe3b8ea00c901762fd7d5",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "document-parser",
+      "image": "sha256:07882cb5323b1436ad4b33fcc68df036c35dcfafe4945c0156c4e54c72b1064d",
+      "scan_sha256": "986230892d124cd6907500c918c373779fe8e3046bbbd0aae69e515f70ca3f9a",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "document-ocr",
+      "image": "sha256:0209e6b402ee5660f92a28f232f0294a71a477be38f9116e1d4e6b9a549d4559",
+      "scan_sha256": "03f2bbad2667f39fbc9bd4ba07641b446f20bd7b29ede5670122a9b482cf4917",
+      "high": 0,
+      "critical": 0
+    }
+  ],
+  "scope": "Seven exact original-deployment artifacts; only backend/frontend change; all rescanned",
+  "memory_limit_mib": 1024
+}

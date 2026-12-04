@@ -1,0 +1,65 @@
+{
+  "status": "owner-frozen-explicit-component",
+  "owner": "小张",
+  "date": "2026-11-19",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "scope": "Bounded native embedding client component and money/receipt/identity controls only. No HTTP server, default import, new active config key, database change, semantic endpoint or permission to call a model before the actual shared ledger/outbound activation are wired. C1.2 remains unchecked until all contracts are complete.",
+  "origin": "https://openrouter.ai",
+  "path": "/api/v1/embeddings",
+  "model": "qwen/qwen3-embedding-8b",
+  "dimensions": 4096,
+  "native_context_tokens_per_input": 40960,
+  "provider": {
+    "only": [
+      "nebius/bf16"
+    ],
+    "order": [
+      "nebius/bf16"
+    ],
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "max_price": {
+      "prompt": "0.01",
+      "completion": "0",
+      "request": "0"
+    }
+  },
+  "price_units": "OpenRouter max_price prompt/completion are USD per MILLION tokens, typed strings. request0 excludes a published per-request flat charge, not an assumed aggregate spending cap. Only plain text string inputs/no tools/media/cache-write options are sent.",
+  "money": {
+    "shared_limit_micro_cny": 20000000,
+    "maximum_embedding_input_cny_per_million_tokens": "10.00",
+    "budget_micro_cny_per_usd": 10000000,
+    "valuation": "Conservative fixed budget accounting value10CNY per provider USD credit; not a market/bank exchange-rate claim or a provider-account limit. Preserve original USD receipt and upward-rounded budget units separately. It makes the configured0.01USD/M input cap0.10CNY/M under this accounting, below the user's10CNY/M authorization.",
+    "upper_bound": "Reserve input_count*40960*0.01/1000000 USD, valued at10CNY/USD and rounded upward to integer micro-CNY. Use the advertised maximum model context rather than a guessed tokenizer length; per-input UTF8 limit is far below it, and reject reported usage exceeding the bound. No completion/flat/tool/media charge is authorized.",
+    "proof_sources": [
+      "https://huggingface.co/Qwen/Qwen3-Embedding-8B/raw/main/config.json",
+      "https://openrouter.ai/api/v1/embeddings/models",
+      "https://openrouter.ai/api/v1/models/qwen/qwen3-embedding-8b/endpoints",
+      "https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request.md"
+    ]
+  },
+  "inputs": "Explicit constructor key only, no environment/private-file reads in this component.1..16 nonempty valid Unicode strings; at most12288 UTF8 bytes each/131072 total and no NUL or forbidden control. No prompt/gold/title generation or silent truncation; the authorized caller must supply the separately frozen document/query input format.",
+  "transport": "Only exact HTTPS origin/path above, no userinfo/query/fragment/custom port/redirect/proxy. Resolve fixed hostname in a bounded reaped child before reservation; all resolved IPs must be globally routable. Pin the selected address for TCP, retain openrouter.ai SNI/Host and normal strict CA/SAN verification. No body before reserve and persistent begin_send. Failed TLS/connect before begin_send can cancel prepared reservation; any uncertainty after begin_send remains fully held.",
+  "native_address_revision": "2026-11-19 before any model call: accept only textual native global-unicast A/AAAA addresses. Explicitly reject scoped/nonstring answers, reserved/site-local addresses and IPv4-mapped/6to4/Teredo translation forms even when the standard library marks them global. No user URL/address exception; retain strict CA/SAN/SNI and all-answer rejection. Current-source diagnostic reproduced six incorrectly accepted edge cases before this revision. Original full gate15:08:45Z belongs to the prior source and is preserved; this revision requires fresh component and complete gate evidence.",
+  "limits": {
+    "dns_seconds": 0.5,
+    "connect_tls_seconds": 0.5,
+    "query_total_seconds": 1.5,
+    "document_total_seconds": 8,
+    "ledger_cleanup_seconds": 0.1,
+    "response_bytes": 2097152
+  },
+  "bounded_storage": "Pass the same monotonic operation deadline through reservation/send-grant/settlement. SQLite contention and statement progress must not introduce the legacy5second wait into a1.5second query. After failure allow at most0.1second to mark unknown or cancel only a proven unsent attempt; storage failure leaves existing credit held. Real TLS fixture tests patch only private DNS/dial/CA helpers in test code, never runtime allowlists, host verification, provider credentials or a mock configuration switch.",
+  "receipt": "Require native prompt_tokens/total_tokens positive integer and equal for text embeddings, within input_count*40960; require finite nonnegative numeric usage.cost and explicit is_byok=false for trustworthy account settlement. Reject duplicate JSON keys and monetary numbers with more than32 significant digits as ambiguous/non-native. Missing/ambiguous/error receipts retain all sent credit and fail, not free inference. Exact Decimal integer-ratio arithmetic converts USD to upward-rounded integer budget units without decimal-context or float rounding loss. A trusted receipt above authorized unit pricing or reserve is recorded and permanently blocks further sends.",
+  "vectors": "Require one of exactly two same-model names in response_identity_contract (request stays canonical), object/list cardinality and complete unique index0..N-1; exactly4096 finite numeric coordinates per vector, nonzero norm. Convert and L2-normalize finite float32; reject wrong dimensions, bool/nonfinite/zero/overflow, duplicates/missing indices and base64 rather than inventing or reordering sources. Invalid vectors do not erase an already trustworthy actual charge.",
+  "failure": "No retry, alternate model/provider, keyword fallback, synthetic embedding or200 empty substitution. Stable local error labels only; never expose remote messages/headers, credentials or input/output body in logs. Wrong ledger identity and exhausted/breached balance stop before any body dispatch.",
+  "runtime_activation": false,
+  "paid_model_calls_authorized_by_this_component_alone": false,
+  "response_identity_contract": "docs/contracts/model-budget/embedding-response-identity.json",
+  "runtime_source_supplement": "docs/contracts/semantic-v1/source-input-v2.json：仅显式document上限17185 UTF8字节；无purpose、query和calibration仍12288。原完整context预留与总批量/预算/价格不变。"
+}

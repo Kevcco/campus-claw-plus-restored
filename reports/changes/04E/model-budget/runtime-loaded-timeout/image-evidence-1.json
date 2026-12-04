@@ -1,0 +1,144 @@
+{
+  "time": "2026-11-18T16:17:46.237Z",
+  "scanner": "aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+  "results": [
+    {
+      "label": "build production backend",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 577B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 66B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 DONE 0.0s\n\n#5 [build 1/7] FROM docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#5 resolve docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb 0.0s done\n#5 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 22.50kB 0.1s done\n#4 DONE 0.1s\n\n#6 [build 6/7] COPY internal ./internal\n#6 CACHED\n\n#7 [build 2/7] WORKDIR /src\n#7 CACHED\n\n#8 [build 3/7] COPY go.mod go.sum ./\n#8 CACHED\n\n#9 [build 7/7] RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w -buildid=\" -o /out/server ./cmd/server\n#9 CACHED\n\n#10 [build 5/7] COPY cmd ./cmd\n#10 CACHED\n\n#11 [build 4/7] COPY vendor ./vendor\n#11 CACHED\n\n#12 [stage-1 1/1] COPY --from=build /out/server /server\n#12 CACHED\n\n#13 exporting to image\n#13 exporting layers done\n#13 exporting manifest sha256:edc42932d47482e2fb54577070bec6132e8cb2a3ceb625ed9e71a124f2f5fa03 done\n#13 exporting config sha256:9175550362898aaa06ec7672b1aa4046187ad7b3a1b94419f6ea99fe37b15ea1 done\n#13 exporting attestation manifest sha256:23a23fabca1a2c4d50f92ca9d339e51e397e75badd59511a27205294948d8a10 0.0s done\n#13 exporting manifest list sha256:87e6fdda3e122e8469b9ee8f0b8d356fd0fccb6405cffacbed229c57a02f1911 0.0s done\n#13 naming to docker.io/library/campus-app-audit-c1f11814be9a-backend:verification done\n#13 unpacking to docker.io/library/campus-app-audit-c1f11814be9a-backend:verification done\n#13 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ucf97y40u1jlk3w4rsq691hcq\n"
+    },
+    {
+      "label": "record immutable backend artifact",
+      "exit_code": 0,
+      "output": "sha256:87e6fdda3e122e8469b9ee8f0b8d356fd0fccb6405cffacbed229c57a02f1911\n"
+    },
+    {
+      "label": "export backend without scanner Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL backend",
+      "exit_code": 0,
+      "output": "2026-11-18T16:16:44Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-18T16:16:47Z\tINFO\tNumber of language-specific files\tnum=1\n2026-11-18T16:16:47Z\tINFO\t[gobinary] Detecting vulnerabilities...\n2026-11-18T16:16:47Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.\n"
+    },
+    {
+      "label": "build production admin",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile.identity\n#1 transferring dockerfile: 849B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 66B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 DONE 0.0s\n\n#5 [build 1/8] FROM docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb\n#5 resolve docker.io/library/golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb 0.0s done\n#5 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 22.50kB 0.0s done\n#4 DONE 0.1s\n\n#6 [build 4/8] COPY vendor ./vendor\n#6 CACHED\n\n#7 [build 5/8] COPY cmd ./cmd\n#7 CACHED\n\n#8 [build 6/8] COPY internal ./internal\n#8 CACHED\n\n#9 [build 8/8] RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w -buildid=\" -o /out/wiring-preview ./internal/integration/wiringfixture\n#9 CACHED\n\n#10 [build 3/8] COPY go.mod go.sum ./\n#10 CACHED\n\n#11 [build 7/8] RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w -buildid=\" -o /out/identity-admin ./cmd/identity-admin\n#11 CACHED\n\n#12 [build 2/8] WORKDIR /src\n#12 CACHED\n\n#13 [admin 1/1] COPY --from=build /out/identity-admin /identity-admin\n#13 CACHED\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers done\n#14 exporting manifest sha256:6a83746dc9c9c2d9248c9d01f63cdf35cc7bcf91db836fe45c87e90030a940d9 done\n#14 exporting config sha256:b95de271dc84e669651f2955b969451d7d6046363585c51db2ec618a2e1b16fb done\n#14 exporting attestation manifest sha256:553fbeebc3735f9fda64ea38ec4dd97f5212d05e09f19f88669d74e2cf091fdf 0.0s done\n#14 exporting manifest list sha256:56def361475e6a6aa2c08177e2d391483634413980dad50de70be97b3227fb41 0.0s done\n#14 naming to docker.io/library/campus-app-audit-c1f11814be9a-admin:verification done\n#14 unpacking to docker.io/library/campus-app-audit-c1f11814be9a-admin:verification done\n#14 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/o7q7t4we8fu5ubxna25hy5yo0\n"
+    },
+    {
+      "label": "record immutable admin artifact",
+      "exit_code": 0,
+      "output": "sha256:56def361475e6a6aa2c08177e2d391483634413980dad50de70be97b3227fb41\n"
+    },
+    {
+      "label": "export admin without scanner Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL admin",
+      "exit_code": 0,
+      "output": "2026-11-18T16:16:53Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-18T16:16:55Z\tINFO\tNumber of language-specific files\tnum=1\n2026-11-18T16:16:55Z\tINFO\t[gobinary] Detecting vulnerabilities...\n2026-11-18T16:16:55Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.\n"
+    },
+    {
+      "label": "build production frontend",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 742B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311\n#2 ...\n\n#3 [internal] load metadata for docker.io/library/node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914\n#3 DONE 0.9s\n\n#2 [internal] load metadata for docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311\n#2 DONE 1.8s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 78B done\n#4 DONE 0.0s\n\n#5 [stage-1 1/4] FROM docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311\n#5 resolve docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311 0.0s done\n#5 DONE 0.0s\n\n#6 [build 1/8] FROM docker.io/library/node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914\n#6 resolve docker.io/library/node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 0.0s done\n#6 DONE 0.0s\n\n#7 [internal] load build context\n#7 transferring context: 2.39kB 0.0s done\n#7 DONE 0.0s\n\n#8 [build 2/8] WORKDIR /src\n#8 CACHED\n\n#9 [build 3/8] COPY package.json package-lock.json ./\n#9 CACHED\n\n#10 [build 4/8] RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --prefer-offline --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --fetch-timeout=60000\n#10 CACHED\n\n#11 [build 5/8] COPY index.html tsconfig.json build.mjs ./\n#11 CACHED\n\n#12 [build 6/8] COPY src ./src\n#12 CACHED\n\n#13 [stage-1 2/4] RUN apk add --no-cache --upgrade libxslt=1.1.43-r4\n#13 CACHED\n\n#14 [build 8/8] RUN npm run build\n#14 CACHED\n\n#15 [build 7/8] COPY public ./public\n#15 CACHED\n\n#16 [stage-1 3/4] COPY nginx.conf /etc/nginx/nginx.conf\n#16 CACHED\n\n#17 [stage-1 4/4] COPY --from=build /src/dist /usr/share/nginx/html\n#17 CACHED\n\n#18 exporting to image\n#18 exporting layers done\n#18 exporting manifest sha256:bb21acd29c7cc35d7ee97f96048405cc9dec468fed49950a90be60890b7b3edc done\n#18 exporting config sha256:aba6c3f40a81870f760a58e4615ac569e98a3bb75cec7857ec5ca567f34ae150 done\n#18 exporting attestation manifest sha256:44204e14f62335e63acfd8ee1b7668f62b6d00525162750b313266f59eec87f4\n#18 exporting attestation manifest sha256:44204e14f62335e63acfd8ee1b7668f62b6d00525162750b313266f59eec87f4 0.0s done\n#18 exporting manifest list sha256:afc09d612448f7646982105b14f1cb2b2190e4962a653554a74dc9279eab83c4 0.0s done\n#18 naming to docker.io/library/campus-app-audit-c1f11814be9a-frontend:verification done\n#18 unpacking to docker.io/library/campus-app-audit-c1f11814be9a-frontend:verification 0.0s done\n#18 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/f662b20xhzuz8buzrm5x5ybmn\n"
+    },
+    {
+      "label": "record immutable frontend artifact",
+      "exit_code": 0,
+      "output": "sha256:afc09d612448f7646982105b14f1cb2b2190e4962a653554a74dc9279eab83c4\n"
+    },
+    {
+      "label": "export frontend without scanner Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL frontend",
+      "exit_code": 0,
+      "output": "2026-11-18T16:17:09Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-18T16:17:28Z\tINFO\tDetected OS\tfamily=\"alpine\" version=\"3.24.4\"\n2026-11-18T16:17:28Z\tINFO\t[alpine] Detecting vulnerabilities...\tos_version=\"3.24\" repository=\"3.24\" pkg_num=71\n2026-11-18T16:17:28Z\tINFO\tNumber of language-specific files\tnum=0\n"
+    },
+    {
+      "label": "build production document-parser",
+      "exit_code": 0,
+      "output": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 816B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67\n#2 DONE 2.8s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 126B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 181B done\n#4 DONE 0.0s\n\n#5 [dependencies 1/4] FROM docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67\n#5 resolve docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 0.0s done\n#5 DONE 0.0s\n\n#6 [dependencies 2/4] WORKDIR /build\n#6 CACHED\n\n#7 [stage-1 3/5] RUN rm -rf /usr/local/lib/python3.14/ensurepip     /usr/local/lib/python3.14/site-packages/pip     /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip*\n#7 CACHED\n\n#8 [dependencies 4/4] RUN python -m pip install --no-cache-dir --require-hashes --no-deps --target=/packages -r requirements.lock\n#8 CACHED\n\n#9 [stage-1 2/5] WORKDIR /app\n#9 CACHED\n\n#10 [dependencies 3/4] COPY requirements.lock .\n#10 CACHED\n\n#11 [stage-1 4/5] COPY --from=dependencies /packages /usr/local/lib/python3.14/site-packages\n#11 CACHED\n\n#12 [stage-1 5/5] COPY core.py runner.py worker.py server.py health.py /app/\n#12 CACHED\n\n#13 exporting to image\n#13 exporting layers done\n#13 exporting manifest sha256:20c78fc8bb50465c22be58c3b5e71f3e50a57c2e729a5fddd2abaf1b58bcfc00 done\n#13 exporting config sha256:ab75b7e89359b3c6220342622e5e456e81ebf61b04d00e9a6c0616b30b0ec884 done\n#13 exporting attestation manifest sha256:31f9cbb58d4cfa287ec60f1d3fd9ca412f16d4e7bd568ab93ec9fb799009dd11 0.0s done\n#13 exporting manifest list sha256:d06c961dc603f7adcd0134c6453fdf2d15b38e87b65e248b180902c9fb4e14b8 0.0s done\n#13 naming to docker.io/library/campus-app-audit-c1f11814be9a-document-parser:verification done\n#13 unpacking to docker.io/library/campus-app-audit-c1f11814be9a-document-parser:verification\n#13 unpacking to docker.io/library/campus-app-audit-c1f11814be9a-document-parser:verification done\n#13 DONE 0.1s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/5sgl5u24i4npcdku5mch8xirx\n"
+    },
+    {
+      "label": "record immutable document-parser artifact",
+      "exit_code": 0,
+      "output": "sha256:d06c961dc603f7adcd0134c6453fdf2d15b38e87b65e248b180902c9fb4e14b8\n"
+    },
+    {
+      "label": "export document-parser without scanner Docker socket",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "label": "Trivy HIGH/CRITICAL document-parser",
+      "exit_code": 0,
+      "output": "2026-11-18T16:17:38Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-18T16:17:44Z\tWARN\tThird-party SBOM may lead to inaccurate vulnerability detection\n2026-11-18T16:17:44Z\tWARN\tRecommend using Trivy to generate SBOMs\n2026-11-18T16:17:44Z\tINFO\tDetected OS\tfamily=\"alpine\" version=\"3.24.4\"\n2026-11-18T16:17:44Z\tINFO\t[alpine] Detecting vulnerabilities...\tos_version=\"3.24\" repository=\"3.24\" pkg_num=30\n2026-11-18T16:17:44Z\tINFO\tNumber of language-specific files\tnum=1\n2026-11-18T16:17:44Z\tINFO\t[python-pkg] Detecting vulnerabilities...\n2026-11-18T16:17:44Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.\n"
+    },
+    {
+      "label": "record actual vulnerability database",
+      "exit_code": 0,
+      "output": "{\"Version\":2,\"NextUpdate\":\"2026-11-18T19:04:24.303580799Z\",\"UpdatedAt\":\"2026-11-17T19:04:24.303581049Z\",\"DownloadedAt\":\"2026-11-18T03:50:46.662386181Z\"}\n"
+    },
+    {
+      "label": "remove own scanner if timed out",
+      "exit_code": 0
+    }
+  ],
+  "summaries": [
+    {
+      "service": "backend",
+      "image_id": "sha256:87e6fdda3e122e8469b9ee8f0b8d356fd0fccb6405cffacbed229c57a02f1911",
+      "dockerfile_sha256": "d2acdc74c62d5b4ac69116513207e76091c8deab136ce234567577ff4c760fd2",
+      "raw_sha256": "0aea3d3ebe2057ff8dedd405e8b1b4d6dc9dedae822683f46bdec82a90f60ecc",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:56def361475e6a6aa2c08177e2d391483634413980dad50de70be97b3227fb41",
+      "dockerfile_sha256": "a78bf59efa36cd4ae91cefcbd1406a569b04f0930948604b4c547fdc993c2c82",
+      "raw_sha256": "c1572dd793d8b604c2d6a768433a5162490e86704694654e07d2081ccc639a12",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:afc09d612448f7646982105b14f1cb2b2190e4962a653554a74dc9279eab83c4",
+      "dockerfile_sha256": "686bd61570c17b2813aaab82313f1f8675cb984f9b20f71e03a687856e7594ac",
+      "raw_sha256": "9335b70b4c42e74274c65a5091444fd88c5e4a69a37ef2ea32f47363cc91ed53",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:d06c961dc603f7adcd0134c6453fdf2d15b38e87b65e248b180902c9fb4e14b8",
+      "dockerfile_sha256": "120e8a3448ca78465a2c1ed224726e36b0445410c4b1dc44b65c751ed52e19fa",
+      "raw_sha256": "3b2e6646203ec5f6dd228caaec25ff881f6899b56817b296fa4e5c1cfcbefc0c",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "vulnerability_database": {
+        "Version": 2,
+        "NextUpdate": "2026-11-18T19:04:24.303580799Z",
+        "UpdatedAt": "2026-11-17T19:04:24.303581049Z",
+        "DownloadedAt": "2026-11-18T03:50:46.662386181Z"
+      }
+    }
+  ],
+  "retained_tags": [
+    "campus-app-audit-c1f11814be9a-backend:verification",
+    "campus-app-audit-c1f11814be9a-admin:verification",
+    "campus-app-audit-c1f11814be9a-frontend:verification",
+    "campus-app-audit-c1f11814be9a-document-parser:verification"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,204 @@
+{
+  "owner": "小张",
+  "exit_code": 0,
+  "scenarios": [
+    "DI-SC-18",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-25"
+  ],
+  "scope": "prepared9来源发布/一致RR完整manifest/模型后重新授权与持久正文回查内部组件；非运行语义索引或模型质量验收",
+  "real_sql_groups": 8,
+  "domain_groups": 11,
+  "database": "MySQL8.4.13；每阶段新自有networknone/tmpfs/1GiB无swap/1CPU；各阶段实际Running=true/OOMKilled=false",
+  "guard_results": [
+    [
+      "normal",
+      0
+    ],
+    [
+      "freshness-red",
+      1
+    ],
+    [
+      "freshness-restored",
+      0
+    ],
+    [
+      "manifest-red",
+      1
+    ],
+    [
+      "manifest-restored",
+      0
+    ]
+  ],
+  "source_unchanged": true,
+  "model_calls": 0,
+  "first_failure": "首正常阶段0；复用隔离数据库在破坏阶段后退出，恢复阶段Docker125无法加入已退出网络。清理前未采State，不能推定OOM原因或算保护全过。新执行器逐阶段重建并采样实际State，原失败原件保留。",
+  "originals_sha256": "a549c7b3621d6b5bc8a56a0c29751b4fcca864a46ee72babf6963c41b89d4cc9",
+  "members": [
+    {
+      "member": "normal.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/normal.txt",
+      "bytes": 2535,
+      "sha256": "ab72dbb07abde9ed3ed824f131bc735f2211ff942d7e601467861a2e4fa2d621"
+    },
+    {
+      "member": "normal-mysql-state.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/normal-mysql-state.json",
+      "bytes": 263,
+      "sha256": "eed86c49526ac4264c835a8d9340e358c5acec2ec7a403305c8f7d39e4b6b685"
+    },
+    {
+      "member": "freshness-red.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/freshness-red.txt",
+      "bytes": 2789,
+      "sha256": "fe2f5bf49a9f71a44063a017592fdc73135f0f3af6f0fae487a19074d1db379d"
+    },
+    {
+      "member": "freshness-red-mysql-state.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/freshness-red-mysql-state.json",
+      "bytes": 263,
+      "sha256": "1c83feff95e8207fcea4cc59aa88d8fa59444040c25955bed00e1c64ef6c6e93"
+    },
+    {
+      "member": "freshness-restored.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/freshness-restored.txt",
+      "bytes": 2535,
+      "sha256": "95841b758d2d563c172ce07f61eaa222602ef7371ba50efd0b639b2e56d5b9d3"
+    },
+    {
+      "member": "freshness-restored-mysql-state.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/freshness-restored-mysql-state.json",
+      "bytes": 263,
+      "sha256": "610da32c7e9f7b2dfccdf3b7c2ea6072f104ac1fe0fd68ad5c62a0992110cb37"
+    },
+    {
+      "member": "manifest-red.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/manifest-red.txt",
+      "bytes": 2607,
+      "sha256": "ee44b2e718574524f44dea94389a4f65a62968b17df89eb6bbfe07863420107c"
+    },
+    {
+      "member": "manifest-red-mysql-state.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/manifest-red-mysql-state.json",
+      "bytes": 262,
+      "sha256": "0758a4e4fd330d4dc4da28bd1f3c3414e76a98f33d2af86dfdf8cb4ec3b93048"
+    },
+    {
+      "member": "manifest-restored.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/manifest-restored.txt",
+      "bytes": 2535,
+      "sha256": "a674fe811560b68199708e300c77a8bc5929e9505ca3fdec45dc636c32ccd175"
+    },
+    {
+      "member": "manifest-restored-mysql-state.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/manifest-restored-mysql-state.json",
+      "bytes": 263,
+      "sha256": "d2685448217b1ab54fcf667350a852d856a7c4ca0b28829003424bc0019864a7"
+    },
+    {
+      "member": "results.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/results.json",
+      "bytes": 58761,
+      "sha256": "8ccbb657f40b148260f24fd3013dad43563954fa5299c6355c876a810d5214a9"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/source.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/semantic/source.go",
+      "bytes": 8238,
+      "sha256": "bf27f9686597ba30ff2f2a916d53961974f7b8c38ef8a6d0fbf5d3e83ef57698"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/source_test.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/semantic/source_test.go",
+      "bytes": 4274,
+      "sha256": "0563ead567893b91de1acce9b8dab037a80fe7eed3c4716617f8b5dabcd40576"
+    },
+    {
+      "member": "executed-source/backend/internal/mysqlstore/semantic_sources.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/mysqlstore/semantic_sources.go",
+      "bytes": 8491,
+      "sha256": "8115ae630babfae2c2881c87a823c00d6e14acc2d79e1861a5f1da43ea93649b"
+    },
+    {
+      "member": "executed-source/backend/internal/sourceepoch/epoch.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/sourceepoch/epoch.go",
+      "bytes": 1470,
+      "sha256": "d69bb2e0bab121c0036af81bb49dcb9622e85e683659ada077656914cfad1169"
+    },
+    {
+      "member": "executed-source/backend/internal/documentqueue/store.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/documentqueue/store.go",
+      "bytes": 19492,
+      "sha256": "9f78821aa07a615d08757ac57264392f691549dc0bdbcf36f1d9b82d9baf5ca2"
+    },
+    {
+      "member": "executed-source/backend/internal/ocrreview/store.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/ocrreview/store.go",
+      "bytes": 11453,
+      "sha256": "d9840cdd719579756dc9d5f656561dce5cbe0264a2718c4abb1f1a479c2f060d"
+    },
+    {
+      "member": "executed-source/backend/internal/integration/ocrmigration/epochs_test.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/integration/ocrmigration/epochs_test.go",
+      "bytes": 6792,
+      "sha256": "7e5af54eba04fffe6a6a5f98b7190a26a0a347f10d92bb1a7c73def3f51243b0"
+    },
+    {
+      "member": "executed-source/backend/internal/integration/ocrmigration/semantic_sources_test.go",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/internal/integration/ocrmigration/semantic_sources_test.go",
+      "bytes": 10134,
+      "sha256": "07b26e5723cdd48c43feb543fff7da65c80046311200823c06ab3aaff55b47e8"
+    },
+    {
+      "member": "executed-source/backend/go.mod",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/go.mod",
+      "bytes": 285,
+      "sha256": "e979b7555c1de0264c5d085b6a9b520f72c5b0b69ce43be9ed3f88a2129e3184"
+    },
+    {
+      "member": "executed-source/backend/go.sum",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-3eca3eb8241e/backend/go.sum",
+      "bytes": 6490,
+      "sha256": "49703f5fcdf3f4d6ae4b37ac4e37936fa50ee4b8f8c71c1e7602cf2d17b29344"
+    },
+    {
+      "member": "executed-harness/check-semantic-epochs.mjs",
+      "origin": "scripts/check-semantic-epochs.mjs",
+      "bytes": 6308,
+      "sha256": "c58f82b5e2b1efd3284b1179680a53ce393e6d243790286ca5a2525f090d5a51"
+    },
+    {
+      "member": "first-failed-run/results.json",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-c3a061d9263a/results.json",
+      "bytes": 57496,
+      "sha256": "6e0ab2a13b733ba008921746b4df30ac9b8a1cc6352861cf96c7ef57d4d063b9"
+    },
+    {
+      "member": "first-failed-run/normal.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-c3a061d9263a/normal.txt",
+      "bytes": 2535,
+      "sha256": "ebe0eb9c442a46a0eb17330d53ab021ce08a99b45f23e53937b30f39e5e18654"
+    },
+    {
+      "member": "first-failed-run/freshness-red.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-c3a061d9263a/freshness-red.txt",
+      "bytes": 3322,
+      "sha256": "7bf90ebcee4f3c67085d83c813f43e8616fcf3d99fcbfea3e08712aa04048dc7"
+    },
+    {
+      "member": "first-failed-run/freshness-restored.txt",
+      "origin": "output/semantic-epochs/campus-semantic-epoch-c3a061d9263a/freshness-restored.txt",
+      "bytes": 195,
+      "sha256": "e3beb8d3510463bb24978ed26909b835d6bc69716297d4571b30897a6ad120ce"
+    }
+  ],
+  "remaining": [
+    "持久generation/artifact/租约worker及真实网关集成",
+    "公开搜索/索引管理与页面",
+    "默认9/七服务原子激活与真实HTTPS回退",
+    "新完整gate/扫描/C3正式质量/200权限/性能"
+  ]
+}

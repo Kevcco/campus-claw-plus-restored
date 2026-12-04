@@ -1,0 +1,117 @@
+{
+  "owner": "小张",
+  "exit_code": 0,
+  "scenarios": [
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "scope": "后端固定私有网关适配器组件，真实本机回环HTTP；不是项目模型或Go与Python实际互通",
+  "rpc_groups": 8,
+  "ranking_groups": 8,
+  "guard": [
+    {
+      "phase": "normal",
+      "exit_code": 0
+    },
+    {
+      "phase": "price-red",
+      "exit_code": 1
+    },
+    {
+      "phase": "price-restored",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": "58a5ca865c9a23725a816a6db29f309bbad18d82b2d81bb8ba5ccb0cd36f36d9",
+  "metadata_correction": "原执行器results.scope中7 RPC为旧说明；实际normal与restored均完整执行8个RPC顶层组，含六类传输边界；原件不改写。",
+  "model_calls": 0,
+  "source_unchanged": true,
+  "originals_sha256": "c7d33db068358f3abab8ee92efb4109d4ef902aa727900369721b2d826e29589",
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/results.json",
+      "bytes": 489,
+      "sha256": "1f147c5ee5a4d4f8687e11d7ae89dba6e627797dcbcc8b7880fc572bd7ad8244"
+    },
+    {
+      "member": "normal.txt",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/normal.txt",
+      "bytes": 2892,
+      "sha256": "c3cbfb1be92dd7ca8592661a17a46dfa4ae508798238da61d9da104b3583f78d"
+    },
+    {
+      "member": "price-red.txt",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/price-red.txt",
+      "bytes": 3000,
+      "sha256": "1386c876366448ae4a5bef77468a7cbf8d5384631f29cbbd742ddcb833930d7f"
+    },
+    {
+      "member": "price-restored.txt",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/price-restored.txt",
+      "bytes": 2892,
+      "sha256": "3ca70929799e69d0a714ff70c41f6064a76fdd20fe9e860a0d0800f93f735d17"
+    },
+    {
+      "member": "go.mod",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/go.mod",
+      "bytes": 62,
+      "sha256": "c079d2c2158f206df560789e9f793f02873f6d9244a4c9c743f8816fa649aef1"
+    },
+    {
+      "member": "executed-source/backend/internal/semanticclient/client.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/semanticclient/client.go",
+      "bytes": 10065,
+      "sha256": "58a5ca865c9a23725a816a6db29f309bbad18d82b2d81bb8ba5ccb0cd36f36d9"
+    },
+    {
+      "member": "executed-source/backend/internal/semanticclient/client_test.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/semanticclient/client_test.go",
+      "bytes": 9849,
+      "sha256": "f79305023af23d8836a9113fcb262245b90db7e7402a4ce61faa31ba9fdab368"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/embedding.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/semantic/embedding.go",
+      "bytes": 1076,
+      "sha256": "c46091148147e3be7d7c230bf5956f29b9b1d01c7d1e064941465730e11ec033"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/rank.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/semantic/rank.go",
+      "bytes": 5321,
+      "sha256": "6175be56cbbac2e99ce1e444b3018abf176df4048e66b8ec32e80d190ec699f8"
+    },
+    {
+      "member": "executed-source/backend/internal/semantic/rank_test.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/semantic/rank_test.go",
+      "bytes": 4792,
+      "sha256": "a1a00fdac2a5909117692dedee9e8414401f652a46ce1bcdbe2d8f4543ac321a"
+    },
+    {
+      "member": "executed-source/backend/internal/strictjson/strictjson.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/strictjson/strictjson.go",
+      "bytes": 4154,
+      "sha256": "4a0448fe07f1334158477580d3407fae03c6e634fd22fdb1f5084ce9bbfe8dee"
+    },
+    {
+      "member": "executed-source/backend/internal/strictjson/strictjson_test.go",
+      "origin": "output/semantic-client/campus-semantic-client-d28df902c627/internal/strictjson/strictjson_test.go",
+      "bytes": 1472,
+      "sha256": "f9a3ddbbc30a01ddc359a691a510f010cabcd9ce229ae9eb0061bb53ad61e384"
+    },
+    {
+      "member": "executed-harness/check_rpc_guard.mjs",
+      "origin": "output/runtime-wallet-preparation/check_rpc_guard.mjs",
+      "bytes": 2322,
+      "sha256": "340f29387594ab25ba2f48943740685d399eaf07e1d41687b431e0c212d5c5c3"
+    }
+  ],
+  "remaining": [
+    "真实Go与Python服务集成",
+    "持久索引与公开搜索/页面",
+    "新完整gate与最终公共扫描",
+    "C3正式质量/权限/性能"
+  ]
+}

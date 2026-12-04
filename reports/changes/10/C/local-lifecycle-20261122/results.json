@@ -1,0 +1,330 @@
+{
+  "exit_code": 0,
+  "source": "campus-wiring-09d9088278ea",
+  "target": null,
+  "lifecycle": {
+    "startup_rejections": [
+      {
+        "case": "missing",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "empty",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "whitespace",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "letters",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "zero",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "negative",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "above maximum",
+        "exit_code": 2,
+        "module": "config"
+      },
+      {
+        "case": "occupied port",
+        "exit_code": 1,
+        "module": "server"
+      }
+    ],
+    "correlated": [
+      {
+        "request_id": "9531ce5de50c23fd197e1de0595d496d",
+        "route": "/api/v1/assignments",
+        "status": 201,
+        "ingress_seconds": 0.01,
+        "backend_ms": 9.166
+      },
+      {
+        "request_id": "d6b521eec857f47d5ecfb22a8176b5d8",
+        "route": "/api/v1/assignments/{id}/submissions",
+        "status": 202,
+        "ingress_seconds": 0.015,
+        "backend_ms": 14.353
+      },
+      {
+        "request_id": "0f4acb7ef0831d31df2464b68f40b76c",
+        "route": "/api/v1/tasks/{id}",
+        "status": 200,
+        "ingress_seconds": 0.835,
+        "backend_ms": 833.926
+      }
+    ],
+    "drain": {
+      "elapsed_seconds": 1.484,
+      "exit_code": 0,
+      "oom": false,
+      "pending_sql_reader_observed": true,
+      "completion_between_stopping_and_stopped": true
+    },
+    "compose_grace_seconds": 15,
+    "stopped_port_probe": "TimeoutError",
+    "frontend_exit_code": 0,
+    "restart_health": 200,
+    "restart_task": 200,
+    "restart_foreign_task": 404,
+    "restart_same_submission": 202
+  },
+  "runtime_steps": {
+    "campus-wiring-09d9088278ea": [
+      {
+        "label": "issue fresh disposable TLS certificates",
+        "exit_code": 0,
+        "duration_ms": 874.047,
+        "expected": 0
+      },
+      {
+        "label": "inventory network IDs",
+        "exit_code": 0,
+        "duration_ms": 117.051,
+        "expected": 0
+      },
+      {
+        "label": "inventory occupied prefixes",
+        "exit_code": 0,
+        "duration_ms": 199.357,
+        "expected": 0
+      },
+      {
+        "label": "create owned internal HTTPS proxy",
+        "exit_code": 0,
+        "duration_ms": 111.391,
+        "expected": 0
+      },
+      {
+        "label": "validate exact current9/7-role formal Compose",
+        "exit_code": 0,
+        "duration_ms": 305.679,
+        "expected": 0
+      },
+      {
+        "label": "start independent formal MySQL",
+        "exit_code": 0,
+        "duration_ms": 10579.713,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 3409.358,
+        "expected": 0
+      },
+      {
+        "label": "exact current9 admin validates restored checkpoint",
+        "exit_code": 0,
+        "duration_ms": 912.665,
+        "expected": 0
+      },
+      {
+        "label": "start audited current9 HTTPS/real gateway in bounded resources",
+        "exit_code": 0,
+        "duration_ms": 11465.767,
+        "expected": 0
+      },
+      {
+        "label": "resolve formal frontend",
+        "exit_code": 0,
+        "duration_ms": 289.865,
+        "expected": 0
+      },
+      {
+        "label": "resolve loopback HTTPS",
+        "exit_code": 0,
+        "duration_ms": 113.29,
+        "expected": 0
+      },
+      {
+        "label": "apply own exact HTTPS origin",
+        "exit_code": 0,
+        "duration_ms": 6640.915,
+        "expected": 0
+      },
+      {
+        "label": "resolve actual formal service instances",
+        "exit_code": 0,
+        "duration_ms": 273.31,
+        "expected": 0
+      },
+      {
+        "label": "inspect only own formal resources",
+        "exit_code": 0,
+        "duration_ms": 109.953,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 282.169,
+        "expected": 0
+      },
+      {
+        "label": "resolve own backend",
+        "exit_code": 0,
+        "duration_ms": 237.485,
+        "expected": 0
+      },
+      {
+        "label": "check effective lifecycle configuration",
+        "exit_code": 0,
+        "duration_ms": 238.366,
+        "expected": 0
+      },
+      {
+        "label": "bounded formal owned SQL",
+        "exit_code": 0,
+        "duration_ms": 266.398,
+        "expected": 0
+      },
+      {
+        "label": "collect closed backend observations",
+        "exit_code": 0,
+        "duration_ms": 295.87,
+        "expected": 0
+      },
+      {
+        "label": "collect closed backend observations",
+        "exit_code": 0,
+        "duration_ms": 273.087,
+        "expected": 0
+      },
+      {
+        "label": "stop backend with configured grace",
+        "exit_code": 0,
+        "duration_ms": 1483.436,
+        "expected": 0
+      },
+      {
+        "label": "inspect drained process",
+        "exit_code": 0,
+        "duration_ms": 106.94,
+        "expected": 0
+      },
+      {
+        "label": "collect closed backend observations",
+        "exit_code": 0,
+        "duration_ms": 346.828,
+        "expected": 0
+      },
+      {
+        "label": "collect closed frontend observations",
+        "exit_code": 0,
+        "duration_ms": 452.487,
+        "expected": 0
+      },
+      {
+        "label": "collect closed backend observations",
+        "exit_code": 0,
+        "duration_ms": 359.962,
+        "expected": 0
+      },
+      {
+        "label": "resolve live frontend",
+        "exit_code": 0,
+        "duration_ms": 258.72,
+        "expected": 0
+      },
+      {
+        "label": "stop remaining owned site",
+        "exit_code": 0,
+        "duration_ms": 1309.926,
+        "expected": 0
+      },
+      {
+        "label": "verify no running roles",
+        "exit_code": 0,
+        "duration_ms": 237.774,
+        "expected": 0
+      },
+      {
+        "label": "inspect stopped frontend",
+        "exit_code": 0,
+        "duration_ms": 90.063,
+        "expected": 0
+      },
+      {
+        "label": "restart database and wait for readiness",
+        "exit_code": 0,
+        "duration_ms": 5949.184,
+        "expected": 0
+      },
+      {
+        "label": "check persisted schema before serving",
+        "exit_code": 0,
+        "duration_ms": 894.375,
+        "expected": 0
+      },
+      {
+        "label": "restore owned stack",
+        "exit_code": 0,
+        "duration_ms": 11200.078,
+        "expected": 0
+      },
+      {
+        "label": "resolve restarted frontend",
+        "exit_code": 0,
+        "duration_ms": 263.711,
+        "expected": 0
+      },
+      {
+        "label": "resolve restarted loopback",
+        "exit_code": 0,
+        "duration_ms": 96.718,
+        "expected": 0
+      },
+      {
+        "label": "bind restarted test origin",
+        "exit_code": 0,
+        "duration_ms": 6486.3,
+        "expected": 0
+      },
+      {
+        "label": "resolve actual formal service instances",
+        "exit_code": 0,
+        "duration_ms": 259.611,
+        "expected": 0
+      },
+      {
+        "label": "inspect only own formal resources",
+        "exit_code": 0,
+        "duration_ms": 125.779,
+        "expected": 0
+      },
+      {
+        "label": "remove only own formal test project and test volume",
+        "exit_code": 0,
+        "duration_ms": 4886.506,
+        "expected": 0
+      },
+      {
+        "label": "verify exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 93.035,
+        "expected": 0
+      },
+      {
+        "label": "remove exact owned formal proxy",
+        "exit_code": 0,
+        "duration_ms": 246.13,
+        "expected": 0
+      }
+    ]
+  }
+}

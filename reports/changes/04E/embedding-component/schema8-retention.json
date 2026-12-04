@@ -1,0 +1,48 @@
+{
+  "scope": "Actual uncommitted accepted schema8 source/CLIs retained before any9 change; no DB migration or holder change",
+  "schema": 8,
+  "head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "accepted_gate": "2026-11-19T14:08:05.688Z",
+  "source_archive_sha256": "1ba98ef7cd4d7ab0dc4127a27b01badc482a2b7ff140a444fa2316dd744b787a",
+  "binaries": [
+    {
+      "name": "server",
+      "variant": "exact accepted gate CLI flags",
+      "exit_code": 0,
+      "bytes": 13099821,
+      "sha256": "ca415ee3139b6474929a020afdebe813ec273044f682a268524cb88e8e690689",
+      "image": "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb"
+    },
+    {
+      "name": "identity-admin",
+      "variant": "exact accepted gate CLI flags",
+      "exit_code": 0,
+      "bytes": 10228529,
+      "sha256": "2c1f32eaf69ec5d763aa47240ad88ca48144a456a83358348f2998afe1bf5c15",
+      "image": "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb"
+    },
+    {
+      "name": "production-server",
+      "variant": "production static stripped",
+      "exit_code": 0,
+      "bytes": 8978556,
+      "sha256": "2a74e82b07cfd6b9c8941a42e0ea6b04882eec8e29e7e1bc5236d7d89c1ebf58",
+      "image": "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb"
+    },
+    {
+      "name": "production-identity-admin",
+      "variant": "production static stripped",
+      "exit_code": 0,
+      "bytes": 6934652,
+      "sha256": "5e1bc453cfb19026f69916eefc729f585078bdbaf444509406046fcd7779bebe",
+      "image": "golang@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb"
+    }
+  ],
+  "source_unchanged": true,
+  "server_matches_actual_accepted8_binary": true,
+  "exit_code": 0,
+  "source_files": 324,
+  "retained_manifest_sha256": "af83d944da758a7da7b197d9080fec3933a99eb1cccca271f03f2a09fc07eb6e",
+  "local_originals": "output/semantic-runtime-baseline/schema8-d81bcad34d4b",
+  "scope_note": "真实schema8旧制品保留准备；未实施9迁移或恢复，生产参数版不冒称独立匹配历史镜像"
+}

@@ -1,0 +1,35 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-browser-input-control-v1",
+  "change": "2026-11-13-materials-document-intelligence",
+  "reason": "新10秒真实query已成功但原浏览器title的单段字面查询200空，保留原失败且不改阈值。用已在v5原生Go成功的既有title+正文做独立正对照，原失败title另班仅作数值诊断，避免把一次模型漏检误当接线故障或靠放宽断言通过。",
+  "source": "学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "primary_title": "真实智能检索浏览器验收资料",
+  "control_title": "合成运行管线",
+  "control_origin": {
+    "evidence": "reports/changes/04E/query-latency-v2/evidence-manifest.json",
+    "sha256": "20f63789b65275e5010925b081e8745ed0304e257e4d3a4ae050681d3306567f",
+    "explanation": "该历史v5原生真实document/vector/hybrid已通过；上传title来自既有runtime_test.go f.upload，正文来自project_test.go v5分支。未读取正式100题或据其选例。"
+  },
+  "maximum_provider_attempts": 6,
+  "purposes": [
+    "document",
+    "query",
+    "document",
+    "query",
+    "query",
+    "query"
+  ],
+  "sources": {
+    "documents": 2,
+    "chunks": 2,
+    "class_isolation": "两个同正文不同title的DOCX实体分别在独立班级，无跨班复用向量；第一个保持旧浏览器title，第二个保持既有成功title。"
+  },
+  "diagnostic": "原title只发一次真实vector，必须200并记录实际items与内部数值判定，0或1均不记原预期1已通过。该原失败永远保留。若传输/计费失败则停止，不继续花费。",
+  "positive_control": "既有title的真实DOCX解析/持久索引后，教师vector、hybrid和本班学生vector每项必须1条准确原文/出处；全部旧权限/故障/360/1440/原生200%/键盘断言保留。不能把诊断的0计作正对照通过。",
+  "billing": "新单次v4计划须绑定前轮两笔200已结算10微CNY和当前charged2830/held77824/available19919346，七unknown与旧v1/v2/v3标记保持；不同项目/job/attempt，不复用旧attempt、不自动重试。",
+  "unchanged": "供应商/模型/4096维/profile SHA与0.65/0.08/60/100、query10/public11/document8/health3、正式p95<=6秒/质量/配额/权限/出处、20CNY与原门禁时限均不变。",
+  "observation": "只通过已冻结数值事件记录两类title的实际top1/top10/gap/decision/selected与阶段时长，不存查询向量或正文到日志；不能凭标题差异推断因果。",
+  "not_claimed": "不是正式质量/性能评测，不能据该例调参或替代C3、活动停机/OS kill、准确8 HTTPS恢复或新完整gate。"
+}

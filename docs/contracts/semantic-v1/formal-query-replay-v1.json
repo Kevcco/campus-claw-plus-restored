@@ -1,0 +1,22 @@
+{
+  "status": "user-authorized-one-new-full-formal-query-matrix",
+  "date": "2026-11-22",
+  "user_answer": "允许新标记完整重跑（推荐）",
+  "scope": "Only one new version12 full200-query cohort plus6 fixed warmups after general HTTP write cutoff fix. Reuse1000 completed vectors, no document rebuild. Preserve old version10 failed cohort45 valid/one502 and all49 settled query calls, charges,13 unknowns and all markers.",
+  "reason": "Previous9.779s successful model response was cut off by default10s server write despite approved11s search context; actual10.25s free production Serve regression red1/restored0 passed. No model/profile/rank/quality tuning from formal questions.",
+  "budgets_ms": {
+    "query_model": 10000,
+    "public_semantic": 11000,
+    "p95_target": 6000,
+    "document": 20000,
+    "health": 3000
+  },
+  "budget_cny": 20,
+  "provider_calls_maximum_new": 206,
+  "no_automatic_query_retry_within_this_cohort": true,
+  "old_failed_cohort": "reports/changes/04E/semantic-formal-evaluation/execution-v10-failed-manifest.json",
+  "old_failed_cohort_sha256": "07c46d6a6d92ea6fcdd5a8bc6621d0517f9b028bb01693ba061ece77e55b1078",
+  "frozen_current_plan": "docs/contracts/semantic-v1/formal-runtime-v7.json",
+  "frozen_current_plan_sha256": "bf118677eb76424562f131827fa6577b3cab9094c8729efb8fb82038224a85a1",
+  "cumulative_c3_provider_upper_bound": 1260
+}

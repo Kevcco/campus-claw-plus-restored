@@ -1,0 +1,98 @@
+{
+  "at": "2026-11-18T09:08:08.407612+00:00",
+  "executor": "当前AI辅助会话；历史核验，不冒称新独立会话/远端回读",
+  "local_head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "merges": [
+    {
+      "pr": 6,
+      "merge": "13bc04fa9de55d2ae4b2f746f925ab5802bd4d62",
+      "parents": [
+        "14760f59afd2818ca8f2957afb66cc9cc5773186",
+        "ca7145785945272ba4807ddce287b11febc848c6"
+      ],
+      "tree": "bc1656d3e02c80d4ae4ded24ef12432ebb7171c8",
+      "source_head_tree": "bc1656d3e02c80d4ae4ded24ef12432ebb7171c8",
+      "merge_equals_source_tree": true,
+      "ancestor_of_local_head": true
+    },
+    {
+      "pr": 9,
+      "merge": "55f0e8364e150ff4c42f9af1facc8763e4274fa2",
+      "parents": [
+        "3bf34de1be682de01969e05363b3b23630c66b64",
+        "b81d6989f90b85d702f8b1d4c03abf6b5a2e612f"
+      ],
+      "tree": "7ee6b898e8262573d193f720a0a79579876ce46a",
+      "source_head_tree": "7ee6b898e8262573d193f720a0a79579876ce46a",
+      "merge_equals_source_tree": true,
+      "ancestor_of_local_head": true
+    },
+    {
+      "pr": 13,
+      "merge": "e3c2f477157687f33188c68ade295bed207ed429",
+      "parents": [
+        "13bc04fa9de55d2ae4b2f746f925ab5802bd4d62",
+        "d5dccb6dd563d27b993bd8e653abaaf48937dd0f"
+      ],
+      "tree": "88516b021d1580619dd05808bb1fa8ace841ef92",
+      "source_head_tree": "88516b021d1580619dd05808bb1fa8ace841ef92",
+      "merge_equals_source_tree": true,
+      "ancestor_of_local_head": true
+    }
+  ],
+  "public_contract_review_to_merged_head_changes": [
+    "docs/project-status.md",
+    "openspec/changes/2026-11-04-identity-foundation/tasks.md",
+    "openspec/changes/2026-11-06-identity-public-contracts/tasks.md",
+    "reports/changes/01/public-freeze-2026-11-06.md",
+    "reports/changes/01/recovery-checks.json",
+    "reports/changes/01/recovery-container-results.json"
+  ],
+  "identity_main_ci": {
+    "sha": "c2c34a298c9f53840c861bdf7c6181486a6150c2",
+    "run": 42364596741,
+    "source_file": "reports/changes/01/main-integration-2026-11-07.json",
+    "source_sha256": "fdec6cdba1c163184a0f3e06ceb3be273fe0e38f3d0f4bdda82457c3e2c0fe28"
+  },
+  "identity_original_scans": [
+    {
+      "service": "mysql",
+      "file": "reports/changes/01/runtime-mysql-main-scan-2026-11-07.json.gz",
+      "raw_sha256": "2a35a96ab0bf5a76488b680bc8c163aa3a3b3b246d2a24565c348204a04ed65f",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "file": "reports/changes/01/runtime-backend-main-scan-2026-11-07.json.gz",
+      "raw_sha256": "51246b5663f896a590541324c1136e8d22840fce7f3a30b5545141ba4fe5deb1",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "file": "reports/changes/01/runtime-admin-main-scan-2026-11-07.json.gz",
+      "raw_sha256": "d67ff0b051297034a5bb6210c3a8caf274b8d44d6c15e8bb7a6950c6ba3acafb",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "file": "reports/changes/01/runtime-frontend-main-scan-2026-11-07.json.gz",
+      "raw_sha256": "0beade332c93f0028a9247c5295a25156e9542cb8a5a6a32c3acdb875cbe4bd6",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "gate_main_ci": {
+    "sha": "55f0e8364e150ff4c42f9af1facc8763e4274fa2",
+    "run": 42356275838,
+    "source_file": "reports/changes/10/A/g3-verification-2026-11-07.json",
+    "source_sha256": "e0d78a4190e605f6042c874019fb3d7476d234d65f3be4c3429e8779e6e87ec0"
+  },
+  "current_github_read": {
+    "http_status": 403,
+    "message": "Your account was suspended"
+  },
+  "exit_code": 0
+}

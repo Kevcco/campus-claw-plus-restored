@@ -1,0 +1,1493 @@
+{
+  "format_version": 1,
+  "id": "semantic-v3-fresh-formal-20261122",
+  "owner": "小张",
+  "status": "owner-frozen-formal-only",
+  "cohort": "formal",
+  "created_utc": "2026-11-22T10:44:51.013854+00:00",
+  "corpus_archive_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-21",
+    "DI-SC-22",
+    "DI-SC-23"
+  ],
+  "annotation_policy": "Authored after development-only refusal policy01780bdd was selected and before any ranking/model query on these100 questions. Gold is not embedded. Primary evidence was selected by frozen SHA rules without model or old formal scores. Additional direct support was reviewed by whole-corpus literal/concept queries and neighboring passages; topical mentions, question-only text and context without an answer are excluded. All exact literal occurrences are included. No-answer requires a reported answer in this excerpt collection, not a hypothetical calculation. The same owner authors and verifies; no independent human review is claimed.",
+  "partition_policy": "New100 query strings are SHA-disjoint from prior formal100 and development20. Same unchanged100 documents/1000 authoritative source paragraphs. Fifty paraphrases across18Python/16Stats/16Bayes primary documents; thirty exact queries across ten documents per topic, separate from paraphrase primary documents. Twenty nearby no-answer questions have five each numerical counterfactual, unspecified platform/method, missing empirical measurement and missing context/guarantee. Primary selected paraphrase chunks exclude old gold source keys; genuinely relevant additional evidence is retained even when an old question used it. The policy and all quality/performance targets are fixed before this cohort; no subsequent retuning based on its results.",
+  "questions": [
+    {
+      "id": "fresh-p01",
+      "kind": "paraphrase",
+      "query": "When a chapter topic remains unclear, what help can a learner request from a virtual assistant?",
+      "answer_summary": "Ask for an explanation of the unclear topic.",
+      "relevant": [
+        {
+          "document_key": "python-c01-b",
+          "chunk_key": "python-c01-b:p6",
+          "quote_sha256": "c80405fc9e5710102453ac76442b887549d715e42d19335e7c3cfd7e2d7b163d",
+          "reason": "Directly states or demonstrates this requested fact: Ask for an explanation of the unclear topic."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p02",
+      "kind": "paraphrase",
+      "query": "In a Fibonacci call graph, what do the frames and the lines between them represent?",
+      "answer_summary": "Frames represent function calls and connecting lines identify the functions they call.",
+      "relevant": [
+        {
+          "document_key": "python-c10-b",
+          "chunk_key": "python-c10-b:p1",
+          "quote_sha256": "b1acd0f569e82f0faf51f68f7b095c34db25d726b608efa02e4c723044b33779",
+          "reason": "Directly states or demonstrates this requested fact: Frames represent function calls and connecting lines identify the functions they call."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p03",
+      "kind": "paraphrase",
+      "query": "What replaces an embedded expression when Python evaluates an f-string?",
+      "answer_summary": "Its evaluated result is substituted into the resulting string.",
+      "relevant": [
+        {
+          "document_key": "python-c13-a",
+          "chunk_key": "python-c13-a:p7",
+          "quote_sha256": "2dcaad6519329b612b46e2642016bec9c2550f3d6b18758ff63f9138f8886462",
+          "reason": "Directly states or demonstrates this requested fact: Its evaluated result is substituted into the resulting string."
+        },
+        {
+          "document_key": "python-c13-a",
+          "chunk_key": "python-c13-a:p8",
+          "quote_sha256": "7fa5a6aa3c36dbd5ea22ebd936b9e0d68cf5cde0ff5fa0029e3ab7cef996f1e6",
+          "reason": "States that f-string expressions in braces are converted to strings and demonstrates composite values."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p04",
+      "kind": "paraphrase",
+      "query": "Which exception terminates a function that keeps recursively calling itself without reaching a stopping case?",
+      "answer_summary": "RecursionError, reporting that the maximum recursion depth has been exceeded.",
+      "relevant": [
+        {
+          "document_key": "python-c05-a",
+          "chunk_key": "python-c05-a:p10",
+          "quote_sha256": "fb2fb6e3cc1e7b93044b867d9a7544d557de530e07aab4930aade343bb552b5d",
+          "reason": "Directly states or demonstrates this requested fact: RecursionError, reporting that the maximum recursion depth has been exceeded."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p05",
+      "kind": "paraphrase",
+      "query": "How does the guarded factorial implementation handle a non-integer argument or an argument below zero?",
+      "answer_summary": "It prints the corresponding error message and returns None.",
+      "relevant": [
+        {
+          "document_key": "python-c06-b",
+          "chunk_key": "python-c06-b:p5",
+          "quote_sha256": "3cf3f11beaabde6c21167f6f3862db24184701fcd78a2c379da9fc31919ea3b1",
+          "reason": "Directly states or demonstrates this requested fact: It prints the corresponding error message and returns None."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p06",
+      "kind": "paraphrase",
+      "query": "How is finding book vocabulary missing from a reference word list framed as a set operation?",
+      "answer_summary": "Subtract the reference word-list set from the set of words in the book.",
+      "relevant": [
+        {
+          "document_key": "python-c12-a",
+          "chunk_key": "python-c12-a:p7",
+          "quote_sha256": "73b5d675de1508d9a40aa6742e70fe2dbf22090ed75c69a4aeea39b7c8cb9cf7",
+          "reason": "Directly states or demonstrates this requested fact: Subtract the reference word-list set from the set of words in the book."
+        },
+        {
+          "document_key": "python-c18-a",
+          "chunk_key": "python-c18-a:p3",
+          "quote_sha256": "f88088328bf390ca8bd6d26f8ba96c8c521211ad259d032402ee6a0d1d29d105",
+          "reason": "Shows the literal set difference that retains document words absent from the reference word list."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p07",
+      "kind": "paraphrase",
+      "query": "Why can the generator-based uses_none check avoid scanning every letter of a word?",
+      "answer_summary": "any stops when it first encounters a True value.",
+      "relevant": [
+        {
+          "document_key": "python-c18-b",
+          "chunk_key": "python-c18-b:p1",
+          "quote_sha256": "d9232a183766f364ec9ada079181ba7071f4101645088e9012d4fa00fb4e426d",
+          "reason": "Directly states or demonstrates this requested fact: any stops when it first encounters a True value."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p08",
+      "kind": "paraphrase",
+      "query": "What information does a Counter associate with each key, and what restriction applies to its keys?",
+      "answer_summary": "It maps hashable keys to occurrence counts.",
+      "relevant": [
+        {
+          "document_key": "python-c18-a",
+          "chunk_key": "python-c18-a:p4",
+          "quote_sha256": "be8f9ed62be8b27a3b056aca3353ff7f1dd3974143fe016543f2987e208b8e2c",
+          "reason": "Directly states or demonstrates this requested fact: It maps hashable keys to occurrence counts."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p09",
+      "kind": "paraphrase",
+      "query": "Why can Python display a division result with a decimal point even when its value is a whole number?",
+      "answer_summary": "The division produces a floating-point result rather than an integer.",
+      "relevant": [
+        {
+          "document_key": "python-c01-a",
+          "chunk_key": "python-c01-a:p2",
+          "quote_sha256": "78f9591fbe84687d1e81cdb07d54a444c776990d0e3b40789049689e80b2510b",
+          "reason": "Directly states or demonstrates this requested fact: The division produces a floating-point result rather than an integer."
+        },
+        {
+          "document_key": "python-c01-b",
+          "chunk_key": "python-c01-b:p4",
+          "quote_sha256": "d69986cb59f813e3498f6f340b95602e463670e91112495caaa88a10d7c73f26",
+          "reason": "Defines floating-point values, explaining the type of the decimal-form division example."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p10",
+      "kind": "paraphrase",
+      "query": "Why use a dictionary instead of a list when looking up a number from a word rather than a word from a numeric position?",
+      "answer_summary": "A dictionary supports mapping a word key to its associated integer value.",
+      "relevant": [
+        {
+          "document_key": "python-c10-a",
+          "chunk_key": "python-c10-a:p1",
+          "quote_sha256": "03f59db283a52e56fdc8f3b53653846ec172cfd801c409bb88cbc78bed7c9800",
+          "reason": "Directly states or demonstrates this requested fact: A dictionary supports mapping a word key to its associated integer value."
+        },
+        {
+          "document_key": "python-c10-a",
+          "chunk_key": "python-c10-a:p2",
+          "quote_sha256": "16d17740f99e7a5afca7bca9410d47e497a9f596040f4bf2f55287bb3c1b8cac",
+          "reason": "Explicitly defines the mapping from number-word keys to integer values."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p11",
+      "kind": "paraphrase",
+      "query": "Which property prevents tuple elements from being changed in place, unlike list elements?",
+      "answer_summary": "Tuples are immutable.",
+      "relevant": [
+        {
+          "document_key": "python-c11-a",
+          "chunk_key": "python-c11-a:p1",
+          "quote_sha256": "1a200e72c363429cdf6c9cd23fd5f10f2338ab169008c5f06683a9cc7dcb4213",
+          "reason": "Directly states or demonstrates this requested fact: Tuples are immutable."
+        },
+        {
+          "document_key": "python-c11-a",
+          "chunk_key": "python-c11-a:p3",
+          "quote_sha256": "5e0a64858f08935be3402fa037863d38d149b2392d1633a159dc2d0ba2b8d216",
+          "reason": "Shows that tuple item assignment raises TypeError and that list-mutating methods are absent."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p12",
+      "kind": "paraphrase",
+      "query": "How can repeated turtle commands be made available without writing their module prefix each time?",
+      "answer_summary": "Import the functions from jupyturtle into the current namespace.",
+      "relevant": [
+        {
+          "document_key": "python-c04-a",
+          "chunk_key": "python-c04-a:p2",
+          "quote_sha256": "63cd014a2f6781728141533938e3a1d3cec655c2c0776c7be5d20fe410f54b4b",
+          "reason": "Directly states or demonstrates this requested fact: Import the functions from jupyturtle into the current namespace."
+        },
+        {
+          "document_key": "python-c04-a",
+          "chunk_key": "python-c04-a:p3",
+          "quote_sha256": "6ad3d404ef915e822bdc470a9cb86dd3877b14177d6bc90bc0988b8c58778533",
+          "reason": "Demonstrates direct make_turtle/forward/left calls without a module prefix."
+        },
+        {
+          "document_key": "python-c04-b",
+          "chunk_key": "python-c04-b:p10",
+          "quote_sha256": "a3f406c646184ade22d5dd1b6c1238962b4065f45902d2146026ab6a10f486be",
+          "reason": "Demonstrates importing individual turtle functions with a from-import statement."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p13",
+      "kind": "paraphrase",
+      "query": "What happens before execution when Python detects a program structure that violates its syntax rules?",
+      "answer_summary": "It immediately reports a syntax error and does not run the program.",
+      "relevant": [
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p3",
+          "quote_sha256": "82ecf189d40c28a76261a3c7d5e41e79d8c2ca776c6f20d138a25e3920177a08",
+          "reason": "Directly states or demonstrates this requested fact: It immediately reports a syntax error and does not run the program."
+        },
+        {
+          "document_key": "python-c02-b",
+          "chunk_key": "python-c02-b:p4",
+          "quote_sha256": "68d7a874d4d47b00dce5f17cf3102202fcba8592960ac28085d1b0f490d54dee",
+          "reason": "Shows an invalid variable name producing SyntaxError immediately."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p14",
+      "kind": "paraphrase",
+      "query": "Where does a function docstring appear, and what is it meant to explain?",
+      "answer_summary": "At the beginning of the function; it documents the function interface.",
+      "relevant": [
+        {
+          "document_key": "python-c04-b",
+          "chunk_key": "python-c04-b:p3",
+          "quote_sha256": "b6b2fc94b93e25d24e7384fd6b7ba0281dd2558fa6a9e608f1da2b0083c10af1",
+          "reason": "Directly states or demonstrates this requested fact: At the beginning of the function; it documents the function interface."
+        },
+        {
+          "document_key": "python-c04-b",
+          "chunk_key": "python-c04-b:p4",
+          "quote_sha256": "a0b2486d658ef1b250ca8df6980a82d97b1333f78fd755e6be4c895c00abae1e",
+          "reason": "Explains that docstring parameter effects and types are part of interface documentation."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p15",
+      "kind": "paraphrase",
+      "query": "What defect in the first add_time attempt motivates handling minute overflow with divmod?",
+      "answer_summary": "The prototype can produce an invalid time because minute totals are not carried into hours.",
+      "relevant": [
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p10",
+          "quote_sha256": "f390d66c790bd5ad1efbd991b4023124c394f88bbe3b5c71329cee0425ad4c1f",
+          "reason": "Shows the corrected time calculation accepting overflowing minute/second arguments."
+        },
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p8",
+          "quote_sha256": "825f782701913847de80f3be6d769b16e8d888d93500bb9ca5959b08347dff13",
+          "reason": "Explicitly identifies missing carry handling when seconds or minutes exceed their valid range."
+        },
+        {
+          "document_key": "python-c14-a",
+          "chunk_key": "python-c14-a:p9",
+          "quote_sha256": "ab0e03e9369b259ab827547824fb82984ae568fb6a46d7a6f3c8ba17f75342e5",
+          "reason": "Directly states or demonstrates this requested fact: The prototype can produce an invalid time because minute totals are not carried into hours."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p16",
+      "kind": "paraphrase",
+      "query": "What persistent mapping facility does the photo-caption example use to create and update its key-value store?",
+      "answer_summary": "The shelve module provides a shelf.",
+      "relevant": [
+        {
+          "document_key": "python-c13-b",
+          "chunk_key": "python-c13-b:p1",
+          "quote_sha256": "cf6e9f360e66b46b2a18a03e3d5697c9d2ab5be5ed01ae1543f84bdfb2aa58ee",
+          "reason": "Directly states or demonstrates this requested fact: The shelve module provides a shelf."
+        },
+        {
+          "document_key": "python-c13-b",
+          "chunk_key": "python-c13-b:p2",
+          "quote_sha256": "dc507f4b0e4255037e2faca24a39d4051701572ad001a132e84d1173a5ad9a63",
+          "reason": "Shows shelve.open returning the shelf mapping object used by the caption example."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p17",
+      "kind": "paraphrase",
+      "query": "How can the most_frequent_letters exercise arrange sorted letter frequencies in descending order?",
+      "answer_summary": "Use reversed with sorted, or pass reverse=True to sorted.",
+      "relevant": [
+        {
+          "document_key": "python-c11-b",
+          "chunk_key": "python-c11-b:p9",
+          "quote_sha256": "1a4009aad0021496c756127ad3e1e2454177350e67d07fb36930ef613d59d901",
+          "reason": "Directly states or demonstrates this requested fact: Use reversed with sorted, or pass reverse=True to sorted."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p18",
+      "kind": "paraphrase",
+      "query": "Which special stack frame owns a variable created outside every function?",
+      "answer_summary": "The topmost __main__ frame.",
+      "relevant": [
+        {
+          "document_key": "python-c03-a",
+          "chunk_key": "python-c03-a:p10",
+          "quote_sha256": "26b7630bee6471f043225360169a566eec81e8e31c0540f808655ebf0f839ab6",
+          "reason": "Directly states or demonstrates this requested fact: The topmost __main__ frame."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p19",
+      "kind": "paraphrase",
+      "query": "In the pregnancy-length CDF comparison using the CLT, how are the observed mean difference and its opposite marked?",
+      "answer_summary": "Vertical dotted lines are drawn at the observed difference and its negative.",
+      "relevant": [
+        {
+          "document_key": "stats-c14-b",
+          "chunk_key": "stats-c14-b:p2",
+          "quote_sha256": "8ffc92577e263997219fa12dfab98502bf9090870e9e54f68c5f1926471296db",
+          "reason": "Directly states or demonstrates this requested fact: Vertical dotted lines are drawn at the observed difference and its negative."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p20",
+      "kind": "paraphrase",
+      "query": "How is the exponential rate chosen so that the model for event-time differences has the same mean as the data?",
+      "answer_summary": "Use the reciprocal of the data mean as lam.",
+      "relevant": [
+        {
+          "document_key": "stats-c05-a",
+          "chunk_key": "stats-c05-a:p9",
+          "quote_sha256": "b7a30a0ab924146d9d82092b20d8d8375aa8ec0651c9ca21d7a0cf62bd57bb8a",
+          "reason": "Defines the event rate and computes it as the reciprocal of the simulated event-time mean."
+        },
+        {
+          "document_key": "stats-c06-b",
+          "chunk_key": "stats-c06-b:p6",
+          "quote_sha256": "6a0a7fb4084ee06e00facdea3cc739f31fd807c8777a2c29214383851700e1e7",
+          "reason": "Directly states or demonstrates this requested fact: Use the reciprocal of the data mean as lam."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p21",
+      "kind": "paraphrase",
+      "query": "What preparation makes repeated coin-flip simulation runs produce reproducible random samples?",
+      "answer_summary": "Seed the random number generator before simulating the flips.",
+      "relevant": [
+        {
+          "document_key": "stats-c05-a",
+          "chunk_key": "stats-c05-a:p2",
+          "quote_sha256": "fad138df59c32ab7be2e7c69c44e2a778671cfdf33bcfd8658a9d55037267321",
+          "reason": "Directly states or demonstrates this requested fact: Seed the random number generator before simulating the flips."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p22",
+      "kind": "paraphrase",
+      "query": "Why does the NSFG PMF comparison zoom toward the modal part of the pregnancy-length distribution?",
+      "answer_summary": "The largest distributional differences lie near the mode.",
+      "relevant": [
+        {
+          "document_key": "stats-c03-b",
+          "chunk_key": "stats-c03-b:p3",
+          "quote_sha256": "fd2177fe0df2247470589a47a3f063b52bcc04009c6d392633b136ba15f76445",
+          "reason": "Directly states or demonstrates this requested fact: The largest distributional differences lie near the mode."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p23",
+      "kind": "paraphrase",
+      "query": "How are sampled female sums converted into means and then combined with sampled male means to form differences?",
+      "answer_summary": "Divide the female sums by sample size, then subtract female means from male means.",
+      "relevant": [
+        {
+          "document_key": "stats-c14-a",
+          "chunk_key": "stats-c14-a:p7",
+          "quote_sha256": "b12459b89891fcbf7e5bc30587aac87563dd6f1252a74e8eab06727c67fdfee7",
+          "reason": "Directly states or demonstrates this requested fact: Divide the female sums by sample size, then subtract female means from male means."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p24",
+      "kind": "paraphrase",
+      "query": "What average and standard deviation summarize the birth-weight sample before the discussion of erroneous outliers?",
+      "answer_summary": "About 7.27 pounds on average with a standard deviation of 1.4 pounds.",
+      "relevant": [
+        {
+          "document_key": "stats-c05-b",
+          "chunk_key": "stats-c05-b:p3",
+          "quote_sha256": "f1b8be9a8445b14e987e5db39e61a8e30a98f6c093b9b6461b912bf44830406d",
+          "reason": "Directly states or demonstrates this requested fact: About 7.27 pounds on average with a standard deviation of 1.4 pounds."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p25",
+      "kind": "paraphrase",
+      "query": "Which statistic compares the variability of pregnancy lengths for first babies and other babies?",
+      "answer_summary": "The absolute difference between the groups' standard deviations.",
+      "relevant": [
+        {
+          "document_key": "stats-c09-a",
+          "chunk_key": "stats-c09-a:p10",
+          "quote_sha256": "b4232459d3006c62b0d360849b8ca3579f0253b2c9b7f268e862e67389f8216c",
+          "reason": "Labels the plotted statistic as an absolute difference in standard deviations."
+        },
+        {
+          "document_key": "stats-c09-a",
+          "chunk_key": "stats-c09-a:p9",
+          "quote_sha256": "8762383e8574e9b9f51c34da720662badebd0ef30f69e743b9c41022f1ff0bda",
+          "reason": "Directly states or demonstrates this requested fact: The absolute difference between the groups' standard deviations."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p26",
+      "kind": "paraphrase",
+      "query": "At which end of the birth-weight distribution does the normal model fail to fit well?",
+      "answer_summary": "The lightest babies, at the low-weight end.",
+      "relevant": [
+        {
+          "document_key": "stats-c06-a",
+          "chunk_key": "stats-c06-a:p4",
+          "quote_sha256": "74eebe65091562f3ed3e98d73eb54a2b28516527b63621158d1557523588be46",
+          "reason": "Directly states or demonstrates this requested fact: The lightest babies, at the low-weight end."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p27",
+      "kind": "paraphrase",
+      "query": "How does the percentile helper turn a requested percentile rank into a lookup in an ordered sequence?",
+      "answer_summary": "It computes an index from the rank and sequence length, rounds it, and returns that indexed value.",
+      "relevant": [
+        {
+          "document_key": "stats-c04-a",
+          "chunk_key": "stats-c04-a:p4",
+          "quote_sha256": "12079ae7e1d8c3429dca7510989ad357dcfdf020487e2f800708e31c5e46e9d3",
+          "reason": "Directly states or demonstrates this requested fact: It computes an index from the rank and sequence length, rounds it, and returns that indexed value."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p28",
+      "kind": "paraphrase",
+      "query": "How does the electricity column listing distinguish solar generation according to installation scale?",
+      "answer_summary": "It includes all solar, utility-scale solar, and small-scale solar photovoltaic categories.",
+      "relevant": [
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p2",
+          "quote_sha256": "0cd7f2fd4e1bec7d1ce5684275197bdc627b3a00c1ec0dce65c72c11f756cf0a",
+          "reason": "Directly states or demonstrates this requested fact: It includes all solar, utility-scale solar, and small-scale solar photovoltaic categories."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p29",
+      "kind": "paraphrase",
+      "query": "How do overlapping windows in a moving average reduce fluctuations in a time series?",
+      "answer_summary": "They average consecutive values across overlapping windows to smooth the series.",
+      "relevant": [
+        {
+          "document_key": "stats-c12-a",
+          "chunk_key": "stats-c12-a:p3",
+          "quote_sha256": "e0b4193a10270884987d770ba2641bad7b5b0850386fd4ec838bc934b033d807",
+          "reason": "Explains overlapping consecutive time windows and computing a mean for each window."
+        },
+        {
+          "document_key": "stats-c12-b",
+          "chunk_key": "stats-c12-b:p8",
+          "quote_sha256": "3e99eafcdfa567014bb9b26c331da8eca04bf25af56862387dacf2f86beb189e",
+          "reason": "Directly states or demonstrates this requested fact: They average consecutive values across overlapping windows to smooth the series."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p30",
+      "kind": "paraphrase",
+      "query": "How are cleaned pound and ounce fields combined into a single birth weight measured in pounds?",
+      "answer_summary": "Add cleaned pounds to cleaned ounces divided by sixteen.",
+      "relevant": [
+        {
+          "document_key": "stats-c04-b",
+          "chunk_key": "stats-c04-b:p2",
+          "quote_sha256": "306dd29cf75b53c6c535087df3bb5449176b9eed2d1c06d0280875f9f2e34a5c",
+          "reason": "Directly states or demonstrates this requested fact: Add cleaned pounds to cleaned ounces divided by sixteen."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p31",
+      "kind": "paraphrase",
+      "query": "Before jointly analyzing NSFG variables, what initial exploration is recommended for each variable?",
+      "answer_summary": "Explore variables one at a time, beginning with frequency tables.",
+      "relevant": [
+        {
+          "document_key": "stats-c02-a",
+          "chunk_key": "stats-c02-a:p4",
+          "quote_sha256": "c9a3b4af8831bfc821e7bb4f2878168f63228028dd3eed58c69a76b08798fb21",
+          "reason": "Directly states or demonstrates this requested fact: Explore variables one at a time, beginning with frequency tables."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p32",
+      "kind": "paraphrase",
+      "query": "What does summing a frequency table's counts tell us about the original data sequence?",
+      "answer_summary": "It gives the original sequence's total size.",
+      "relevant": [
+        {
+          "document_key": "stats-c03-a",
+          "chunk_key": "stats-c03-a:p2",
+          "quote_sha256": "eac493680353bdfbf61e77a7789d7f80f84927d017a41538cbf70d940b5ec918",
+          "reason": "Directly states or demonstrates this requested fact: It gives the original sequence's total size."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p33",
+      "kind": "paraphrase",
+      "query": "How should a persuasive statistical report treat uncertainty and its own limitations?",
+      "answer_summary": "It should remain honest and explicitly acknowledge uncertainty and limitations.",
+      "relevant": [
+        {
+          "document_key": "stats-c02-b",
+          "chunk_key": "stats-c02-b:p7",
+          "quote_sha256": "a8d97aebb83f3128b4db8b06bb5cb54a10bd061caa816d04f0078c5c8971623f",
+          "reason": "Directly states or demonstrates this requested fact: It should remain honest and explicitly acknowledge uncertainty and limitations."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p34",
+      "kind": "paraphrase",
+      "query": "Which paired NSFG file types are downloaded for the dictionary and compressed pregnancy records?",
+      "answer_summary": "The .dct dictionary and .dat.gz data files.",
+      "relevant": [
+        {
+          "document_key": "stats-c01-a",
+          "chunk_key": "stats-c01-a:p6",
+          "quote_sha256": "f575ce49efd0631be90920669fc4e6de943d1457c3bc76336dd18486ff6af061",
+          "reason": "Directly states or demonstrates this requested fact: The .dct dictionary and .dat.gz data files."
+        },
+        {
+          "document_key": "stats-c03-b",
+          "chunk_key": "stats-c03-b:p1",
+          "quote_sha256": "d896e995b5496ccf6143057ef0010c6e081ae70306ee268804135e5569dd5fbf",
+          "reason": "Downloads the same NSFG dictionary and compressed data file pair."
+        },
+        {
+          "document_key": "stats-c04-b",
+          "chunk_key": "stats-c04-b:p1",
+          "quote_sha256": "de365c6e4809e0a6f1ab8aee9da7bf353747b8bbdaeb2ce559b40bf0cf8e52d7",
+          "reason": "Names the .dct dictionary and .dat.gz record files passed to read_stata."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p35",
+      "kind": "paraphrase",
+      "query": "What simplifying choice does the first adaptive-test chooser make about successive question difficulties?",
+      "answer_summary": "It assigns the same difficulty to every question, returning 500.",
+      "relevant": [
+        {
+          "document_key": "bayes-c10-b",
+          "chunk_key": "bayes-c10-b:p6",
+          "quote_sha256": "e73e8e917c04cde26e1303168d60c2e2629b4a040951f39d58b0b9addd413a8d",
+          "reason": "Directly states or demonstrates this requested fact: It assigns the same difficulty to every question, returning 500."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p36",
+      "kind": "paraphrase",
+      "query": "How should a Cdf be queried at a quantity that is absent from its stored index to avoid a KeyError?",
+      "answer_summary": "Call it with parentheses so it interpolates between quantities.",
+      "relevant": [
+        {
+          "document_key": "bayes-c07-a",
+          "chunk_key": "bayes-c07-a:p3",
+          "quote_sha256": "55ff5e70befde15a1ddab74de029c4b94e9970eca240f93068ddb98eb5d9c890",
+          "reason": "Directly states or demonstrates this requested fact: Call it with parentheses so it interpolates between quantities."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p37",
+      "kind": "paraphrase",
+      "query": "In the chess-rating exercise, does winning probability depend on absolute ratings or their separation?",
+      "answer_summary": "Only on the difference between the ratings.",
+      "relevant": [
+        {
+          "document_key": "bayes-c11-b",
+          "chunk_key": "bayes-c11-b:p8",
+          "quote_sha256": "de588998c425a376676706cc1a70fa89c634a2351895e772a577a9e6c583ea5b",
+          "reason": "Directly states or demonstrates this requested fact: Only on the difference between the ratings."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p38",
+      "kind": "paraphrase",
+      "query": "Which party-identification responses are grouped together by the democrat indicator in the GSS example?",
+      "answer_summary": "Strong democrat and Not strong democrat.",
+      "relevant": [
+        {
+          "document_key": "bayes-c01-a",
+          "chunk_key": "bayes-c01-a:p6",
+          "quote_sha256": "81d0ca9087799a2dc64766319a4559b0cc64d9fd1ac0f7f0e2ad7e56a19e8797",
+          "reason": "Directly states or demonstrates this requested fact: Strong democrat and Not strong democrat."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p39",
+      "kind": "paraphrase",
+      "query": "What caveat accompanies splitting the GSS banker example into male and female respondents?",
+      "answer_summary": "The dataset uses that binary designation, while future GSS surveys are to add more inclusive gender questions.",
+      "relevant": [
+        {
+          "document_key": "bayes-c01-b",
+          "chunk_key": "bayes-c01-b:p5",
+          "quote_sha256": "8a571e5d09b424d55d895ac460df0ee1b881f6133efc591383517694e985908e",
+          "reason": "Directly states or demonstrates this requested fact: The dataset uses that binary designation, while future GSS surveys are to add more inclusive gender questions."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p40",
+      "kind": "paraphrase",
+      "query": "For what epidemiological estimation problem does the Anne Chao exercise suggest using several incomplete case lists?",
+      "answer_summary": "Estimating the prevalence of a disease in a human population.",
+      "relevant": [
+        {
+          "document_key": "bayes-c15-b",
+          "chunk_key": "bayes-c15-b:p6",
+          "quote_sha256": "2b745b3e322d6d4dfd000cd3c3f41994ca73f6ab78710a38072501f0ee79d5f2",
+          "reason": "Directly states or demonstrates this requested fact: Estimating the prevalence of a disease in a human population."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p41",
+      "kind": "paraphrase",
+      "query": "How are species-specific flipper and culmen PMFs combined in the penguin joint-distribution example?",
+      "answer_summary": "Apply make_joint to the two PMFs for each species and store the resulting joint distribution.",
+      "relevant": [
+        {
+          "document_key": "bayes-c12-a",
+          "chunk_key": "bayes-c12-a:p10",
+          "quote_sha256": "88e58b0b6cf0bab59b0afce0899f731546c612ec5371265e9432f2b96e8f304e",
+          "reason": "Directly states or demonstrates this requested fact: Apply make_joint to the two PMFs for each species and store the resulting joint distribution."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p42",
+      "kind": "paraphrase",
+      "query": "In the overlapping bug-discovery lists, what does k00 denote and which cells make up the number already observed?",
+      "answer_summary": "k00 is the undiscovered count; observed bugs are k01+k10+k11.",
+      "relevant": [
+        {
+          "document_key": "bayes-c19-b",
+          "chunk_key": "bayes-c19-b:p10",
+          "quote_sha256": "e3d2fc892821d57e504fc27d7dd80dc2933a9c25095a50f5e166532a725db21a",
+          "reason": "Directly states or demonstrates this requested fact: k00 is the undiscovered count; observed bugs are k01+k10+k11."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p43",
+      "kind": "paraphrase",
+      "query": "How is the collection of candidate goal-count PMFs prepared for the rematch prediction?",
+      "answer_summary": "Create a Poisson PMF for each rate lam in the prior's quantities.",
+      "relevant": [
+        {
+          "document_key": "bayes-c08-a",
+          "chunk_key": "bayes-c08-a:p9",
+          "quote_sha256": "edab166efcea9975eddf2d57562f3684273946509d6460bf15279cfdb4433a08",
+          "reason": "Directly states or demonstrates this requested fact: Create a Poisson PMF for each rate lam in the prior's quantities."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p44",
+      "kind": "paraphrase",
+      "query": "For complete Weibull observations, which distribution function supplies the likelihood used by update_weibull?",
+      "answer_summary": "The Weibull PDF.",
+      "relevant": [
+        {
+          "document_key": "bayes-c14-a",
+          "chunk_key": "bayes-c14-a:p7",
+          "quote_sha256": "a809f5bb80b0cece47f3f7e6f0ebb159fcc21e15fdb55f025470adfb4e952c2d",
+          "reason": "Directly states or demonstrates this requested fact: The Weibull PDF."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p45",
+      "kind": "paraphrase",
+      "query": "For each logistic slope and intercept pair, how are the observation-level binomial likelihoods combined?",
+      "answer_summary": "Compute probabilities with expit, evaluate binomial PMFs, and multiply them with likes.prod().",
+      "relevant": [
+        {
+          "document_key": "bayes-c16-a",
+          "chunk_key": "bayes-c16-a:p7",
+          "quote_sha256": "99e1d52fe8d176a9644b481fc27dc04b0fa3a74b1615ce38ee86988f024d1c52",
+          "reason": "Directly states or demonstrates this requested fact: Compute probabilities with expit, evaluate binomial PMFs, and multiply them with likes.prod()."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p46",
+      "kind": "paraphrase",
+      "query": "What size and visualization issues can arise when subtracting two discrete PMFs to form a distribution of differences?",
+      "answer_summary": "The result can approach the product of their sizes, and its plotted PMF can be noisy.",
+      "relevant": [
+        {
+          "document_key": "bayes-c13-a",
+          "chunk_key": "bayes-c13-a:p6",
+          "quote_sha256": "94d62bcdb6e14a0216d1b51e4b1ef55935bbc55103c883eb0ab56ea7962c4499",
+          "reason": "Directly states or demonstrates this requested fact: The result can approach the product of their sizes, and its plotted PMF can be noisy."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p47",
+      "kind": "paraphrase",
+      "query": "How can expected game-show gain be calculated when the actual price is unknown but a posterior over prices is available?",
+      "answer_summary": "Average gains over posterior prices and their probabilities for the proposed bid.",
+      "relevant": [
+        {
+          "document_key": "bayes-c09-b",
+          "chunk_key": "bayes-c09-b:p1",
+          "quote_sha256": "ed347a224cfb8408383cd5d31a8b187f92f683736a2a1e4730406ef9d6d364c8",
+          "reason": "Directly states or demonstrates this requested fact: Average gains over posterior prices and their probabilities for the proposed bid."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p48",
+      "kind": "paraphrase",
+      "query": "How can a Pmf return probabilities for several outcomes at once, and what kinds of quantities may its index hold?",
+      "answer_summary": "Call it with a sequence; quantities can be strings, numbers, or other Pandas Series index values.",
+      "relevant": [
+        {
+          "document_key": "bayes-c03-a",
+          "chunk_key": "bayes-c03-a:p3",
+          "quote_sha256": "21b238818eb78c04da144a71ac8f45adc03a188e013c5b8b011d7a65d571a65a",
+          "reason": "Explains the Pmf inheritance from Pandas Series, supporting the allowed indexed-quantity types."
+        },
+        {
+          "document_key": "bayes-c03-a",
+          "chunk_key": "bayes-c03-a:p4",
+          "quote_sha256": "630fa0e2804f4a7ebefa42124d66282db2e20f1c9c6ddfc0f31e938368ef311d",
+          "reason": "Directly states or demonstrates this requested fact: Call it with a sequence; quantities can be strings, numbers, or other Pandas Series index values."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p49",
+      "kind": "paraphrase",
+      "query": "How are the uniform and power-law train-count priors given matching evidence before their posteriors are compared?",
+      "answer_summary": "Call update_train on each prior using the same dataset containing the observed train number.",
+      "relevant": [
+        {
+          "document_key": "bayes-c05-a",
+          "chunk_key": "bayes-c05-a:p7",
+          "quote_sha256": "f394897f6484e896b03f67da6f3499933a8f317b8714dcd3ad5f0d90fb5987ee",
+          "reason": "Directly states or demonstrates this requested fact: Call update_train on each prior using the same dataset containing the observed train number."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-p50",
+      "kind": "paraphrase",
+      "query": "How does make_multinorm_map derive a multivariate normal model for each penguin species?",
+      "answer_summary": "Group the features by species, compute each group's mean and covariance, and construct a multivariate_normal object.",
+      "relevant": [
+        {
+          "document_key": "bayes-c12-b",
+          "chunk_key": "bayes-c12-b:p1",
+          "quote_sha256": "17a8c6c7dc081da831284ca7a591e9792663cef1d58b67b998a88a3eb0fd0561",
+          "reason": "Demonstrates computing the feature mean and covariance used by the per-species multivariate normal models."
+        },
+        {
+          "document_key": "bayes-c12-b",
+          "chunk_key": "bayes-c12-b:p2",
+          "quote_sha256": "fb87307ece6e59c6cebb76166052a5b680f2f2e61864650855b1a29a3bf86b4c",
+          "reason": "Directly states or demonstrates this requested fact: Group the features by species, compute each group's mean and covariance, and construct a multivariate_normal object."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e01",
+      "kind": "exact",
+      "query": "In fact, they are so similar you can often use one function to write another.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c07-b",
+          "chunk_key": "python-c07-b:p9",
+          "quote_sha256": "df56ac3319adcb4afc2c86cf186895c1aacab36304b55e5ce5c602d7c5e4caaf",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e02",
+      "kind": "exact",
+      "query": "And you can use a variable when you call a function.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c02-a",
+          "chunk_key": "python-c02-a:p2",
+          "quote_sha256": "78c03db18135d066fb0aa7db3200e1dd0ae628734c826c88b929780052b2f4f1",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e03",
+      "kind": "exact",
+      "query": "You should have at least one hypothesis about what the problem is.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c12-b",
+          "chunk_key": "python-c12-b:p7",
+          "quote_sha256": "7e277d689e9c1f265de6203c5bd193471ca1991d4c197085c55d0e0bcb49460c",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e04",
+      "kind": "exact",
+      "query": "This book tries to find a balance between general principles of programming and details of Python.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c19-a",
+          "chunk_key": "python-c19-a:p4",
+          "quote_sha256": "a05da66dc6cd3bf3b7647bbd3cdb14ce292d8d795598a63b46969d87b980eb1c",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e05",
+      "kind": "exact",
+      "query": "Virtual assistant are pretty good at writing small functions.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c03-b",
+          "chunk_key": "python-c03-b:p6",
+          "quote_sha256": "87119c59baa7e1d6df7f768bc239a99293af73d5dbd3fb35b23d5681c35c60b7",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e06",
+      "kind": "exact",
+      "query": "infinite recursion: A recursion that doesn’t have a base case, or never reaches it.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c05-b",
+          "chunk_key": "python-c05-b:p5",
+          "quote_sha256": "271bf56367f751d9504b87763cca19b0af5f568c6f66f134c09835c2371a7a27",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e07",
+      "kind": "exact",
+      "query": "In the previous example, we invoked the draw method on two Line objects and two Rectangle objects.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c16-b",
+          "chunk_key": "python-c16-b:p2",
+          "quote_sha256": "65fc11b825b5ebef61bbcdeb9e660cbb6c0e0efad0a035b971bb8bee3217310e",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e08",
+      "kind": "exact",
+      "query": "In this case, the insight is that we can think of a Time object as a three-digit number in base 60 – also known as sexagesimal.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c14-b",
+          "chunk_key": "python-c14-b:p1",
+          "quote_sha256": "948485f1151c9bab03828fbe8581e7823dc0b9678545ecd59d7559ac88984546",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e09",
+      "kind": "exact",
+      "query": "For now, an object is the same thing as a value, but we will refine that definition later.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c08-a",
+          "chunk_key": "python-c08-a:p4",
+          "quote_sha256": "0b8d29d8eefea8efdd7dd2fa3879a78c37a5b315bae7d1345fcdcb04e6f151f0",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e10",
+      "kind": "exact",
+      "query": "suit_name = Card.suit_names[self.suit]",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "python-c17-a",
+          "chunk_key": "python-c17-a:p3",
+          "quote_sha256": "c288216003c51d0c3511ffd6b122523f5d082f9ba2b56837e32591d987fb8be4",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e11",
+      "kind": "exact",
+      "query": "In the previous chapter, we computed a least squares fit between the penguins’ flipper lengths and weights.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c11-a",
+          "chunk_key": "stats-c11-a:p2",
+          "quote_sha256": "e59e5aae47134888c4f96b326ba4e5a504d0b4794c01770f88b99a38e0c8d6a4",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e12",
+      "kind": "exact",
+      "query": "fit_xs = np.linspace(heights.min(), heights.max())",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c10-b",
+          "chunk_key": "stats-c10-b:p6",
+          "quote_sha256": "195d4f7348faf26b477d5dbe141157cb5617c8979eabff158092570292b89ff4",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e13",
+      "kind": "exact",
+      "query": "As you might guess based on the notation, \\(r^2 = R^2\\).",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c10-a",
+          "chunk_key": "stats-c10-a:p8",
+          "quote_sha256": "a4d03be57f29b6281ec3ea316486c9693a4935b68541b89b32b70464af18caf9",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e14",
+      "kind": "exact",
+      "query": "If there is no relationship between two variables, their correlation is 0 – but if the correlation is 0, that doesn’t necessarily mean there is no relationship.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c07-b",
+          "chunk_key": "stats-c07-b:p1",
+          "quote_sha256": "6ee6a2575da4be15ea9c7366a9a93c286d7b043ac21410283427b181c688b868",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e15",
+      "kind": "exact",
+      "query": "Generate and plot predictions for a range of flipper lengths, for male and female penguins, with culmen_depth set to its average value.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c11-b",
+          "chunk_key": "stats-c11-b:p10",
+          "quote_sha256": "265b7d0737bda048fa37764ca76aa981af13ae3f7f581063087248b7f4d4a0fd",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e16",
+      "kind": "exact",
+      "query": "compute_p_value(simulated_chi2, observed_chi2)",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c09-b",
+          "chunk_key": "stats-c09-b:p7",
+          "quote_sha256": "acb65361cd9424dcd955e6bb9b610ffeff08ac74cf93cfbc7a76618a27f1abbc",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e17",
+      "kind": "exact",
+      "query": "ps = pmf_durations.ps[is_remaining]",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c13-b",
+          "chunk_key": "stats-c13-b:p6",
+          "quote_sha256": "a2b0b67273141bc1aab02bc68b2539641456b6937a459679f57dd7a43fc3f219",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e18",
+      "kind": "exact",
+      "query": "Now we can compute the number of people at risk at every age, by looking up the ages in ts in each of the FreqTab and Surv objects.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c13-a",
+          "chunk_key": "stats-c13-a:p10",
+          "quote_sha256": "a2a85cbd92b47553238447fde230155190b9ad11835dc1c3bd38fcdadb184b96",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e19",
+      "kind": "exact",
+      "query": "The values 97, 98, and 99 represent cases where the birth weight is unknown.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c01-b",
+          "chunk_key": "stats-c01-b:p3",
+          "quote_sha256": "bfe53673decdf292982f3b98146b26dd18d1fb4e56a70c47f43c7c8b390b5922",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e20",
+      "kind": "exact",
+      "query": "return np.random.normal(0, std, n) + seq",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "stats-c07-a",
+          "chunk_key": "stats-c07-a:p4",
+          "quote_sha256": "ab15fdfb012384be9ff95b9d11042a223001179ac3a697915efff8bc2b0e92f4",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e21",
+      "kind": "exact",
+      "query": "Hint: The trick to this question is to define the hypotheses and the data carefully.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c02-b",
+          "chunk_key": "bayes-c02-b:p10",
+          "quote_sha256": "11bcab2cd6908ba76c4f9b99bf32c055ddfb683ac277dd6e6227f96dab5adaa0",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e22",
+      "kind": "exact",
+      "query": "Exercise: 3Blue1Brown is a YouTube channel about math; if you are not already aware of it, I recommend it highly.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c18-b",
+          "chunk_key": "bayes-c18-b:p7",
+          "quote_sha256": "c47afe11415a60270359558d06be71a4acb61835bb48b3687c3a9a93a261cf2a",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e23",
+      "kind": "exact",
+      "query": "# Here's the probability of a score greater than 60",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c13-b",
+          "chunk_key": "bayes-c13-b:p8",
+          "quote_sha256": "6086799c977ad5e99c4bf5729b428e4749e6fadaa976f2e763e24df1005689ab",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e24",
+      "kind": "exact",
+      "query": "results = pd.DataFrame(res, columns=columns)",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c20-b",
+          "chunk_key": "bayes-c20-b:p10",
+          "quote_sha256": "9ea06bfa2b76a979c1bb50e70d4de51bd0c7f60b4e8eb56c97c9709785ea0fc2",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e25",
+      "kind": "exact",
+      "query": "Finally, we are ready for actual inference.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c19-a",
+          "chunk_key": "bayes-c19-a:p6",
+          "quote_sha256": "f4cf36ba383b922d3d09cf6ef86ec08ef641392251954b2067d1f818a195b8b9",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e26",
+      "kind": "exact",
+      "query": "To be fair, we should define “biased” before we see the data.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c10-a",
+          "chunk_key": "bayes-c10-a:p3",
+          "quote_sha256": "bd02a9c90669761c5938c335b8d78322faba12f25dff3b80b32f8677c6496664",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e27",
+      "kind": "exact",
+      "query": "cdf_best3.plot(label='best 3 of 4', color='C1', ls='--')",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c07-b",
+          "chunk_key": "bayes-c07-b:p6",
+          "quote_sha256": "b540978a652773d2a0829e6521ec69768318b9b802ec451e43444304c070fb8d",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e28",
+      "kind": "exact",
+      "query": "The posterior mean is about 64 inches, which is the expected amount of snow during the year at the midpoint of the range, 1994.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c17-a",
+          "chunk_key": "bayes-c17-a:p7",
+          "quote_sha256": "fb942d4ee9f1fa58a1d5bed1a8dcc371da74d082102f4c25a836428eae0008ec",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e29",
+      "kind": "exact",
+      "query": "for i, (slope, inter) in enumerate(sample):",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c16-b",
+          "chunk_key": "bayes-c16-b:p1",
+          "quote_sha256": "75e38e1e467c208a1f122823cbfeb605a0d7fcf8def122241eccb7c4bf61f0e3",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-e30",
+      "kind": "exact",
+      "query": "First, from the point of view of Player 1, let’s compute the probability that Player 2 overbids.",
+      "answer_summary": "The authoritative passage contains this exact requested text.",
+      "relevant": [
+        {
+          "document_key": "bayes-c09-a",
+          "chunk_key": "bayes-c09-a:p7",
+          "quote_sha256": "79d26d8eddb216756ae6b071662dda183d411a23a7f17039f063cc821b46ca13",
+          "reason": "Contains the complete exact requested course quotation; all literal occurrences in the frozen1000 paragraphs are included."
+        }
+      ],
+      "absence_reason": null
+    },
+    {
+      "id": "fresh-n01",
+      "kind": "no_answer",
+      "query": "What posterior mean does the train-count excerpt report after observing locomotive number 127 under its power-law prior?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The excerpt does not report that observation and posterior mean. A new computation is not an existing supporting passage. Near-domain stratum: unreported_numerical_counterfactual. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n02",
+      "kind": "no_answer",
+      "query": "What credible interval is reported for the Weibull scale after fixing the shape to 1.7 and the censoring threshold to 2.3?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The supplied Weibull excerpts do not report this joint counterfactual setting and interval. Near-domain stratum: unreported_numerical_counterfactual. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n03",
+      "kind": "no_answer",
+      "query": "What observed chess win fraction is reported for opponents separated by 73 rating points?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The rating exercise describes a probability model, not an observed empirical win fraction at this rating gap. Near-domain stratum: unreported_numerical_counterfactual. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n04",
+      "kind": "no_answer",
+      "query": "What measured median error does the NSFG excerpt report after seven percent of birth weights are deliberately switched to the wrong units?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "No such seven-percent NSFG contamination experiment or resulting median error is reported. Near-domain stratum: unreported_numerical_counterfactual. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n05",
+      "kind": "no_answer",
+      "query": "What posterior undiscovered-bug count is reported for lists containing 41 and 28 bugs with an overlap of nine?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The supplied bug example does not report those list sizes and their resulting posterior count. Near-domain stratum: unreported_numerical_counterfactual. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n06",
+      "kind": "no_answer",
+      "query": "Does the supplied material guarantee that list.sort releases the GIL when invoked concurrently in PyPy?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The excerpts do not specify this PyPy implementation or concurrent GIL guarantee. Near-domain stratum: unprovided_method_or_platform. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n07",
+      "kind": "no_answer",
+      "query": "Which CUDA kernel implements the bootstrap resampling procedure in these course excerpts?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The provided bootstrap code does not describe a CUDA implementation. Near-domain stratum: unprovided_method_or_platform. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n08",
+      "kind": "no_answer",
+      "query": "Which Stan adaptation settings are specified for the Weibull censoring model?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "No Stan adaptation configuration is specified for that model in the supplied excerpts. Near-domain stratum: unprovided_method_or_platform. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n09",
+      "kind": "no_answer",
+      "query": "What lock-free memory ordering does Counter promise for simultaneous updates from multiple threads?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The Counter excerpt describes its mapping and counts, not a lock-free concurrency contract. Near-domain stratum: unprovided_method_or_platform. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n10",
+      "kind": "no_answer",
+      "query": "What atomic multi-key rollback guarantee does the shelve example provide after sudden power loss?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "Creating a shelf is shown; no power-loss transaction or atomic multi-key rollback guarantee is stated. Near-domain stratum: unprovided_method_or_platform. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n11",
+      "kind": "no_answer",
+      "query": "What peak-memory benchmark compares the f-string photo-writing example with its str conversion alternative?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The string conversion examples do not report a memory benchmark for this comparison. Near-domain stratum: unreported_empirical_measurement. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n12",
+      "kind": "no_answer",
+      "query": "What effective sample size was measured for an MCMC version of the multivariate penguin classifier?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The excerpt builds a multivariate normal classifier; it reports no MCMC classifier effective-sample-size measurement. Near-domain stratum: unreported_empirical_measurement. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n13",
+      "kind": "no_answer",
+      "query": "What held-out feature-importance confidence intervals are reported for a random-forest model of NSFG birth weights?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "No such fitted random forest and held-out feature-importance intervals are reported in the supplied excerpts. Near-domain stratum: unreported_empirical_measurement. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n14",
+      "kind": "no_answer",
+      "query": "How many Hamiltonian-sampler divergences were observed when fitting the incomplete Weibull observations?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The incomplete-data Weibull passage does not report a Hamiltonian-sampler divergence diagnostic. Near-domain stratum: unreported_empirical_measurement. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n15",
+      "kind": "no_answer",
+      "query": "What out-of-sample ROC area is reported for the Challenger logistic-regression example?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The logistic likelihood example does not report this out-of-sample ROC evaluation. Near-domain stratum: unreported_empirical_measurement. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n16",
+      "kind": "no_answer",
+      "query": "What randomized-trial causal effect of being firstborn on pregnancy length is established in these excerpts?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The observational comparisons do not supply a randomized trial establishing that causal effect. Near-domain stratum: missing_context_or_limitation. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n17",
+      "kind": "no_answer",
+      "query": "Which theorem in the train-count excerpts guarantees posterior convergence for every possible prior?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The excerpts discuss particular priors and posteriors, not a theorem with this universal guarantee. Near-domain stratum: missing_context_or_limitation. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n18",
+      "kind": "no_answer",
+      "query": "Which missing-data mechanism was empirically verified before the censored Weibull observations were combined?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "Censoring and incomplete observations are discussed; no empirical verification of a named missing-data mechanism is reported. Near-domain stratum: missing_context_or_limitation. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n19",
+      "kind": "no_answer",
+      "query": "Which controlled experiment validates independence between the two bug hunters in the capture-recapture example?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "The bug example does not report a controlled experiment validating hunter independence. Near-domain stratum: missing_context_or_limitation. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    },
+    {
+      "id": "fresh-n20",
+      "kind": "no_answer",
+      "query": "Where do these excerpts prove that Counter operations have deterministic worst-case constant running time for every input?",
+      "answer_summary": null,
+      "relevant": [],
+      "absence_reason": "No such worst-case runtime proof for Counter is given in the supplied excerpts. Near-domain stratum: missing_context_or_limitation. An answer must be stated by the frozen excerpts; a newly inferred result or implementation assumption is insufficient."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "scope": "local targeted acceptance",
+  "date": "2026-11-25",
+  "origin": "https://localhost:32821",
+  "paid_model_calls": 0,
+  "services": [
+    {
+      "service": "frontend",
+      "image": "sha256:119ffb321015d91db6717a87c7c65925babced9c834d52bff4ef8c71703971a5",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "backend",
+      "image": "sha256:72172312f87bd29eb4aaeee50efe2a5f6b69aef6b11149e4925ee1406d961d54",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "model-gateway",
+      "image": "sha256:e9d028103d66e291f214666a48f30f108f0e6e298fbf3c83d157e7cd5f0d5574",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "units",
+      "image": "sha256:3f2ffdcea417be5cc04dffedc7f283e9bc9898e5df889a3f00b0d538cfb32a66",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mcp",
+      "image": "sha256:cc3c53e4119fbe05a3978f816b9231c8686ec34a89cb505e38d241435b9e5194",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "document-parser",
+      "image": "sha256:3ee57225d7c44480170b4cdb87973764ccad4811a59bae16ee8332a2ec7a686a",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "document-ocr",
+      "image": "sha256:c6ad846fbf61e726018e39f49886059a9cfd7439fc2a17ffc18d7137c6d16589",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mysql",
+      "image": "sha256:02ac471fe22c315ab3f2485ebd36dac95e5af2ff73783b28588ee675ee3617a1",
+      "status": "running",
+      "health": "healthy"
+    }
+  ],
+  "checks": {
+    "spec": "passed",
+    "frontend_build": "passed",
+    "production_dependency_audit": "zero vulnerabilities",
+    "skill_import_groups": 3,
+    "go_assistant_and_httpserver": "passed",
+    "isolated_https_mysql": "passed",
+    "browser_contract_fixture": "passed",
+    "current_https_browser_roles": [
+      "teacher",
+      "student"
+    ],
+    "viewports": [
+      "1500x950",
+      "390x844"
+    ]
+  }
+}

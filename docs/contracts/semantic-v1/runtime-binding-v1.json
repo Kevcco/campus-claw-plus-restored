@@ -1,0 +1,29 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen-local-C2-implementation",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "runtime_activation": false,
+  "host_binding": "既有系统用户私有ledger-binding.json及准确external卷标签nonce，必须由固定宿主准备器实际核对ready、project、volume、nonce、identity与CNY20；不接受HTTP或客户端提供的绑定。",
+  "expected_file": "/run/model-budget/binding.json",
+  "volume_marker": "/ledger/runtime-binding-v1.json",
+  "ledger": "/ledger/shared.sqlite",
+  "fields": [
+    "version",
+    "application",
+    "scope",
+    "volume",
+    "nonce",
+    "identity",
+    "currency",
+    "limit_units"
+  ],
+  "values": "version整数1、application=campus-claw-plus、scope=project、volume=campusclaw-model-budget-v1、nonce和identity各32小写hex、currency=CNY、limit_units整数20000000；拒绝多余/重复键、bool代整数、非UTF8、链接/非普通文件、硬链接及超过4096字节。文件/父目录不能为链接；Unix文件不得group/world writable。",
+  "preparation": "固定宿主准备器先核对系统私有ready绑定、实际卷名/驱动/全部nonce标签与真实账本identity及全部收费/held，再以非root显式创建缺失的准确卷marker（O_EXCL、0600、fsync文件及父目录）。只可写绑定元数据，不初始化/替换/修复SQLite、不给新额度、不释放unknown。已存在marker必须逐字段相同，损坏/不同/部分写入拒绝，绝不覆盖。前后账本余额必须完全一致。使用专属最小元数据卷campusclaw-model-runtime-binding-v1，只含0600的binding.json，并以只读挂载/run/model-budget；核对准确拥有者标签与nonce，已有多余/不匹配文件拒绝。不从Windows单文件bind映射权限，保持原nlink1与权限检查。只投影既有私有ready绑定，不挂用户目录或Docker socket。",
+  "runtime": "网关缺任一文件即启动拒绝，不自动创建marker。启动固定expected身份与nonce，逐SQLite事务前后同时复核expected与volume marker等于启动绑定；Ledger继续逐事务核对真实SQLite identity/完整收费与held。绑定漂移、文件丢失或替换、nonce/identity错配均拒绝并回滚事务，不创建第二预算。MODEL_BUDGET_EXPECTED_IDENTITY仍须与expected文件一致。",
+  "boundary": "仅补齐既有八候选配置之外的固定文件输入，不新增active配置、默认服务或模型调用；真实project卷首次marker准备由后续准确宿主准备器/默认C2激活单独实际验证。本组件测试只用临时合成账本，不读取真实私有绑定/模型钥或挂真实卷。",
+  "projection_contract": "gateway-implementation-v1.json"
+}

@@ -1,0 +1,32 @@
+{
+  "command": "node scripts/run-local-delivery-drill.mjs --classroom-rehearsal",
+  "run_id": "63639b1ec318",
+  "finished_at_utc": "2026-11-24T13:49:13.980023+00:00",
+  "exit_code": 0,
+  "isolated_test_participants": {
+    "roles": [
+      "teacher",
+      "student",
+      "visitor"
+    ],
+    "browser_https_ok": true,
+    "cross_class_material_status": 404,
+    "real_provider_calls": 0
+  },
+  "same_class_material_http": [
+    200,
+    200
+  ],
+  "image_artifacts": 8,
+  "cleanup": {
+    "project": true,
+    "temporary_accounts_and_browser_profiles": true,
+    "ready_marker": true
+  },
+  "scope": "Automated three-role login, trusted Firefox login page, cross-class reading and cleanup",
+  "human_participation": "pending",
+  "raw_evidence_sha256": {
+    "run.json": "6cdc15d4674465475a8eaeafd2fd78116188c655e2cb584807c658a44ae7af37",
+    "results.json": "86c94f1228245007116280682032b8ecc0205811ca131bebde85182b8f680336"
+  }
+}

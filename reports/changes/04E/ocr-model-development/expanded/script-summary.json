@@ -1,0 +1,1094 @@
+{
+  "at": "2026-11-18T10:27:50.603Z",
+  "candidate": "script",
+  "plan_sha256": "096b38ab52ebc06793bfe2a2727611f5ddb831d39c3af7e9fd9f5818006efdd5",
+  "scope": "20 new development positives; not blind quality or production acceptance",
+  "runner_sha256": "fb1c379cfa32fc7c50451ac341fd3d59d8ee4e2a099bd756f18fff8414e8ab97",
+  "scorers": {
+    "scripts/ocr-quality.mjs": "c5a7f671a5ab6cdd570d908c7d6275109f5769e82391ad02538dec1cd70a0dd5",
+    "scripts/ocr-corpus.mjs": "206a065d4873b05cc223a2034833b49d92178e2bbb9e10ccced32a2414a636a9"
+  },
+  "rows": [
+    {
+      "id": "expanded-zh-01",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 8,
+      "denominator": 154,
+      "cer": 0.05194805194805195,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-01-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-01-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9400352733686081,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2332,
+      "exit_code": 0,
+      "raw_sha256": "6167c3c04843442de2f3b357142c0b6fea1fe07675ab27aecc7920bdaae61683"
+    },
+    {
+      "id": "expanded-zh-02",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 8,
+      "denominator": 159,
+      "cer": 0.050314465408805034,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-02-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-02-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.22875,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9038800705467381,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2205,
+      "exit_code": 0,
+      "raw_sha256": "949f130cef18d883c2e91cb135b89b0dbe623f98341708e4d0f28ce26235645c"
+    },
+    {
+      "id": "expanded-zh-03",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 8,
+      "denominator": 155,
+      "cer": 0.05161290322580645,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-03-box1",
+          "predicted": [
+            0.3775,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.22875,
+            0.445,
+            0.245
+          ],
+          "iou": 0.9043040293040302,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-03-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.245
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9761904761904773,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2250,
+      "exit_code": 0,
+      "raw_sha256": "72870543419d9c9dd0a012d0b5e3354b12664a1d01ca5edeec71634e5a63b699"
+    },
+    {
+      "id": "expanded-zh-04",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 9,
+      "denominator": 156,
+      "cer": 0.057692307692307696,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-04-box1",
+          "predicted": [
+            0.755625,
+            0.37666666666666665,
+            0.77125,
+            0.44333333333333336
+          ],
+          "expected": [
+            0.755,
+            0.375,
+            0.771875,
+            0.445
+          ],
+          "iou": 0.8818342151675503,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-04-box2",
+          "predicted": [
+            0.755625,
+            0.7091666666666666,
+            0.771875,
+            0.7775
+          ],
+          "expected": [
+            0.755,
+            0.7083333333333334,
+            0.771875,
+            0.7783333333333333
+          ],
+          "iou": 0.9400352733686084,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2228,
+      "exit_code": 0,
+      "raw_sha256": "38b5f3933010eaec3093e86b1e174fc8d643d51995a1006d244defa1bd2a29fa"
+    },
+    {
+      "id": "expanded-zh-05",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 156,
+      "cer": 0.038461538461538464,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-05-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-05-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.22875,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9038800705467381,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2213,
+      "exit_code": 0,
+      "raw_sha256": "96b1e0efddc70f938a0baac1dfff631c7770229e0906148fba5a1fa1675e96ae"
+    },
+    {
+      "id": "expanded-zh-06",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 155,
+      "cer": 0.03870967741935484,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-06-box1",
+          "predicted": [
+            0.5566666666666666,
+            0.755625,
+            0.6225,
+            0.77125
+          ],
+          "expected": [
+            0.5549999999999999,
+            0.755,
+            0.625,
+            0.77125
+          ],
+          "iou": 0.9043040293040303,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-06-box2",
+          "predicted": [
+            0.22250000000000003,
+            0.755,
+            0.2908333333333334,
+            0.771875
+          ],
+          "expected": [
+            0.22166666666666668,
+            0.755,
+            0.29166666666666663,
+            0.771875
+          ],
+          "iou": 0.9761904761904769,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2381,
+      "exit_code": 0,
+      "raw_sha256": "95c66df400bacba8db927ae580c6fe95d90d126ad042166727b36d87d79de990"
+    },
+    {
+      "id": "expanded-zh-07",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 158,
+      "cer": 0.0379746835443038,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-07-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-07-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9400352733686081,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2290,
+      "exit_code": 0,
+      "raw_sha256": "953cc03d7ad8cccdb89d2a000b60f28ada787b3b80df97e9e037fdbd5920538c"
+    },
+    {
+      "id": "expanded-zh-08",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 157,
+      "cer": 0.03821656050955414,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-08-box1",
+          "predicted": [
+            0.22875,
+            0.5566666666666666,
+            0.244375,
+            0.6233333333333333
+          ],
+          "expected": [
+            0.228125,
+            0.5549999999999999,
+            0.245,
+            0.625
+          ],
+          "iou": 0.8818342151675477,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-08-box2",
+          "predicted": [
+            0.22875,
+            0.22250000000000003,
+            0.244375,
+            0.2908333333333334
+          ],
+          "expected": [
+            0.228125,
+            0.22166666666666668,
+            0.245,
+            0.29166666666666663
+          ],
+          "iou": 0.9038800705467381,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2263,
+      "exit_code": 0,
+      "raw_sha256": "a7a6f4d24e0a959215371e1e0ab92f5bb3fddce407fe81880c94b370a60e5d32"
+    },
+    {
+      "id": "expanded-zh-09",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 7,
+      "denominator": 156,
+      "cer": 0.04487179487179487,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-09-box1",
+          "predicted": [
+            0.3775,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.22875,
+            0.445,
+            0.245
+          ],
+          "iou": 0.9043040293040302,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-09-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.245
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9761904761904773,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2123,
+      "exit_code": 0,
+      "raw_sha256": "c75fc09230e3950392153a24f88eeda475b28e3e419f8bb651385d75791b173a"
+    },
+    {
+      "id": "expanded-zh-10",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 9,
+      "denominator": 159,
+      "cer": 0.05660377358490566,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-10-box1",
+          "predicted": [
+            0.3775,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.8708112874779544,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-10-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9400352733686081,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2117,
+      "exit_code": 0,
+      "raw_sha256": "4242c4af1a0fec0a60be3aa1dfc405e9b1e995bdd4b14df0f0519f313351ca62"
+    },
+    {
+      "id": "expanded-en-01",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 529,
+      "cer": 0.003780718336483932,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-01-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-01-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2408,
+      "exit_code": 0,
+      "raw_sha256": "8997edf1b72d59cab2891f1de6997d544aa1a2439e163d4df19a422af600ab0a"
+    },
+    {
+      "id": "expanded-en-02",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 522,
+      "cer": 0.0019157088122605363,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-02-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4716666666666667,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47333333333333333,
+            0.305625
+          ],
+          "iou": 0.7510980966325036,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-02-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7808333333333334,
+            0.301875
+          ],
+          "iou": 0.9540229885057476,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2450,
+      "exit_code": 0,
+      "raw_sha256": "07ce89e45802eae27f6b1c1db45ec92bd24628071686e7152d6a30abb7d78e46"
+    },
+    {
+      "id": "expanded-en-03",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 3,
+      "denominator": 538,
+      "cer": 0.0055762081784386614,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-03-box1",
+          "predicted": [
+            0.37583333333333335,
+            0.31625,
+            0.475,
+            0.338125
+          ],
+          "expected": [
+            0.375,
+            0.31875,
+            0.47583333333333333,
+            0.335625
+          ],
+          "iou": 0.7615548708224699,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-03-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.31875,
+            0.7825,
+            0.331875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.31875,
+            0.7825,
+            0.331875
+          ],
+          "iou": 0.9662921348314615,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2407,
+      "exit_code": 0,
+      "raw_sha256": "4761e4a75b1fd27bd2fff78165f0f1cc034e78a86d1dba83642f65d0500bae76"
+    },
+    {
+      "id": "expanded-en-04",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 3,
+      "denominator": 512,
+      "cer": 0.005859375,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-04-box1",
+          "predicted": [
+            0.691875,
+            0.37666666666666665,
+            0.71375,
+            0.4708333333333333
+          ],
+          "expected": [
+            0.694375,
+            0.375,
+            0.7112499999999999,
+            0.4725
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-04-box2",
+          "predicted": [
+            0.698125,
+            0.7108333333333333,
+            0.7112499999999999,
+            0.7791666666666667
+          ],
+          "expected": [
+            0.698125,
+            0.7083333333333334,
+            0.7112499999999999,
+            0.78
+          ],
+          "iou": 0.9534883720930238,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2385,
+      "exit_code": 0,
+      "raw_sha256": "1bc9e6a5eaf123a2c29953b1b0f8c17e9af95ecf0302779b6bdd63d367245135"
+    },
+    {
+      "id": "expanded-en-05",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 526,
+      "cer": 0.0019011406844106464,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-05-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4716666666666667,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47333333333333333,
+            0.305625
+          ],
+          "iou": 0.7510980966325036,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-05-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7808333333333334,
+            0.301875
+          ],
+          "iou": 0.9540229885057476,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2365,
+      "exit_code": 0,
+      "raw_sha256": "e900a2b1d731aaae6ca03eacdaf09b2659c4329ce234fd0141998702af6d3c73"
+    },
+    {
+      "id": "expanded-en-06",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 4,
+      "denominator": 532,
+      "cer": 0.007518796992481203,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-06-box1",
+          "predicted": [
+            0.525,
+            0.691875,
+            0.6241666666666666,
+            0.71375
+          ],
+          "expected": [
+            0.5241666666666667,
+            0.694375,
+            0.625,
+            0.7112499999999999
+          ],
+          "iou": 0.7615548708224692,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-06-box2",
+          "predicted": [
+            0.21750000000000003,
+            0.698125,
+            0.2891666666666667,
+            0.7112499999999999
+          ],
+          "expected": [
+            0.21750000000000003,
+            0.698125,
+            0.29166666666666663,
+            0.7112499999999999
+          ],
+          "iou": 0.9662921348314614,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2509,
+      "exit_code": 0,
+      "raw_sha256": "7613e9563bf1b7c490e4ebe08822bfbf98a5abf7d198361535f21b564a881462"
+    },
+    {
+      "id": "expanded-en-07",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 6,
+      "denominator": 527,
+      "cer": 0.011385199240986717,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-07-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-07-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2521,
+      "exit_code": 0,
+      "raw_sha256": "0e7fd341ee80d8536f5c4d9615caa1f34cf184371ce8164b7e6e3c3488979ece"
+    },
+    {
+      "id": "expanded-en-08",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 517,
+      "cer": 0.0019342359767891683,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-08-box1",
+          "predicted": [
+            0.28625,
+            0.5283333333333333,
+            0.308125,
+            0.6233333333333333
+          ],
+          "expected": [
+            0.28875,
+            0.5266666666666666,
+            0.305625,
+            0.625
+          ],
+          "iou": 0.7510980966325025,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-08-box2",
+          "predicted": [
+            0.28875,
+            0.21999999999999997,
+            0.301875,
+            0.2891666666666667
+          ],
+          "expected": [
+            0.28875,
+            0.21916666666666662,
+            0.301875,
+            0.29166666666666663
+          ],
+          "iou": 0.9540229885057476,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2516,
+      "exit_code": 0,
+      "raw_sha256": "cb77b43e5591104910f026b0540eaf14769dcb8c2a07188097b9e449484305da"
+    },
+    {
+      "id": "expanded-en-09",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 531,
+      "cer": 0.003766478342749529,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-09-box1",
+          "predicted": [
+            0.37583333333333335,
+            0.28625,
+            0.475,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47583333333333333,
+            0.305625
+          ],
+          "iou": 0.7615548708224692,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-09-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7825,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7825,
+            0.301875
+          ],
+          "iou": 0.9662921348314615,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2447,
+      "exit_code": 0,
+      "raw_sha256": "b3ea2f69c7f0b2cd4c3a819938e11f3368349d72c1986aac8c8aada44da92ee4"
+    },
+    {
+      "id": "expanded-en-10",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 536,
+      "cer": 0.0037313432835820895,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-10-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-10-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2434,
+      "exit_code": 0,
+      "raw_sha256": "ec0014f53668874b374c1a4dc0b5e925c58718789e263e422c133d5c0f0c82f0"
+    }
+  ],
+  "exit_code": 0,
+  "groups": {
+    "zh": {
+      "pages": 10,
+      "errors": 73,
+      "denominator": 1565,
+      "cer": 0.04664536741214057
+    },
+    "en": {
+      "pages": 10,
+      "errors": 25,
+      "denominator": 5270,
+      "cer": 0.004743833017077799
+    }
+  },
+  "bbox": {
+    "matched": 40,
+    "total": 40
+  },
+  "recognition_failures": 0,
+  "cleanup": true
+}

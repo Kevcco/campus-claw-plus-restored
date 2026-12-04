@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "run_id": "campus-risk-7faf58c34902",
+  "started_utc": "2026-12-03T06:35:52.438556+00:00",
+  "command": "python scripts/campus.py check",
+  "success": false,
+  "model_calls": 0,
+  "limits": {
+    "go_mib": 1536,
+    "mysql_mib": 1024,
+    "cpu_each": 2,
+    "swap_extra_mib": 0,
+    "docker_stop_mib": 1536,
+    "host_stop_mib": 1024,
+    "total_timeout_seconds": 600
+  },
+  "workload_limits": {
+    "concurrency": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "warmup_seconds": 2,
+    "measure_seconds": 15,
+    "p95_ms": 2000,
+    "p99_ms": 5000,
+    "errors": 0
+  },
+  "phases": [],
+  "cleanup": [],
+  "guard_selftests": {
+    "exit_code": 0,
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+  },
+  "admission": {
+    "docker_available_mib": 6034,
+    "docker_total_mib": 7803,
+    "host_available_mib": 2114,
+    "host_total_mib": 16108,
+    "running_containers": 8
+  },
+  "error": "Host available memory fell below the configured stop threshold after image preparation; business tests were not started.",
+  "original_containers_unchanged": true,
+  "running_after": 8,
+  "cleanup_errors": [],
+  "samples": [],
+  "duration_seconds": 110.841,
+  "finished_utc": "2026-12-03T06:37:43.282521+00:00",
+  "exit_code": 1
+}

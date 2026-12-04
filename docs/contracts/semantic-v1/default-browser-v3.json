@@ -1,0 +1,63 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-local-default-browser-v3",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-11",
+    "DI-SC-13",
+    "DI-SC-20",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "authorization": "docs/contracts/semantic-v1/query-latency-v3.json",
+  "preflight": "reports/changes/04E/query-latency-v3/targeted-success-manifest.json",
+  "preflight_sha256": "36c56a8ee6faf04fc91762aa5857d446e048b4894d4a45308676bc9b50b98f61",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json",
+  "profile_sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+  "maximum_provider_attempts": 4,
+  "purposes": [
+    "document",
+    "query",
+    "query",
+    "query"
+  ],
+  "source": "学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "source_license": "本次自写单段课程演示文本，非真实学生数据，生成一个普通DOCX；不使用正式盲测问题/数据调参。",
+  "source_documents": 1,
+  "source_chunks": 1,
+  "calls": [
+    "默认页面上传DOCX并真实解析；教师显式更新索引，唯一document输入",
+    "教师vector一次",
+    "教师hybrid一次",
+    "同班学生vector一次"
+  ],
+  "other_checks": "外班不存在同构404/空索引及学生403不发送模型；网关停机后语义明确失败，用户显式keyword可用；网络/密钥/预算隔离、原文/原件SHA/出处、360/1440/原生200%/键盘、四笔tokens/原生USD/微CNY与同一20CNY账本核对。",
+  "single_use": "仅显式--query-wait-v3，新的attempt-v3/claim-v3均O_EXCL、父PID绑定、新独占数据库/job/attempt。旧v1/v2全部marker和真实收费/七unknown保持，不当未发送续跑，不删除/重复旧paid测试。",
+  "runtime": "新独占campus-wiring-*项目、随机凭据/CA/数据库/端口/网络；仅网关连独立真实模型外网并挂同一现有预算与只读绑定，其他服务原internal隔离。默认生产Compose/真实Firefox页面，无mock/合成解析或向量。",
+  "images": "新同轮七制品实际审计0HIGH/CRITICAL后用不可变ID/no-build/no-pull运行，当前默认9；只清理本轮随机项目/测试卷/七个准确审计tag，真实预算外部卷保留。",
+  "budgets": "用户明确选择query10秒/public11秒，正式p95仍6秒；document8秒/健康3秒、根600/180/300/600及子组590、Compose15秒不改，专属浏览器240秒。最多document1+query3四次新发送。",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2820,
+    "held": 77824,
+    "breached": false,
+    "available": 19919356
+  },
+  "not_claimed": "不是正式100题质量/200权限/100查询性能，不证明OS kill或已发送模型停机，也不是精确已审8 HTTPS恢复/完整四段gate/阶段归档。",
+  "predecessor": {
+    "result": "output/semantic-default-browser/results-v2.json",
+    "marker": "output/semantic-default-browser/attempt-v2.json",
+    "claim": "output/semantic-default-browser/claim-v2.json",
+    "receipt": "output/semantic-default-browser/campus-wiring-d423434c51bb/receipts.json",
+    "result_sha256": "a732f6f8f79dd33cce512a92f5f61c81e33e6812abf613a20fcdb7e150f6e221",
+    "marker_sha256": "476db33066f13aa0a49108143749b82eb119ada146f12b19635469d1bbc0d479",
+    "claim_sha256": "7a335a9ca07d5dd6dda6239a6fa98b3a87261ed8e7c88fa9d0f0040631433382",
+    "receipt_sha256": "bbd322d4644fb0c58d1656d3902a76f434ba843798f3c05fde26938c6410c7c9"
+  },
+  "continuation": "这是用户选择新时限后的独立新计划。准确旧v2首次document结算4微CNY、query504/unknown4096已逐项核对；这些费用/占用与所有原标记保留。不同新项目/job/attempt，不自动重发旧请求。当前前置为新时限受测字节/双系统与Go/合同；旧四段gate仅作5/6源码基线，不冒称覆盖新时限。",
+  "authorization_sha256": "c7f0fbc7e4d571697ed9298b6b48c544ffcc455054f5ec4d1fe45928ef457cf2"
+}

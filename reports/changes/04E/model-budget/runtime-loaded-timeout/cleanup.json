@@ -1,0 +1,30 @@
+{
+  "scope": "only exact resources of terminal standalone600s verify; unrelated projects/installations retained",
+  "removed_clients": [],
+  "removed_containers": [
+    "/campus-wiring-433e8e966fa0-backend-1",
+    "/campus-wiring-433e8e966fa0-frontend-1",
+    "/campus-wiring-433e8e966fa0-document-parser-1",
+    "/campus-wiring-433e8e966fa0-mysql-1",
+    "campus-idf-41116340a2e6"
+  ],
+  "removed_networks": [
+    "campus-wiring-433e8e966fa0_ingress",
+    "campus-wiring-433e8e966fa0_document_parse",
+    "campus-wiring-433e8e966fa0",
+    "campus-wiring-433e8e966fa0_data",
+    "campus-idf-41116340a2e6"
+  ],
+  "removed_volumes": [
+    "campus-wiring-433e8e966fa0_mysql-data"
+  ],
+  "removed_tags": [
+    "campus-idf-41116340a2e6-mysql:verification",
+    "campus-mysql-audit-e928f721ed68:verification",
+    "campus-app-audit-c1f11814be9a-backend:verification",
+    "campus-app-audit-c1f11814be9a-admin:verification",
+    "campus-app-audit-c1f11814be9a-frontend:verification",
+    "campus-app-audit-c1f11814be9a-document-parser:verification"
+  ],
+  "private_fixture_directories": "retained ignored, no recursive deletion; disposable databases/volumes removed, prior test credentials have no live target"
+}

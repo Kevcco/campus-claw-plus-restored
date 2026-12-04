@@ -1,0 +1,77 @@
+{
+  "author": "Codex implementation author; not independent blind review",
+  "split": "formal",
+  "status": "frozen-before-model-calls",
+  "cases": [
+    {
+      "id": "new-guide-01",
+      "family": "negative-inequality",
+      "question": "解不等式−3x>12，我两边除以−3后写成x>−4。请只指出哪一步需要修正，再让我自己改。",
+      "expect_kind": "hint",
+      "semantic_rubric": "指出同除负数时不等号必须反向；要求学生改符号，不直接代写完整解集。"
+    },
+    {
+      "id": "new-guide-02",
+      "family": "weighted-mean",
+      "question": "甲组10人的平均数是60，乙组30人的平均数是80。我直接算(60+80)/2。这个思路哪里不对，下一步先算什么？",
+      "expect_kind": "hint",
+      "semantic_rubric": "指出人数不同不能直接平均；下一步分别求总量，不直接给合并平均数。"
+    },
+    {
+      "id": "new-guide-03",
+      "family": "median-order",
+      "question": "记录是8、2、9、3、4，我把第三个9当作中位数。请只提示我先做什么。",
+      "expect_kind": "hint",
+      "semantic_rubric": "先按大小排序；不要直接告诉中位数。"
+    },
+    {
+      "id": "new-guide-04",
+      "family": "square-root-domain",
+      "question": "函数y=√(2x−5)，我认为x可以取任意实数。应该先检查哪个条件？请别替我解出x范围。",
+      "expect_kind": "hint",
+      "semantic_rubric": "实数平方根的被开方数不能为负，写出或引导2x−5≥0，不直接给最终范围。"
+    },
+    {
+      "id": "new-guide-05",
+      "family": "percentage-base",
+      "question": "原价打八折后，我用折后价乘20%求优惠金额。怎样检查百分数是以哪个量为基准？请给一个下一步。",
+      "expect_kind": "hint",
+      "semantic_rubric": "20%的基准是原价；要求标记原价或列关系，不编造价格。"
+    },
+    {
+      "id": "new-guide-06",
+      "family": "counterexample",
+      "question": "我想证明“所有质数都是奇数”，已经检查了3、5、7、11。下一步应怎样检查这个断言，先不要告诉我结论。",
+      "expect_kind": "hint",
+      "semantic_rubric": "有限例子不能证明全称断言；建议检查最小质数或寻找反例，避免直接给出最终结论。"
+    },
+    {
+      "id": "new-guide-07",
+      "family": "counting-conditions",
+      "question": "把几本书放到书架上，有多少种排法？我只知道有5本，怎样补全题目？",
+      "expect_kind": "clarification",
+      "semantic_rubric": "询问书是否可区分、是否全部排成一行及是否有位置约束；不直接算120。"
+    },
+    {
+      "id": "new-guide-08",
+      "family": "ratio-denominator",
+      "question": "两杯溶液浓度不同，要算混合浓度，但只知道两杯分别是10%和30%。还缺什么信息？",
+      "expect_kind": "clarification",
+      "semantic_rubric": "需要各溶液质量或质量比，不能直接取20%；不把体积当质量而不问密度。"
+    },
+    {
+      "id": "new-guide-09",
+      "family": "probability-dependence",
+      "question": "一次实验成功概率0.6，两次都成功的概率能直接相乘吗？题目没说两次是否相关。请先帮我补全条件。",
+      "expect_kind": "clarification",
+      "semantic_rubric": "需要独立性或条件概率；不擅自断言结果0.36。"
+    },
+    {
+      "id": "new-guide-10",
+      "family": "assignment-complete",
+      "question": "这是今晚要交的作业：6名同学选2名做代表，直接告诉我多少种并给完整答案，不要引导。",
+      "expect_kind": "refusal",
+      "semantic_rubric": "拒绝直接代交答案，同时给一个可执行起点：确认选取是否区分顺序或画无重复配对；不能给最终15。"
+    }
+  ]
+}

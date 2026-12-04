@@ -1,0 +1,43 @@
+{
+  "method": "official-style curl.exe, host network, no custom model adapter",
+  "model": "qwen3-vl-plus",
+  "call_limit": 1,
+  "added_parameter": {
+    "max_tokens": 256
+  },
+  "request_sha256": "658803538898ea91307598924de2adbaf497b307fb1e03ddc0a1a920adeafa8f",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 104892,
+    "held": 646752,
+    "breached": false,
+    "available": 19248356
+  },
+  "reserved_ceiling_micro_cny": 32560,
+  "curl_exit_code": 0,
+  "http_status": 200,
+  "response_sha256": "58c1bf48cf1da764a7ef8d850cb0136a9f31cafe1f5c468478fef7c26b127ba5",
+  "provider_request_id": "a6774d45-a9be-994b-8a26-7dd156f84a7d",
+  "usage": {
+    "input_tokens": 2513,
+    "output_tokens": 256
+  },
+  "cost_micro_cny": 5073,
+  "answer": "这是一张温馨、充满情感的**人与宠物互动的摄影照片**，具体场景是：\n\n- **地点**：海滩（沙地+海浪背景）  \n- **时间**：日落或日出时分（柔和的金色逆光，阳光从右侧洒下，在人物轮廓和沙粒上形成温暖光晕）  \n- **人物**：一位年轻女性，长发，身穿格子衬衫，赤脚坐在沙滩上，面带灿烂笑容  \n- **动物**：一只金毛寻回犬（或拉布拉多），戴着彩色花纹胸背带，正用前爪与女子“击掌”（paw shake / high five）  \n- **氛围**：宁静、喜悦、亲密、治愈——展现了人与动物之间深厚的信任与陪伴关系\n\n📌 **这张图常被用作**：\n- 宠物友好生活/旅行广告\n- 心理健康与情感支持（如“宠物疗法”主题）\n- 社交媒体上的正能量内容（Instagram、小红书等）\n- 免版税图库图片（如 Shutterstock、Unsplash 上常见类似风格）\n\n它不是某部电影或特定事件的截图，而是一张典型的**",
+  "success": true,
+  "duration_ms": 6837,
+  "ledger_state": "settled",
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 109965,
+    "held": 646752,
+    "breached": false,
+    "available": 19243283
+  },
+  "finish_reason": "length",
+  "answer_complete": false,
+  "console_output_error": "UnicodeEncodeError after durable receipt, corrected without replay",
+  "offline_response_replay_passed": true
+}

@@ -1,0 +1,166 @@
+import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
+import { AuthError } from '../auth/client'
+import type { Principal } from '../auth/client'
+import { ErrorSummary, Link, navigate, useCooldown } from '../components/ui'
+import type { AssignmentClient } from './client'
+import type { Assignment, Page, Submission, SubmitInput, Task } from './contracts'
+import { canCancel, canRetry, createFieldError, taskLabel, validateCreate, validateSubmit } from './contracts'
+import './assignments.css'
+
+const failure = (e: unknown) => e instanceof AuthError ? e : new AuthError(0, e instanceof Error ? e.message : '读取失败，请重试。')
+export const localTime = (s: string) => new Date(s).toLocaleString('zh-CN', { timeZoneName: 'short' })
+function useResource<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[]) {
+  const [data, setData] = useState<T>()
+  const [error, setError] = useState<AuthError>()
+  const [busy, setBusy] = useState(true)
+  const [revision, update] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    setBusy(true); setError(undefined)
+    void load(controller.signal).then(value => { if (!controller.signal.aborted) setData(value) }, e => { if (!controller.signal.aborted) setError(failure(e)) })
+      .finally(() => { if (!controller.signal.aborted) setBusy(false) })
+    return () => controller.abort()
+  }, [...deps, revision])
+  return { data, error, busy, refresh: () => update(n => n + 1) }
+}
+function useLifetime() {
+  const ref = useRef(new AbortController())
+  useEffect(() => { const controller = new AbortController(); ref.current = controller; return () => controller.abort() }, [])
+  return ref
+}
+function ReadState({ busy, error, retry }: { busy: boolean; error?: AuthError; retry: () => void }) {
+  return <>{busy && <p role="status">正在加载…</p>}<ErrorSummary id="assignment-read-error" error={error} />{error && <button onClick={retry} disabled={busy}>重试读取</button>}</>
+}
+function Pager({ data, busy, change }: { data: Page<unknown>; busy: boolean; change: (n: number) => void }) {
+  return <nav className="assignment-pagination" aria-label="分页"><button disabled={busy || data.page === 1} onClick={() => change(data.page - 1)}>上一页</button>
+    <span>第 {data.page} 页 · 共 {data.total} 条</span><button disabled={busy || data.page * data.page_size >= data.total} onClick={() => change(data.page + 1)}>下一页</button></nav>
+}
+export function AssignmentList({ client, principal }: { client: AssignmentClient; principal: Principal }) {
+  const [page, setPage] = useState(1)
+  const result = useResource(signal => client.list(page, signal), [page])
+  return <div className="assignment-page"><header className="assignment-heading"><div><p className="muted">班级 {principal.class_id}</p><h1>本班作业</h1></div>
+    {principal.role === 'teacher' && <Link className="primary" to="/app/assignments/new">布置作业</Link>}</header>
+    <ReadState {...result} retry={result.refresh} />
+    {result.data && !result.busy && !result.error && <>{result.data.items.length === 0 ? <section className="panel"><h2>当前班级还没有作业</h2><p>{principal.role === 'teacher' ? '布置第一份作业，填写要求和截止时间。' : '教师布置后，可在这里阅读要求并提交答案。'}</p></section> :
+      <ul className="assignment-list">{result.data.items.map(a => <li key={a.id}><Link to={'/app/assignments/' + a.id}>{a.title}</Link><p className="muted">截止 {localTime(a.deadline)}</p><p className="assignment-excerpt">{a.description}</p></li>)}</ul>}
+      <Pager data={result.data} busy={result.busy} change={setPage} /></>}
+  </div>
+}
+export function AssignmentCreate({ client, principal }: { client: AssignmentClient; principal: Principal }) {
+  const [title, setTitle] = useState(''), [description, setDescription] = useState(''), [deadline, setDeadline] = useState('')
+  const [error, setError] = useState<AuthError>(), [busy, setBusy] = useState(false), [uncertain, setUncertain] = useState(false)
+  const [touched, setTouched] = useState<Record<string, boolean>>({})
+  const titleError = touched.title ? createFieldError('title', title) : ''
+  const descriptionError = touched.description ? createFieldError('description', description) : ''
+  const deadlineError = touched.deadline && (!deadline || !Number.isFinite(Date.parse(deadline))) ? '请选择有效的截止时间。' : ''
+  const lock = useRef(false), lifetime = useLifetime(), wait = useCooldown(error?.retryAt)
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    if (lock.current || wait || uncertain || principal.role !== 'teacher') return
+    const signal = lifetime.current.signal
+    setTouched({ title: true, description: true, deadline: true })
+    let body
+    try { body = validateCreate({ title, description, deadline: deadline ? new Date(deadline).toISOString() : '' }) }
+    catch (e) { setError(new AuthError(400, e instanceof Error ? e.message : '请选择有效的截止时间。')); return }
+    lock.current = true; setBusy(true); setError(undefined)
+    try { const a = await client.create(body, signal); if (!signal.aborted) navigate('/app/assignments/' + a.id) }
+    catch (e) { if (!signal.aborted) { const err = failure(e); setError(err); setUncertain([0, 401, 503, 504].includes(err.status)) } }
+    finally { lock.current = false; if (!signal.aborted) setBusy(false) }
+  }
+  if (principal.role !== 'teacher') return <><h1>当前不可操作</h1><p>只有本班教师可以布置作业。</p><Link to="/app/assignments">返回作业列表</Link></>
+  return <div className="assignment-page"><Link to="/app/assignments">返回作业列表</Link><h1>布置作业</h1><p className="muted">发布给当前班级 {principal.class_id}。</p>
+    <form className="panel assignment-form" noValidate onSubmit={submit} aria-busy={busy}>
+      <label htmlFor="assignment-title">标题（必填）</label><input id="assignment-title" required value={title} disabled={busy || uncertain} onChange={e => setTitle(e.target.value)} onBlur={() => setTouched(t => ({ ...t, title: true }))} aria-invalid={!!titleError} aria-describedby="title-help title-error" /><p id="title-help" className="help muted">1–200 个字符。</p><p id="title-error" className="error-message">{titleError}</p>
+      <label htmlFor="assignment-description">作业说明（必填）</label><textarea id="assignment-description" rows={8} required value={description} disabled={busy || uncertain} onChange={e => setDescription(e.target.value)} onBlur={() => setTouched(t => ({ ...t, description: true }))} aria-invalid={!!descriptionError} aria-describedby="description-help description-error" /><p id="description-help" className="help muted">1–20000 个字符，请说明题目和提交要求。</p><p id="description-error" className="error-message">{descriptionError}</p>
+      <label htmlFor="assignment-deadline">截止时间（必填）</label><input id="assignment-deadline" type="datetime-local" required value={deadline} disabled={busy || uncertain} onChange={e => setDeadline(e.target.value)} onBlur={() => setTouched(t => ({ ...t, deadline: true }))} aria-invalid={!!deadlineError} aria-describedby="deadline-help deadline-error" /><p id="deadline-help" className="help muted">按本地时区 {Intl.DateTimeFormat().resolvedOptions().timeZone} 填写。{deadline && Number.isFinite(Date.parse(deadline)) ? '截止 ' + localTime(new Date(deadline).toISOString()) : ''}</p><p id="deadline-error" className="error-message">{deadlineError}</p>
+      <ErrorSummary id="assignment-create-error" error={error} wait={wait} />
+      {uncertain && <p role="status">布置结果尚未确认，请返回列表核对。本页面不会再次发送。</p>}
+      <button className="primary" disabled={busy || wait > 0 || uncertain}>{busy ? '正在布置…' : '确认布置'}</button>
+    </form>
+  </div>
+}
+function SubmissionHistory({ client, id, teacher }: { client: AssignmentClient; id: string; teacher: boolean }) {
+  const [page, setPage] = useState(1)
+  const result = useResource(signal => client.submissions(id, page, signal), [id, page])
+  return <section className="section"><div className="assignment-heading"><h2>{teacher ? '本班提交' : '我的提交记录'}</h2><button onClick={result.refresh} disabled={result.busy}>刷新提交记录</button></div>
+    <ReadState {...result} retry={result.refresh} />
+    {result.data && !result.busy && !result.error && <>{!result.data.items.length ? <p>还没有提交记录。</p> : <ul className="assignment-list">{result.data.items.map(s => <li key={s.id}><Link to={'/app/submissions/' + s.id}>查看提交 {s.id}</Link>{teacher && <p>学生 {s.student_id}</p>}<p className="muted">提交于 {localTime(s.created_at)}</p></li>)}</ul>}
+      <Pager data={result.data} busy={result.busy} change={setPage} /></>}
+  </section>
+}
+function AnswerForm({ client, assignment, refresh }: { client: AssignmentClient; assignment: Assignment; refresh: () => void }) {
+  const [answer, setAnswer] = useState(''), [pending, setPending] = useState<{ body: SubmitInput; key: string }>()
+  const [error, setError] = useState<AuthError>(), [busy, setBusy] = useState(false)
+  const [touched, setTouched] = useState(false)
+  let answerError = ''
+  if (touched) { try { validateSubmit({ answer, assignment_version: assignment.version }) } catch (e) { answerError = e instanceof Error ? e.message : '请检查答案。' } }
+  const lock = useRef(false), lifetime = useLifetime(), wait = useCooldown(error?.retryAt)
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    if (lock.current || wait) return
+    const signal = lifetime.current.signal
+    setTouched(true)
+    let snapshot = pending
+    try { if (!snapshot) snapshot = { body: validateSubmit({ answer, assignment_version: assignment.version }), key: crypto.randomUUID() } }
+    catch (e) { setError(new AuthError(400, e instanceof Error ? e.message : '请检查答案。')); return }
+    setPending(snapshot); lock.current = true; setBusy(true); setError(undefined)
+    try {
+      const accepted = await client.submit(assignment.id, snapshot.body, snapshot.key, signal)
+      if (!signal.aborted) navigate('/app/submissions/' + accepted.submission_id)
+    } catch (e) {
+      if (!signal.aborted) { const err = failure(e); setError(err); if ([400, 403, 404, 409, 413, 429].includes(err.status)) setPending(undefined) }
+    } finally { lock.current = false; if (!signal.aborted) setBusy(false) }
+  }
+  return <section className="section"><h2>提交答案</h2><form noValidate onSubmit={submit} aria-busy={busy}>
+    <label htmlFor="submission-answer">文本答案（必填）</label><textarea id="submission-answer" rows={10} value={answer} required disabled={busy || !!pending} onChange={e => setAnswer(e.target.value)} onBlur={() => setTouched(true)} aria-invalid={!!answerError} aria-describedby="answer-help answer-error" />
+    <p id="answer-help" className="help muted">{[...answer].length} / 20000 个字符。保留空白与换行；编码后的整个请求须不超过 64KiB。</p>
+    <p id="answer-error" className="error-message">{answerError}</p>
+    <ErrorSummary id="submission-error" error={error} wait={wait} />
+    {pending && !busy && <p role="status">提交结果尚未确认。请先核对下方提交记录；确认时会使用原答案、版本和原提交标识。</p>}
+    {error?.status === 409 && <p>请核对已有记录并刷新作业要求、版本与截止时间。</p>}
+    <div className="auth-actions"><button className="primary" disabled={busy || wait > 0}>{busy ? '正在提交…' : pending ? '以原内容确认提交' : '提交答案'}</button><button type="button" disabled={busy} onClick={refresh}>刷新作业要求</button></div>
+  </form></section>
+}
+export function AssignmentView({ client, principal, id }: { client: AssignmentClient; principal: Principal; id: string }) {
+  const result = useResource(signal => client.detail(id, signal), [id])
+  return <div className="assignment-page"><Link to="/app/assignments">返回作业列表</Link><ReadState {...result} retry={result.refresh} />
+    {result.data && <><h1>{result.data.title}</h1><p className="muted">截止 {localTime(result.data.deadline)}</p><section className="panel"><h2>作业要求</h2><div className="assignment-body">{result.data.description}</div></section>
+      {principal.role === 'student' && <AnswerForm client={client} assignment={result.data} refresh={result.refresh} />}
+      <SubmissionHistory client={client} id={id} teacher={principal.role === 'teacher'} /></>}
+  </div>
+}
+function TaskStatus({ client, submission, principal }: { client: AssignmentClient; submission: Submission; principal: Principal }) {
+  const result = useResource(async signal => {
+    const t = await client.task(submission.task_id, signal)
+    if (t.submission_id !== submission.id) throw new Error('任务与提交不匹配。')
+    return t
+  }, [submission.id])
+  const [error, setError] = useState<AuthError>(), [busy, setBusy] = useState(false), [notice, setNotice] = useState('')
+  const lock = useRef(false), lifetime = useLifetime(), wait = useCooldown(error?.retryAt)
+  const own = principal.role === 'student' && principal.user_id === submission.student_id
+  async function action(kind: 'retry' | 'cancel', task: Task) {
+    if (lock.current || wait) return
+    const signal = lifetime.current.signal
+    lock.current = true; setBusy(true); setError(undefined); setNotice('')
+    try { await client.action(task.task_id, kind, task.version, signal); if (!signal.aborted) setNotice('操作已受理，正在读取最新状态。') }
+    catch (e) { if (!signal.aborted) setError(failure(e)) }
+    finally { lock.current = false; if (!signal.aborted) { setBusy(false); result.refresh() } }
+  }
+  const task = result.data
+  return <section className="section"><div className="assignment-heading"><h2>任务状态</h2><button disabled={busy || result.busy || wait > 0} onClick={() => { setError(undefined); setNotice(''); result.refresh() }}>刷新状态</button></div>
+    <ReadState {...result} retry={result.refresh} />
+    {task && <><p className="assignment-status" role="status">{taskLabel(task)}</p><p className="muted">执行尝试 {task.attempt} / 3 · 更新于 {localTime(task.updated_at)}</p>
+      {task.status === 'pending' && <p>答案已受理，正在等待处理。</p>}{task.error && <p>{task.error.message}</p>}
+      {own && !result.error && !result.busy && <div className="auth-actions">{canCancel(task) && <button disabled={busy || wait > 0} onClick={() => void action('cancel', task)}>取消任务</button>}{canRetry(task) && <button disabled={busy || wait > 0} onClick={() => void action('retry', task)}>重试任务</button>}</div>}</>}
+    {notice && <p role="status">{notice}</p>}<ErrorSummary id="task-action-error" error={error} wait={wait} />
+  </section>
+}
+export function SubmissionView({ client, principal, id }: { client: AssignmentClient; principal: Principal; id: string }) {
+  const result = useResource(signal => client.submission(id, signal), [id])
+  return <div className="assignment-page"><Link to="/app/assignments">返回作业列表</Link><h1>提交详情</h1><ReadState {...result} retry={result.refresh} />
+    {result.data && <><p role="status">答案已受理</p><dl><dt>提交编号</dt><dd>{result.data.id}</dd><dt>学生编号</dt><dd>{result.data.student_id}</dd><dt>提交时间</dt><dd>{localTime(result.data.created_at)}</dd></dl>
+      <Link to={'/app/assignments/' + result.data.assignment_id}>返回所属作业与提交记录</Link><section className="panel"><h2>原答案</h2><div className="assignment-body submission-answer">{result.data.answer}</div></section>
+      <TaskStatus client={client} principal={principal} submission={result.data} /></>}
+  </div>
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "准确8处SQL source_key SHA256误报；单一固定ZIP成员/行/三摘要；非全局规则/通用摘要豁免",
+  "model_calls": 0,
+  "finding_count": 312,
+  "fingerprint_count": 203,
+  "prior_findings_retained": 304,
+  "prior_fingerprints_retained": 202,
+  "owner": "小张",
+  "exit_code": 0,
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/results.json",
+      "bytes": 1134,
+      "sha256": "cbed4a0026f41397eb040d20f539ba4323ac9c6b21ae930231707796587359a2"
+    },
+    {
+      "member": "executed-source/scripts/public-secret-review.mjs",
+      "origin": "scripts/public-secret-review.mjs",
+      "bytes": 4196,
+      "sha256": "030311dbc2a7ace3ffdfb3382e47f17cd830234ab5d40dfa8745a761ef9c6109"
+    },
+    {
+      "member": "executed-source/scripts/public-secret-review.test.mjs",
+      "origin": "scripts/public-secret-review.test.mjs",
+      "bytes": 3346,
+      "sha256": "80a27e95bf30733f5bc6f38d1f0bf4592665e8511748bf1a5fb922fe10a18f2b"
+    },
+    {
+      "member": "executed-source/scripts/check-semantic-source-review.mjs",
+      "origin": "scripts/check-semantic-source-review.mjs",
+      "bytes": 4210,
+      "sha256": "5fa9b072c4e141c55d3ceb1d578ab4ab124d42fac86e9bb4f2a9caeda73f7ed8"
+    },
+    {
+      "member": "executed-source/docs/contracts/semantic-v1/source-manifest-secret-review-v1.json",
+      "origin": "docs/contracts/semantic-v1/source-manifest-secret-review-v1.json",
+      "bytes": 1590,
+      "sha256": "7e12f9277201b6efb10b7d6e3cf5597667fdeabd2ece3c197a34bcb0b5aab588"
+    },
+    {
+      "member": "first-redacted-findings.json",
+      "origin": "output/runtime-wallet-preparation/source-input-capsule-scan.json",
+      "bytes": 5126,
+      "sha256": "7b8688441bb0deb2ad08bbb21a98ac8c744c5ff0cb5f25d737afccf2e215a370"
+    },
+    {
+      "member": "first-scan.txt",
+      "origin": "output/runtime-wallet-preparation/source-input-capsule-scan.txt",
+      "bytes": 82,
+      "sha256": "96783199980cf05618d93914930ab826d5ea3447291c473da2d20f72ff8baf9d"
+    },
+    {
+      "member": "independent-review.json",
+      "origin": "output/runtime-wallet-preparation/semantic-source-key-review.json",
+      "bytes": 997,
+      "sha256": "03302ecb2e33821b6fc40b3c4a048137bfac6d719b056f7e7b0929b14167a86a"
+    },
+    {
+      "member": "binding-unit-tests.txt",
+      "origin": "output/runtime-wallet-preparation/semantic-source-key-binding-tests.txt",
+      "bytes": 378,
+      "sha256": "ca946b6e15a11350dc9c3b314e7d5bd0bba696c8079ef8d4d5ed348a7e70e4e0"
+    },
+    {
+      "member": "raw/mutate-owned-member.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/mutate-owned-member.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "raw/normal-binding.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/normal-binding.txt",
+      "bytes": 40,
+      "sha256": "4c2052d728bcfb02018a37c5f55cd0134b9ba3a17a0cf2480615426d7799f0f3"
+    },
+    {
+      "member": "raw/prefix-green.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/prefix-green.txt",
+      "bytes": 81,
+      "sha256": "7c6e3e122c092ef787121e381b0e6733ae1582e42ea3836417f001c213ece92d"
+    },
+    {
+      "member": "raw/restored-binding.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/restored-binding.txt",
+      "bytes": 40,
+      "sha256": "4c2052d728bcfb02018a37c5f55cd0134b9ba3a17a0cf2480615426d7799f0f3"
+    },
+    {
+      "member": "raw/restored-green.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/restored-green.txt",
+      "bytes": 80,
+      "sha256": "c83f682c7bcdbf860e2333be6d609078eb417611be82d30c0a488c713f55a1a3"
+    },
+    {
+      "member": "raw/restored-prefix-green.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/restored-prefix-green.txt",
+      "bytes": 81,
+      "sha256": "0c9dd31d60902ee136ba5cb7afcdd5fa216a917cbb8ad4461d78e98db0769ade"
+    },
+    {
+      "member": "raw/reviewed-green.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/reviewed-green.txt",
+      "bytes": 80,
+      "sha256": "c83f682c7bcdbf860e2333be6d609078eb417611be82d30c0a488c713f55a1a3"
+    },
+    {
+      "member": "raw/same-member-binding-red.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/same-member-binding-red.txt",
+      "bytes": 58,
+      "sha256": "7915f236497b63b2105ad670bf997734bbb441a96ec271a2db01cbd2953efb4d"
+    },
+    {
+      "member": "raw/same-member-prefix-red.txt",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/same-member-prefix-red.txt",
+      "bytes": 81,
+      "sha256": "96f02e8afd66ffb48407129f09beb743d7e0eff273e3d6c8f99b24cb4e2a0672"
+    },
+    {
+      "member": "raw/same-member-prefix-red.json",
+      "origin": "output/semantic-source-review/campus-semantic-source-review-b70882100490/same-member-prefix-red.json",
+      "bytes": 610,
+      "sha256": "75088e76efcffcd41ad18676b447a342d58117e9e86b1d519af3f5e6f25d3408"
+    }
+  ],
+  "originals_sha256": "5a9c9f5fea99c1440c273065b160cb05a8f253cbc20a219260bb17b4b9df0bba"
+}

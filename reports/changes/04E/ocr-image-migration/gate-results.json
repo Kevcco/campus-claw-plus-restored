@@ -1,0 +1,161 @@
+{
+  "run_id": "campus-image-migration-ba6e2f99a775",
+  "exit_code": 0,
+  "scope": "actual prepared8 atomic ALTER/before7-after8 dirty repair/drift/empty down; actual source6/7/8 independent dump restores; production Target6 unchanged",
+  "image_id": "sha256:4aa5102e81c29349005dba4561946cb3816c45eec90b8da0a858ec98bf1c9325",
+  "mysql_version": "8.4.13",
+  "migration_groups": [
+    "TestImageMigration8FreshAndUpgrade",
+    "TestImageMigration8AtomicInterruptionAndRepair",
+    "TestImageMigration8EmptyReverseStaysDirty"
+  ],
+  "backup6": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup6.sql",
+    "bytes": 1542353,
+    "sha256": "4e1a33e875ebf938579757e3973c926b7cc4b91e09acff22b2d40472d659e11d"
+  },
+  "backup7": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup7.sql",
+    "bytes": 1714698,
+    "sha256": "295bc8be61b394c60176563f94d0db1369b259e041777711d082824cb26864db"
+  },
+  "backup8": {
+    "path": "C:\\Users\\lenovo\\Desktop\\SoftwareDevelopment\\group_project\\output\\ocr-image-migration/backup8.sql",
+    "bytes": 2568633,
+    "sha256": "37adcc3a1854b883465aae774ccaf5e4a8369dfcd91331908ddce75af2b2cfa7"
+  },
+  "restore_ms": 14671,
+  "backup_stages": [
+    "prepare6",
+    "upgrade7",
+    "source7",
+    "upgrade8",
+    "restored6",
+    "restored7",
+    "restored8",
+    "source8"
+  ],
+  "sources": {
+    "backend/internal/migrations/migrations.go": "39e96249b3a3a865f8cc42a5acee672593d6ec86dd0ff7bc44cd1791b7d00393",
+    "backend/internal/migrations/ocr.go": "adfd832cd111c0b88d15aa7f4cb88f2510405cb6ff8b210b21061a7566b98898",
+    "backend/internal/migrations/structure.go": "8892af05079692f994f7d2dafbe593876d74f343f6ebe11819bd917cf0bf01ce",
+    "backend/internal/migrations/manifest.json": "8126ec3b7529ee642810bafba964f0350f9d4a48cd2f89f79fbb000b36e9b463",
+    "backend/internal/migrations/ocr-structure.json": "53d195d92dddf19a668a57f772eb07cfed628d0df26461dba7dbe45f062f6a3d",
+    "backend/internal/migrations/images.go": "b0876592637fbce1e9f5cc236750a42f775fa732029bc143c74e75c59d890424",
+    "backend/internal/migrations/images_testonly.go": "679a68d252195900db0749100399b0c901b5549661ae9ad68350077f8dd684b8",
+    "backend/internal/migrations/image-original-structure.json": "139dd1c5840812a7e62eafc4aea9e7c7c7dd24054716feb4e777a9c4b40b4afc",
+    "backend/internal/integration/ocrmigration/images_test.go": "5d1f354ea41af1165983af8a3b3b0665b1e55372b3654c46922a6a8744e09b8b",
+    "docs/contracts/ocr-image-originals/migration-profile.json": "f4724eb8566f4e0517f417ecb1ecacdfb9f5b9521f284f23ae07cceed3be2cb4",
+    "backend/internal/integration/ocrmigration/migration_test.go": "953f19d2d64834b692d7699f6df0cdace0c4b11abaca760fea695a67e82ead87",
+    "backend/internal/migrations/sql/000007_ocr_revisions.up.sql": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
+    "backend/internal/migrations/sql/000008_image_originals.up.sql": "199e957668b21a8be09cbc08e92f7c5cf4eacd21f30b4a21f5e4b1649a5c7efd",
+    "backend/internal/migrations/sql/000007_ocr_revisions.down.sql": "3c13e03c8d8b4378db943a1d05ed47d684db105a3634f15601d10b2bdec410bc",
+    "backend/internal/migrations/sql/000008_image_originals.down.sql": "64f75de2306f72be47d7325b0be0b5374d950a90a2c410a23068a411a83b4f6b"
+  },
+  "mysql_final_state": {
+    "status": "running",
+    "exit_code": 0,
+    "oom_killed": false
+  },
+  "cleanup": [
+    {
+      "resource": "campus-image-migration-ba6e2f99a775",
+      "ok": true
+    },
+    {
+      "resource": "campus-image-migration-ba6e2f99a775:probe",
+      "ok": true
+    }
+  ],
+  "private_files_removed": true,
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned temporary MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    },
+    {
+      "label": "prepared8 migration/interruptions/strict drift/empty down; baseline7 suite retains its separate owned instance",
+      "exit_code": 0
+    },
+    {
+      "label": "create actual populated source6",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source6",
+      "exit_code": 0
+    },
+    {
+      "label": "upgrade source6 to7 and publish real source/review",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source7",
+      "exit_code": 0
+    },
+    {
+      "label": "source7 retained before image ALTER",
+      "exit_code": 0
+    },
+    {
+      "label": "actual7 to8 with real image originals",
+      "exit_code": 0
+    },
+    {
+      "label": "real mysqldump source8",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore6",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump6",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored6",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore7",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump7",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored7",
+      "exit_code": 0
+    },
+    {
+      "label": "create isolated restore8",
+      "exit_code": 0
+    },
+    {
+      "label": "restore actual SQL dump8",
+      "exit_code": 0
+    },
+    {
+      "label": "verify actual restored8",
+      "exit_code": 0
+    },
+    {
+      "label": "source8 remains intact after three independent restores",
+      "exit_code": 0
+    }
+  ]
+}

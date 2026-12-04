@@ -1,0 +1,131 @@
+{
+  "at": "2026-11-18T02:13:48.441Z",
+  "baseline": "345071b200bc263e8a0477b2a7d4cfebe90a155d",
+  "branch": "codex/usable-system-2026-11-18",
+  "scope": "persistent loopback local installation; not remote merge, formal release, or OCR UI acceptance",
+  "checks": {
+    "npm_ci": 0,
+    "npm_setup": 0,
+    "npm_build": 0,
+    "frontend_client_tests": {
+      "exit_code": 0,
+      "tests": 33
+    },
+    "local_installation_tests": {
+      "exit_code": 0,
+      "tests": 3
+    },
+    "full_npm_check": 0,
+    "delivery_source_secret_scan": 0,
+    "full_gate": "not passed; audit blocked"
+  },
+  "api": {
+    "at": "2026-11-18T01:52:09.407Z",
+    "url": "https://campus.test:8443",
+    "scope": "real default HTTPS/frontend client/Go/Python/MySQL; not browser automation or OCR acceptance",
+    "results": [
+      {
+        "name": "Teacher real login",
+        "passed": true
+      },
+      {
+        "name": "TXT persisted upload/search/citation/original download",
+        "passed": true
+      },
+      {
+        "name": "PDF real parse/search/citation/original download",
+        "passed": true
+      },
+      {
+        "name": "DOCX real parse/search/citation/original download",
+        "passed": true
+      },
+      {
+        "name": "Same-class student can read and download",
+        "passed": true
+      },
+      {
+        "name": "Other-class student receives 404",
+        "passed": true
+      },
+      {
+        "name": "Teacher real class switch keeps resources isolated",
+        "passed": true
+      },
+      {
+        "name": "Logout clears real sessions",
+        "passed": true
+      }
+    ],
+    "exit_code": 0
+  },
+  "browser": {
+    "name": "Google Chrome",
+    "url": "https://campus.test:8443",
+    "control": "actual native Chrome window via CUA",
+    "certificate_confirmation": "performed by user, no automatic bypass or system root installation",
+    "login": "performed by user; AI observed teacher class 1",
+    "observed": [
+      "real homepage",
+      "real PDF/Word list",
+      "Word source logical blocks",
+      "keyword 跨班资料 returns both formats with locations",
+      "PDF page 1 source highlight",
+      "PDF and DOCX actual browser downloads"
+    ],
+    "new_upload": {
+      "selected_by": "AI through native file dialog",
+      "submitted_by": "user while input collision guard suspended AI clicks",
+      "title": "Chrome 实测：课程阅读资料",
+      "document_id": "3",
+      "observed_status": "ready",
+      "attempts": 1,
+      "page_count": 1
+    },
+    "downloads": [
+      {
+        "filename": "document-1.pdf",
+        "bytes": 15493,
+        "sha256": "43b6e6dac361eb97f26a3b6286558e1e530a8772bcbb99b6569804280f46e03f",
+        "original_sha256": "43b6e6dac361eb97f26a3b6286558e1e530a8772bcbb99b6569804280f46e03f",
+        "match": true
+      },
+      {
+        "filename": "document-2.docx",
+        "bytes": 1019,
+        "sha256": "f6ff549a43005e05041f712527d299a456699918b0c39d7268114df438a374ae",
+        "original_sha256": "f6ff549a43005e05041f712527d299a456699918b0c39d7268114df438a374ae",
+        "match": true
+      }
+    ],
+    "screenshots": "actual CUA screenshots in this conversation; no exported image files claimed",
+    "not_verified": [
+      "new branch 360/1440 matrix and native 200%",
+      "student browser session and browser logout",
+      "new TXT browser upload"
+    ]
+  },
+  "audit": {
+    "exit_code": 1,
+    "trees": [
+      {
+        "tree": ".",
+        "exit_code": 1,
+        "high": 4,
+        "critical": 0
+      },
+      {
+        "tree": "frontend",
+        "exit_code": 1,
+        "high": 5,
+        "critical": 0
+      }
+    ],
+    "advisory": "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
+    "exemptions_added": false
+  },
+  "remote": {
+    "pushed": false,
+    "merged": false
+  }
+}

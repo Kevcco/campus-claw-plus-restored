@@ -1,0 +1,55 @@
+{
+  "scope": "two precise libxml2 fixes; complete independent seven-image audit success, not full gate or browser success",
+  "exit_code": 0,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "8fd2ecc058907eea573ce1d204c44eca3612fcc6bd5867226fd7c48f8a38f950"
+  },
+  "source_unchanged": true,
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "breached": false,
+    "available": 19923456
+  },
+  "files": [
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/audit-results.json",
+      "sha256": "d0667a4c5e54b14dea384e035dda0bb8b9111ba50c60022b9c6ad8985021f3f8"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/mysql-image-verify-results.json",
+      "sha256": "a0daf02a876d7a1429543d7edc8b166bfd74f03cc91c16b9298d7cbb505b739b"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/mysql-image-verify-mysql.json",
+      "sha256": "265dee3e9da84453b570ad04aa8496cbb846c7213dfccb91b973dd16613a9745"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/application-image-verify-results.json",
+      "sha256": "e6e86e0fd9ad18012b8ef88fc439eff318920ec0c399433e0e4e253073b4a970"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/application-image-verify-frontend.json",
+      "sha256": "c73f71c8a0486fd6cbfcfdd1445fc33bf59f5ee42980455338b7204dc86694d5"
+    },
+    {
+      "path": "output/libxml-maintenance-20261121/audit-v2/retained-tags-cleanup.json",
+      "sha256": "3d3ad7f0d9c8f237db3669ed741b5ebce09f29bf43143a1376b4faae530252e9"
+    }
+  ],
+  "raw_originals": "output/libxml-maintenance-20261121",
+  "invariants": "exact Oracle120 and Alpine71 inventories, only libxml2 identities differ; no severity ignore, original runtime config, compiler, Nginx, libxslt, metadata/licenses retained",
+  "later_default_browser": "separate v2 same-round seven audits passed; source/index succeeded, first query5s timeout; see reports/changes/04E/semantic-default-browser"
+}

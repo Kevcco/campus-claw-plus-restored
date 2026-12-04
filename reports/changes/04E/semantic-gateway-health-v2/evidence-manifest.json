@@ -1,0 +1,108 @@
+{
+  "scope": "actual Go fixed RPC adapter to exact previously audited Python image; health/auth only, no model dispatch/default activation",
+  "image_id": "sha256:a44246df0dd1d4ca67277655a3661b6ff462165f6a270c2f0b7ff30a2e5ff7cf",
+  "model_calls": 0,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "private_configuration_unchanged": true,
+  "private_values_absent": true,
+  "process": {
+    "exit_code": 0,
+    "oom_killed": false
+  },
+  "isolation": {
+    "internal_network": "campus-semantic-health-6af4175514ad-rpc",
+    "ports": 0,
+    "backend_has_model_credentials": false,
+    "metadata_readonly": true
+  },
+  "cleanup": [
+    {
+      "resource": "campus-semantic-health-6af4175514ad-client",
+      "absent": true
+    },
+    {
+      "resource": "campus-semantic-health-6af4175514ad-gateway",
+      "status": 0
+    },
+    {
+      "resource": "campus-semantic-health-6af4175514ad-rpc",
+      "status": 0
+    }
+  ],
+  "owner": "小张",
+  "exit_code": 0,
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/results.json",
+      "bytes": 60493,
+      "sha256": "4cc9b1c79b7816386ef639cdc9e2f3ec29f3f9230a1590b2d73636f486b6c4ff"
+    },
+    {
+      "member": "executed-source/backend/internal/semanticclient/client.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/backend/internal/semanticclient/client.go",
+      "bytes": 10424,
+      "sha256": "8aa58ccbb98a5f24012f6bef15ec311c427ea155f36fba39afc5996a10671c78"
+    },
+    {
+      "member": "executed-source/scripts/check-semantic-gateway-health.mjs",
+      "origin": "scripts/check-semantic-gateway-health.mjs",
+      "bytes": 9101,
+      "sha256": "e72b9f34da8c38cecbb8a17e4ddf840ac9a1735f43f48f84d89229d14e5394b1"
+    },
+    {
+      "member": "gateway-logs.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/gateway-logs.txt",
+      "bytes": 1065,
+      "sha256": "55b684ca53dfe5df1d6c037eeb1bb786cc75087322f1861547dde54f632f7af9"
+    },
+    {
+      "member": "executed-health-test.go",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/backend/internal/semanticclient/live_health_test.go",
+      "bytes": 976,
+      "sha256": "d5244150e71589ba02ab3a47f86227b615f38cfd5cf085dad9608a8c476ae833"
+    },
+    {
+      "member": "raw/1.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/1.txt",
+      "bytes": 72,
+      "sha256": "44f3d4dad0405cce72e657fad6cf84f597c5920f979e9f2a735907859c9ebbe4"
+    },
+    {
+      "member": "raw/6.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/6.txt",
+      "bytes": 173,
+      "sha256": "4983d65351f1179cae4eda3e5106b6b5acfc1bbfbdff4ecb824cb882054c07b0"
+    },
+    {
+      "member": "raw/7.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/7.txt",
+      "bytes": 1087,
+      "sha256": "16c573ae677bfee59a70265a226ca4c3f55868800080a00314ffa873219975d4"
+    },
+    {
+      "member": "raw/9.txt",
+      "origin": "output/semantic-gateway-health/campus-semantic-health-6af4175514ad/9.txt",
+      "bytes": 282,
+      "sha256": "71aef49d6d4e9a1385bed8e61523394d6452a370fec256c6db8ff54e80141eec"
+    }
+  ],
+  "originals_sha256": "d8296168b30354beee971562deeea156743b0513d045fac1adb933359fc1ae6e"
+}

@@ -1,0 +1,21 @@
+{"request_id": "373dc363cf8044609b830661c0d7a436", "path": "/health", "status": 401, "duration_ms": 0}
+{"request_id": "11106bb8449c43069db498aba6dee2da", "path": "/health", "status": 200, "duration_ms": 0}
+{"request_id": "695b54130f9e43fa8722e2d89ce3ccf4", "path": "unknown", "status": 404, "duration_ms": 1}
+{"request_id": "e97475c693ff4b27b3b434810b3f335e", "path": "/internal/ocr", "status": 200, "duration_ms": 2332}
+{"request_id": "77b858f8451c4f859d660942b38835d4", "path": "/internal/ocr", "status": 200, "duration_ms": 2311}
+{"request_id": "e2abf1c877774a778628179cfbc576eb", "path": "/internal/ocr", "status": 200, "duration_ms": 2257}
+{"request_id": "28b1276525b34073811b00596de6faa4", "path": "/internal/ocr", "status": 200, "duration_ms": 2273}
+{"request_id": "575d2fdda2a94691a061323b83265682", "path": "/internal/ocr", "status": 200, "duration_ms": 11135}
+{"request_id": "255c79d562a347eab8afb64b2f893c42", "path": "unknown", "status": 400, "duration_ms": 0}
+{"request_id": "3ba077b451fd49b796e66bdd2e41adda", "path": "/internal/ocr", "status": 422, "duration_ms": 0}
+{"request_id": "9c43408e1bf1463393901c3bab369ed9", "path": "/internal/ocr", "status": 400, "duration_ms": 1}
+{"request_id": "2dc48fceb46e40c3a9ee0de0f03e0f78", "path": "/internal/ocr", "status": 503, "duration_ms": 0}
+{"request_id": "c17db08238c345e290b78d960ed8f04c", "path": "/health", "status": 200, "duration_ms": 0}
+{"scope": "real selected OCR HTTP; development-only; not production activation", "actual_sources": [{"file": "dev-01.png", "input_sha256": "3293b3495ecf415c5d27df53ca1bf7f0b740ddde884b14230aaf2b847f22ecae", "response_sha256": "36954c93adf92a113298005fb762bab6fbb25fcdecf1ccbf121f5d11aaaace77", "pages": 1}, {"file": "dev-02.jpg", "input_sha256": "8317527f512daa93c0cf1fc93f2bd3d3238b2694e1e26fe011ad28fd1c0a8e14", "response_sha256": "2f1d51dca409392f606b0f835a2a954b02b0597095a8cc0f8b0cea8208121472", "pages": 1}, {"file": "dev-03.png", "input_sha256": "134d0284239aafc50e9b0999f4a02d911b76d870768c5a412a9f2ece0c8806f5", "response_sha256": "b41cdc216c982ec970b09799d9f2fcd1ef45b940f6a2ef4c3dc256df38c60e7d", "pages": 1}, {"file": "dev-04.png", "input_sha256": "8d2b1cc9ecc5d71b97af7af6243997b993ae5d1f7db3abf379763de658041fa4", "response_sha256": "12103a0170eeca14c0fb0fcbe36f68b215a2a699c900e80c64bcccab97bd3c71", "pages": 1}, {"file": "development-positive.pdf", "input_sha256": "bfb8a3728453b52a80a254e872b6d417fe0ee4314310e28045b5f81a079e2135", "response_sha256": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4", "pages": 4}]}
+test_selected_core_real_http_frames_auth_and_original_word_quotes (__main__.SelectedOCRHTTP.test_selected_core_real_http_frames_auth_and_original_word_quotes) ... ok
+test_selected_startup_rejects_real_missing_model_and_core_digest_mismatch (__main__.SelectedOCRHTTP.test_selected_startup_rejects_real_missing_model_and_core_digest_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 21.414s
+
+OK

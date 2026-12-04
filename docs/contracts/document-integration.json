@@ -91,7 +91,7 @@
   },
   "migration": {
     "number": 6,
-    "current_target": 6,
+    "current_target": 9,
     "status": "available_embedded",
     "files": {
       "000006_documents.down.sql": "bcd282b537db970249565148410f67a18737d5350055df20dd6efd51c8db5756",
@@ -150,9 +150,9 @@
       }
     ],
     "runtime_files": {
-      "backend/internal/migrations/target.go": "02058e6fc3b068bcba5ca9b2077c237a5262df24bbd131ea3bc7ab0d735d364b",
-      "backend/internal/migrations/manifest.json": "caeb85583a6060b920e2557de5f64fac3c62db970d52785d97199b05795a6a73",
-      "docs/contracts/identity-phase.json": "f03096a9f1397051f6d0f4bcc257cb8f81a82622797dd62d873eab4d395f2ca1"
+      "backend/internal/migrations/target.go": "830b07d6d67f40c90381dcabfc9cd507d08479b0b91ea8ad419b9721c9728a31",
+      "backend/internal/migrations/manifest.json": "b78fc171f518b697287d9ebb6dce36f304c44ef2eba0b818368eb8a1c26a3424",
+      "docs/contracts/identity-phase.json": "8407b3694a0fe6accf3db46bdbf03116e30d44d109018898eb93e78e45c259f7"
     },
     "prepared_files": {
       "000007_ocr_revisions.up.sql": "2364d2594851940aaeb00a6893bc763a1487243f35dcd87a0fe47c7d93c74849",
@@ -161,6 +161,22 @@
     "prepared_structure": {
       "path": "backend/internal/migrations/ocr-structure.json",
       "sha256": "53d195d92dddf19a668a57f772eb07cfed628d0df26461dba7dbe45f062f6a3d"
+    },
+    "image_prepared_files": {
+      "000008_image_originals.up.sql": "199e957668b21a8be09cbc08e92f7c5cf4eacd21f30b4a21f5e4b1649a5c7efd",
+      "000008_image_originals.down.sql": "64f75de2306f72be47d7325b0be0b5374d950a90a2c410a23068a411a83b4f6b"
+    },
+    "image_prepared_structure": {
+      "path": "backend/internal/migrations/image-original-structure.json",
+      "sha256": "139dd1c5840812a7e62eafc4aea9e7c7c7dd24054716feb4e777a9c4b40b4afc"
+    },
+    "semantic_prepared_files": {
+      "000009_semantic_index.up.sql": "3e4b76a75bd62e726adcf7e0dd96350952ff418f5fd8f9436dd05fcdbf6a3d81",
+      "000009_semantic_index.down.sql": "0e53092bcf4630490f0346c6e8721be2a9ece70499999a6288995bb1b6490736"
+    },
+    "semantic_prepared_structure": {
+      "path": "backend/internal/migrations/semantic-structure.json",
+      "sha256": "45cb8a990245d1d7e0742af355c919c9aea18113cb92a09da26721e8fb2254a0"
     }
   },
   "baseline": {
@@ -185,12 +201,12 @@
       55
     ],
     "approved_contract_commit": "39018c1b8d2555cfebe8fd75fb4a761558edad68",
-    "active_config_digest": "de0ab4754c74b33408d5fdec828ab68d308c4190eeffc9fc0fb5b335303b511b",
+    "active_config_digest": "76dded1419b8f3056c01b3f924abfe40c743494b504745e3ab6917863d9204f0",
     "files": {
-      ".env.example": "b00faebdd05b6e7cde5df680224b4ec966707e775eac4481380513b4caa40cfd",
-      "compose.yaml": "d46827ecea8d28cee54f85f9e7594f00fc9db5629d99c67b3944e64a6da1084a",
-      "deploy/service-batches.json": "b44a48647c7ce9e97a7fa2160d26ae41cdf8e7a21d66ccf81939895bb7e4512f",
-      "docs/contracts/config-register.json": "0710ff564c52186bef19e2c6f9fe4316e198cfeb3e2cc9ed48fe567e017bb329"
+      ".env.example": "bb98f86a341c15750cbcca37ea7e0c34ca18c488076181a53071f43c4902bea6",
+      "compose.yaml": "71d748d343a8719b277c5af390647a76a751cd7f82e78bd20fc2b82e6b33fe40",
+      "deploy/service-batches.json": "19a6a86bd1e1ad7fe64e5ccdf1bf76b5ab012985655ff3df3f0aa3fda576ded9",
+      "docs/contracts/config-register.json": "ab6ed6e564067a10b291fa6791cc94178a21383d06ba1544eac59fd4a1f0e867"
     }
   },
   "public_http": {
@@ -221,7 +237,7 @@
         "/api/v1/document-search"
       ]
     ],
-    "current_operations": 28,
+    "current_operations": 37,
     "approved_contract_commits": [
       "25484d542278bd5bf65d2ae02688c0de833e8ccc",
       "39018c1b8d2555cfebe8fd75fb4a761558edad68"
@@ -229,11 +245,11 @@
     "files": [
       {
         "path": "docs/contracts/endpoint-register.json",
-        "sha256": "14104161194e2581758dd8993ae80d35955b03d6e2f733d25dd98e0b8bad0c72"
+        "sha256": "6b4ea6fb6c2015a290163dd206b5e5070f2d98e77d9ed4ee906388bd0085426f"
       },
       {
         "path": "docs/contracts/openapi.yaml",
-        "sha256": "45f8a7979ffef2fde8f3e858e428beec08f26112b460c262a26489df458d22e1"
+        "sha256": "6f8acd100c427d22adb3813d2e801a28cda8d8ff7c23e7f1865115af6acfb45b"
       }
     ]
   }

@@ -1,0 +1,27 @@
+{
+  "status": "owner-frozen-tls-address-preparation-v1",
+  "date": "2026-11-22",
+  "reason": "Actual v9 canceled in connect_tls2021ms before model send. Credential-free90s preparation probe had13 TLS timeouts at first validated A address and a DNS-valid zero-ready interval; does not prove v9 exact cause. Existing preparation always selected addresses[0]. Both current authenticated addresses independently complete verified TLS.",
+  "change": "Rotate unpaid TLS preparation attempts across only the currently authenticated DoH A list; same hostname/certificate validation, no HTTP/model key/provider inference retry.",
+  "unchanged": {
+    "maximum_connections": 3,
+    "desired_idle": 2,
+    "idle_seconds": 20,
+    "lifetime_seconds": 300,
+    "document_connect_ms": 2000,
+    "document_model_ms": 20000,
+    "query_model_ms": 10000,
+    "public_query_ms": 11000,
+    "p95_ms": 6000,
+    "budget_micro_cny": 20000000
+  },
+  "before_sha256": "3fa333fd0bc5d48064faa8e89a1c0ab29032524439475b64b98f34fd7da061ed",
+  "formal_questions_sent": 0,
+  "provider_calls_by_diagnosis": 0,
+  "budget_before": {
+    "charged": 8982,
+    "held": 102400,
+    "available": 19888618,
+    "uncertain_retained": 13
+  }
+}

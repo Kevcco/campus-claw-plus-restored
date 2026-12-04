@@ -1,0 +1,147 @@
+
+> campus-claw-plus@0.0.1 gate
+> node scripts/gate.mjs
+
+
+Gate: check
+
+> campus-claw-plus@0.0.1 check
+> npm run check:foundation && npm run check:ocr-corpus && npm run check:ocr-draft && npm run check:gate && npm run check:contracts && npm run check:service-batches && npm run check:identity-wiring && npm run check:frontend-auth && npm run typecheck && npm run build && npm run check:sample-isolation && npm run check:backend && npm run check:spec && npm run check:document-parser && npm run check:document-storage-contract && npm run check:ocr-revisions && npm run check:ocr-migration && npm run check:ocr-public && npm run check:ocr-image-storage && npm run check:ocr-image-migration
+
+
+> campus-claw-plus@0.0.1 check:foundation
+> node scripts/check-foundation.mjs
+
+Foundation: rule/skill entry points exist, sample keys are empty, .env is ignored, Nginx runtime digest matches its register.
+This check is separate from real authorization review and full-history secret scanning.
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs scripts/ocr-quality.test.mjs && node scripts/check-ocr-quality-profile.mjs
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (103.1838ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (95.2481ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (8.0026ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (0.375ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.2178ms)
+✔ DI-SC-16 separate scorer counts substitutions/deletions/insertions and deterministic alignment (1.1855ms)
+✔ DI-SC-17 repeated words use global character position, not best geometry or first text match (0.9164ms)
+✔ DI-SC-17 split words union boxes without using gold geometry during matching (0.9823ms)
+✔ DI-SC-16/17 missing pages, empty/duplicated denominators and omitted boxes cannot pass (0.7956ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.5246
+DI-SC-16/17: recognition and scoring configuration frozen before first blind run; no production activation
+
+> campus-claw-plus@0.0.1 check:ocr-draft
+> node --test scripts/ocr-draft-contract.test.mjs scripts/ocr-private-contract.test.mjs scripts/ocr-public-contract.test.mjs && node --test scripts/ocr-tsv.test.mjs && node scripts/check-ocr-raster.mjs
+
+✔ DI-SC-16/17 private draft single-source 2020-12 and OpenAPI paths accept only closed bounded data (3.262ms)
+✔ DI-SC-17 semantic pixel/range/quote/order/bbox guards reject structurally valid false citations (4.6477ms)
+✔ DI-SC-18 review requires explicit acknowledgement, bounded content and server authority/CAS (1.4333ms)
+✔ DI-SC-25 candidate is explicitly draft and cannot activate current endpoints/config/migration (1.0821ms)
+✔ DI-SC-16/19 private OCR exact fixed origin, canonical auth and three bounded binary media (1.6659ms)
+✔ DI-SC-17/19 exact HTTP status and single-source success/failure data agree (429.7964ms)
+✔ DI-SC-18 public revision/status/citation single-source and OpenAPI agree on closed bounded resources (4.7892ms)
+✔ DI-SC-05/18 status preserves existing 200-page PDF metadata without raising the OCR page limit (0.4051ms)
+✔ DI-SC-17/18 semantic Unicode byte budgets and immutable URLs reject valid-schema false claims (22.6893ms)
+✔ DI-SC-19 exact seven operations freeze request/response budgets without production activation (1.8307ms)
+✔ DI-SC-18/19 exact public error envelope, 201/202 Locations and no-store apply (33.0645ms)
+✔ DI-SC-25 frozen public component binds only explicit local single-source files (3.2986ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1140.8113
+✔ DI-SC-17 actual TSV shape yields original boxes and Unicode codepoint quotes across pages (1.8803ms)
+✔ DI-SC-17 malformed, forged boxes, nonfinite confidence, unordered and empty TSV fail closed (6.6037ms)
+✔ DI-SC-18 low raw confidence remains a review result and never publishes ready (0.2093ms)
+✔ DI-SC-17 real engine whitespace word rows are layout rather than fabricated text (0.2297ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.0064
+{"request_id": "6f2a0b7d035947e4a7b7119c50233dcc", "path": "/health", "status": 401, "duration_ms": 0}
+{"request_id": "6780e3b0dcac45748d5bf1866d97707b", "path": "/health", "status": 200, "duration_ms": 0}
+{"request_id": "13a9511c2cdc440db3f6fa74a53d03d4", "path": "unknown", "status": 404, "duration_ms": 0}
+{"request_id": "7f9af96a9cc34af7ba4eefcd416f8e66", "path": "unknown", "status": 400, "duration_ms": 0}
+{"request_id": "c2d1430f40c24540bbe6121f44dc0e6e", "path": "/internal/ocr", "status": 503, "duration_ms": 0}
+{"request_id": "b9d2ca51485444a2ac3c132cc9b4f6b0", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "5178bf70edab4a67a0592182295bac14", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "f610f314bd6740cf849404183130f6c2", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "371c3763f3e440baa40bcdc36af92363", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "b99c793a14914f47b986037c47ba8cf8", "path": "/internal/ocr", "status": 422, "duration_ms": 0}
+{"request_id": "9054b977edac49d48f18cbf43553df7c", "path": "/internal/ocr", "status": 400, "duration_ms": 0}
+{"request_id": "b2d64774ac4844cfae246cbf90386f64", "path": "/internal/ocr", "status": 422, "duration_ms": 22}
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.564s
+
+OK
+
+> campus-claw-plus@0.0.1 check:gate
+> node --test scripts/gate.test.mjs
+
+✔ DO-SC-03 serial success executes all stages in order (360.0604ms)
+✔ DO-SC-04 check failure preserves exit code and prevents subsequent execution (84.2541ms)
+✔ DO-SC-04 audit failure preserves exit code and prevents subsequent execution (168.8192ms)
+✔ DO-SC-04 secret-scan failure preserves exit code and prevents subsequent execution (311.0327ms)
+✔ DO-SC-04 verify failure preserves exit code and prevents subsequent execution (353.5773ms)
+✔ DO-SC-05 missing executable is failure, not a skipped pass (16.5264ms)
+✔ DO-SC-05 signalled child cannot pass (88.4742ms)
+✔ DO-SC-05 timeout terminates stage and fails closed (448.412ms)
+✔ DO-SC-05 cancellation before and during a stage prevents later commands (379.4458ms)
+✔ DO-SC-05 concurrent calls in one checkout fail without stealing its lock (5.3261ms)
+✔ DO-SC-05 different runs isolate images and atomically assigned ports; keep contract/probes (1.4511ms)
+✔ DO-SC-03/06 Make remains a thin npm wrapper, stable CI delegates complete gate (0.97ms)
+✔ DO-SC-05 Make installation failure stops setup; -j does not run targets concurrently (18.3748ms)
+ℹ GNU Make unavailable: real Make execution unverified here; use npm gate. CI and Docker test environment must execute this case.
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2378.5459
+
+> campus-claw-plus@0.0.1 check:contracts
+> node scripts/check-contracts.mjs && node --test scripts/contracts/validate.test.mjs scripts/contracts/identity-phase.test.mjs scripts/contracts/materials.test.mjs scripts/contracts/assignments.test.mjs scripts/contracts/documents.test.mjs scripts/contracts/document-integration.test.mjs scripts/contracts/document-integration-preflight.test.mjs
+
+Contracts: 49 schemas; 225 positive/negative fixtures, 6 semantic inputs and 43 generated boundary cases agree in both paths; 198 operation examples;28 current identity/health/material/assignment/document operations. OCR/vector/hybrid runtime operations remain absent.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Migration runtime drift: backend/internal/migrations/manifest.json
++ actual - expected
+
++ '8126ec3b7529ee642810bafba964f0350f9d4a48cd2f89f79fbb000b36e9b463'
+- 'caeb85583a6060b920e2557de5f64fac3c62db970d52785d97199b05795a6a73'
+
+    at validateIntegrationProfile (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/scripts/contracts/document-integration.mjs:103:12)
+    at validateDocumentIntegration (file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/scripts/contracts/document-integration.mjs:224:3)
+    at file:///C:/Users/lenovo/Desktop/SoftwareDevelopment/group_project/scripts/check-contracts.mjs:128:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '8126ec3b7529ee642810bafba964f0350f9d4a48cd2f89f79fbb000b36e9b463',
+  expected: 'caeb85583a6060b920e2557de5f64fac3c62db970d52785d97199b05795a6a73',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.2.1
+Gate check: failed, exit=1
+Not run: audit, secret-scan, verify

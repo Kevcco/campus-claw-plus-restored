@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Save": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "enum": [
+            "chat",
+            "vision",
+            "embedding"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483646
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://[^\\s?#@\\\\]+$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "api_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[!-~]+$"
+        }
+      },
+      "required": [
+        "purpose",
+        "version",
+        "endpoint",
+        "model"
+      ]
+    },
+    "Action": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483646
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "Model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "enum": [
+            "chat",
+            "vision",
+            "embedding"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483646
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "has_key": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "test_state": {
+          "enum": [
+            "untested",
+            "ready",
+            "auth_failed",
+            "unsupported",
+            "unavailable",
+            "unknown",
+            "deleted"
+          ]
+        },
+        "dimensions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "compatible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "purpose",
+        "version",
+        "endpoint",
+        "model",
+        "has_key",
+        "enabled",
+        "test_state",
+        "dimensions",
+        "compatible"
+      ]
+    },
+    "Models": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/Model"
+      }
+    }
+  }
+}

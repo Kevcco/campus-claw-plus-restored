@@ -1,0 +1,350 @@
+{
+  "status": "accepted-local-current-source-original-full-four-stage-gate",
+  "owner": "小张",
+  "change": "2026-11-13-materials-document-intelligence",
+  "gate": {
+    "scope": "current-source original four-stage gate including10/11, v6/v7 lifecycle and exact safe8 HTTPS restoration; no paid model calls",
+    "started": "2026-11-21T11:30:14.428Z",
+    "exit_code": 0,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 502682,
+        "log_sha256": "4e107c60e49375328ac1a0789efa76deaf77d48e966c124bb378453eef770c6a"
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 7574,
+        "log_sha256": "dca23e587ed9a1135fa16c7d3832d3da7c7de5223989307a5eaa5ab14232b083"
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 129896,
+        "log_sha256": "333e5b89f657f5b93952be8833a6052b77568998be0f8430af9363ba151378fe"
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 522409,
+        "log_sha256": "1abbc81b41d93180eb4a993df29fb4939c5921867099fc313a7a912a7ba2ae23"
+      }
+    ],
+    "source_before": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "002846c3b557e1a851ba8020f0ea410f017aaf4703565adb0dd8586744b4b819"
+    },
+    "budget_before": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 2894,
+      "held": 81920,
+      "breached": false,
+      "available": 19915186
+    },
+    "source_after": {
+      "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+      "dirty": true,
+      "fingerprint": "002846c3b557e1a851ba8020f0ea410f017aaf4703565adb0dd8586744b4b819"
+    },
+    "source_unchanged": true,
+    "budget_after": {
+      "currency": "CNY",
+      "limit_units": 20000000,
+      "charged": 2894,
+      "held": 81920,
+      "breached": false,
+      "available": 19915186
+    },
+    "finished": "2026-11-21T11:49:45.988Z"
+  },
+  "original_caps_ms": [
+    600000,
+    180000,
+    300000,
+    600000
+  ],
+  "runtime_children_max": 2,
+  "original_runtime_child_ms": 590000,
+  "scope": "actual current9/37current/25empty/7 default services; original historical SQL/HTTPS/OCR/semantic/backup/recreate and all old assertions retained, additional exact-safe8 audits and separate HTTPS restore mandatory. No paid model calls or holder/preview changes.",
+  "restoration": {
+    "run_id": "campus-schema8-https-b95039d85560",
+    "rto_ms": 36105.878,
+    "duration_ms": 99289.215,
+    "source": {
+      "project": "campus-wiring-86f0b5c0ae2c",
+      "before_target": 8,
+      "after_target": 9,
+      "original8_check_exit": 0,
+      "current9_check_exit": 0,
+      "old8_reject9_exit": 1,
+      "old8_server_reject9_exit": 2,
+      "private_config_unchanged": true,
+      "post9_marker_before": 1,
+      "post9_marker_after": 1
+    },
+    "restored": {
+      "project": "campus-wiring-058b33722d8c",
+      "target": 8,
+      "check8_exit": 0,
+      "post9_marker": 0,
+      "backend_image": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+      "admin_image": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+      "frontend_image": "sha256:73bdfb4db0ab77741b5f3dae9b0d030b20e07ec6c0ecc3b1cfa31db4550a7290"
+    },
+    "response_contracts": {
+      "exit_code": 0,
+      "dual_path_responses": 34,
+      "operations": 11,
+      "network_schema_resolution": false
+    },
+    "saved_sessions": 2,
+    "old_refresh_cookie": true,
+    "actual_screenshots_viewed": 4,
+    "formats": [
+      "txt",
+      "pdf",
+      "docx",
+      "png",
+      "jpeg"
+    ],
+    "both_original202_preserved": true,
+    "all_business_snapshots_identical": true,
+    "model_calls": 0,
+    "real_budget_mounted": false,
+    "cleanup": [
+      {
+        "project": "campus-wiring-058b33722d8c",
+        "resource": "project-and-test-volume",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-058b33722d8c",
+        "resource": "proxy",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-86f0b5c0ae2c",
+        "resource": "project-and-test-volume",
+        "ok": true
+      },
+      {
+        "project": "campus-wiring-86f0b5c0ae2c",
+        "resource": "proxy",
+        "ok": true
+      }
+    ]
+  },
+  "actual_response_count_note": "34 in this whole gate versus35 in independent v4 because ready polling finished one request earlier. Every recorded JSON response validated on both paths; no response was skipped and original raw reports unchanged.",
+  "semantic9": {
+    "target": 9,
+    "accepted8": [
+      {
+        "role": "pre09-server",
+        "service": "backend",
+        "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "archive_sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+        "binary_sha256": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+        "bytes": 8982652
+      },
+      {
+        "role": "pre09-admin",
+        "service": "admin",
+        "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "archive_sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+        "binary_sha256": "74e4867b86035f799a2eee622bacaf6e052001f197f1edbf264df65333e9e79e",
+        "bytes": 6934652
+      }
+    ],
+    "current9": {
+      "server": "524327da2a9c0f6961d4ca0acf8899297fea70c290cd47e4a8c7e6c5f7873169",
+      "admin": "d56761f114bb74f34e6cb9c28203a99c30d572b072f10cf52b542b163b3f5807"
+    },
+    "ddl_boundaries": 12,
+    "separate_restores": [
+      8,
+      9
+    ],
+    "model_requests": 0
+  },
+  "archive": {
+    "file": "gate-v2-success-originals.zip",
+    "bytes": 488352,
+    "sha256": "4cf7d6a7180dde001b6e28d627298644f9ecca44ec08057c4374022c45500d67",
+    "members": [
+      {
+        "path": "current7/admin.json",
+        "bytes": 6552,
+        "sha256": "27a71a2bfb8e486839fd2f215cd1ba6f62fabba4e88dbbf7471d110528edf421"
+      },
+      {
+        "path": "current7/backend.json",
+        "bytes": 7075,
+        "sha256": "44b886746bf222dc7c5ac9eb888cacd4fc093663fbf09836f1d75ad2ddd27720"
+      },
+      {
+        "path": "current7/document-ocr.json",
+        "bytes": 124139,
+        "sha256": "2bdbb38192ee1085f29d215bd423409f70fd689436334f9bf2b80a0a59a970a3"
+      },
+      {
+        "path": "current7/document-parser.json",
+        "bytes": 89588,
+        "sha256": "b35a831bf62fd47db8ea642ca0cfcf0fb33d3eb73d748c6949218197e93a6293"
+      },
+      {
+        "path": "current7/frontend.json",
+        "bytes": 162989,
+        "sha256": "b8126f99c9fae78255f9402fa0f16a160a4f1316472ad527903cb8d56e811096"
+      },
+      {
+        "path": "current7/model-gateway.json",
+        "bytes": 88986,
+        "sha256": "85817faca3c8c22456e2ac2754fc9803239af24b26a0f4741aa4255a6e1bbcab"
+      },
+      {
+        "path": "current7/mysql.json",
+        "bytes": 1185175,
+        "sha256": "436c86a0e4745eab49b0e980245e4ec51938a0c8b96fa64a681498b96ed7ee81"
+      },
+      {
+        "path": "exact8/admin.json",
+        "bytes": 6406,
+        "sha256": "0cee252f0f00a7a9c5f5d19119aa2a6ff20a85d9db6b4838dd8a4d8961fda74f"
+      },
+      {
+        "path": "exact8/backend.json",
+        "bytes": 6925,
+        "sha256": "0c13fe7d1022d4fbc1cafcc274e9e4d3a926052674f4f3136648a730c68e3de0"
+      },
+      {
+        "path": "exact8/frontend-after.assets.json",
+        "bytes": 1828,
+        "sha256": "b849888053e750c27258ca20ab9cb16a3787834b06901a0acbbf1d6826da5af6"
+      },
+      {
+        "path": "exact8/frontend-before.assets.json",
+        "bytes": 1828,
+        "sha256": "b849888053e750c27258ca20ab9cb16a3787834b06901a0acbbf1d6826da5af6"
+      },
+      {
+        "path": "exact8/frontend.json",
+        "bytes": 162909,
+        "sha256": "bc7d7f014af600e631d1bf1ee41204326840cfa8e532fd456eecc72f825ecbb9"
+      },
+      {
+        "path": "exact8/results.json",
+        "bytes": 23600,
+        "sha256": "6e6059c786350554154e2e632419db9c607536ac6b4187a20a859317e7297e3a"
+      },
+      {
+        "path": "gate/audit.txt",
+        "bytes": 387,
+        "sha256": "dca23e587ed9a1135fa16c7d3832d3da7c7de5223989307a5eaa5ab14232b083"
+      },
+      {
+        "path": "gate/check.txt",
+        "bytes": 61973,
+        "sha256": "4e107c60e49375328ac1a0789efa76deaf77d48e966c124bb378453eef770c6a"
+      },
+      {
+        "path": "gate/results.json",
+        "bytes": 1887,
+        "sha256": "95aaa1a46f57a71c002e7760561cb04b6badc6d56f9bc594376b6070e5eff4e0"
+      },
+      {
+        "path": "gate/secret-scan.txt",
+        "bytes": 1041,
+        "sha256": "333e5b89f657f5b93952be8833a6052b77568998be0f8430af9363ba151378fe"
+      },
+      {
+        "path": "gate/verify.txt",
+        "bytes": 16198,
+        "sha256": "1abbc81b41d93180eb4a993df29fb4939c5921867099fc313a7a912a7ba2ae23"
+      },
+      {
+        "path": "restored8/after-1440.png",
+        "bytes": 36936,
+        "sha256": "521e22bfeef9d2b5be0ac34accaf56a45689e33cdfd4f0eca3cef04912aecca9"
+      },
+      {
+        "path": "restored8/after-360.png",
+        "bytes": 27658,
+        "sha256": "c83014641df50e627ffd815b064e7a2a4ec568be2aa6291b5cd5de65e8ae1b00"
+      },
+      {
+        "path": "restored8/before-1440.png",
+        "bytes": 36936,
+        "sha256": "521e22bfeef9d2b5be0ac34accaf56a45689e33cdfd4f0eca3cef04912aecca9"
+      },
+      {
+        "path": "restored8/before-360.png",
+        "bytes": 27658,
+        "sha256": "c83014641df50e627ffd815b064e7a2a4ec568be2aa6291b5cd5de65e8ae1b00"
+      },
+      {
+        "path": "restored8/browser-after.json",
+        "bytes": 295,
+        "sha256": "8841a008bc1219f81d1cbab6942a6786fac4cd4e17c9882beb5424b52b64438f"
+      },
+      {
+        "path": "restored8/browser-before.json",
+        "bytes": 332,
+        "sha256": "e2663052ca1d3a63292ce5ccab9c216975a3111ee7a37f9b0f50b2966fdabea1"
+      },
+      {
+        "path": "restored8/response-contracts.json",
+        "bytes": 108,
+        "sha256": "c79a8b72e479c1296e0e7ffa878bad3baec4ff0d391db0645caee95ed9048152"
+      },
+      {
+        "path": "restored8/response-contracts.txt",
+        "bytes": 52,
+        "sha256": "0656e386ac7bce295f52baf10603f5fab54ca35ac281a639cdf557a70fceed08"
+      },
+      {
+        "path": "restored8/results.json",
+        "bytes": 388651,
+        "sha256": "dd9d9cbe89373c6adaeb519c9e9245c9330fb2ee54900859660426105da21b55"
+      },
+      {
+        "path": "runtime/current7-app.json",
+        "bytes": 26830,
+        "sha256": "0e7c40b3ce8ac5657169f341e947c8546571d97997518d8ab135e89f61333af6"
+      },
+      {
+        "path": "runtime/current7-mysql.json",
+        "bytes": 11987,
+        "sha256": "b59d2193959947af18eb49c932d27e84e01d815f2d53142d4f51201b890e4404"
+      },
+      {
+        "path": "runtime/identity-wiring.json",
+        "bytes": 406461,
+        "sha256": "75a7c00b2b86abc947e21329886c5cfb47cc97c24bd8210b1fe2d2dcd4d5da84"
+      },
+      {
+        "path": "runtime/identity.json",
+        "bytes": 112517,
+        "sha256": "7ae091de52d0be2887c37908ef2cb59efbf9ae979ffdaced109efd317620cd91"
+      },
+      {
+        "path": "runtime/service-batches.json",
+        "bytes": 13876,
+        "sha256": "6771f2c0e6047c6ce220c7ad0f254a89f500e023e2b6a7ef419425f8c681bf57"
+      }
+    ]
+  },
+  "earlier_failures_preserved": "gate-v1-failed-manifest.json and v4-success-manifest.json preserve transient extraction failure and three runtime-harness failures; no historical result overwritten.",
+  "not_claimed": "C3 formal quality/permission/performance, remote/main/holder rollout or04E archive. Later evidence/progress-only edits receive a final public source scan separately."
+}

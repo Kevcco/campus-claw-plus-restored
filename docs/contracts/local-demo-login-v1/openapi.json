@@ -1,0 +1,118 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Optional local demo login",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/demo-options": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Demo-Login",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Available fixed aliases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "schema.json#/$defs/Options"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected without credentials"
+          },
+          "403": {
+            "description": "Request rejected without credentials"
+          },
+          "405": {
+            "description": "Request rejected without credentials"
+          },
+          "413": {
+            "description": "Request rejected without credentials"
+          },
+          "429": {
+            "description": "Request rejected without credentials"
+          },
+          "503": {
+            "description": "Request rejected without credentials"
+          },
+          "504": {
+            "description": "Request rejected without credentials"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/demo-login": {
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Demo-Login",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordinary authentication session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/AuthSession.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected without credentials"
+          },
+          "403": {
+            "description": "Request rejected without credentials"
+          },
+          "405": {
+            "description": "Request rejected without credentials"
+          },
+          "413": {
+            "description": "Request rejected without credentials"
+          },
+          "429": {
+            "description": "Request rejected without credentials"
+          },
+          "503": {
+            "description": "Request rejected without credentials"
+          },
+          "504": {
+            "description": "Request rejected without credentials"
+          },
+          "401": {
+            "description": "Request rejected without credentials"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "schema.json#/$defs/Login"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-post-storage-check-schedule",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-14",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "maximum_suites": 2,
+  "checks": [
+    "check:model-budget",
+    "check:ocr-service",
+    "check:semantic-source",
+    "check:semantic-evaluation",
+    "check:embedding-component",
+    "check:semantic-probe",
+    "check:development-calibration",
+    "check:semantic-contract"
+  ],
+  "original_check": "npm run check:foundation && npm run check:ocr-corpus && npm run check:ocr-draft && npm run check:gate && npm run check:contracts && npm run check:service-batches && npm run check:identity-wiring && npm run check:frontend-auth && npm run typecheck && npm run build && npm run check:sample-isolation && npm run check:backend && npm run check:spec && npm run check:document-parser && npm run check:storage-integration && npm run check:model-budget && npm run check:ocr-service && npm run check:semantic-source && npm run check:semantic-evaluation && npm run check:embedding-component && npm run check:semantic-probe && npm run check:development-calibration && npm run check:semantic-contract",
+  "root_timeout_ms": 600000,
+  "reason": "当前三处默认9修复和预算正常组双路后，原check仍在最后SQL9检查触发600秒退出124。保留失败/源预算一致/原件；仅调度原存储之后八个互不依赖的自有资源检查，避免延长门禁或删项。",
+  "isolation": "每组原命令/全部测试/失败路径/资源限额/独占随机数据库与账本保持；共享只读源码与支持并发Go缓存。模型费模拟，不接真实项目模型；正常预算组内部最多两个自有子进程保留。",
+  "failure": "每项恰好执行一次；失败停止后续排队，等待已启动组结束与清理，缺失/重复/跳过/超时整体非零。父root600秒与audit180/secret300/verify600保持；生产verify和业务等待不改。"
+}

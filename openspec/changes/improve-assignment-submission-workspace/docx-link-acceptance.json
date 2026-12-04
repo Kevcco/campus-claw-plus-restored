@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26",
+  "scope": "local DOCX hyperlink compatibility",
+  "request_id": "7b9f78af647862df642fc1a08f72a054",
+  "parser": {
+    "original_bytes": 71341,
+    "original_status": "failed",
+    "prepared_status": "ready",
+    "characters": 27020,
+    "hyperlink_labels_retained": 10,
+    "body_and_other_members_unchanged": true,
+    "original_sha256": "3e32b6ff79c81d82f57e9168eac613c699b1aaeabad4085371466c0a47ef5dc2"
+  },
+  "browser": {
+    "upload_status": 200,
+    "original_bytes": 71341,
+    "characters": 27020,
+    "original_sha256": "3e32b6ff79c81d82f57e9168eac613c699b1aaeabad4085371466c0a47ef5dc2",
+    "download_identical": true,
+    "reload_persisted": true,
+    "paid_model_calls": 0,
+    "submissions_created": 0,
+    "long_content_notice": true,
+    "test_file_removed": true,
+    "existing_drafts_preserved": true
+  },
+  "tests": {
+    "go_targeted": 3,
+    "frontend_and_contracts": 22,
+    "strict_openspec": true
+  },
+  "automatic_grading_character_limit": 20000,
+  "full_gate_rerun": false,
+  "sources": {
+    "backend/internal/httpserver/assignment_docx.go": "eb409103cf707fa5b6c0178cac5a2a46e4568ddfa151739bfefdc16de7cf44dc",
+    "backend/internal/httpserver/assignment_files.go": "4b4a96491a7360b02a7834c0f4c09a7a06dbab76bb0b605ba601965bd0c6b261",
+    "frontend/src/assignments/Pages.tsx": "02e8b714121a006c2e0da9a3ffd6562ed9356a6edfa615a8592eaab4039e0a16"
+  }
+}

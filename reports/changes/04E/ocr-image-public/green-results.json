@@ -1,0 +1,142 @@
+{
+  "run_id": "campus-image-public-f525d1d4241e",
+  "exit_code": 0,
+  "scope": "real identity SQL sessions, trusted HTTPS, MySQL8 and explicit image-original HTTP component; not production activation",
+  "results": [
+    {
+      "label": "build pinned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "exact MySQL image",
+      "exit_code": 0
+    },
+    {
+      "label": "start owned MySQL",
+      "exit_code": 0
+    },
+    {
+      "label": "actual MySQL version",
+      "exit_code": 0
+    }
+  ],
+  "image_id": "sha256:a918d435318c2d03c546f27b13b45658e499015eef5814dc5c6bf6f48f533894",
+  "mysql_version": "8.4.13",
+  "groups": [
+    "TestImagePublicHTTPSAtomicReplayWithoutAutomaticJobs",
+    "TestImagePublicPublishedVisibilityDownloadsAndSnapshot"
+  ],
+  "http_schema_responses": 49,
+  "sources": [
+    {
+      "path": "backend/internal/httpserver/ocr.go",
+      "sha256": "4fb64418996b67f3125009c0e62d98cf3cd8be9bf90448ad8ca34b80d3e645f7"
+    },
+    {
+      "path": "backend/internal/httpserver/request.go",
+      "sha256": "82e4a945a2e1d6794056f894b609e54ee02982df3b3b3f29b96ac24904455e05"
+    },
+    {
+      "path": "backend/internal/httpserver/documents.go",
+      "sha256": "d795887b66efa1ebf77018ded98ebef4b59ceec8ac3fe080bc2c43ca12a87ee5"
+    },
+    {
+      "path": "backend/internal/httpserver/materials.go",
+      "sha256": "c50dc8f7cf5f4455c8b499f99507c9daa57587a077425e36661b4617f3bd926d"
+    },
+    {
+      "path": "backend/internal/httpserver/ocr_test.go",
+      "sha256": "9e2ec7faf524814ad4668c63b55b935ae1b962dcace080b3152d5f72b29f1adb"
+    },
+    {
+      "path": "backend/internal/ocrreview/status.go",
+      "sha256": "f0c528a2f5ef66ba0acad567068d7d28605275610b4ede3764453be3334dfe1c"
+    },
+    {
+      "path": "backend/internal/ocrreview/store.go",
+      "sha256": "737ee6b8a3f258d4d54fde2df7765c27590f339f00276d32d920775662f65653"
+    },
+    {
+      "path": "backend/internal/integration/ocrpublic/http_test.go",
+      "sha256": "e85f398b707d3e955044a5dd318a9b449a21f140880ce7398b88b851791a27b2"
+    },
+    {
+      "path": "docs/contracts/ocr-public/openapi.json",
+      "sha256": "8d45f44581c13f5842c756e8f98404122d8377e6b536b27998f4f73f631201f4"
+    },
+    {
+      "path": "docs/contracts/ocr-public/OCRPublic.schema.json",
+      "sha256": "240eaf2fdc295ed30788b63766ce66d4b8adb19ea275b01aebac6373f97b5c70"
+    },
+    {
+      "path": "docs/contracts/ocr-public/profile.json",
+      "sha256": "9cbe5cec9ab97b62bb7e5360815c2ff3072852f058cd75cd8b5c5db08645986a"
+    },
+    {
+      "path": "docs/contracts/ocr-public/contract-lock.json",
+      "sha256": "35950a4e788157ec8e2f832e2ead4e96bfa0e1432819d1148dcc74763a5c17d8"
+    },
+    {
+      "path": "scripts/check-ocr-image-public.mjs",
+      "sha256": "64ba9dbda1c8db6d40b63b61734cbf32af8a8a2abf36de5a250b02b092721602"
+    },
+    {
+      "path": "backend/internal/documents/images.go",
+      "sha256": "7bdd70a81efb8b04df0d8f7e1fffadf7d83eeab534b56ef1708d03fc104618ea"
+    },
+    {
+      "path": "backend/internal/documentqueue/store.go",
+      "sha256": "b858bcf63939db08fc99b92c00f8d77c537ac9d441394ea40b5f9efa82124dfb"
+    },
+    {
+      "path": "backend/internal/mysqlstore/document_images.go",
+      "sha256": "51fb1f3b2431f617cc5450d234ae25b94461788369c7aa3c068372a8b5237294"
+    },
+    {
+      "path": "backend/internal/ocrreview/published.go",
+      "sha256": "e510ab0841b02932f2c9266816307125ac82e170c2fa942156e1ae25ca1f08cf"
+    },
+    {
+      "path": "backend/internal/integration/ocrpublic/image_http_test.go",
+      "sha256": "cf5373c9957c006b715a7562c4277b47629e67370ca6c46dfb38368f450fb1a2"
+    },
+    {
+      "path": "docs/contracts/ocr-image-originals/Public.schema.json",
+      "sha256": "dbfeac42e3754f70498c77a8e5df51dace911a912142e329689019f9a34ace5b"
+    },
+    {
+      "path": "docs/contracts/ocr-image-originals/public-compatibility.md",
+      "sha256": "52ab512104c978223011b613aa8c2e5f19075e5e74ec46ca80b5af4b36773728"
+    },
+    {
+      "path": "docs/contracts/ocr-image-originals/openapi.json",
+      "sha256": "0eda92f324f0b4e5ced686f04a2af22e747680c6e1e984135437def96455658d"
+    },
+    {
+      "path": "scripts/ocr-image-public-contract.mjs",
+      "sha256": "f24aafaf620e2582abc44dc1a1c0c76d027dac93917b97317fb0d13a9f2e3dc4"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "TestImagePublicHTTPSAtomicReplayWithoutAutomaticJobs.json",
+      "sha256": "a89bfda68ddbf4b4068e3b8b3ff148b98f5a2acf93cd7d9b90e262963a14ea96"
+    },
+    {
+      "path": "TestImagePublicPublishedVisibilityDownloadsAndSnapshot.json",
+      "sha256": "c36b62d2d3cdfcb6666a5f99e0fa7f0a6311f40620b7bc89cf8dc7acfb1b3b67"
+    }
+  ],
+  "original_source_unchanged": true,
+  "cleanup": [
+    {
+      "resource": "campus-image-public-f525d1d4241e",
+      "ok": true
+    },
+    {
+      "resource": "campus-image-public-f525d1d4241e:probe",
+      "ok": true
+    }
+  ],
+  "secret_file_removed": true
+}

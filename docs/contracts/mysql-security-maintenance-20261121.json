@@ -1,0 +1,151 @@
+{
+  "status": "owner-frozen-local-security-maintenance",
+  "owner": "小张",
+  "date": "2026-11-21",
+  "scenarios": [
+    "IDF-SC-14",
+    "IDF-SC-17",
+    "IDF-SC-18",
+    "DO-SC-11",
+    "DO-SC-12",
+    "DO-SC-13"
+  ],
+  "reason": "2026-11-21 fresh Trivy database correctly blocked C2 default browser before any runtime/model sends: 8 HIGH in libxml2, 0 CRITICAL. Preserve original failure and no severity ignore.",
+  "base": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "mysql_version": "8.4.13-1.el9",
+  "architecture": "x86_64",
+  "packages": [
+    {
+      "name": "krb5-libs",
+      "version": "1.21.1-10.0.1.el9_9.2",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/krb5-libs-1.21.1-10.0.1.el9_9.2.x86_64.rpm",
+      "bytes": 800134,
+      "sha256": "683ac9421e2990abd3acfeb9178bed78864db9d32baed0000d0f088ff1db5501",
+      "advisory": "ELSA-2026-99715"
+    },
+    {
+      "name": "libmount",
+      "version": "2.37.4-28.0.1.el9_9.1",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libmount-2.37.4-28.0.1.el9_9.1.x86_64.rpm",
+      "bytes": 136441,
+      "sha256": "de6281b1c12cf0133d946455fd417bc7ea1610db6ff1eea3c20640d92c8ba010",
+      "advisory": "ELSA-2026-98519"
+    },
+    {
+      "name": "libsmartcols",
+      "version": "2.37.4-28.0.1.el9_9.1",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libsmartcols-2.37.4-28.0.1.el9_9.1.x86_64.rpm",
+      "bytes": 61987,
+      "sha256": "c5b2f13377c8d2be5d2eb7408fee5b57e99bc34d185d021526dae1a585eba041",
+      "advisory": "ELSA-2026-98519"
+    },
+    {
+      "name": "libuuid",
+      "version": "2.37.4-28.0.1.el9_9.1",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libuuid-2.37.4-28.0.1.el9_9.1.x86_64.rpm",
+      "bytes": 26219,
+      "sha256": "8db6da6e9f7613dedf06a2becf5202c3e5ab02fdb0380366ea514cf7a68d40ce",
+      "advisory": "ELSA-2026-98519"
+    },
+    {
+      "name": "libblkid",
+      "version": "2.37.4-28.0.1.el9_9.1",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libblkid-2.37.4-28.0.1.el9_9.1.x86_64.rpm",
+      "bytes": 107668,
+      "sha256": "a813cd0981f32be4fc91ee23093d23467dc011cc7d9dcf4166325580e6bc862b",
+      "advisory": "ELSA-2026-98519"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.13-18.el9_9.1",
+      "architecture": "x86_64",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libxml2-2.9.13-18.el9_9.1.x86_64.rpm",
+      "bytes": 775931,
+      "sha256": "865577de2da2d184bab0513f90f299e90290870ceaa5eabca274c1c074267248",
+      "advisory": "ELSA-2026-98468"
+    }
+  ],
+  "official_metadata": {
+    "advisory": "https://linux.oracle.com/errata/ELSA-2026-98468.html",
+    "package_sha256": "865577de2da2d184bab0513f90f299e90290870ceaa5eabca274c1c074267248",
+    "download_bytes": 775931
+  },
+  "go": {
+    "version": "1.27.4",
+    "image": "golang@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf",
+    "linux_amd64_manifest": "sha256:2cd7e1ebf475c6208122d2b9cefc638d98fcc8dfd8554c8872c9dd0c21f4ac61",
+    "release": "https://go.dev/doc/devel/release#go1.27.4",
+    "advisory": "https://pkg.go.dev/vuln/GO-2026-6859",
+    "applications": [
+      "backend",
+      "identity-admin",
+      "mysql gosu"
+    ],
+    "version_output": "go version go1.27.4 linux/amd64"
+  },
+  "expected_inventory": {
+    "identities": 120,
+    "before_sha256": "a9c3134407bc1bc7f4f2319f346785dadae2122fbfe8a25f975313b825807fe6",
+    "after_sha256": "989ff3900641677c16b10d0e9561131af0e7b639edaf3b451f30abad81a48b0e",
+    "allowed_changes": [
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libxml2",
+          "2.9.13",
+          "14.el9_8.5",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libxml2",
+          "2.9.13",
+          "18.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  },
+  "invariants": [
+    "小张先冻结再修改，仅五个准确Oracle RPM和统一Go补丁版本，不升级MySQL或数据库schema。",
+    "每RPM必须匹配官方repomd→updateinfo→package的SHA并在原基础镜像受信key8d8b756f下验签；错误字节和空信任库必须拒绝。",
+    "安装RUN无网络且正常RPM依赖检查，不允许force/nodeps或移除漏洞元数据/许可证；最终scratch仍COPY完整有效文件系统和RPM数据库。",
+    "保留全部原runtime配置、UID/GID999、全部120扫描身份，版本只允许列出的六处差异；实际扫描必须0HIGH/CRITICAL。",
+    "根toolchain和三个Go构建统一到1.27.4并精确镜像摘要，扫描器必须识别真实新stdlib，旧版或缺识别仍拒绝。",
+    "原完整gate时限/顺序/断言与真实HTTPS/SQL/备份恢复保持；本轮无模型调用、预算变化、持有人升级、提交或远端仓库动作。"
+  ],
+  "runtime_activation_scope": "只替换本机候选构建输入；实际新制品扫描/功能/恢复/完整gate仍须通过，不能把下载或签名通过当发布验收。",
+  "previous_contract": {
+    "path": "docs/contracts/mysql-security-maintenance-20261120.json",
+    "sha256": "d210add91efc3beb3da1824b1a19ee4c5bdb85f50eeb308d9eb3dd1b109ef857"
+  },
+  "source_transition": {
+    "path": "deploy/identity/mysql/Dockerfile",
+    "before_sha256": "f626e7784031043eb6b1cfe76cc4a0c62b8740bff6500aba3df983af910ec9bd",
+    "after_sha256": "906f960d0c4d2ad059d4cc2ca754e58db3a8c902e7bd7d95b02f4a0891a5c857",
+    "replacements": [
+      {
+        "before": "ADD --checksum=sha256:683ac9421e2990abd3acfeb9178bed78864db9d32baed0000d0f088ff1db5501 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/krb5-libs-1.21.1-10.0.1.el9_9.2.x86_64.rpm /security-rpms/krb5-libs.rpm\n",
+        "after": "ADD --checksum=sha256:683ac9421e2990abd3acfeb9178bed78864db9d32baed0000d0f088ff1db5501 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/krb5-libs-1.21.1-10.0.1.el9_9.2.x86_64.rpm /security-rpms/krb5-libs.rpm\nADD --checksum=sha256:865577de2da2d184bab0513f90f299e90290870ceaa5eabca274c1c074267248 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libxml2-2.9.13-18.el9_9.1.x86_64.rpm /security-rpms/libxml2.rpm\n"
+      },
+      {
+        "before": "'Signature, key ID 8d8b756f: OK' /tmp/campus-rpm-signatures)\" = 5",
+        "after": "'Signature, key ID 8d8b756f: OK' /tmp/campus-rpm-signatures)\" = 6"
+      },
+      {
+        "before": "    && test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' krb5-libs)\" = 1.21.1-10.0.1.el9_9.2.x86_64 \\\n",
+        "after": "    && test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' krb5-libs)\" = 1.21.1-10.0.1.el9_9.2.x86_64 \\\n    && test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' libxml2)\" = 2.9.13-18.el9_9.1.x86_64 \\\n"
+      }
+    ]
+  },
+  "unchanged": "旧五Oracle RPM/Go1.27.4/Nginx1.30.7/完整RPM与许可证/12运行配置/单层完整文件系统保持，旧合同/已发布SQL1..9和持有人/旧预览不改。仅新增准确libxml2安全补丁和六签名数，全部旧断言投影前先验证准确增量。新制品须最新库零HIGH/CRITICAL、真实SQL/HTTPS/恢复及原完整gate另验。"
+}

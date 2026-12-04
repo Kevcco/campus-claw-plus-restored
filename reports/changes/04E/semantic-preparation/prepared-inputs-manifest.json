@@ -1,0 +1,199 @@
+{
+  "owner": "小张",
+  "scope": "C1.1 licensed input preparation and actual source/core/negative checks; full C questions/keyword baseline/model/runtime/quality remain pending",
+  "exit_code": 0,
+  "formal_documents": 100,
+  "formal_content_passages": 1000,
+  "development_documents": 6,
+  "development_content_passages": 290,
+  "actual_docx_documents": 106,
+  "actual_quote_checks": 1290,
+  "project_model_inference_calls": 0,
+  "remote_actions": false,
+  "files": [
+    {
+      "path": "docs/contracts/semantic-corpus/preparation.json",
+      "bytes": 6277,
+      "sha256": "47641e5ec9b83b44e8827da88a2cab29857e79b99944d604434ed7a6029cbb0c"
+    },
+    {
+      "path": "document-parser/core.py",
+      "bytes": 12015,
+      "sha256": "614e91863268d84c3a2290a5c0fe58823460bcc9b93affde5f1965bb3a27fae7"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/LICENSE.md",
+      "bytes": 1421,
+      "sha256": "c38b1c1b41976adbbd63315a0f9b9b08c24e9cf6cb914b22d9086e2cb65a93b1"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/manifest.json",
+      "bytes": 18729,
+      "sha256": "5af5e6f8100ec9967b2b83005b29e922d106dc18194bdcf9c35422ee4acab892"
+    },
+    {
+      "path": "document-parser/testdata/semantic-v2/README.md",
+      "bytes": 1791,
+      "sha256": "f037dc66074a24b3e18e46a8f8804ad3de3382823574c9c1b7c0dc73f9a9655a"
+    },
+    {
+      "path": "output/semantic-preparation/actual-docx-v2.json",
+      "bytes": 25544,
+      "sha256": "6beca7fead649c11e996ebd6934190e2d3f473a53b2172bb014f9990e6e5012b"
+    },
+    {
+      "path": "output/semantic-preparation/actual-docx-v2.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/semantic-preparation/current-check-2.txt",
+      "bytes": 49214,
+      "sha256": "41f71bcc53a6780fabd0278698689db5ef5442c8fab4545330e6ff007a526cc7"
+    },
+    {
+      "path": "output/semantic-preparation/current-check-3.txt",
+      "bytes": 49322,
+      "sha256": "5d9227f5b27782d0cd86a23ef3cd715d3ffda9dd8b38bef09fa5a73d7130ce58"
+    },
+    {
+      "path": "output/semantic-preparation/current-mutations/controls/green.txt",
+      "bytes": 109,
+      "sha256": "08124153c60525393b678757862485fbc55ab87d08abe416edb1c38893a02e58"
+    },
+    {
+      "path": "output/semantic-preparation/current-mutations/controls/red.txt",
+      "bytes": 1608,
+      "sha256": "5e74fac896c722798ec33bbbc9bfa3d8fede3347643a31015541c3aee549a549"
+    },
+    {
+      "path": "output/semantic-preparation/current-mutations/license/green.txt",
+      "bytes": 109,
+      "sha256": "7e26d2498cb5fb78c35e0e5bb4b73254ecb045b85b89135ed0e85d9f70d14d5c"
+    },
+    {
+      "path": "output/semantic-preparation/current-mutations/license/red.txt",
+      "bytes": 734,
+      "sha256": "b265a309d3dacd4ce89c2dded3b37d36d0a42f105a6febe8dbb1c683441200b5"
+    },
+    {
+      "path": "output/semantic-preparation/current-mutations/results.json",
+      "bytes": 522,
+      "sha256": "4c6a437c3b9f07402458fa42da599f9c1ca0493578b47322b7bc8cf0bafcbde8"
+    },
+    {
+      "path": "output/semantic-preparation/embedding-endpoints.json",
+      "bytes": 2838,
+      "sha256": "aad80a0262559ee98b0e53efd62114e3f2f00cdc989f12ea713f487eb9b02868"
+    },
+    {
+      "path": "output/semantic-preparation/embedding-models.json",
+      "bytes": 40670,
+      "sha256": "ecda50d20fd6df472960b283244bb949adc4c25464bbabbb26e0b26a518c7a2e"
+    },
+    {
+      "path": "output/semantic-preparation/evaluation-design-precommit.json",
+      "bytes": 3706,
+      "sha256": "e28395ec2d6fb5edca229f91321ee5f954f0d66ab565e1d85b9ab457c95f26dc"
+    },
+    {
+      "path": "output/semantic-preparation/owned-boundary.txt",
+      "bytes": 138,
+      "sha256": "f1fc0fa26dbf1775610ddc993921caeb1f9e9848baf1bbc29cbef37b65bbb0ce"
+    },
+    {
+      "path": "output/semantic-preparation/owned_boundary.py",
+      "bytes": 918,
+      "sha256": "bbf8b155cc398c552e0c148c00a07baea13b80436743e89a3e7ace32e440a5fe"
+    },
+    {
+      "path": "output/semantic-preparation/published-corpus-v2-secret-scan.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/semantic-preparation/published-corpus-v2-secret-scan.txt",
+      "bytes": 81,
+      "sha256": "d74325533e1a2a196eebb682733791e49db971dad4c7f758e86fea604f2a0ec7"
+    },
+    {
+      "path": "output/semantic-preparation/run_actual_docx_v2.py",
+      "bytes": 1444,
+      "sha256": "a8b2a4ef03dcffa88bf74eb14ed12b0c67debace6cc704234ce7fa8183ec2032"
+    },
+    {
+      "path": "output/semantic-preparation/selected-embedding-metadata.json",
+      "bytes": 1169,
+      "sha256": "0c812bf3f66936ce35389669812e5e6690609bfa775c46475be347a91c59b61d"
+    },
+    {
+      "path": "output/semantic-preparation/source-build-3.txt",
+      "bytes": 159,
+      "sha256": "225294977eeb2dd91d1e49db59497b2cda1f88ab478935bb9a8cdafaff54618b"
+    },
+    {
+      "path": "output/semantic-preparation/source-download-3.txt",
+      "bytes": 1577,
+      "sha256": "24859b47a4af4cfbc576ca1027765ca31f5a63cb137fdf55f1ee799eb6e7d488"
+    },
+    {
+      "path": "output/semantic-preparation/source-excerpts-2.txt",
+      "bytes": 153,
+      "sha256": "28810a4b4643e975291c2f274635d66997b40de9b313c3f450d7a7ed6be2b445"
+    },
+    {
+      "path": "output/semantic-preparation/verify_docx.py",
+      "bytes": 1402,
+      "sha256": "a21454d5e7a84a89014649206381ac50f7c2d6dc9942eeef5e05c271b03225ff"
+    },
+    {
+      "path": "output/semantic-source/licensed-v3-20261119/download.json",
+      "bytes": 23274,
+      "sha256": "c9b7893d8daa71cc0ba1a8f261f4b154794a12b26f321aca4ac1a7f5b1a3ba8f"
+    },
+    {
+      "path": "output/semantic-source-check/results.json",
+      "bytes": 1104,
+      "sha256": "88765010f42744e29abd9843e40c35f065e50811c5fda7238bb7fc7ef8341de6"
+    },
+    {
+      "path": "output/semantic-source-check/tests.txt",
+      "bytes": 104,
+      "sha256": "d1a3bdcaa925bbf92cc120237c5ab1078f911832e5f3bbdd16fd82aab85d59fa"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5615,
+      "sha256": "05cadada932c0e15fbc0a225ed403107c738799aee9c59e13f52dbf35dc0942c"
+    },
+    {
+      "path": "scripts/check-semantic-source.mjs",
+      "bytes": 3160,
+      "sha256": "a5c8cfb8e0acc7e7fee6d0bd5d61c7d50b5672af76ec732513c7fa0a721c4325"
+    },
+    {
+      "path": "scripts/prepare_semantic_source.py",
+      "bytes": 13111,
+      "sha256": "fda391bad612c60338d4df2d770eb32ab9b6780a65341e268f15f536a5114bed"
+    },
+    {
+      "path": "scripts/semantic_source.py",
+      "bytes": 8528,
+      "sha256": "e6fca629434a8cd576335716130404dc03431ef5ba40e6d63ab4ed2798acc643"
+    },
+    {
+      "path": "scripts/test_semantic_source.py",
+      "bytes": 5006,
+      "sha256": "6024f0d5a6e9f70a66d91a7060df7844857a5125c560b95eaeb84637376c8ef5"
+    },
+    {
+      "path": "scripts/toolchain.json",
+      "bytes": 795,
+      "sha256": "071d981326d5ab64917795716dcda1f9f14c3427df8238fb834276953d1114ed"
+    }
+  ],
+  "archive": {
+    "file": "prepared-inputs-originals.zip",
+    "sha256": "769e9436b2f9761d8c7e4b0160925b16f662e547e631ca5d07cdb0a2295122a2"
+  }
+}

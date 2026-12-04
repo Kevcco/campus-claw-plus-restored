@@ -1,20 +1,27 @@
 import { spawnSync } from 'node:child_process'
-import { readFileSync, mkdirSync, rmSync, writeFileSync, statSync } from 'node:fs'
+import { readFileSync, mkdirSync, rmSync, writeFileSync, statSync,copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
+import {dirname} from 'node:path'
 
 const { goImage } = JSON.parse(readFileSync('scripts/toolchain.json', 'utf8'))
 const id = 'campus-idf-' + randomBytes(6).toString('hex')
 const mysqlImage = id + '-mysql:verification'
 const directory = resolve('output/identity', id)
+assert.equal(dirname(directory),resolve('output/identity'))
+assert.match(id,/^campus-idf-[a-f0-9]{12}$/)
 mkdirSync(directory, { recursive: true })
 const results = []
+let retainedSchema8
 // Last accepted artifact before MR-SC-08; keep the exact source for the real
 // higher-version rejection drill, rather than recompiling a simulated checker.
 const pre05Commit = 'e617cc00f067cfee84aca0fd69687c385c9b2982'
 const pre04Commit = '5a6451ca5a5b313fedf9742f1e20bd3ffb0e10e8'
 const pre06Commit = 'c1ac4213580df1fcc03520b8dddcfbece2a3344d'
+// Local committed schema6 source, retained independently from current default8.
+const pre08Commit = 'd005b5e89d526842e035394e7bc526d07c1b6a52'
 let secrets = []
 const redact = text => secrets.reduce((out, secret) => out.split(secret).join('<redacted>'), text).replaceAll(directory, '<fixture-directory>')
 function run(label, args, timeout = 300000) {
@@ -25,32 +32,54 @@ function run(label, args, timeout = 300000) {
   if (r.status !== 0) throw new Error(`${label} failed; sanitized evidence saved`)
   return r.stdout
 }
+// Compile both commands in one Go invocation so package loading and the dependency
+// graph are shared. Each historical checkout still gets its own pair of binaries.
+function buildCommandPair(prefix = '') {
+  const build = 'go build -trimpath -buildvcs=false -o /tmp/ ./cmd/server ./cmd/identity-admin'
+  const admin = prefix ? prefix + '-admin' : 'identity-admin'
+  const server = prefix ? prefix + '-server' : 'server'
+  return `${build} && mv /tmp/identity-admin /fixtures/${admin} && mv /tmp/server /fixtures/${server}`
+}
 const goArgs = ['run', '--rm', '-e', 'GOTOOLCHAIN=local', '-v', 'campus-claw-plus-go-modules:/go/pkg/mod', '-v', 'campus-claw-plus-go-cache:/root/.cache/go-build', '--mount', `type=bind,source=${resolve('backend')},target=/src,readonly`, '-w', '/src']
 let failed = false
 try {
   run('build reviewed MySQL runtime without mysqlsh and with current Go gosu', ['build', '--tag', mysqlImage, 'deploy/identity/mysql'])
-  run('test fixtures', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'go run ./internal/integration/fixture /fixtures && go build -trimpath -buildvcs=false -o /fixtures/identity-admin ./cmd/identity-admin && go build -trimpath -buildvcs=false -o /fixtures/server ./cmd/server'])
-  const archive = spawnSync('git', ['archive', '--format=tar', pre04Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
-  if (archive.status !== 0) throw new Error('accepted pre-04 source archive unavailable')
-  writeFileSync(resolve(directory, 'pre04.tar'), archive.stdout)
-  run('build actual accepted pre-04 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre04 && tar -xf /fixtures/pre04.tar -C /tmp/pre04 && cd /tmp/pre04/backend && go build -trimpath -buildvcs=false -o /fixtures/pre04-server ./cmd/server && go build -trimpath -buildvcs=false -o /fixtures/pre04-admin ./cmd/identity-admin'])
-  const archive05 = spawnSync('git', ['archive', '--format=tar', pre05Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
-  if (archive05.status !== 0) throw new Error('accepted pre-05 source archive unavailable')
-  writeFileSync(resolve(directory, 'pre05.tar'), archive05.stdout)
-  run('AT-SC-20 build actual accepted schema4 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre05 && tar -xf /fixtures/pre05.tar -C /tmp/pre05 && cd /tmp/pre05/backend && go build -trimpath -buildvcs=false -o /fixtures/pre05-server ./cmd/server && go build -trimpath -buildvcs=false -o /fixtures/pre05-admin ./cmd/identity-admin'])
-  const archive06 = spawnSync('git', ['archive', '--format=tar', pre06Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
-  if (archive06.status !== 0) throw new Error('accepted schema5 source archive unavailable')
-  writeFileSync(resolve(directory, 'pre06.tar'), archive06.stdout)
-  run('DI-SC-15 build actual accepted schema5 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre06 && tar -xf /fixtures/pre06.tar -C /tmp/pre06 && cd /tmp/pre06/backend && go build -trimpath -buildvcs=false -o /fixtures/pre06-server ./cmd/server && go build -trimpath -buildvcs=false -o /fixtures/pre06-admin ./cmd/identity-admin'])
-  run('DI-SC-15 record actual accepted5 and candidate6 artifact IDs', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures,readonly`, goImage, 'sh', '-c', 'sha256sum /fixtures/pre06-server /fixtures/pre06-admin /fixtures/server /fixtures/identity-admin'])
+  run('test fixtures', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'go run ./internal/integration/fixture /fixtures && ' + buildCommandPair()])
+  // Let the private database initialize while the historical binaries are built.
   const env = readFileSync(resolve(directory, 'test.env'), 'utf8')
   secrets = [...env.matchAll(/idf_(?:app|migration):([^@]+)@/g)].map(m => m[1])
   secrets.push(readFileSync(resolve(directory, 'root-password'), 'utf8'))
   const parserSecret=env.match(/^DOCUMENT_PARSER_TOKEN=(.+)$/m)?.[1]
   if(!parserSecret)throw new Error('Parser fixture credential missing')
-  secrets.push(parserSecret)
+  const ocrSecret=env.match(/^DOCUMENT_OCR_TOKEN=(.+)$/m)?.[1]
+  if(!ocrSecret || ocrSecret===parserSecret)throw new Error('Independent OCR fixture credential missing')
+  secrets.push(parserSecret,ocrSecret)
   run('isolated network', ['network', 'create', '--internal', id])
   run('isolated MySQL', ['run', '-d', '--name', id, '--network', id, '--network-alias', 'mysql', '--mount', `type=bind,source=${directory},target=/fixtures,readonly`, '--mount', `type=bind,source=${resolve(directory, 'initialize.sql')},target=/docker-entrypoint-initdb.d/initialize.sql,readonly`, '-e', 'MYSQL_ROOT_PASSWORD_FILE=/fixtures/root-password', mysqlImage, '--require-secure-transport=ON', '--ssl-ca=/fixtures/ca.pem', '--ssl-cert=/fixtures/server.pem', '--ssl-key=/fixtures/server.key'])
+  const archive = spawnSync('git', ['archive', '--format=tar', pre04Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
+  if (archive.status !== 0) throw new Error('accepted pre-04 source archive unavailable')
+  writeFileSync(resolve(directory, 'pre04.tar'), archive.stdout)
+  run('build actual accepted pre-04 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre04 && tar -xf /fixtures/pre04.tar -C /tmp/pre04 && cd /tmp/pre04/backend && ' + buildCommandPair('pre04')])
+  const archive05 = spawnSync('git', ['archive', '--format=tar', pre05Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
+  if (archive05.status !== 0) throw new Error('accepted pre-05 source archive unavailable')
+  writeFileSync(resolve(directory, 'pre05.tar'), archive05.stdout)
+  run('AT-SC-20 build actual accepted schema4 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre05 && tar -xf /fixtures/pre05.tar -C /tmp/pre05 && cd /tmp/pre05/backend && ' + buildCommandPair('pre05')])
+  const archive06 = spawnSync('git', ['archive', '--format=tar', pre06Commit, 'backend'], { maxBuffer: 32 * 1024 * 1024, timeout: 30000 })
+  if (archive06.status !== 0) throw new Error('accepted schema5 source archive unavailable')
+  writeFileSync(resolve(directory, 'pre06.tar'), archive06.stdout)
+  run('DI-SC-15 build actual accepted schema5 artifacts', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures`, goImage, 'sh', '-c', 'mkdir /tmp/pre06 && tar -xf /fixtures/pre06.tar -C /tmp/pre06 && cd /tmp/pre06/backend && ' + buildCommandPair('pre06')])
+  const archive08=spawnSync('git',['archive','--format=tar',pre08Commit,'backend'],{maxBuffer:32*1024*1024,timeout:30000})
+  if(archive08.status!==0)throw new Error('local schema6 source unavailable')
+  writeFileSync(resolve(directory,'pre08.tar'),archive08.stdout)
+  results.push({label:'DI-SC-15 retained6 source identity',exit_code:0,commit:pre08Commit,archive_sha256:createHash('sha256').update(archive08.stdout).digest('hex')})
+  run('DI-SC-15 build actual retained schema6 artifacts',[...goArgs,'--network','none','--mount',`type=bind,source=${directory},target=/fixtures`,goImage,'sh','-c','mkdir /tmp/pre08 && tar -xf /fixtures/pre08.tar -C /tmp/pre08 && cd /tmp/pre08/backend && ' + buildCommandPair('pre08')])
+  const extracted=spawnSync('python',['-X','utf8','scripts/extract-retained8-binaries.py',directory],{encoding:'utf8',timeout:30000})
+  if(extracted.status!==0)throw new Error('Exact accepted8 image executable extraction failed')
+  retainedSchema8=JSON.parse(readFileSync(resolve(directory,'retained8-artifacts.json'),'utf8'))
+  const verificationContract=JSON.parse(readFileSync('docs/contracts/semantic-runtime-verification-v1.json','utf8'))
+  assert.deepEqual(retainedSchema8.artifacts,verificationContract.retained8.extracted_artifacts)
+  run('DI-SC-15 record actual accepted5 retained6 and candidate8 artifact IDs', [...goArgs, '--network', 'none', '--mount', `type=bind,source=${directory},target=/fixtures,readonly`, goImage, 'sh', '-c', 'sha256sum /fixtures/pre06-server /fixtures/pre06-admin /fixtures/pre08-server /fixtures/pre08-admin /fixtures/pre09-server /fixtures/pre09-admin'])
+  run('DI-SC-25 record independent current9 artifact IDs',[...goArgs,'--network','none','--mount',`type=bind,source=${directory},target=/fixtures,readonly`,goImage,'sh','-c','sha256sum /fixtures/server /fixtures/identity-admin'])
   run('real MySQL identity scenarios', [...goArgs, '--network', id, '--env-file', resolve(directory, 'test.env'), '--mount', `type=bind,source=${directory},target=/fixtures,readonly`, goImage, 'go', 'test', '-count=1', '-tags=integration', '-timeout=240s', '-v', './internal/integration'])
   const backupGo = stage => [...goArgs, '--network', id, '--env-file', resolve(directory, 'test.env'), '-e', `MR_BACKUP_STAGE=${stage}`, '--mount', `type=bind,source=${directory},target=/fixtures,readonly`, goImage, 'go', 'test', '-count=1', '-tags=integration,mrbackup', '-timeout=120s', '-run', '^TestMRBackupRestoreAndOldArtifact$', '-v', './internal/integration']
   run('prepare real pre-upgrade v3 backup', backupGo('prepare'))
@@ -103,6 +132,39 @@ try {
   results.push({ label: 'DI-SC-15 measured recovery and data boundary', exit_code: 0, output: 'Restored5 uses accepted5 artifacts; preserved6 is separate; no promise to restore post-backup6 writes',
     restore_started_utc: new Date(restoreStarted).toISOString(), finished_utc: new Date().toISOString(), observed_rto_upper_bound_ms: Date.now() - restoreStarted, source: 'idf_test_63', restore: 'idf_test_64' })
 
+
+  // Default8 keeps the historical5→6 drill above and adds an independent6→8
+  // interruption/real6 executable restore. No existing/operator database is used.
+  for(const [source,name]of [['document-parser/testdata/ocr-v1/pdf/development-positive.pdf','backup-original.pdf'],['document-parser/testdata/acceptance-v1/clear-01.docx','backup-original.docx'],['reports/changes/04E/ocr-rpc/actual-source.json','backup-ocr-source.json']])copyFileSync(source,resolve(directory,name))
+  const ocrBackupGo=stage=>[...goArgs,'--network',id,'--env-file',resolve(directory,'test.env'),'-e','DI_OCR_BACKUP_STAGE='+stage,'--mount',`type=bind,source=${directory},target=/fixtures${stage==='prepare'?'':',readonly'}`,goImage,'go','test','-count=1','-tags=integration,dibackup','-timeout=120s','-run','^TestDIOCRBackupRestoreAndActualSixEightMatrix$','-v','./internal/integration']
+  const privateOCR=resolve(directory,'di-ocr-recovery-state.json');writeFileSync(privateOCR,'',{mode:0o600,flag:'wx'})
+  run('DI-SC-19 prepare6 data and stop actual6 writer',ocrBackupGo('prepare'))
+  const preserved=JSON.parse(readFileSync(privateOCR));secrets.push(preserved.TeacherToken,preserved.StudentToken)
+  const backupAt=new Date().toISOString()
+  const dump8=spawnSync('docker',['exec',id,'mysqldump','--defaults-extra-file=/fixtures/backup-client.cnf','--single-transaction','--no-tablespaces','--set-gtid-purged=OFF','--hex-blob','--skip-comments','idf_test_80'],{timeout:60000,maxBuffer:8*1024*1024})
+  results.push({label:'DI-SC-19 actual stopped6 consistent mysqldump',exit_code:dump8.status,output:'Private dump bytes omitted',backup_utc:backupAt,retained6_commit:pre08Commit,dump_bytes:dump8.stdout?.length,dump_sha256:createHash('sha256').update(dump8.stdout??'').digest('hex')})
+  if(dump8.status!==0||!dump8.stdout?.length)throw new Error('Actual6 backup failed')
+  let ocrRestoreStart
+  try{
+    run('DI-SC-19 actual migration8 interruption preserves dirty source',ocrBackupGo('interrupt'))
+    ocrRestoreStart=Date.now()
+    const restored=spawnSync('docker',['exec','-i',id,'mysql','--defaults-extra-file=/fixtures/backup-client.cnf','idf_test_81'],{input:dump8.stdout,timeout:60000})
+    results.push({label:'DI-SC-19 restore6 into separate database after failed8',exit_code:restored.status,output:'Private restore bytes omitted'})
+    if(restored.status!==0)throw new Error('Actual isolated6 restore failed')
+  }finally{dump8.stdout.fill(0)}
+  run('DI-SC-19 actual6/8 recovery sessions originals pending replay and repair',ocrBackupGo('verify'))
+  results.push({label:'DI-SC-19 measured recovery and data boundary',exit_code:0,source:'idf_test_80',restore:'idf_test_81',restore_started_utc:new Date(ocrRestoreStart).toISOString(),finished_utc:new Date().toISOString(),observed_rto_upper_bound_ms:Date.now()-ocrRestoreStart,output:'Actual schema6 binary restores pre-backup data; separate repaired8 source retains post-backup OCR writes; no promise to restore post-backup8 writes'})
+
+  run('DI-SC-25 actual accepted8/current9 rejection and preserved HTTP data', [...goArgs,'--network',id,'--env-file',resolve(directory,'test.env'),'--mount',`type=bind,source=${directory},target=/fixtures,readonly`,goImage,'go','test','-count=1','-tags=integration,dibackup','-timeout=120s','-run','^TestDIActualEightNineMatrix$','-v','./internal/integration'])
+  const semantic=spawnSync(process.execPath,['scripts/check-semantic-migration.mjs'],{encoding:'utf8',timeout:300000,maxBuffer:16*1024*1024})
+  results.push({label:'DI-SC-25 prepared9 full migration boundaries and independent8/9 restores',exit_code:semantic.status,output:redact((semantic.stdout??'')+(semantic.stderr??''))})
+  if(semantic.status!==0)throw new Error('Prepared9 full runtime component failed')
+  const pointer=JSON.parse(readFileSync('output/semantic-migration/latest.json','utf8'))
+  const semanticReport=JSON.parse(readFileSync(resolve(pointer.directory,'results.json'),'utf8'))
+  assert.equal(pointer.exit_code,0);assert.equal(semanticReport.exit_code,0)
+  assert.equal(semanticReport.ddl_boundaries,12);assert.equal(semanticReport.source_unchanged,true);assert.equal(semanticReport.private_env_removed,true)
+  results.push({label:'DI-SC-25 prepared9 current original report',exit_code:0,report:semanticReport})
+
 } catch (e) { failed = true; console.error(e.message) }
 finally {
   for (const [label, args] of [['remove test container and its anonymous volume', ['rm', '-f', '-v', id]], ['remove test network', ['network', 'rm', id]], ['remove only own MySQL image tag', ['image', 'rm', mysqlImage]]]) {
@@ -111,7 +173,8 @@ finally {
     if (r.status !== 0 && !((r.stderr ?? '').includes('No such') || (r.stderr ?? '').includes('not found'))) failed = true
   }
   // Only this random run directory, resolved beneath workspace/output/identity.
+  assert.equal(dirname(directory),resolve('output/identity'))
   rmSync(directory, { recursive: true, force: true })
-  writeFileSync('output/identity/results.json', JSON.stringify({ time: new Date().toISOString(), mysqlImage, results }, null, 2) + '\n')
+  writeFileSync('output/identity/results.json', JSON.stringify({ time: new Date().toISOString(), mysqlImage, current_target:9, retained_schema8:retainedSchema8, results }, null, 2) + '\n')
 }
 process.exitCode = failed ? 1 : 0

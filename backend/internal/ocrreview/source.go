@@ -44,7 +44,7 @@ func DecodeSource(raw []byte) (s Source, pages []Page, err error) {
 	if len(raw) == 0 || len(raw) > 8388608 || strictjson.Decode(raw, &s) != nil {
 		return invalid()
 	}
-	if s.Status != "needs_review" || s.Engine != "tesseract-5.5.4-fast-8741641" || (s.Quality != "low_quality" && s.Quality != "acceptable_candidate") || len(s.Body) == 0 || len(s.Body) > 2097152 || len(s.Pages) < 1 || len(s.Pages) > 100 {
+	if s.Status != "needs_review" || (s.Engine != "tesseract-5.5.4-fast-8741641" && s.Engine != "tesseract-5.5.4-fast-8741641-osd6-script") || (s.Quality != "low_quality" && s.Quality != "acceptable_candidate") || len(s.Body) == 0 || len(s.Body) > 2097152 || len(s.Pages) < 1 || len(s.Pages) > 100 {
 		return invalid()
 	}
 	for _, r := range s.Body {
@@ -55,7 +55,9 @@ func DecodeSource(raw []byte) (s Source, pages []Page, err error) {
 	body := []rune(s.Body)
 	last, totalWords := 0, 0
 	for i, p := range s.Pages {
-		if p.Page != i+1 || p.Width < 1 || p.Height < 1 || p.Width > 20000000 || p.Height > 20000000 || int64(p.Width)*int64(p.Height) > 20000000 || p.Start == nil || p.Rotation == nil || (*p.Rotation != 0 && *p.Rotation != 90 && *p.Rotation != 180 && *p.Rotation != 270) || p.Source != "ocr" || p.Words == nil || len(p.Words) < 1 || len(p.Words) > 20000 {
+		textLayer := s.Engine == "tesseract-5.5.4-fast-8741641-osd6-script" && p.Source == "text_layer" && p.Rotation != nil && *p.Rotation == 0 && p.Words != nil && len(p.Words) == 0
+		ocrPage := p.Source == "ocr" && len(p.Words) >= 1
+		if p.Page != i+1 || p.Width < 1 || p.Height < 1 || p.Width > 20000000 || p.Height > 20000000 || int64(p.Width)*int64(p.Height) > 20000000 || p.Start == nil || p.Rotation == nil || (*p.Rotation != 0 && *p.Rotation != 90 && *p.Rotation != 180 && *p.Rotation != 270) || (!textLayer && !ocrPage) || p.Words == nil || len(p.Words) > 20000 {
 			return invalid()
 		}
 		start := *p.Start

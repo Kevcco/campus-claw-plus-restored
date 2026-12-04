@@ -1,0 +1,176 @@
+{
+  "owner": "小张",
+  "scope": "DI-SC-16/18/19准确源码镜像候选持久链路；非默认激活或B整体验收",
+  "run_id": "campus-ocr-revisions-31ca1b3afd99",
+  "image_id": "sha256:306e613166874b5a6bad6fb0583108bd0331ba8a52caa5c6f855f5dec80d38a9",
+  "exit_code": 0,
+  "started_at": "2026-11-19T00:31:41.677Z",
+  "finished_at": "2026-11-19T00:33:57.995Z",
+  "guard_tests": 23,
+  "mutation_exit_code": 1,
+  "restored_exit_code": 0,
+  "sql_groups": 13,
+  "real_images": {
+    "inputs": 14,
+    "positive": 4,
+    "negative": 10,
+    "positive_micro": {
+      "errors": 23,
+      "denominator": 1618,
+      "cer": 0.014215080346106305,
+      "pages": 4
+    },
+    "negative_attention": 10,
+    "response_schema": true,
+    "blind_inputs": 0,
+    "responses_sha256": "87e7023920f2b46622844f21ba0db6d2163122b4f32763b3d8546e2627cd3d7f",
+    "metadata_invariance": 2,
+    "bounded_rejections": 3,
+    "scope": "real PNG/JPEG private RPC, not public image upload or database activation"
+  },
+  "pdf_development": {
+    "errors": 30,
+    "denominator": 1618,
+    "cer": 0.018541409147095178,
+    "pages": 4
+  },
+  "all_cleanup": true,
+  "source_drift": false,
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 90883,
+    "sha256": "9ef19baa32da74a7b7b491080afb16ceda2f1db4fef5cea695bbad01ddd497f5",
+    "entries": [
+      {
+        "file": "checks/source-pipeline-foundation.txt",
+        "bytes": 216,
+        "sha256": "00b2d7e434e06d1c96a5dabdcb98cff55579254a86c00a665da855c13fe8e5f5"
+      },
+      {
+        "file": "checks/source-pipeline-guards.txt",
+        "bytes": 1289,
+        "sha256": "e333b22627d8a2017eb25bf7c1e8281bd12d7673ffb383a564417f1b62249a4f"
+      },
+      {
+        "file": "checks/source-pipeline-mutant.txt",
+        "bytes": 2556,
+        "sha256": "96cf9a7ea2685b6a23609fcdc6abb2b7f6c7036be79578f7d111c30854372c86"
+      },
+      {
+        "file": "checks/source-pipeline-restored.txt",
+        "bytes": 1285,
+        "sha256": "8e3bb45dd5e7e0413fd952b332c9b6041d48997eb1a9ecf774ba9c5cf3ac783c"
+      },
+      {
+        "file": "checks/source-pipeline-run.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "mutation/ocr-source-pipeline.mjs",
+        "bytes": 4052,
+        "sha256": "b6dea2846fef3a4febd720d478945c6b49814d91e8574323ee2ffc3e4020406e"
+      },
+      {
+        "file": "mutation/ocr-source-pipeline.test.mjs",
+        "bytes": 3649,
+        "sha256": "e2187e7e56b6f89eac698ef99241e91ca7a38a15ed77f7eb97a8abaf77cfefa4"
+      },
+      {
+        "file": "run/image-tests.txt",
+        "bytes": 347,
+        "sha256": "c007995493c0df163fb2e3a09cbc46b7b08f86df36f5506544c0fcc3383e1558"
+      },
+      {
+        "file": "run/mysql-tests.txt",
+        "bytes": 2482,
+        "sha256": "90e11da26b04a17818f7a63e79af23f2ed7071c93e6a394d0d2e55b5bbad47cf"
+      },
+      {
+        "file": "run/ocr-server-logs.txt",
+        "bytes": 3099,
+        "sha256": "59a42c713a2e28174851616f8f35693cf843e74a42062057e3e0a183b9245960"
+      },
+      {
+        "file": "run/ocr-structure.json",
+        "bytes": 6788,
+        "sha256": "53d195d92dddf19a668a57f772eb07cfed628d0df26461dba7dbe45f062f6a3d"
+      },
+      {
+        "file": "run/pipeline-tests.txt",
+        "bytes": 1171,
+        "sha256": "5df31012308d6573b1020ea48eba5cf39996ca5ca752f664372b016dafa34fe2"
+      },
+      {
+        "file": "run/results.json",
+        "bytes": 13995,
+        "sha256": "8565d06bdcfb783cfbbdd8ccf08c7e80b6c2c78ba235c818cf69b85dea5ed3f3"
+      },
+      {
+        "file": "run/rpc-evidence/images.json",
+        "bytes": 132318,
+        "sha256": "87e7023920f2b46622844f21ba0db6d2163122b4f32763b3d8546e2627cd3d7f"
+      },
+      {
+        "file": "run/rpc-evidence/mixed-source.json",
+        "bytes": 16808,
+        "sha256": "b7d5059d1858c94e7d568fbe315a2c24feb4ef78c927e390b6d02df3636a8ca1"
+      },
+      {
+        "file": "run/rpc-evidence/mixed-summary.json",
+        "bytes": 137,
+        "sha256": "7094e3cd5302d830016d59f00690baf3575edd6603972bbdd5135a49f88354bc"
+      },
+      {
+        "file": "run/rpc-evidence/source.json",
+        "bytes": 76054,
+        "sha256": "13da3e6fc676e43e93a0f1b3c1c51134923e8ad22d273a4e8d87995f3c4087f4"
+      },
+      {
+        "file": "source/backend/internal/integration/ocrpipeline/images_test.go",
+        "bytes": 4203,
+        "sha256": "fbf1bf3eb21e287f160b26a230f97125ba75856582e21d22105cfd1daf63b9f7"
+      },
+      {
+        "file": "source/backend/internal/integration/ocrpipeline/mixed_test.go",
+        "bytes": 4339,
+        "sha256": "e552a3d8ac60fe60c920da36a885cac10701d048ffe7514c260d022efe5d8eb6"
+      },
+      {
+        "file": "source/backend/internal/integration/ocrpipeline/pipeline_test.go",
+        "bytes": 6204,
+        "sha256": "df980fe90623f6742e08f23a7138ae1ccb14fd11978f006f1ea2a5fa4ec8eaf2"
+      },
+      {
+        "file": "source/docs/contracts/ocr-v2/source-pipeline.json",
+        "bytes": 1966,
+        "sha256": "d234966da779e9002a7dd239ab100c8cfecc8c495159cf21af0a9f6fca9d3206"
+      },
+      {
+        "file": "source/docs/contracts/ocr-v2/source-runtime.json",
+        "bytes": 43466,
+        "sha256": "8a02ff8b7b8ac16e3622f6980b9f5403c32bd31ae6f726f4e17b8b23bf8a8f28"
+      },
+      {
+        "file": "source/scripts/check-ocr-revisions.mjs",
+        "bytes": 19793,
+        "sha256": "9689f9d6b4ad0da5b99f825d666ef91210d58a93b1ba75b3218de5c916210b25"
+      },
+      {
+        "file": "source/scripts/ocr-selected-rpc-driver.py",
+        "bytes": 271,
+        "sha256": "19278729a314f0016aceff1c2ea2ef1907a71b897e94ccbfd7a7aeb6fa0aa2f5"
+      },
+      {
+        "file": "source/scripts/ocr-source-pipeline.mjs",
+        "bytes": 4004,
+        "sha256": "425d914ba710cdc9af4c21f64dd1b82ccc395f5ee72653ab76e2ef6f09e5f37f"
+      },
+      {
+        "file": "source/scripts/ocr-source-pipeline.test.mjs",
+        "bytes": 3580,
+        "sha256": "451b94538078142378fdd5c453593d66072a72d86e6a0a50e438577266b4b9de"
+      }
+    ]
+  }
+}

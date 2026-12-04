@@ -1,0 +1,41 @@
+.journey-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.journey-heading h1{font:650 28px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;margin:0 0 8px;letter-spacing:0}
+.journey-heading p,.journey-caption{color:#596c70;font-size:14px;line-height:1.65;margin:6px 0 12px}
+.journey-tabs{display:flex;gap:8px;border-bottom:1px solid #ccd5cd;padding-bottom:12px;margin-bottom:16px}
+.journey-tabs [aria-pressed=true]{background:#234b4b;color:white;border-color:#234b4b}
+.review-filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:16px;background:white;border:1px solid #d6dcd2;border-radius:10px}
+.review-filters label{display:grid;gap:6px;font-size:14px;flex:1 1 140px;max-width:280px;min-width:0}
+.review-filters select,.review-filters input{width:100%;min-width:0;min-height:42px;margin:0}
+.review-filters a{align-self:center}.review-workspace button{min-height:42px}
+.review-columns{display:grid;grid-template-columns:1fr;gap:20px;margin-top:16px;align-items:start}
+.review-columns.has-detail{grid-template-columns:minmax(280px,.9fr) minmax(340px,1.2fr)}
+.review-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.review-columns:not(.has-detail) .review-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.review-list>li{padding:18px 20px;background:white;border:1px solid #d6dcd2;border-radius:10px;min-width:0}
+.review-list>li.selected{border-color:#43675a;background:#f3f7f1}
+.review-row-heading{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.review-list h2{font-size:18px;line-height:1.5;margin:12px 0 8px;overflow-wrap:anywhere}
+.review-list p{margin:0 0 6px}.review-list small{display:block;color:#596c70;font-size:13px;line-height:1.6}
+.review-list a{display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:4px;min-height:32px}
+.review-state{font-size:13px;padding:4px 8px;border-radius:4px;background:#f5eedb;color:#67532a}
+.review-state.saved{background:#e8efdc;color:#34523b}
+.review-detail{background:white;border:1px solid #ccd5cd;border-radius:10px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.review-detail header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.review-detail h2{font-size:20px;margin:0}.review-detail textarea{display:block;width:100%;min-height:150px;resize:vertical;border:1px solid #91a495;border-radius:6px;padding:12px;font:inherit;margin:8px 0 12px;background:#fff;color:#203d43;box-sizing:border-box}.review-detail label{display:block}.review-detail .learning-original{line-height:1.7;white-space:pre-wrap}.review-detail .learning-correction>button{margin:8px 0}.review-detail .learning-correction form>button{margin:0 8px 8px 0}
+.review-comment{padding:12px;background:#f3f6f0;white-space:pre-wrap;max-height:240px;overflow:auto}
+.journey-empty{background:white;padding:28px;border:1px solid #d6dcd2;border-radius:10px;margin:16px 0}
+.journey-empty h2{font-size:20px;margin:0 0 10px}.journey-empty p{max-width:65ch;line-height:1.7}
+.progress-records{margin-top:20px;background:white;border:1px solid #d6dcd2;border-radius:10px;padding:20px}
+.progress-records h2{font-size:20px;margin:0}.progress-records ol{list-style:none;padding:0;margin:0}
+.progress-records li{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.6fr);gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #e2e6df}
+.progress-records li:last-child{border:0}.progress-records small{display:block;color:#596c70;font-size:13px;line-height:1.7}.progress-score strong{display:block;margin-bottom:8px}.progress-score meter{width:100%;height:12px}
+.journey-steps{display:flex;gap:0;padding:0;list-style:none;margin:20px 0;border-block:1px solid #d6dcd2}
+.journey-steps li{flex:1;padding:16px;min-width:0}.journey-steps li+li{border-left:1px solid #d6dcd2}.journey-steps a{font-weight:650;display:block;margin-bottom:6px}.journey-steps small{display:block;color:#596c70;line-height:1.6}
+.journey-shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.journey-shortcuts a{padding:10px 14px;background:white;border:1px solid #d6dcd2;border-radius:6px;text-decoration:none}
+.classroom-name{overflow-wrap:anywhere;max-width:38ch}.desk-topbar{gap:12px;flex-wrap:wrap}.desk-class small{overflow-wrap:anywhere}
+#switch-form{min-width:0;max-width:100%}#switch-form select{display:block;width:min(100%,640px);max-width:100%;min-width:0;text-overflow:ellipsis}
+@media(max-width:1000px){.review-columns.has-detail{grid-template-columns:1fr}.review-detail{grid-row:1}}
+@media(max-width:800px){.review-columns:not(.has-detail) .review-list{grid-template-columns:1fr}}
+@media(min-width:651px) and (max-width:800px){.desk-rail .app-brand a{font-size:.9rem;letter-spacing:-.04em;gap:.25rem}.desk-rail .app-brand a:before{width:1.6rem;height:1.6rem;font-size:1.4rem}}
+@media(max-width:400px){.review-filters label:has(input[type=date]){flex-basis:100%}}
+@media(max-width:650px){.journey-heading h1{font-size:24px}.journey-steps{display:grid;grid-template-columns:1fr 1fr}.journey-steps li{padding:12px}.journey-steps li+li{border:0}.review-filters label{max-width:none;flex-basis:42%}.review-list>li,.review-detail,.progress-records{padding:16px}.progress-records li{grid-template-columns:1fr;gap:8px}.review-row-heading{flex-wrap:wrap}}

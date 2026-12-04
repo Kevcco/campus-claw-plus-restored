@@ -1,0 +1,52 @@
+{
+  "exit_code": 124,
+  "all_stages_passed": false,
+  "source_unchanged": true,
+  "source_files": 1544,
+  "original_gate": {
+    "time": "2026-11-27T14:28:31.614Z",
+    "node": "v25.2.1",
+    "exitCode": 124,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 490715
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 9797
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 150107
+      },
+      {
+        "name": "verify",
+        "exitCode": 124,
+        "reason": "timeout",
+        "signal": null,
+        "durationMs": 600558
+      }
+    ],
+    "notRun": []
+  },
+  "budget_after_verified": false,
+  "budget_read_error": "Docker API stopped responding after WSL memory and swap exhaustion; wrapper exited on budget read; no successful budget-after receipt",
+  "last_verified_project_budget": {
+    "limit_micro_cny": 20000000,
+    "charged_micro_cny": 927008,
+    "held_micro_cny": 646752,
+    "available_micro_cny": 18426240
+  },
+  "cleanup_pending": true,
+  "log_sha256": "60af3360aaa17597f3160bfc7e701bd752919dee2006e4ef872aa02120704732"
+}

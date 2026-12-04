@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/semantic/policy-v1.schema.json",
+  "$defs": {
+    "Manifest": {
+      "type": "object",
+      "properties": {
+        "class_id": {
+          "$ref": "https://campusclaw.invalid/contracts/v1/ID.schema.json"
+        },
+        "profile_id": {
+          "const": "c9f0e7a6e1f13670d7e123b49401ab39d167c12eda75b91c986b7e16e494066c"
+        },
+        "source_epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "https://campusclaw.invalid/contracts/semantic/public-v1.schema.json#/$defs/Source"
+          }
+        },
+        "retrieval_policy_id": {
+          "const": "01780bdd6cd1c0d0908ed0bb2a65005ab1516159bcfe37fd06442afc8d65e2ee"
+        }
+      },
+      "required": [
+        "class_id",
+        "profile_id",
+        "source_epoch",
+        "sources",
+        "retrieval_policy_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

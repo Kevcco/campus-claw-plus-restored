@@ -1,0 +1,51 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-local-default-browser-v1",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-11",
+    "DI-SC-13",
+    "DI-SC-20",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-24",
+    "DI-SC-25"
+  ],
+  "authorization": "用户明确继续本机真实模型、默认整站HTTPS与浏览器验收；不提交/暂存/远端，不动持有人和旧预览。",
+  "preflight": "reports/changes/04E/storage-runtime9/prefix-success-manifest.json",
+  "preflight_sha256": "3d8c3d8d80e378a6652f83107c68dd10ba302640965b6e3acfa52854b15c31dd",
+  "profile": "docs/contracts/semantic-v1/profile-v1.json",
+  "profile_sha256": "fd58c5b52d5fea2c5a6ad6440ad9d36f587fe298bd1d0d84fbf88ca13fb236a2",
+  "maximum_provider_attempts": 4,
+  "purposes": [
+    "document",
+    "query",
+    "query",
+    "query"
+  ],
+  "source": "学习资料检索验证：任课教师上传并发布课程阅读资料，学生可以按问题找到本班材料的原文段落。",
+  "source_license": "本次自写单段课程演示文本，非真实学生数据，生成一个普通DOCX；不使用正式盲测问题/数据调参。",
+  "source_documents": 1,
+  "source_chunks": 1,
+  "calls": [
+    "默认页面上传DOCX并真实解析；教师显式更新索引，唯一document输入",
+    "教师vector一次",
+    "教师hybrid一次",
+    "同班学生vector一次"
+  ],
+  "other_checks": "外班不存在同构404/空索引及学生403不发送模型；网关停机后语义明确失败，用户显式keyword可用；网络/密钥/预算隔离、原文/原件SHA/出处、360/1440/原生200%/键盘、四笔tokens/原生USD/微CNY与同一20CNY账本核对。",
+  "single_use": "output/semantic-default-browser/attempt-v1.json O_EXCL；真实子进程另以claim-v1.json排他绑定父PID和计划摘要，只允许本轮已审7制品。保留失败marker/费用/unknown，不自动重试付费请求。",
+  "runtime": "新独占campus-wiring-*项目、随机凭据/CA/数据库/端口/网络；仅网关连独立真实模型外网并挂同一现有预算与只读绑定，其他服务原internal隔离。默认生产Compose/真实Firefox页面，无mock/合成解析或向量。",
+  "images": "新同轮七制品实际审计0HIGH/CRITICAL后用不可变ID/no-build/no-pull运行，当前默认9；只清理本轮随机项目/测试卷/七个准确审计tag，真实预算外部卷保留。",
+  "budgets": "原query5秒/公开6秒/document8秒/健康3秒；根600/180/300/600、原运行子组590秒、Compose15秒不改。专属浏览器子进程240秒。仅本显式单次工具发4模型请求，不进入常规免费verify。",
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2816,
+    "held": 73728,
+    "available": 19923456,
+    "breached": false
+  },
+  "not_claimed": "不是正式100题质量/200权限/100查询性能，不证明OS kill或已发送模型停机，也不是精确已审8 HTTPS恢复/完整四段gate/阶段归档。"
+}

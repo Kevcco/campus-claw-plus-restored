@@ -1,0 +1,120 @@
+{
+  "scope": "仅原健康与核心用例单跑诊断；不能替代旧失败gate，诊断镜像ID独立",
+  "run_id": "campus-di-diagnostic-054fec61edaf",
+  "exit_code": 0,
+  "image_id": "sha256:f8f29d8191d23689bc69d920a0fd9b581ac9e2b6e209cd1b02b7d5b3a698461a",
+  "started_at": "2026-11-19T01:02:58.181Z",
+  "finished_at": "2026-11-19T01:04:34.230Z",
+  "health": {
+    "exit_code": 0,
+    "groups": 3,
+    "safe_logs": true,
+    "scope": "actual fixed loopback probe, busy liveness, total timeout and bad startup processes"
+  },
+  "core": {
+    "documents": 40,
+    "negative": 25,
+    "max_cer": 0,
+    "max_document_ms": 1683
+  },
+  "steps": [
+    {
+      "label": "build",
+      "exit_code": 0,
+      "duration_ms": 2736
+    },
+    {
+      "label": "image",
+      "exit_code": 0,
+      "duration_ms": 366
+    },
+    {
+      "label": "health",
+      "exit_code": 0,
+      "duration_ms": 6771
+    },
+    {
+      "label": "core",
+      "exit_code": 0,
+      "duration_ms": 85582
+    }
+  ],
+  "all_owned_cleanup": true,
+  "archive": {
+    "file": "diagnostic-originals.zip",
+    "bytes": 24905,
+    "sha256": "1889720e7a0686da7876c1215b68e754ce4e498bba2b078c021440602b195801",
+    "entries": [
+      {
+        "path": "diagnostic/build.txt",
+        "bytes": 2287,
+        "sha256": "31a11c7a508d752a3791a63eddd5f2e250ff0c4861c9f9b07f4bf3919244b220"
+      },
+      {
+        "path": "diagnostic/core.txt",
+        "bytes": 8030,
+        "sha256": "cdbd322e4348b6352db334355494746a9694db95b3587626a6a2409e217c5ebd"
+      },
+      {
+        "path": "diagnostic/health.txt",
+        "bytes": 145,
+        "sha256": "71109d9327ca75cd574d961ac574754fea740aedbf8b222c776771df1057ff9b"
+      },
+      {
+        "path": "diagnostic/image.txt",
+        "bytes": 72,
+        "sha256": "52d8aefbc5416da5a3ebe6ac59f34320bb678e92565e241dad87c402ac78acff"
+      },
+      {
+        "path": "diagnostic/results.json",
+        "bytes": 2192,
+        "sha256": "02013b411dd8bb5520ba26964834acce6301ef2fe9d44fdf54222ae9dedc38fc"
+      },
+      {
+        "path": "output/verification/diagnose-source-pipeline-gate.mjs",
+        "bytes": 3302,
+        "sha256": "57e05afe074c7a48e830e77e82b7fa20c4ea75b2bde68b6b2907f35499c9b829"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/diagnostic-driver.txt",
+        "bytes": 1801,
+        "sha256": "ca168cc3eac928490bf1f69a13681dfbf4dcaa9c2f1024494878f2183f76445e"
+      },
+      {
+        "path": "source/document-parser/Dockerfile",
+        "bytes": 777,
+        "sha256": "120e8a3448ca78465a2c1ed224726e36b0445410c4b1dc44b65c751ed52e19fa"
+      },
+      {
+        "path": "source/document-parser/core.py",
+        "bytes": 11714,
+        "sha256": "20b21f7f5e56bc73bc9630b33ef64c4614d60a650e54e60918cf047e67034267"
+      },
+      {
+        "path": "source/document-parser/health.py",
+        "bytes": 2021,
+        "sha256": "794056e79690f9fd8a9ee7f72cc5d95e4b076e7b5cbcf4541e5be792769ca157"
+      },
+      {
+        "path": "source/document-parser/runner.py",
+        "bytes": 4004,
+        "sha256": "ffb764cad93d4af816b1f1b8930a1cc24320e94cbbbca73680dd76f72c24bd22"
+      },
+      {
+        "path": "source/document-parser/server.py",
+        "bytes": 8562,
+        "sha256": "11b60e9597d95f4231602d80622a0f0d803083c865d237d7ab63761dee4b3d98"
+      },
+      {
+        "path": "source/document-parser/test_core.py",
+        "bytes": 18879,
+        "sha256": "720df1fd713a7d38b4704a4b3c058700f1d8f41974b62c4da9ce2c2807a144ea"
+      },
+      {
+        "path": "source/document-parser/test_health.py",
+        "bytes": 3544,
+        "sha256": "c33a58244a5435013d0b3d379e7f22c6d853ddcc6387b4b50568762058796457"
+      }
+    ]
+  }
+}

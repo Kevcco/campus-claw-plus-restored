@@ -1,0 +1,366 @@
+{
+  "owner": "小张",
+  "scope": "真实本机原完整gate四段0，非远端CI/合入/main或五项整体完成",
+  "exit_code": 0,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "645a23fc535c95a96ba1ecec5b6d7857a964014983d4e8f53303fc320bee8818"
+  },
+  "gate_time": "2026-11-19T05:03:28.530Z",
+  "durations_ms": {
+    "check": 268358,
+    "audit": 6164,
+    "secret-scan": 12228,
+    "verify": 298197
+  },
+  "stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 55824,
+      "startedAt": "2026-11-19T04:58:33.520Z",
+      "finishedAt": "2026-11-19T04:59:29.345Z"
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 221068,
+      "startedAt": "2026-11-19T04:59:43.705Z",
+      "finishedAt": "2026-11-19T05:03:24.743Z"
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 145090,
+      "startedAt": "2026-11-19T04:59:48.523Z",
+      "finishedAt": "2026-11-19T05:02:13.594Z"
+    },
+    {
+      "name": "standalone parser component and scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 74965,
+      "startedAt": "2026-11-19T04:58:33.566Z",
+      "finishedAt": "2026-11-19T04:59:48.523Z",
+      "componentPhase": {
+        "message": {
+          "event": "document-component-ready",
+          "run_id": "campus-di-025ac7142769",
+          "image_id": "sha256:fd3ad0f08afcb7959ab7fb8d8e2b7211c1d29ddcd40af6d847803d653fd8942f",
+          "source_fingerprint": "bd44d589e9ffc931186ce3885cf20330cf97785e62bbebea609f79055be3d382"
+        },
+        "sender_pid": 25936,
+        "received_at": "2026-11-19T04:59:43.705Z"
+      }
+    }
+  ],
+  "peak_stages": 2,
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:032508090b70c365d6659b4479ef23750874d6b3c303e12618d742aad49b18a1",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:9d9d3c47d3ff92b0dff872b08a14a44e4dc4c9f8470cbb901c5a97283926e04b",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:015ccc1b5a7049346a2c84551abfcec7272a6b374a324242a036e16c0bb4f44f",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:62a4d8b2291c3e58098b10935b7b8c27489fe3cf9b00b30544e86e5728b0d3fd",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:6881b4e380ca14071652428f3c7844f7bfbec20ef873941d49fddc031271bfe1",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "component_tests": {
+    "groups": 8,
+    "clear_documents": 40,
+    "negative_classes": 25,
+    "max_cer": 0,
+    "max_document_ms": 1735,
+    "raw_sha256": "96385e7b487d0a98c36ecc5db89f2ef41e4874fc3fafff2b723de775ce121c73"
+  },
+  "stop_processes": {
+    "exit_code": 0,
+    "image_id": "sha256:fd3ad0f08afcb7959ab7fb8d8e2b7211c1d29ddcd40af6d847803d653fd8942f",
+    "groups": 5,
+    "results": [
+      {
+        "mode": "idle",
+        "container": "campus-parser-stop-f97ca75eacbc",
+        "exit_code": 0,
+        "stop_duration_ms": 291,
+        "process_exit": 0,
+        "oom": false,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "active",
+        "container": "campus-parser-stop-89486c5f0e66",
+        "exit_code": 0,
+        "stop_duration_ms": 288,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 503,
+          "payload": {
+            "status": "failed",
+            "failure_reason": "worker_interrupted"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "closed-stdout",
+        "container": "campus-parser-stop-f23529ef39bd",
+        "exit_code": 0,
+        "stop_duration_ms": 306,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 503,
+          "payload": {
+            "status": "failed",
+            "failure_reason": "worker_interrupted"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-header",
+        "container": "campus-parser-stop-82eb22fb5df3",
+        "exit_code": 0,
+        "stop_duration_ms": 4988,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-body",
+        "container": "campus-parser-stop-d7388a7bf22b",
+        "exit_code": 0,
+        "stop_duration_ms": 4969,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      }
+    ],
+    "scope": "actual PID1 shutdown, controlled real worker cancellation and slow sockets; not OCR quality or full gate"
+  },
+  "child_cancel": {
+    "exit_code": 0,
+    "groups": 3,
+    "independent_sentinel_preserved": true
+  },
+  "format_imports": {
+    "exit_code": 0,
+    "groups": 3,
+    "scope": "real isolated format imports and PDF mapping"
+  },
+  "phase_proof": {
+    "message": {
+      "event": "document-component-ready",
+      "run_id": "campus-di-025ac7142769",
+      "image_id": "sha256:fd3ad0f08afcb7959ab7fb8d8e2b7211c1d29ddcd40af6d847803d653fd8942f",
+      "source_fingerprint": "bd44d589e9ffc931186ce3885cf20330cf97785e62bbebea609f79055be3d382"
+    },
+    "sender_pid": 25936,
+    "received_at": "2026-11-19T04:59:43.705Z"
+  },
+  "compose_stops": [
+    {
+      "label": "remove candidate containers while retaining named data volume",
+      "duration_ms": 3930,
+      "exit_code": 0
+    },
+    {
+      "label": "remove only this disposable project and test data volume",
+      "duration_ms": 3895,
+      "exit_code": 0
+    }
+  ],
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-fb217a89492b:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 561
+    },
+    {
+      "tag": "campus-app-audit-bd55b5540c91-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 729
+    },
+    {
+      "tag": "campus-app-audit-bd55b5540c91-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 568
+    },
+    {
+      "tag": "campus-app-audit-bd55b5540c91-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 548
+    },
+    {
+      "tag": "campus-app-audit-bd55b5540c91-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 270
+    }
+  ],
+  "remote_actions": "按用户最新指示后置；未提交、未推送、未取远端或核验CI",
+  "archive": {
+    "file": "gate-success-originals.zip",
+    "bytes": 237520,
+    "sha256": "9cfe6d50789df3cbe532742c262a399615ffd72bf41d3c6e7f99510780a3bce1",
+    "entries": [
+      {
+        "path": "output/application-image-verify/admin.json",
+        "bytes": 6551,
+        "sha256": "cb5901170553847ab7a2903f89cb4212921865c52bc4e2e2bfd28c74bf12fe7a"
+      },
+      {
+        "path": "output/application-image-verify/backend.json",
+        "bytes": 7075,
+        "sha256": "949385631a2ff740ca6254020b8818b5328eefa174f6d305a3176130e8ffd33a"
+      },
+      {
+        "path": "output/application-image-verify/document-parser.json",
+        "bytes": 89588,
+        "sha256": "ecd9a5a4a3840c0e0605fa687da96bb8d86a2fe3b2546ae94914157d6b9f2570"
+      },
+      {
+        "path": "output/application-image-verify/frontend.json",
+        "bytes": 162295,
+        "sha256": "b29001e0fb66f2ff87a935c1b6cb2f3671c4ea1dc20f39475666f70bbbe072d6"
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "bytes": 15915,
+        "sha256": "0b078dd3f8bca23493776d98ed0f97b3b69840ea467ad00c85f8f4687d2e54b3"
+      },
+      {
+        "path": "output/document-parser/scan/parser.json",
+        "bytes": 89417,
+        "sha256": "d29ff5b4af78bd4561035317b5e9a064cbfd9617067a660919c487b361e2e29d"
+      },
+      {
+        "path": "output/document-parser/scan/results.json",
+        "bytes": 46701,
+        "sha256": "7dfaceee76445b68661b92d568b2b6b9ecba14a352ddd46aba04e0d4ce8fa719"
+      },
+      {
+        "path": "output/document-parser/scan/tests.json",
+        "bytes": 7114,
+        "sha256": "96385e7b487d0a98c36ecc5db89f2ef41e4874fc3fafff2b723de775ce121c73"
+      },
+      {
+        "path": "output/identity-wiring/results.json",
+        "bytes": 262600,
+        "sha256": "a94e39a48531cb4a9b3d838013dc22ea821fc9358643d27b756a7d195417f6a8"
+      },
+      {
+        "path": "output/identity/results.json",
+        "bytes": 27312,
+        "sha256": "ce94527810d558a2c89bd284f79815091dd81121b43f0bb64d1701eb359b1315"
+      },
+      {
+        "path": "output/integration-checks/results.json",
+        "bytes": 1766,
+        "sha256": "647be815162972d08960c90dc4e985edb5aa8a4ee4e9c4b045d10a893f87852e"
+      },
+      {
+        "path": "output/mysql-image-verify/mysql.json",
+        "bytes": 1185193,
+        "sha256": "5410e9d02b1a44c809c34d251978106ded195e3f463a8357cf189bc911a785be"
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "bytes": 10508,
+        "sha256": "41b28236de387c7815c6eb140dedadff4dc9827a6d1fdd554ebf92e071ba5728"
+      },
+      {
+        "path": "output/npm-audit/results.json",
+        "bytes": 1997,
+        "sha256": "5c67cd74e16a249dbc9395aad2949207b99e26eb799efbe32e5363ae112926a5"
+      },
+      {
+        "path": "output/service-batches/results.json",
+        "bytes": 9584,
+        "sha256": "180b6a90b9da72579f8f00a373ee16d2045ac3c696ad06d1273976ab3c20a003"
+      },
+      {
+        "path": "output/verification/gate-results.json",
+        "bytes": 646,
+        "sha256": "5ded879ed9168aa0ca9b53b90aa667a97a44052b5d1e46e3b571839f88eb9cfa"
+      },
+      {
+        "path": "output/verification/ocr-service-gate/gate.txt",
+        "bytes": 57403,
+        "sha256": "27bfe045a95505e0bd94c4b837c14296e63004387f253804675d114a87c7be62"
+      },
+      {
+        "path": "output/verification/ocr-service-gate/source-after.json",
+        "bytes": 161,
+        "sha256": "e8fa9d8e4f8bf5995277247e9e8eea712b2ba9c4e1f3d7c7f2e4b0d9fbb3f18e"
+      },
+      {
+        "path": "output/verification/ocr-service-gate/source.json",
+        "bytes": 161,
+        "sha256": "e8fa9d8e4f8bf5995277247e9e8eea712b2ba9c4e1f3d7c7f2e4b0d9fbb3f18e"
+      },
+      {
+        "path": "output/verification/ocr-service-gate/user-steering.json",
+        "bytes": 227,
+        "sha256": "0fb862f3742e38d4ff17f5e032a7493e948a600d49ca7f3ddcf6b0df2d1f488f"
+      },
+      {
+        "path": "output/verification/ocr-service-gate/validated-summary.json",
+        "bytes": 7302,
+        "sha256": "0ef50acf5cb10ff8f888ea7ab682b4474d2737fc08fa90670ee714d0544b79f1"
+      }
+    ]
+  }
+}

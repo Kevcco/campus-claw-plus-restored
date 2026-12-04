@@ -1,0 +1,198 @@
+{
+  "scope": "actual local MySQL security maintenance; no remote release/main claim",
+  "head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "dirty": true,
+  "patched_exit_code": 0,
+  "files": [
+    {
+      "path": "advisory-source.json",
+      "bytes": 322,
+      "sha256": "0cb51dc6b0cbaf5f7457530d8edfd8f7e6d5427037aea340ba5372332f00140e"
+    },
+    {
+      "path": "before/Dockerfile",
+      "bytes": 1335,
+      "sha256": "055eb6378eb40d305b7a28ea9d4a735bfd5e0137a806e330799965074e999c5a"
+    },
+    {
+      "path": "before/gate-results.json",
+      "bytes": 646,
+      "sha256": "deb55473fcb9710271134bf366810d7eca0907e88e7c8112fb4592d855a5f268"
+    },
+    {
+      "path": "before/gate.txt",
+      "bytes": 41224,
+      "sha256": "d767b061e75cae85155e8805640624e9eb501d14f1ce1abf31ce8f8a9cc9a626"
+    },
+    {
+      "path": "before/mysql-results.json",
+      "bytes": 4938,
+      "sha256": "91a8f74a795e37b0f38a538a17b9ed8cd7595d198d26d60aecf635eeb28e87d5"
+    },
+    {
+      "path": "before/mysql.json",
+      "bytes": 1233907,
+      "sha256": "d6c0566973b0816e5097cc175ed163f6ef77440b41c31f20c2c8b06eca5a3f95"
+    },
+    {
+      "path": "before/source.json",
+      "bytes": 161,
+      "sha256": "2e0c225450e366bf325e5ed774a4a96a126e0865e98a26d71c15f619b2905962"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 3115,
+      "sha256": "a274a353e18a4be9d7e1d26ebb1294b1192891bf2fc6c752b5043a79d8008aaf"
+    },
+    {
+      "path": "downloads.json",
+      "bytes": 1584,
+      "sha256": "315978872942d7c4c341c46f8cf9b9a940f7f2f2f910bcb64ed64c76310bea47"
+    },
+    {
+      "path": "ELSA-2026-97522.txt",
+      "bytes": 11130,
+      "sha256": "8dbd262e56c6d710042cce2c87e718e7dba05790f72cb9ed70ce906a644a2e59"
+    },
+    {
+      "path": "first-patched-probe/patched-audit.txt",
+      "bytes": 377,
+      "sha256": "8ae15a924b39a760a7067842aee28af24772f833032e2a749dd971c611a670d0"
+    },
+    {
+      "path": "first-patched-probe/patched-mysql.json",
+      "bytes": 1196972,
+      "sha256": "d2d20aa9bf2772f3ead23e63785376326bb8f33e6d0f9e6348e293deb238531a"
+    },
+    {
+      "path": "first-patched-probe/patched-results.json",
+      "bytes": 12348,
+      "sha256": "441e87d764698efd9deed4875e8a68c7b51e96289175cb2084752f560548e3eb"
+    },
+    {
+      "path": "first-patched-probe/verify-mysql-image.mjs",
+      "bytes": 6548,
+      "sha256": "82190f29d2588afc55c3b79c464ae167db8cc04c9a06d13d227522f0386e7701"
+    },
+    {
+      "path": "gate-timeout-manifest.json",
+      "bytes": 3342,
+      "sha256": "47cea05f75c6fa4be4b1f74e1c3487d0b72be84f2df5c42d8e8372a37c07f45e"
+    },
+    {
+      "path": "gate-timeout-originals.zip",
+      "bytes": 193766,
+      "sha256": "b225145060002f327e5b21e44d701dc878ff5198752f1ae664b1ee560729a6a3"
+    },
+    {
+      "path": "oracle-rpm-proof.txt",
+      "bytes": 2368,
+      "sha256": "f8f83ffabf0b73160f3b2f939bc9c5d5ed0562178412eb8d5578a4809bb633c6"
+    },
+    {
+      "path": "patched-audit.txt",
+      "bytes": 432,
+      "sha256": "91cbc98800383e513dbe7e97aa092f8a5b971dbddf7627ed38144c3783a627f0"
+    },
+    {
+      "path": "patched-mysql.json",
+      "bytes": 1196972,
+      "sha256": "0bd3df3fcd4f636991664fa6099f0d92c11a95c55984287e4446bf95d852ee86"
+    },
+    {
+      "path": "patched-results.json",
+      "bytes": 9302,
+      "sha256": "0ff13b8f854a458321788214115cce10b9aa0e08697d121b08596b49dc466263"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4378,
+      "sha256": "83cd58654cab65101b3b4dab3304fd268a85d1569054f93462f52d267a7651a7"
+    },
+    {
+      "path": "security-profile.json",
+      "bytes": 2051,
+      "sha256": "9100bbf17eab2e89348b14b8fde8d23495fd7bd83336405e502db30e5029fa18"
+    },
+    {
+      "path": "signature-tampered.txt",
+      "bytes": 597,
+      "sha256": "ff74c23f9bafb7672807bb722f29e5a88baf1057ac0c599b712ee511524d9016"
+    },
+    {
+      "path": "signature-tests.json",
+      "bytes": 171,
+      "sha256": "4b3c7c7408344175bbab0b7c13dbd38cd6e00855784a6ee52fdf780d919773e1"
+    },
+    {
+      "path": "signature-untrusted.txt",
+      "bytes": 221,
+      "sha256": "334d2dab34d81ef8703e5f90d3e612e0b94422f94d5228b3ad4bb9d11dc589d8"
+    },
+    {
+      "path": "signature-valid.txt",
+      "bytes": 218,
+      "sha256": "07299da344cdca81d7e08d2f4521b8509f4fe80e7e40687b22f53c81b5ad947c"
+    },
+    {
+      "path": "standalone-patched-manifest.json",
+      "bytes": 755,
+      "sha256": "18c2ccf120766eeee75979b74364595446f06f3691712d794fa36a92807695a9"
+    },
+    {
+      "path": "standalone-patched-originals.zip",
+      "bytes": 114365,
+      "sha256": "fd3140d0fc679259dc15d19525c44ec4432042bb0e067bc256fb1b22d27b7f94"
+    },
+    {
+      "path": "strict-spec.txt",
+      "bytes": 556,
+      "sha256": "36d58f1b55f3c12742c390606c8b4e118d3f78cc0a7282d6d0213c2eb412fb6b"
+    },
+    {
+      "path": "verify-mysql-image.mjs",
+      "bytes": 6623,
+      "sha256": "d62471e8a497ae7c02a853d010456e623e8efdbae7f1c4a80d4e93eaaab79255"
+    },
+    {
+      "path": "working-secrets/initial-result.json",
+      "bytes": 292,
+      "sha256": "5dfe09be679bc7a773aaa7c3294d2207c737885d263acb4c01e40d96247c15fd"
+    },
+    {
+      "path": "working-secrets/initial.json",
+      "bytes": 1564,
+      "sha256": "3dc2abba7b2d2f47f158d70c1622a14cd52e23e4b6c151d876db6147befec001"
+    },
+    {
+      "path": "working-secrets/initial.txt",
+      "bytes": 79,
+      "sha256": "50b0c284a5302d76ed2f0b5bdd5ff568971ec031230e808863fd65677af0904e"
+    },
+    {
+      "path": "working-secrets/synthetic-rejected.json",
+      "bytes": 501,
+      "sha256": "ddb97179775ac842ecb88a527b0684194d8ffbc19433ca7aa810e11776878dab"
+    },
+    {
+      "path": "working-secrets/synthetic-rejected.txt",
+      "bytes": 79,
+      "sha256": "7ba72b3c9e4e9ec459eb21073038e4ca5eec527a8137cf1a3cec203ccdce1ad1"
+    },
+    {
+      "path": "working-secrets/verified-result.json",
+      "bytes": 1555,
+      "sha256": "2238462c5b50ae3c1a7acfb65cf4d11fae489adc6c400281bb19e13f42915934"
+    },
+    {
+      "path": "working-secrets/verified.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "working-secrets/verified.txt",
+      "bytes": 79,
+      "sha256": "a81d67c525bf41c1bbaf77a6b04e2f4fe031bf5ec653c9abeedc87888327ef39"
+    }
+  ]
+}

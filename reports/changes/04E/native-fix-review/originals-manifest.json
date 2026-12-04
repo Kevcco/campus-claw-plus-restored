@@ -1,0 +1,435 @@
+{
+  "owner": "小张",
+  "scope": "既有29项快照的有界静态核对完成；不证明所有年份/未来漏洞、全SDK安全、漏洞利用或B整体",
+  "exit_code": 0,
+  "items": 29,
+  "sdk_library_sha256": "f81c646c8bf41e0fda2f85ec16b1c52a48b9ca1eb54af20008659ffdda50ab6a",
+  "raw_public_html": "原始公开HTML/CVE正文只留本机忽略目录；公开包保留出处/摘要及自写核对结论，非完整离线重放包",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 453379,
+    "sha256": "3674f946797fc8b72235b29c29f15b220a048eca97dda60c8e76593efa82a8ee",
+    "entries": [
+      {
+        "path": "output/verification/native-fix-audit/args.gn",
+        "bytes": 805,
+        "sha256": "e7aa7a1c1c9a59bcd93d73ed00c3b8642161e413e7c013c948c6d02490122775"
+      },
+      {
+        "path": "output/verification/native-fix-audit/assessments.json",
+        "bytes": 17574,
+        "sha256": "dc4cc3ffd1624d3e374d6aed513ab1e7e0acddef9d6d3bdbf0290d8306e595b5"
+      },
+      {
+        "path": "output/verification/native-fix-audit/build-result.json",
+        "bytes": 6068,
+        "sha256": "fac2f2c62075d5db80f8a4b518e5dde858836e760cc656457acc41b434aaa211"
+      },
+      {
+        "path": "output/verification/native-fix-audit/deps.txt",
+        "bytes": 10517,
+        "sha256": "6c90c95595e8536e2eaffd67cc2d6f8c392344086f3ab5c4f51b21cf2e303679"
+      },
+      {
+        "path": "output/verification/native-fix-audit/dynamic.txt",
+        "bytes": 2171,
+        "sha256": "48cd1ff53724dc5a0e9e44818891b5dc1f293bb58a5f46015dfbe7b1a7d3e05c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/font-issue-finding.json",
+        "bytes": 765,
+        "sha256": "9021d0be415c2939e289069297934fca93c6adb756a1bf24001e7b8d97a1fb05"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-0d45c7f1911bc6db0bf072eea0c8cdccd77bc6b3.patch",
+        "bytes": 1770,
+        "sha256": "c1f962675bbba5d765a9c6b09e98afe591258909e5e041320d4893b4c4d9719f"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-675a94f5d0e6a255d0255bd794b2d89f01b3f62f.patch",
+        "bytes": 702,
+        "sha256": "f0c88356f100387619528ef548a7a41ee45587982e9b1d995047c8f87876b6c9"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-67c52a0b68eaeb7ae1f2248202924883c4a232d0.patch",
+        "bytes": 742,
+        "sha256": "3beb7d86fb23e1f5aaacb9d08f6e7aac65e7ac2411438707d1a96cf9d454fc17"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-ef54557bda3b17da1b7e42e8e207efd1842bcc05.patch",
+        "bytes": 393,
+        "sha256": "9d9a3ac316986985c427265ce473500af726d1b5287615c9cbfc2a0ab14efbf8"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-overflow-patches.json",
+        "bytes": 1534,
+        "sha256": "110a90583f3cd022a182abf0092f62d489bcb9c052c10593c72fa13e6bb1365e"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-roll-log.json",
+        "bytes": 31610,
+        "sha256": "236416a88e3e47d466ad2e484e5c891fd0b10a043cc7510144c53123bb1149f7"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-sources/docs/CHANGES",
+        "bytes": 226395,
+        "sha256": "ce2106612e2153741e0bf36fe65def977f0a459b4db00351c1ecda32b1d1a216"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-sources/src/autofit/aflatin.c",
+        "bytes": 160755,
+        "sha256": "2a9ef79d5c4a936505e0fd6417ae115e43463d7002ad07eb2fe31ceb7675c519"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-sources/src/psaux/t1decode.c",
+        "bytes": 61204,
+        "sha256": "06a1c5a92d3181bfe6afc909818e2495e6f5c9cd9d876b819d04648c1b5f168b"
+      },
+      {
+        "path": "output/verification/native-fix-audit/freetype-sources/src/truetype/ttgxvar.c",
+        "bytes": 148588,
+        "sha256": "dbc032eb22600e063e8fccdbac267b6fdbc1a7a89b5791a3892c13d280d24beb"
+      },
+      {
+        "path": "output/verification/native-fix-audit/official-access.json",
+        "bytes": 515,
+        "sha256": "cd7ed5275c6081dc34722b1c2ffcc13172e5a254cbc44402c8e5febf6ae64594"
+      },
+      {
+        "path": "output/verification/native-fix-audit/postimage-triage.json",
+        "bytes": 31290,
+        "sha256": "32cc7cd4aabfb7ead69b081ba8132bc931f5be75f4892056676b6441263ed425"
+      },
+      {
+        "path": "output/verification/native-fix-audit/primary-source-manifest.json",
+        "bytes": 1025,
+        "sha256": "3db35d4876b18946ce2f822ddf8a47701915e855ae8b022b5bf153589c52c333"
+      },
+      {
+        "path": "output/verification/native-fix-audit/review.py",
+        "bytes": 12562,
+        "sha256": "5b97aebadc1b4415ab0b9cde009745f80ee32698b6f690415d2fcd768864bca9"
+      },
+      {
+        "path": "output/verification/native-fix-audit/review.txt",
+        "bytes": 113,
+        "sha256": "feeb8a1f2c264b6a977342bbddb6699e8148b8e02c9e9bd0d69d35faf92733ae"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/BUILD.gn",
+        "bytes": 10730,
+        "sha256": "173941fee85170ace93e4926b5e9a6dac817c26c370c2b7b03b18084a1d78e13"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "bytes": 35696,
+        "sha256": "c87ee0d5e55e16c49e956e24501c7b5eead6bf0b11a805ad90d74ff255f87cda"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "bytes": 23961,
+        "sha256": "9317b277494942b1756861ae3e2b9651c21932803d4aaa14dad330727c1d9db3"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "bytes": 12136,
+        "sha256": "22bef7f8baa16420a231a44e6063e23971fa969523a60ea052b3c496fac13dea"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fpdfdoc/cpdf_nametree.cpp",
+        "bytes": 20918,
+        "sha256": "fc521bb96eb9829f1e53d8da697b10b57d739f7ae7e3968f2c3ed2f35349157a"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fpdfdoc/cpdf_nametree_unittest.cpp",
+        "bytes": 17384,
+        "sha256": "6d555e19a6e343f361ac850e874694355c727703b6ab4b6c6ac030ec40a7568a"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcodec/jpeg/jpeg_common.c",
+        "bytes": 5017,
+        "sha256": "a71987283b26fd26fdd68ae0132604f31f7bb2efdc382c8a930ba39eea5cd48c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcodec/jpeg/jpeg_common.h",
+        "bytes": 3167,
+        "sha256": "6cd0412cd46fb9cb17f0b50104632e53aca56a6a5800369bb51645b0aaf3474d"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcodec/jpeg/jpegmodule.cpp",
+        "bytes": 6610,
+        "sha256": "c84199463f60a31696f8ed2704ddd311e127aa35edfb87b51e8ce4e9717f8774"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcodec/jpeg/libjpeg_scanline_decoder.cpp",
+        "bytes": 16029,
+        "sha256": "bf12663b7c547af754d12d8aec49c1aabc89e7a840facea2c68b5978b30f7089"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcodec/jpeg/libjpeg_scanline_decoder.h",
+        "bytes": 2543,
+        "sha256": "3b9698868bc22046c66500f90a429867f09aad90ac4080261a3968af1374de82"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxcrt/autorestorer.h",
+        "bytes": 1051,
+        "sha256": "de8559aa73dade49fa0a2646433578cb9539bf848e8f6ea8848f2cd71763fe6d"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/BUILD.gn",
+        "bytes": 9590,
+        "sha256": "2346f46e474fc46f84a9833e6bcc33e7288f93b7c17269dfb921324108df59f5"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/cfx_face.cpp",
+        "bytes": 71347,
+        "sha256": "e2dd67fc9a7cac7017692a441a975e22f439f671d4f9807386df12c75a2a3e86"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/cfx_face_unittest.cpp",
+        "bytes": 2910,
+        "sha256": "5753c4ef07a95f2169279667e50c21a129fece48de7a62684440739457008af8"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/dib/cfx_dibitmap.cpp",
+        "bytes": 32822,
+        "sha256": "382197493b985ec0a27b86f4cb1a6378a12efcc01790d00da0ed5471d41f87ef"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/dib/cfx_dibitmap.h",
+        "bytes": 8553,
+        "sha256": "d4ea572b2a886fc47ddb3093026465ef323973183e8d8e94af63da537b395c2f"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/core/fxge/win32/cfx_psrenderer.cpp",
+        "bytes": 32421,
+        "sha256": "61ca4b61f61c1ab8a7eed07786968d45d3a13873d602039c626d357c2a46edfd"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/BUILD.gn",
+        "bytes": 5278,
+        "sha256": "ed457d087a7a4222bfa77bf376167297265dcd317e172633c42f3c12dbbfbea5"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/cpdfsdk_formfillenvironment.cpp",
+        "bytes": 43635,
+        "sha256": "491fa4c19456570cd7dc6cfa6ff35a117710b0c2bdadec56145c670329005b73"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/cpdfsdk_formfillenvironment.h",
+        "bytes": 12436,
+        "sha256": "02287a33956436d38294b7014be2e99029f1a7976012daca07a04eb3655766a3"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/cpdfsdk_interactiveform.cpp",
+        "bytes": 19547,
+        "sha256": "3c9e0dc2e60ab4f32e8c7af13d0b705dfd8eb057f3c0084af95ba0417411df64"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/cpdfsdk_interactiveform.h",
+        "bytes": 4524,
+        "sha256": "395f122a42047428266fe4e3bf454e882e9ec4f8e6db5ffd15ac48c987c5d58b"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/formfiller/cffl_checkbox.cpp",
+        "bytes": 4148,
+        "sha256": "0ca364f452b4cb3b96d564e07cd83a403fc53576ad4ebb88ff03f489e311b926"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/formfiller/cffl_formfield.cpp",
+        "bytes": 18089,
+        "sha256": "d95ecb5724b30ab32e9b776e8249e8ba1089b7e2cd482f352e49a46f93d2bd4c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/formfiller/cffl_textobject.cpp",
+        "bytes": 2011,
+        "sha256": "eca3b517ecc080cca23503cc54a1b2fce21bc921f4f79041bd0ef6dead73b853"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/fpdf_formfill.cpp",
+        "bytes": 36400,
+        "sha256": "02daa515298029d0c97f9b426c1ae54cfaba00add40d3371799c3c4dbcd11264"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/fpdfxfa/BUILD.gn",
+        "bytes": 1504,
+        "sha256": "f64fd673190a716dc9f383fae43a422730c4bceb53213b77c91a01e6e5f749d4"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fpdfsdk/fpdfxfa/cpdfxfa_page.cpp",
+        "bytes": 10167,
+        "sha256": "36109d389ed5ef2f4de59ec2de4ef8980cf4a312b8cbc1cad2225dec896bd69c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/BUILD.gn",
+        "bytes": 8377,
+        "sha256": "3cd1ed7f79da4fb4230aca6022362a7a7056cc60fb907a1ade29eb22ba18a586"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/cjs_field.cpp",
+        "bytes": 95347,
+        "sha256": "b522dff275cdcbe4cd34175be3e05b88104fff9defcd96d64b9d8425ba019f07"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/cjs_global.cpp",
+        "bytes": 18838,
+        "sha256": "dbbff7f754c1ecd2202347a3d862997f9ba3c7f1c55cac71b20ccea415e71f27"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/gc/heap.cpp",
+        "bytes": 5264,
+        "sha256": "c55b5af187cb7d43d3b6b3caf0c1c101d90afa2520878e2718e6b2f36ae661b1"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/xfa/cfxjse_class.cpp",
+        "bytes": 13804,
+        "sha256": "dd5baa72351a5786a9755003e85d4426f044d77687af9285563d011e26539bb9"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/xfa/cfxjse_engine.cpp",
+        "bytes": 34464,
+        "sha256": "ee829f582ed4ca46220f1452e2533260de4e41a74074aa744a76bc87e57fbffd"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "bytes": 185362,
+        "sha256": "95e2190e54a83a50cc121378c34d81ec27b9ef3828626f3fe89ab96a568b8ed6"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/fxjs/xfa/cjx_list_embeddertest.cpp",
+        "bytes": 1073,
+        "sha256": "280c2b648bb0bba3017b5e81278fc94bf631ddc1ae9111a9ef2ebc956c78334d"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/pdfium.gni",
+        "bytes": 4825,
+        "sha256": "58bb01cb5992dfc2721961a5e2b3062845ebafe3ac7c491b544f4d94ab3b20e5"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/bug_504416752.in",
+        "bytes": 2103,
+        "sha256": "60d1ca594c0cd670a29ddc268ab748d34d237e4498034e18ca60f7ff1db6d972"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/bug_504416752.pdf",
+        "bytes": 6987,
+        "sha256": "c003287f9c58839e5471bb5bcaf91f76b7458ce8a5c750fd572e88a733f068e3"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_keyboard_event.evt",
+        "bytes": 56,
+        "sha256": "5b078c8efe3eaa614cfc9c31b6dd46844ac378eb7c8992b6f854b1646fe3b789"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_keyboard_event.in",
+        "bytes": 719,
+        "sha256": "200310769ab629313c3065bd133f178ee30226e845707a34441247922f9b56e1"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_keyboard_event_expected.txt",
+        "bytes": 12,
+        "sha256": "bd285b0e09f953591ff3295c44ad9fb778586ae13d8c0afaef8f44fd5e5878a1"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_keyboard_no_event.in",
+        "bytes": 719,
+        "sha256": "200310769ab629313c3065bd133f178ee30226e845707a34441247922f9b56e1"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_keyboard_no_event_expected.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_on_load.in",
+        "bytes": 1021,
+        "sha256": "e3e0a9e6ff7357b5ebb924184377b1a286e90db25068cce6bc5714c3451c2cd4"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/resources/javascript/textbox_on_load_expected.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/xfa_js_embedder_test.cpp",
+        "bytes": 3947,
+        "sha256": "5c1ddefe589b56f7d602624da33ea26cee6b7244dcaa82f1d78c02ddb5e584ee"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/testing/xfa_js_embedder_test.h",
+        "bytes": 1458,
+        "sha256": "74e8e3e0d8f294f1743b5fdfc7dc5873452e3939fe7efddb1cde2786e36b7421"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/agg23/0018-outline_aa_reset.patch",
+        "bytes": 702,
+        "sha256": "512587fd367d1de05d27f4d564e87d4f782bc2c9c3bc48b92f96107db3daa8ee"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/agg23/README.pdfium",
+        "bytes": 1708,
+        "sha256": "b374eb219f7d7f6f2e1494af0a6d3c2bfa2ce211eac90406e66ed2bd27383390"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/agg23/agg_rasterizer_scanline_aa.cpp",
+        "bytes": 14632,
+        "sha256": "64f6de680576efa74c502a27567e856ddc613b1a9f77669748b1aa41bb1af9f6"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/lcms/README.pdfium",
+        "bytes": 1311,
+        "sha256": "177fc3eb5e1bbf566ebe383e68e08ff7cd198fde05098283ae10050e16df9e95"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/libopenjpeg/README.pdfium",
+        "bytes": 2903,
+        "sha256": "0819b88a0e2664e978e87aeee57dd30bc8c032a8719796813de5352c0364c10c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/libopenjpeg/src/image.c",
+        "bytes": 9993,
+        "sha256": "afa33bcf1a6d0692ba0bb47fb569cbf749098f240f43be4efe44bc4e5687dd7f"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/libopenjpeg/src/image.h",
+        "bytes": 2624,
+        "sha256": "7b7a1d0358975f7658a86551e8cd527e018ee24d7876f7e7fd22f8bd46bb8484"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/libopenjpeg/src/j2k.c",
+        "bytes": 516585,
+        "sha256": "6f47b9b1051ae2b66aaee1c5ff139d760fa48e18b974783c0163611807ba1abd"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/third_party/libtiff/README.pdfium",
+        "bytes": 1275,
+        "sha256": "62d05d21e1295975ce07b2325098c69c2dcf401ed6a7e09a7f3cfd64e176b763"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/xfa/fwl/BUILD.gn",
+        "bytes": 3508,
+        "sha256": "bf9c0dee4584f228b813bd7acbd68042b381b12424f7f75d334286f83cded068"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/xfa/fwl/cfwl_caret.cpp",
+        "bytes": 2519,
+        "sha256": "11e09d5087bcda74799a7410a9764d62436ad5d724c221c61c7582210f85b094"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/xfa/fwl/cfwl_caret.h",
+        "bytes": 1408,
+        "sha256": "e050a7090064cc55a0a24853b474b2db79f132c89c13e88e6bc34294bcc5f6e5"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/xfa/fwl/cfwl_scrollbar.cpp",
+        "bytes": 15461,
+        "sha256": "37d7c691ce61363fce91426e2eb4115f8b12b79081fd9920fd97fab83820bd5c"
+      },
+      {
+        "path": "output/verification/native-fix-audit/sources/xfa/fwl/cfwl_scrollbar.h",
+        "bytes": 4788,
+        "sha256": "d8651e1ed26c62d07294293c1b95def7f162da23f4e89b77b766d6227d47ec54"
+      }
+    ]
+  }
+}

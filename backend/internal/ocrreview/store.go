@@ -8,6 +8,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"strings"
 	"time"
 	"unicode"
@@ -16,6 +17,8 @@ import (
 	"github.com/go-sql-driver/mysql"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/materials"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/sourceepoch"
+	"strconv"
 )
 
 type Page struct {
@@ -33,14 +36,16 @@ type Receipt struct {
 	Status     string `json:"status"`
 }
 type Revision struct {
-	DocumentID string `json:"document_id"`
-	Revision   int    `json:"revision"`
-	Kind       string `json:"kind"`
-	Body       string `json:"body"`
-	Pages      []Page `json:"pages"`
+	DocumentID      string `json:"document_id"`
+	OriginalVersion int    `json:"original_version"`
+	Revision        int    `json:"revision"`
+	Kind            string `json:"kind"`
+	Body            string `json:"body"`
+	Pages           []Page `json:"pages"`
 }
 type Citation struct {
 	DocumentID string `json:"document_id"`
+	Title      string `json:"title"`
 	Revision   int    `json:"revision"`
 	Page       int    `json:"page"`
 	Start      int    `json:"char_start"`
@@ -48,8 +53,9 @@ type Citation struct {
 	Quote      string `json:"quote"`
 }
 type Store struct {
-	DB   *sql.DB
-	Hook func(string) error
+	DB            *sql.DB
+	Hook          func(string) error
+	SemanticIndex bool // Explicit schema9 only; default8 never touches epochs.
 }
 
 func content(pages []Page) (string, error) {
@@ -114,6 +120,9 @@ func (s *Store) transact(ctx context.Context, fn func(context.Context, *sql.Tx) 
 	if e = fn(ctx, tx); e != nil {
 		return failure(ctx, e)
 	}
+	if err := publicaudit.RecordWrite(ctx, tx); err != nil {
+		return identity.ErrUnavailable
+	}
 	return failure(ctx, tx.Commit())
 }
 
@@ -160,6 +169,15 @@ func (s *Store) Save(ctx context.Context, p identity.Principal, id, key string, 
 	digest := sha256.Sum256(append([]byte(id+"\x00"), raw...))
 	pageJSON, _ := json.Marshal(input.Pages)
 	err = s.transact(ctx, func(ctx context.Context, tx *sql.Tx) error {
+		class, parseErr := strconv.ParseUint(p.ClassID, 10, 64)
+		if parseErr != nil || class == 0 {
+			return identity.ErrUnauthenticated
+		}
+		if s.SemanticIndex {
+			if e := sourceepoch.Lock(ctx, tx, class); e != nil {
+				return e
+			}
+		}
 		var current int
 		var oldPages []byte
 		if e := tx.QueryRowContext(ctx, "SELECT h.latest_revision,r.pages FROM document_ocr_heads h JOIN document_ocr_revisions r ON r.document_id=h.document_id AND r.class_id=h.class_id AND r.revision=h.latest_revision WHERE h.document_id=? AND h.class_id=? FOR UPDATE", id, p.ClassID).Scan(&current, &oldPages); e != nil {
@@ -197,10 +215,10 @@ func (s *Store) Save(ctx context.Context, p identity.Principal, id, key string, 
 				offset += 2
 			}
 			runes := []rune(page.Text)
-			// Queries contain at most 200 codepoints. A 199-codepoint
+			// Queries contain at most MaxQuery codepoints. A MaxQuery-1
 			// overlap ensures every legal match fits in a persisted chunk.
-			for start := 0; start < len(runes); start += 313 {
-				end := min(start+512, len(runes))
+			for start := 0; start < len(runes); start += ChunkSize - MaxQuery + 1 {
+				end := min(start+ChunkSize, len(runes))
 				ordinal++
 				if _, e = tx.ExecContext(ctx, "INSERT INTO document_ocr_chunks(document_id,class_id,revision,ordinal,page,char_start,char_end,quote) VALUES(?,?,?,?,?,?,?,?)", id, p.ClassID, next, ordinal, page.Page, offset+start, offset+end, string(runes[start:end])); e != nil {
 					return e
@@ -218,6 +236,11 @@ func (s *Store) Save(ctx context.Context, p identity.Principal, id, key string, 
 		}
 		if _, e = tx.ExecContext(ctx, "UPDATE document_ocr_heads SET latest_revision=?,published_revision=? WHERE document_id=? AND class_id=?", next, next, id, p.ClassID); e != nil {
 			return e
+		}
+		if s.SemanticIndex {
+			if e = sourceepoch.Advance(ctx, tx, class); e != nil {
+				return e
+			}
 		}
 		snapshot, _ = json.Marshal(Receipt{id, next, "ready"})
 		if _, e = tx.ExecContext(ctx, "INSERT INTO document_ocr_review_keys(user_id,class_id,idem_key,document_id,revision,payload_digest,response_bytes) VALUES(?,?,?,?,?,?,?)", p.UserID, p.ClassID, key, id, next, digest[:], snapshot); e != nil {
@@ -256,6 +279,10 @@ func (s *Store) Read(ctx context.Context, p identity.Principal, id string, revis
 		return Revision{}, failure(ctx, e)
 	}
 	out.DocumentID = id
+	out.OriginalVersion = 1
+	if (out.Kind == "ocr" && out.Revision != 1) || (out.Kind == "review" && out.Revision < 2) {
+		return Revision{}, identity.ErrUnavailable
+	}
 	if json.Unmarshal(pages, &out.Pages) != nil {
 		return Revision{}, identity.ErrUnavailable
 	}
@@ -277,12 +304,12 @@ func (s *Store) Search(ctx context.Context, p identity.Principal, query string, 
 		return nil, identity.ErrUnauthenticated
 	}
 	query = strings.TrimSpace(query)
-	if !materials.Text(query, 1, 200) || limit < 1 || limit > 20 {
+	if !materials.Text(query, 1, MaxQuery) || limit < 1 || limit > 20 {
 		return nil, identity.ErrInvalid
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	rows, e := s.DB.QueryContext(ctx, "SELECT c.document_id,c.revision,c.page,c.char_start,c.char_end,c.quote,r.body FROM document_ocr_chunks c JOIN document_ocr_heads h ON h.document_id=c.document_id AND h.class_id=c.class_id AND h.published_revision=c.revision JOIN document_ocr_revisions r ON r.document_id=c.document_id AND r.class_id=c.class_id AND r.revision=c.revision WHERE c.class_id=? AND INSTR(c.quote,?)>0 ORDER BY c.document_id DESC,c.ordinal LIMIT ?", p.ClassID, query, limit)
+	rows, e := s.DB.QueryContext(ctx, "SELECT c.document_id,d.title,c.revision,c.page,c.char_start,c.char_end,c.quote,r.body FROM document_ocr_chunks c JOIN document_ocr_heads h ON h.document_id=c.document_id AND h.class_id=c.class_id AND h.published_revision=c.revision JOIN document_ocr_revisions r ON r.document_id=c.document_id AND r.class_id=c.class_id AND r.revision=c.revision JOIN documents d ON d.id=c.document_id AND d.class_id=c.class_id WHERE c.class_id=? AND INSTR(c.quote,?)>0 ORDER BY c.document_id DESC,c.ordinal LIMIT ?", p.ClassID, query, limit)
 	if e != nil {
 		return nil, failure(ctx, e)
 	}
@@ -290,7 +317,7 @@ func (s *Store) Search(ctx context.Context, p identity.Principal, query string, 
 	for rows.Next() {
 		var c Citation
 		var body string
-		if e = rows.Scan(&c.DocumentID, &c.Revision, &c.Page, &c.Start, &c.End, &c.Quote, &body); e != nil {
+		if e = rows.Scan(&c.DocumentID, &c.Title, &c.Revision, &c.Page, &c.Start, &c.End, &c.Quote, &body); e != nil {
 			return nil, failure(ctx, e)
 		}
 		runes := []rune(body)

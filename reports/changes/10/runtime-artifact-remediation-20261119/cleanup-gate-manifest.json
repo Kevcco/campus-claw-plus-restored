@@ -1,0 +1,107 @@
+{
+  "scope": "Fresh full gate check492203/audit7057/secrets31263 exit0; verify600655 timeout124 before wiring cleanup finished, so batch cleanup helper/checkpoint not reached; no overall pass",
+  "source_fingerprint": "2a51bac32a28884ab3bc783204d5a41d638a09af3e3673da2fa7004e72c82f1b",
+  "missing_current_terminal": [
+    "output/identity-wiring/results.json (previous run remains; excluded)",
+    "output/service-batches/results.json (absent; excluded)"
+  ],
+  "cleanup": {
+    "handled": 14,
+    "already_absent": 3,
+    "removed": 11,
+    "all_ok": true
+  },
+  "archive_sha256": "2cd7d811ff42b494e399396dbd6a1eb6b4fd422e187f775b78603ec94dd81c85",
+  "files": [
+    {
+      "path": "output/application-image-verify/admin.json",
+      "bytes": 6551,
+      "sha256": "7a28f7ea5b4f2ad9e0334ef65afd5e5d96af162ce22d477703e92593fa1ca2d3"
+    },
+    {
+      "path": "output/application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "38bd0f4461cb2dc30a254e88f459c97a1b6ce6b335a1ffa9632ce0d5aef3043a"
+    },
+    {
+      "path": "output/application-image-verify/document-parser.json",
+      "bytes": 89588,
+      "sha256": "bcb8d41acba3973aaa8c326f6a018defa91a182576da4fe11b8c04a4e1ecb0ed"
+    },
+    {
+      "path": "output/application-image-verify/frontend.json",
+      "bytes": 162295,
+      "sha256": "522d3b19c06113c9ca4bccc68d8d35d6b80b22c840cb2a0d5403dd4793b7f6fa"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "bytes": 16244,
+      "sha256": "6aebf153c4dbc354eaa6a4f107e9e8a00020e118bddaebc1102a13f6f2d08777"
+    },
+    {
+      "path": "output/document-parser/scan/results.json",
+      "bytes": 42649,
+      "sha256": "c47022a36db8929c6171abbf23a73236210b3c1c527098a09a6378acb68a7647"
+    },
+    {
+      "path": "output/identity/results.json",
+      "bytes": 27464,
+      "sha256": "9d4939a075984cc63fd2135460f354281582a1326c753dbb6ca554125ddd1b88"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "bytes": 1768,
+      "sha256": "92f7790a40bd6890c2aaaed7f663eadc42fc16b57e952f483be1a689fbca3f11"
+    },
+    {
+      "path": "output/mysql-image-verify/mysql.json",
+      "bytes": 1185194,
+      "sha256": "dcf41308183a1a646e518fcd2acf24ae042579e072f4d0b257951038ece1c874"
+    },
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "bytes": 10806,
+      "sha256": "846ab50c1872805a8783eb7725d95d55040945135a1e05c9d5f1456f1e2064e1"
+    },
+    {
+      "path": "output/npm-audit/results.json",
+      "bytes": 1997,
+      "sha256": "c4076efd0fa00959630fd354f875c08a358a3849a064d0282a85c5cc18c23843"
+    },
+    {
+      "path": "output/verification/cleanup-retained-gate.py",
+      "bytes": 2909,
+      "sha256": "35dc8e9ea41c85110e4fac4dd2ebde5d1b82d835179b9551a7117f492e4efac0"
+    },
+    {
+      "path": "output/verification/gate-results.json",
+      "bytes": 651,
+      "sha256": "9a192ad702c58c84bbac7559b4ae0f2f160ec2ec2e3c8e5ccc69c5dbb67b356f"
+    },
+    {
+      "path": "output/verification/retained-cleanup-gate/cleanup.json",
+      "bytes": 2123,
+      "sha256": "9be370506214eedb6c336df51ddc2852a4a1009c11185f64d1f520b4753ab17b"
+    },
+    {
+      "path": "output/verification/retained-cleanup-gate/gate.txt",
+      "bytes": 52001,
+      "sha256": "4c93ce88c505819d6350f9ceace5108b1f803524183f72947b5dfbdefe3bdb78"
+    },
+    {
+      "path": "output/verification/retained-cleanup-gate/host-observation.json",
+      "bytes": 408,
+      "sha256": "5c0f6b07a44e0d8fc93fe5e2036c5aaf6185bc0804fd5c89aed782dec8c946db"
+    },
+    {
+      "path": "output/verification/retained-cleanup-gate/source-after.json",
+      "bytes": 161,
+      "sha256": "886b7cf4c1a83b2473a81003d1f3768081744a199fda321d7b0fbc50a632411e"
+    },
+    {
+      "path": "output/verification/retained-cleanup-gate/source.json",
+      "bytes": 161,
+      "sha256": "886b7cf4c1a83b2473a81003d1f3768081744a199fda321d7b0fbc50a632411e"
+    }
+  ]
+}

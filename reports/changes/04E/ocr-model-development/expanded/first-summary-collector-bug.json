@@ -1,0 +1,1060 @@
+{
+  "at": "2026-11-18T10:22:27.699Z",
+  "candidate": "baseline",
+  "plan_sha256": "096b38ab52ebc06793bfe2a2727611f5ddb831d39c3af7e9fd9f5818006efdd5",
+  "scope": "20 new development positives; not blind quality or production acceptance",
+  "rows": [
+    {
+      "id": "expanded-zh-01",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 17,
+      "denominator": 154,
+      "cer": 0.11038961038961038,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-01-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-01-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9400352733686081,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2185,
+      "exit_code": 0,
+      "raw_sha256": "c5b146905c88746c7222b8f27bfa23d6d0e62b5cd780c780a501fe7e1df933f7"
+    },
+    {
+      "id": "expanded-zh-02",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 159,
+      "cer": 0.03773584905660377,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-02-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-02-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.22875,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9038800705467381,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2227,
+      "exit_code": 0,
+      "raw_sha256": "836fb852f6efde9d41a1214558904b4e3a483e7435a3bf700f18cf121a076091"
+    },
+    {
+      "id": "expanded-zh-03",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 9,
+      "denominator": 155,
+      "cer": 0.05806451612903226,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-03-box1",
+          "predicted": [
+            0.3775,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.22875,
+            0.445,
+            0.245
+          ],
+          "iou": 0.9043040293040302,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-03-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.225625,
+            0.7775,
+            0.2525
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.6184357541899443,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2082,
+      "exit_code": 0,
+      "raw_sha256": "3c196531a02d73ab341f85fe6a3d6c4584a56acb0b4416a9d30cb7ac0a85c7d9"
+    },
+    {
+      "id": "expanded-zh-04",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 19,
+      "denominator": 156,
+      "cer": 0.12179487179487179,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-04-box1",
+          "predicted": [
+            0.755625,
+            0.37666666666666665,
+            0.77125,
+            0.44333333333333336
+          ],
+          "expected": [
+            0.755,
+            0.375,
+            0.771875,
+            0.445
+          ],
+          "iou": 0.8818342151675503,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-04-box2",
+          "predicted": [
+            0.755625,
+            0.7091666666666666,
+            0.771875,
+            0.7775
+          ],
+          "expected": [
+            0.755,
+            0.7083333333333334,
+            0.771875,
+            0.7783333333333333
+          ],
+          "iou": 0.9400352733686084,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2004,
+      "exit_code": 0,
+      "raw_sha256": "8b4b5872c6d53925e22af423a9a2aefd108fca31328886e947f9efcbd1916ced"
+    },
+    {
+      "id": "expanded-zh-05",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 156,
+      "cer": 0.038461538461538464,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-05-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-05-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.22875,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9038800705467381,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2090,
+      "exit_code": 0,
+      "raw_sha256": "9784eaa4fa2f522ac2f25201c273a768df1315258ccb117db78c7d08e24919d4"
+    },
+    {
+      "id": "expanded-zh-06",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 155,
+      "cer": 0.03870967741935484,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-06-box1",
+          "predicted": [
+            0.5566666666666666,
+            0.755625,
+            0.6225,
+            0.77125
+          ],
+          "expected": [
+            0.5549999999999999,
+            0.755,
+            0.625,
+            0.77125
+          ],
+          "iou": 0.9043040293040303,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-06-box2",
+          "predicted": [
+            0.2225,
+            0.755,
+            0.29083333333333333,
+            0.771875
+          ],
+          "expected": [
+            0.22166666666666668,
+            0.755,
+            0.29166666666666663,
+            0.771875
+          ],
+          "iou": 0.9761904761904769,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1997,
+      "exit_code": 0,
+      "raw_sha256": "403616574b96cf8d4c4f23d4cd9f1a597f1cedeee30028393fc91cf456f055a6"
+    },
+    {
+      "id": "expanded-zh-07",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 16,
+      "denominator": 158,
+      "cer": 0.10126582278481013,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-07-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0.881834215167549,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-07-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.228125,
+            0.7775,
+            0.244375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.9400352733686081,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2125,
+      "exit_code": 0,
+      "raw_sha256": "ddb9181948aa9c12dcc26dbc1faff574913391d26f7ace8a5fb467b8d1ad62c5"
+    },
+    {
+      "id": "expanded-zh-08",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 6,
+      "denominator": 157,
+      "cer": 0.03821656050955414,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-08-box1",
+          "predicted": [
+            0.22875,
+            0.5566666666666666,
+            0.244375,
+            0.6233333333333333
+          ],
+          "expected": [
+            0.228125,
+            0.5549999999999999,
+            0.245,
+            0.625
+          ],
+          "iou": 0.8818342151675477,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-08-box2",
+          "predicted": [
+            0.22875,
+            0.2225,
+            0.244375,
+            0.29083333333333333
+          ],
+          "expected": [
+            0.228125,
+            0.22166666666666668,
+            0.245,
+            0.29166666666666663
+          ],
+          "iou": 0.9038800705467375,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2087,
+      "exit_code": 0,
+      "raw_sha256": "ad6a2c3680cabad0a01f43d727fe7d265b14fbda709b1dd573472dbd49ffe504"
+    },
+    {
+      "id": "expanded-zh-09",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 7,
+      "denominator": 156,
+      "cer": 0.04487179487179487,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-09-box1",
+          "predicted": [
+            0.3775,
+            0.22875,
+            0.44333333333333336,
+            0.244375
+          ],
+          "expected": [
+            0.375,
+            0.22875,
+            0.445,
+            0.245
+          ],
+          "iou": 0.9043040293040302,
+          "matched": true,
+          "words": 2
+        },
+        {
+          "id": "expanded-zh-09-box2",
+          "predicted": [
+            0.7091666666666666,
+            0.225625,
+            0.7775,
+            0.2525
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0.6184357541899443,
+          "matched": true,
+          "words": 2
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1981,
+      "exit_code": 0,
+      "raw_sha256": "05dfa72c29e68b8ab9e99ccaa327205d60750827434b3697b6ddfd8a51a1deff"
+    },
+    {
+      "id": "expanded-zh-10",
+      "group": "expanded-development",
+      "language": "zh",
+      "page": 1,
+      "errors": 170,
+      "denominator": 159,
+      "cer": 1.069182389937107,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-zh-10-box1",
+          "predicted": [
+            0.31416666666666665,
+            0.128125,
+            0.3983333333333333,
+            0.145625
+          ],
+          "expected": [
+            0.375,
+            0.228125,
+            0.445,
+            0.245
+          ],
+          "iou": 0,
+          "matched": false,
+          "words": 1
+        },
+        {
+          "id": "expanded-zh-10-box2",
+          "predicted": [
+            0.8925,
+            0.09875,
+            0.9358333333333333,
+            0.114375
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.228125,
+            0.7783333333333333,
+            0.245
+          ],
+          "iou": 0,
+          "matched": false,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "low_quality",
+      "elapsed_ms": 2394,
+      "exit_code": 0,
+      "raw_sha256": "8a9b1277ed678c1357bd6886aa97a18f39093000115c282184d9efdedd2a003a"
+    },
+    {
+      "id": "expanded-en-01",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 529,
+      "cer": 0.003780718336483932,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-01-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-01-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1974,
+      "exit_code": 0,
+      "raw_sha256": "6ee33391047a25db0a74cf7822c4f24a5bce3eaa24168ce4d80aa437957afe4c"
+    },
+    {
+      "id": "expanded-en-02",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 522,
+      "cer": 0.0019157088122605363,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-02-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4716666666666667,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47333333333333333,
+            0.305625
+          ],
+          "iou": 0.7510980966325036,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-02-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7808333333333334,
+            0.301875
+          ],
+          "iou": 0.9540229885057476,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1885,
+      "exit_code": 0,
+      "raw_sha256": "dde82e892f1397d74c511b662b8fd66b9a293f1bc4ed6520d66080032e03071f"
+    },
+    {
+      "id": "expanded-en-03",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 3,
+      "denominator": 538,
+      "cer": 0.0055762081784386614,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-03-box1",
+          "predicted": [
+            0.37583333333333335,
+            0.31625,
+            0.475,
+            0.338125
+          ],
+          "expected": [
+            0.375,
+            0.31875,
+            0.47583333333333333,
+            0.335625
+          ],
+          "iou": 0.7615548708224699,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-03-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.31875,
+            0.7825,
+            0.331875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.31875,
+            0.7825,
+            0.331875
+          ],
+          "iou": 0.9662921348314615,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1989,
+      "exit_code": 0,
+      "raw_sha256": "7aefbac6ed6e8cd73b714fcc9fe0de61c9eae8137f957ac6ac54d862f5c944d3"
+    },
+    {
+      "id": "expanded-en-04",
+      "language": "en",
+      "elapsed_ms": 2012,
+      "exit_code": 1,
+      "raw_sha256": "dbd83c623c0807605968078e919ed2f9bc97c8de843aab00ef367e74211758c4",
+      "errors": 512,
+      "denominator": 512,
+      "cer": 1,
+      "pages": 1,
+      "failure": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "boxes": [
+        {
+          "id": "expanded-en-04-box1",
+          "matched": false,
+          "reason": "recognition_failed"
+        },
+        {
+          "id": "expanded-en-04-box2",
+          "matched": false,
+          "reason": "recognition_failed"
+        }
+      ]
+    },
+    {
+      "id": "expanded-en-05",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 526,
+      "cer": 0.0019011406844106464,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-05-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4716666666666667,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47333333333333333,
+            0.305625
+          ],
+          "iou": 0.7510980966325036,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-05-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7808333333333334,
+            0.301875
+          ],
+          "iou": 0.9540229885057476,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2000,
+      "exit_code": 0,
+      "raw_sha256": "95388492c32e58648a9dd98a6901a413465b4f7049b8e2fa18f2df69b6805ea1"
+    },
+    {
+      "id": "expanded-en-06",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 4,
+      "denominator": 532,
+      "cer": 0.007518796992481203,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-06-box1",
+          "predicted": [
+            0.525,
+            0.691875,
+            0.6241666666666666,
+            0.71375
+          ],
+          "expected": [
+            0.5241666666666667,
+            0.694375,
+            0.625,
+            0.7112499999999999
+          ],
+          "iou": 0.7615548708224692,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-06-box2",
+          "predicted": [
+            0.2175,
+            0.698125,
+            0.2891666666666667,
+            0.71125
+          ],
+          "expected": [
+            0.21750000000000003,
+            0.698125,
+            0.29166666666666663,
+            0.7112499999999999
+          ],
+          "iou": 0.9662921348314529,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2081,
+      "exit_code": 0,
+      "raw_sha256": "dcebdd5a7389aa743d51c859e8739ea4a8c9de5341491cb628139a08ab9f3540"
+    },
+    {
+      "id": "expanded-en-07",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 6,
+      "denominator": 527,
+      "cer": 0.011385199240986717,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-07-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-07-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2104,
+      "exit_code": 0,
+      "raw_sha256": "76862768f3bd1af62dfcc1f491338d1c9ebe573da4bf3a2b7842e638e5094a3f"
+    },
+    {
+      "id": "expanded-en-08",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 1,
+      "denominator": 517,
+      "cer": 0.0019342359767891683,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-08-box1",
+          "predicted": [
+            0.28625,
+            0.5283333333333333,
+            0.308125,
+            0.6233333333333333
+          ],
+          "expected": [
+            0.28875,
+            0.5266666666666666,
+            0.305625,
+            0.625
+          ],
+          "iou": 0.7510980966325025,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-08-box2",
+          "predicted": [
+            0.28875,
+            0.22,
+            0.301875,
+            0.2891666666666667
+          ],
+          "expected": [
+            0.28875,
+            0.21916666666666662,
+            0.301875,
+            0.29166666666666663
+          ],
+          "iou": 0.9540229885057474,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2059,
+      "exit_code": 0,
+      "raw_sha256": "fff23439a67cc0a2cdd5c3baa1229ece3f9fe4d10cdb694bc3ea7f1d16fbdc8b"
+    },
+    {
+      "id": "expanded-en-09",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 531,
+      "cer": 0.003766478342749529,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-09-box1",
+          "predicted": [
+            0.37583333333333335,
+            0.28625,
+            0.475,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.47583333333333333,
+            0.305625
+          ],
+          "iou": 0.7615548708224692,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-09-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7825,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.7825,
+            0.301875
+          ],
+          "iou": 0.9662921348314615,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 1900,
+      "exit_code": 0,
+      "raw_sha256": "a0161a008ba0cb995d8084fe4df7ef7afa52af7b8c1523725f045fae475681bc"
+    },
+    {
+      "id": "expanded-en-10",
+      "group": "expanded-development",
+      "language": "en",
+      "page": 1,
+      "errors": 2,
+      "denominator": 536,
+      "cer": 0.0037313432835820895,
+      "pages": 1,
+      "boxes": [
+        {
+          "id": "expanded-en-10-box1",
+          "predicted": [
+            0.37666666666666665,
+            0.28625,
+            0.4708333333333333,
+            0.308125
+          ],
+          "expected": [
+            0.375,
+            0.28875,
+            0.4725,
+            0.305625
+          ],
+          "iou": 0.7509229633275901,
+          "matched": true,
+          "words": 1
+        },
+        {
+          "id": "expanded-en-10-box2",
+          "predicted": [
+            0.7108333333333333,
+            0.28875,
+            0.7791666666666667,
+            0.301875
+          ],
+          "expected": [
+            0.7083333333333334,
+            0.28875,
+            0.78,
+            0.301875
+          ],
+          "iou": 0.9534883720930237,
+          "matched": true,
+          "words": 1
+        }
+      ],
+      "page_correct": true,
+      "quality": "acceptable_candidate",
+      "elapsed_ms": 2241,
+      "exit_code": 0,
+      "raw_sha256": "9222e1239a7756e422b60dcaf403f871c252966d02b441f62af919b3586f8898"
+    }
+  ],
+  "exit_code": 0,
+  "groups": {
+    "zh": {
+      "pages": 10,
+      "errors": 262,
+      "denominator": 1565,
+      "cer": 0.16741214057507986
+    },
+    "en": {
+      "pages": 10,
+      "errors": 534,
+      "denominator": 5270,
+      "cer": 0.10132827324478179
+    }
+  },
+  "bbox": {
+    "matched": 36,
+    "total": 40
+  },
+  "recognition_failures": 1,
+  "cleanup": true
+}

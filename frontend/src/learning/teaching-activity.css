@@ -1,0 +1,19 @@
+.teaching-activity{min-width:0}
+.account-content .teaching-activity .review-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.activity-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.account-content .activity-stats button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;text-align:left;padding:16px;justify-content:stretch}
+.activity-stats strong{font-size:28px}.activity-stats small{grid-column:1/-1}
+.activity-stats small,.activity-records small{display:block;color:var(--desk-muted);font-size:13px}
+.activity-summary,.activity-records,.activity-definition{padding:20px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--color-surface);margin-top:16px}
+.account-content .activity-summary h2,.account-content .activity-records h2{font-size:18px;margin:0 0 12px}
+.activity-summary p,.activity-definition p{line-height:1.7}.activity-outcomes{display:flex;gap:8px;flex-wrap:wrap}
+.account-content .activity-records ul{list-style:none;padding:0;margin:0}
+.account-content .activity-records li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;margin:0;border-bottom:1px solid var(--desk-rule)}
+.activity-records li>div{min-width:0;display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px 12px;align-items:center}
+.account-content .activity-records li a{display:block;margin:0;min-height:24px;overflow-wrap:anywhere}
+.activity-records li>div>small{grid-column:2}
+.activity-kind{display:block;font-size:13px;margin:0;color:var(--desk-muted)}
+.account-content .activity-records li p{margin:0;white-space:nowrap;font-size:13px;line-height:1.7;text-align:right}
+.activity-records nav{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:16px}
+.activity-definition summary{cursor:pointer}.activity-definition a{display:inline-block;min-height:32px}
+@media(max-width:650px){.account-content .teaching-activity .review-filters,.activity-stats{grid-template-columns:1fr}.account-content .activity-records li{display:block}.activity-records li>div{grid-template-columns:72px minmax(0,1fr)}.account-content .activity-records li p{margin:6px 0 0 84px;text-align:left;white-space:normal}.activity-summary,.activity-records,.activity-definition{padding:16px}}

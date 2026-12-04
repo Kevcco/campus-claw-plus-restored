@@ -1,0 +1,393 @@
+{
+  "exit_code": 1,
+  "scope": "actual default HTTPS/Firefox/input control v4; positive vector returned1 but harness mistakenly looked for nested citation; no hybrid/student/outage completion",
+  "source_unchanged": true,
+  "private_configuration_unchanged": true,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "18f74a46ee5d72e1c3996d9193f80b7b11bdde50573bf0221dc4676552b35bc7"
+  },
+  "same_round_audits": {
+    "artifacts": 7,
+    "high_critical": 0
+  },
+  "actual_calls": [
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "8180e6a507ab402a8554787d1395de99",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1299.659,
+      "prompt_tokens": 36,
+      "total_tokens": 36,
+      "provider_cost_usd": "3.6E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1298.608,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.197,
+        "connect_tls_ms": 0.563,
+        "send_ms": 7.698,
+        "headers_ms": 1087.191,
+        "body_ms": 174.142,
+        "response_bytes": 88323
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "0b45c7bb0c6d49fc880a7a74b7daedb5",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1307.42,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1306.898,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.071,
+        "connect_tls_ms": 0.376,
+        "send_ms": 6.445,
+        "headers_ms": 977.57,
+        "body_ms": 299.193,
+        "response_bytes": 88477
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "8d204449fe634423a538efadf06fcd8f",
+      "operation": "embeddings",
+      "purpose": "document",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1171.909,
+      "prompt_tokens": 33,
+      "total_tokens": 33,
+      "provider_cost_usd": "3.3E-7",
+      "budget_units": 4,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1171.332,
+        "stage": "complete",
+        "operation_budget_seconds": 8,
+        "dns_ms": 0.123,
+        "connect_tls_ms": 0.439,
+        "send_ms": 7.375,
+        "headers_ms": 1058.862,
+        "body_ms": 80.915,
+        "response_bytes": 88381
+      }
+    },
+    {
+      "event": "request_complete",
+      "service": "model-gateway",
+      "request_id": "cb1b498fd14c4b93a9ce58550864ea13",
+      "operation": "embeddings",
+      "purpose": "query",
+      "status": 200,
+      "reason": "ok",
+      "duration_ms": 1115.924,
+      "prompt_tokens": 51,
+      "total_tokens": 51,
+      "provider_cost_usd": "5.1E-7",
+      "budget_units": 6,
+      "attempt_state": "settled",
+      "model_timings": {
+        "elapsed_ms": 1115.334,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.046,
+        "connect_tls_ms": 0.391,
+        "send_ms": 6.251,
+        "headers_ms": 943.477,
+        "body_ms": 143.83,
+        "response_bytes": 88547
+      }
+    }
+  ],
+  "observations": {
+    "exit_code": 0,
+    "events": [
+      {
+        "ts": "2026-11-21T08:42:34.151776372Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "94292c1f38589b745a4dcbc1f354ac60",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 1328.915,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "below_cosine",
+        "candidate_count": 1,
+        "literal_count": 1,
+        "selected_count": 0,
+        "top1_cosine": 0.6334025249929397,
+        "top10_cosine": 0,
+        "gap": 0.6334025249929397,
+        "admission_ms": 7.745,
+        "load_ms": 4.895,
+        "model_ms": 1309.777,
+        "rank_ms": 0.036,
+        "verify_ms": 6.414,
+        "index_ms": 11.344999999999999,
+        "search_ms": 1328.915
+      },
+      {
+        "ts": "2026-11-21T08:42:44.268721378Z",
+        "level": "info",
+        "message": "semantic search evaluated",
+        "module": "semantic",
+        "request_id": "859162db1ac669f1fe88e3ec4ac0a71c",
+        "method": "GET",
+        "path": "/api/v1/document-search",
+        "status": 200,
+        "duration_ms": 1134.526,
+        "mode": "vector",
+        "outcome": "success",
+        "decision": "eligible",
+        "candidate_count": 1,
+        "literal_count": 1,
+        "selected_count": 1,
+        "top1_cosine": 0.6858626663332852,
+        "top10_cosine": 0,
+        "gap": 0.6858626663332852,
+        "admission_ms": 5.977,
+        "load_ms": 5.934,
+        "model_ms": 1118.049,
+        "rank_ms": 0.028,
+        "verify_ms": 4.507,
+        "index_ms": 10.469,
+        "search_ms": 1134.526
+      }
+    ],
+    "successful_model_queries": 2,
+    "scope": "numeric observations only; technical success is not a retrieval-quality pass"
+  },
+  "storage": {
+    "vector_artifacts": 2,
+    "settled_build_intents": 2,
+    "uncertain_build_intents": 0
+  },
+  "offline_response_review": {
+    "exit_code": 0,
+    "actual_dual_path_responses": 10,
+    "scope": "offline response shapes only; v4 browser exit1 remains1; no model calls"
+  },
+  "visual_review": {
+    "inspected": 12,
+    "completed": "two DOCX original and index states360/1440; diagnostic empty vector360/1440; failure screenshots show diagnostic empty and positive citation1440",
+    "not_reached": [
+      "hybrid",
+      "student search",
+      "other class",
+      "native200%",
+      "outage explicit keyword"
+    ]
+  },
+  "budget_before": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2830,
+    "held": 77824,
+    "breached": false,
+    "available": 19919346
+  },
+  "budget_after": {
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2850,
+    "held": 77824,
+    "breached": false,
+    "available": 19919326
+  },
+  "unknown_attempts_preserved": 7,
+  "all_owned_resources_and_tags_cleaned": true,
+  "progress": "04E33/40 C2/C3 unchecked; original v3 empty expected1 failure preserved",
+  "originals": {
+    "path": "reports/changes/04E/semantic-default-browser/v4-failure-originals.zip",
+    "sha256": "471c203fed63a023b736c570ba6196eac329cf4b6cfa9b3f6834db92770060e6",
+    "members": [
+      {
+        "path": "output/semantic-default-browser/results-v4.json",
+        "sha256": "4781ea1f664f6f1d6eea9f69462c07734db9cc275d4724bb04e06663ed0d22a3",
+        "bytes": 4507
+      },
+      {
+        "path": "output/semantic-default-browser/attempt-v4.json",
+        "sha256": "733b31f9635e95a56617d5bba53f3787316a616a3bd3971d16cef9fcbc4b009b",
+        "bytes": 126
+      },
+      {
+        "path": "output/semantic-default-browser/claim-v4.json",
+        "sha256": "7dc8ede6f3f191578ab4f8e33ad9a4febcffd18d23718c9f8a1c1be6d247d934",
+        "bytes": 170
+      },
+      {
+        "path": "output/semantic-default-browser/audits-v4.txt",
+        "sha256": "0aa3d8074690507eb66bcab1a68206dfed4ff105b9ccb5d11f8333602d2048b7",
+        "bytes": 1935
+      },
+      {
+        "path": "output/semantic-default-browser/runtime-v4.txt",
+        "sha256": "2556358b03191e194b8b0ca6c9d5f41f534b244a90bff2ec1ae48356fa88b5fa",
+        "bytes": 9556
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/backend.jsonl",
+        "sha256": "722ce1fba07ef692dc6645dfc456172d9976f8fc70a1e4b9ab7d94873a4a4b49",
+        "bytes": 15272
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-index-ready-1440.png",
+        "sha256": "38a405310089e29ddcab4bb61cdfd0e4d32059baff5a73d87d68035835b3ceab",
+        "bytes": 51814
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-index-ready-360.png",
+        "sha256": "56a1a87ba71a60213d2bceb804115bb807b40a6866d58b4e796f7710c139fbed",
+        "bytes": 43314
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-index-ready.aria.txt",
+        "sha256": "61075933613e33bd7e9ed9fc7a916766cbce42148d508aa9d972be61de73743f",
+        "bytes": 1452
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-parsed-original-1440.png",
+        "sha256": "edda8c8fee9b06cadcbf619cad2a04ef84e579946c47b100d55d94fabe379420",
+        "bytes": 42848
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-parsed-original-360.png",
+        "sha256": "bd62182ea0d8c842d36e888ca500b337d04f1a7d201a57273d4da6f64450bac4",
+        "bytes": 32542
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-parsed-original.aria.txt",
+        "sha256": "f9df3f148b11dc57fe7e4ba9823105236f7ec185daba74757bccead75e059352",
+        "bytes": 884
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-vector-1440.png",
+        "sha256": "9018df6827f43088dc2585a6eab27bdb2e226209e43aabc67683627b360043d3",
+        "bytes": 59771
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-vector-360.png",
+        "sha256": "365091b6f192280b4e1fde398561dc038cebd3b479d1dd3418f6438dad9bd745",
+        "bytes": 47227
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/diagnostic-vector.aria.txt",
+        "sha256": "bd4fcd67cedee307e67d07a4c1a990e49b95ac5f295819bc789adaef0990ae2d",
+        "bytes": 1609
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/driver.txt",
+        "sha256": "5fe36379a7ed2698cf81d3f94fa461f966e01b6b6da88352fd71e6f75951a728",
+        "bytes": 376
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/failure-0.png",
+        "sha256": "036a2bfbf2fb4d52d21c566e6d32e6b2c3e3d8e69f1907d97d81462c6d8e78f0",
+        "bytes": 59858
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/failure-1.png",
+        "sha256": "9e92e1a58b4f4de12697b4d26701f1ea3a6ba52e2d08b7da88fac178f0dbee3c",
+        "bytes": 64149
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/failure.txt",
+        "sha256": "19d1a903a62c548a9247c271f88d97145ed20386ab06f16141c523d78ce912af",
+        "bytes": 515
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/gateway.jsonl",
+        "sha256": "dc14234501fb86c47de38a51e4196de4d5628629296e6954cca5bd486a4c85cf",
+        "bytes": 8305
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/index-ready-1440.png",
+        "sha256": "975d182ac8380ecf6aac77512eeeee192bf0463e4b6f2ecb375f0faada2f5530",
+        "bytes": 50597
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/index-ready-360.png",
+        "sha256": "8ed578d444b162c1d09155d3da350721465e7101c16b94ec780183c93e2c3927",
+        "bytes": 42248
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/index-ready.aria.txt",
+        "sha256": "65118175e5a156efb28e091917020276e0612556a9a4b6e3576e5ae5a2547865",
+        "bytes": 1431
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/numeric-observations.json",
+        "sha256": "6bf2b9bf1144d2630f036b0fd26fccc7f0f9a0064fca208679c82e58f2cdf09b",
+        "bytes": 1729
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/offline-response-review.json",
+        "sha256": "449869d5598ee98259346e12bfb4f092c0d4b62496c9c34497f80daee11efb48",
+        "bytes": 143
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/parsed-original-1440.png",
+        "sha256": "2ed6eb35585c665d24e7171e40dc13b84590792deb186473a8eddce04e32db49",
+        "bytes": 38782
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/parsed-original-360.png",
+        "sha256": "980a862e12c071c45bf7a55f9351467866fae00f72eed5c9bee90b800444de89",
+        "bytes": 29877
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/parsed-original.aria.txt",
+        "sha256": "6f3844181e5984b4e413fb05a203e4909702d2a645543f3fd457ea67ab5e11da",
+        "bytes": 863
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/receipts.json",
+        "sha256": "21631cebb4c907a333de6cbe2e7314531ac6f4a5337bc5961d70319fc94bd79c",
+        "bytes": 3388
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/results.json",
+        "sha256": "f5a4ec9fedbc5a78f85e3dd77079042217cc5f0e5b2fbc52b01e25476580c78c",
+        "bytes": 14711
+      },
+      {
+        "path": "output/semantic-default-browser/campus-wiring-0c7e350a978d/storage-snapshot.json",
+        "sha256": "57a7d1fe5cb07920a61deab7362bbe0325d35c78a0930c4eaa0e9d4e70ad679c",
+        "bytes": 90
+      },
+      {
+        "path": "output/semantic-browser-citation/red.txt",
+        "sha256": "f7b6be7e187d4f6f2a98239dfd7da626e2d5d24b1ea86992e4a1af83125bba17",
+        "bytes": 2951
+      },
+      {
+        "path": "output/semantic-browser-citation/restored.txt",
+        "sha256": "8b3d155eb36c20434754e88e08bf976d6c250a4a875a52010154d860f5e68f6e",
+        "bytes": 1358
+      }
+    ]
+  }
+}

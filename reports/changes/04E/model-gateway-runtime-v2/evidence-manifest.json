@@ -1,0 +1,183 @@
+{
+  "image_id": "sha256:a44246df0dd1d4ca67277655a3661b6ff462165f6a270c2f0b7ff30a2e5ff7cf",
+  "audit": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "raw_sha256": "f68afee52676d123eba069fd55c6f37a03006b313a469f3cc26fcc3f573cf30d",
+    "coverage": "actual OS inventory; official pinned CPython runtime verified by version/image/closed file probe, not a fabricated Python package finding"
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "uid": 65532,
+    "files": [
+      "budget.py",
+      "embeddings.py",
+      "gateway_core.py",
+      "gateway_http.py",
+      "gateway_main.py",
+      "google_embeddings.py",
+      "profile-v1.json",
+      "runtime_wallet.py"
+    ],
+    "ca_sha256": "5961c0a3c65459931c023e0075c09733f09aea4ca439cb85bc4a08bb4f3f568b"
+  },
+  "effective_config": {
+    "memory": 134217728,
+    "swap": 134217728,
+    "readonly": true,
+    "network": "none",
+    "pids": 32,
+    "cpu": 1000000000,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security": [
+      "no-new-privileges"
+    ],
+    "ports": {},
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=16m"
+    }
+  },
+  "missing_config_cases": 7,
+  "stop_ms": 258,
+  "process": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "stopped": true
+  },
+  "private_values_absent": true,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "retained_local_image_tar": {
+    "path": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/image.tar",
+    "sha256": "ea2666497d78d6df525f2c25178249e49f5fe42b1e9fc6e7b6499db7a9e67154"
+  },
+  "scope": "source-input-v2准确新候选镜像/实际审计/既有预算绑定/空闲PID1及健康；无模型推理/默认激活",
+  "model_calls": 0,
+  "owner": "小张",
+  "exit_code": 0,
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/results.json",
+      "bytes": 6421,
+      "sha256": "4297791f86d378e17fdfb828bef9c6dae5f7b1387fa85140fac667caf19ff0c1"
+    },
+    {
+      "member": "scan.json",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/scan.json",
+      "bytes": 88906,
+      "sha256": "f68afee52676d123eba069fd55c6f37a03006b313a469f3cc26fcc3f573cf30d"
+    },
+    {
+      "member": "runtime-logs.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/runtime-logs.txt",
+      "bytes": 299,
+      "sha256": "bfe58b3b31d0f26b365784ab80b35d3c5ae2f0d8f65f17f6184d5edd108e03c2"
+    },
+    {
+      "member": "raw/1.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/1.txt",
+      "bytes": 1994,
+      "sha256": "9152a92cc10523a0ed2e91e3aed81bcfb88177465eda2e447a3fdcd12df63d80"
+    },
+    {
+      "member": "raw/13.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/13.txt",
+      "bytes": 65,
+      "sha256": "7325443912947485ca91bfbea8f34f3ec39b6350a9a0bad8e7df90a72f44d3cd"
+    },
+    {
+      "member": "raw/14.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/14.txt",
+      "bytes": 225,
+      "sha256": "0aa95a70e55a60d0439ab178740f728d1a585a4b9a29d71426feae9d7d8f61c3"
+    },
+    {
+      "member": "raw/15.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/15.txt",
+      "bytes": 91,
+      "sha256": "8ddd5155d569329450919594ffb0b0362fdb3b8c8c4271857aa556a43a54e16f"
+    },
+    {
+      "member": "raw/16.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/16.txt",
+      "bytes": 389,
+      "sha256": "fa4d89d5b0dc2be95eee06c4ef6d8ca27e66e3d7f0f4a7c532d2bc1093f5551b"
+    },
+    {
+      "member": "raw/2.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/2.txt",
+      "bytes": 72,
+      "sha256": "44f3d4dad0405cce72e657fad6cf84f597c5920f979e9f2a735907859c9ebbe4"
+    },
+    {
+      "member": "raw/3.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/3.txt",
+      "bytes": 319,
+      "sha256": "9d45ecb11679aa38265658be538d11730112742657aad200cdacea8dd739535a"
+    },
+    {
+      "member": "raw/4.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/4.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "raw/5.txt",
+      "origin": "output/model-gateway-runtime/campus-gateway-runtime-4812c3357795/5.txt",
+      "bytes": 653,
+      "sha256": "7ec08a123254c86a6d9d07baa0a5c4ff58461b40cf9f8270d7761f1df63ed7c2"
+    },
+    {
+      "member": "source/model-service/Dockerfile",
+      "origin": "model-service/Dockerfile",
+      "bytes": 663,
+      "sha256": "1108ed9a3be3f22fc6b35bcb11d0ebe190c052f85887ce60fbfe50dc0ff2eaee"
+    },
+    {
+      "member": "source/model-service/embeddings.py",
+      "origin": "model-service/embeddings.py",
+      "bytes": 16006,
+      "sha256": "52dc27b1026f6240426ed5c41efbb268f197cdd6450375e7b191c66f9af6d499"
+    },
+    {
+      "member": "source/model-service/gateway_core.py",
+      "origin": "model-service/gateway_core.py",
+      "bytes": 7934,
+      "sha256": "ab5c6652f3fbb06e0bd388a709fe8349b4f05b84e74f460779f56e1589a48d8b"
+    },
+    {
+      "member": "source/scripts/verify-model-gateway.mjs",
+      "origin": "scripts/verify-model-gateway.mjs",
+      "bytes": 9555,
+      "sha256": "8678b7beaff31708f6c7a830961ca537d9dddc5108ca2031aeb8caafef3dad46"
+    },
+    {
+      "member": "source/docs/contracts/semantic-v1/source-input-v2.json",
+      "origin": "docs/contracts/semantic-v1/source-input-v2.json",
+      "bytes": 2292,
+      "sha256": "9d18bff744aaa7d6d8c5b0ae0ee56bcc5d3c1a68305200d1803b728f4df8adab"
+    }
+  ],
+  "originals_sha256": "c81cda217261c6d967879b6f2d609bef616aba179f25b493114b53f376ff68ba"
+}

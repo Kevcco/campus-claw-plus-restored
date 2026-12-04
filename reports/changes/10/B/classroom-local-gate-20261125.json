@@ -1,0 +1,91 @@
+{
+  "scope": "Current local default seven-artifact gate. Classroom live evidence and designated reviews are recorded separately.",
+  "gate": {
+    "time": "2026-11-25T04:25:46.977Z",
+    "node": "v25.2.1",
+    "exitCode": 0,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 439812
+      },
+      {
+        "name": "audit",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 11092
+      },
+      {
+        "name": "secret-scan",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 114969
+      },
+      {
+        "name": "verify",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 577207
+      }
+    ],
+    "notRun": []
+  },
+  "tested_source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "82b20511fcea455e05dd5af7366d53d2057d30666b7f63878b802700f8ca13f0"
+  },
+  "storage_checks": 7,
+  "post_storage_checks": 8,
+  "runtime_stages": [
+    {
+      "name": "scripts/verify-image-audits.mjs",
+      "durationMs": 104322,
+      "exitCode": 0
+    },
+    {
+      "name": "scripts/verify-skeleton.mjs",
+      "durationMs": 271364,
+      "exitCode": 0
+    },
+    {
+      "name": "scripts/verify-identity.mjs",
+      "durationMs": 301971,
+      "exitCode": 0
+    },
+    {
+      "name": "standalone parser component and scan",
+      "durationMs": 48413,
+      "exitCode": 0
+    },
+    {
+      "name": "retained 8 artifact audit",
+      "durationMs": 31037,
+      "exitCode": 0
+    },
+    {
+      "name": "retained 8 HTTPS recovery",
+      "durationMs": 124640,
+      "exitCode": 0
+    }
+  ],
+  "checked_artifacts": 7,
+  "migration_target": 9,
+  "ddl_boundaries": 12,
+  "schema8_https_restore_ms": 36680.68,
+  "cleanup_verified": true,
+  "source_and_receipt_sha256": {
+    "output/verification/classroom-local-timing-20261125-120640/gate-results.json": "73d3eb2c1e893ccbcbe6e5307ce23cc1e39f8a0e307031f51a412a0a56e338a6",
+    "output/verification/classroom-local-timing-20261125-120640/console.log": "80425a45fae734de344ff9528787222237f646905febc5787bf31215807df755",
+    "output/service-batches/results.json": "efa381e3b4b0e5ab727bd5748a4275fb19bfe701ff9f02a58be9568ae183f8d7",
+    "output/integration-checks/results.json": "9fb20edde38a7bf7010571b5c8b396b0c1fcea4a9b186bfa1d3c3e7179e0d456",
+    "output/post-storage-checks/results.json": "162d0890e2edf9fb2742dcb11f409fea0e7501069470904b684c1b7d3bf7bdb7",
+    "scripts/verify-identity.mjs": "772b8dcc02ab6b2e0ad1b7b2460b20b8456c3933c30680809a341a498ee0d597"
+  }
+}

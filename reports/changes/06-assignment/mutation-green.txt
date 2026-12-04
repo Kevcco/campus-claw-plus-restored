@@ -1,0 +1,18 @@
+✔ AFF-SC-01/02 contracts preserve original text and 19-digit string IDs (3.8756ms)
+✔ AFF-SC-01/03 field and encoded byte boundaries fail before transport (26.6796ms)
+✔ AFF-SC-05 malformed responses, wrong resources and unknown routes are rejected (1.895ms)
+✔ AFF-SC-01/02/04 nine operations use fixed paths, methods, versions and private credentials (4.2728ms)
+✔ AFF-SC-01/05 role guards prevent any write request (1.3515ms)
+✔ AFF-SC-03 duplicate writes are blocked; uncertain submission only replays explicitly with original payload/key (0.9792ms)
+✔ AFF-SC-03/04 documented errors are sanitized, conflict codes retained as conflicts, cooldown blocks requests (4.7442ms)
+✔ AFF-SC-05 read 401 recovers once; write 401 never resends automatically (1.7383ms)
+✔ AFF-SC-05 caller cancellation and cleared context reject delayed responses (0.9089ms)
+✔ AFF-SC-04 valid state actions and invalid task semantics (0.2863ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248.867

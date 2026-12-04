@@ -1,0 +1,3739 @@
+{
+  "scope": "Real development vectors and actual Go ranker; shared query vectors, no new provider calls; not formal quality, answer accuracy or HTTP performance",
+  "complete": true,
+  "attempted_queries": 40,
+  "query_successes": 40,
+  "variants": {
+    "keyword": {
+      "recall5": 0.25,
+      "mrr10": 0.25,
+      "unanswerable_correct": 8,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": null,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    },
+    "vector": {
+      "recall5": 0.9375,
+      "mrr10": 0.9166666666666666,
+      "unanswerable_correct": 3,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": 1.253,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-shadow-p1",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-rain-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-sort-p1",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-bridge-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-rain-p2",
+            "dev-shadow-p4",
+            "dev-rain-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-bridge-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-rain-p1",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-shadow-p3",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-shadow-p1",
+            "dev-map-p2",
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-shadow-p3",
+            "dev-seed-p2",
+            "dev-seed-p1",
+            "dev-map-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [
+            "dev-library-p2",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-map-p4",
+            "dev-library-p3",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-seed-p3",
+            "dev-map-p4",
+            "dev-sort-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-rain-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-bridge-p3",
+            "dev-shadow-p3",
+            "dev-audio-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [
+            "dev-library-p4",
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-bridge-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-rain-p4",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-sort-p3",
+            "dev-rain-p1",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p2",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-rain-p4",
+            "dev-bridge-p4",
+            "dev-seed-p2",
+            "dev-library-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p4",
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-sort-p3",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-rain-p4",
+            "dev-shadow-p2",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-shadow-p1",
+            "dev-seed-p1",
+            "dev-map-p2",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-seed-p4",
+            "dev-seed-p3",
+            "dev-sort-p1",
+            "dev-seed-p2",
+            "dev-sort-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-bridge-p2",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-library-p3",
+            "dev-rain-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-sort-p4",
+            "dev-library-p4",
+            "dev-seed-p4",
+            "dev-library-p2",
+            "dev-sort-p1",
+            "dev-sort-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-rain-p3",
+            "dev-shadow-p3",
+            "dev-library-p2",
+            "dev-shadow-p2",
+            "dev-audio-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-map-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-map-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-library-p1",
+            "dev-rain-p2",
+            "dev-library-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p2",
+            "dev-shadow-p3",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-audio-p4",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-audio-p2",
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-map-p2",
+            "dev-library-p4",
+            "dev-seed-p4",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-bridge-p4",
+            "dev-rain-p3",
+            "dev-bridge-p3",
+            "dev-bridge-p2",
+            "dev-shadow-p3",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p3",
+            "dev-sort-p2",
+            "dev-bridge-p4",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p1",
+            "dev-seed-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-rain-p1",
+            "dev-rain-p3",
+            "dev-map-p2",
+            "dev-rain-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 0.3333333333333333
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-rain-p3",
+            "dev-shadow-p1",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p2",
+            "dev-rain-p1",
+            "dev-seed-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-library-p2",
+            "dev-rain-p2",
+            "dev-library-p4",
+            "dev-rain-p1",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p2",
+            "dev-map-p1",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-rain-p4",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-map-p2",
+            "dev-seed-p2",
+            "dev-map-p1"
+          ],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    },
+    "baseline": {
+      "recall5": 0.96875,
+      "mrr10": 0.9479166666666666,
+      "unanswerable_correct": 3,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": 0.77,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-shadow-p1",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-rain-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-sort-p1",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-bridge-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-rain-p2",
+            "dev-shadow-p4",
+            "dev-rain-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-bridge-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-rain-p1",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-shadow-p3",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-shadow-p1",
+            "dev-map-p2",
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-shadow-p3",
+            "dev-seed-p2",
+            "dev-seed-p1",
+            "dev-map-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [
+            "dev-library-p2",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-map-p4",
+            "dev-library-p3",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-seed-p3",
+            "dev-map-p4",
+            "dev-sort-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-rain-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-bridge-p3",
+            "dev-shadow-p3",
+            "dev-audio-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [
+            "dev-library-p4",
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-bridge-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-rain-p4",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-sort-p3",
+            "dev-rain-p1",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p2",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-rain-p4",
+            "dev-bridge-p4",
+            "dev-seed-p2",
+            "dev-library-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p4",
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-sort-p3",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-rain-p4",
+            "dev-shadow-p2",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-shadow-p1",
+            "dev-seed-p1",
+            "dev-map-p2",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-seed-p4",
+            "dev-seed-p3",
+            "dev-sort-p1",
+            "dev-seed-p2",
+            "dev-sort-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-bridge-p2",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-library-p3",
+            "dev-rain-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-sort-p4",
+            "dev-library-p4",
+            "dev-seed-p4",
+            "dev-library-p2",
+            "dev-sort-p1",
+            "dev-sort-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-rain-p3",
+            "dev-shadow-p3",
+            "dev-library-p2",
+            "dev-shadow-p2",
+            "dev-audio-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-map-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-map-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-library-p1",
+            "dev-rain-p2",
+            "dev-library-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p2",
+            "dev-shadow-p3",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-audio-p4",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-audio-p2",
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-map-p2",
+            "dev-library-p4",
+            "dev-seed-p4",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-bridge-p4",
+            "dev-rain-p3",
+            "dev-bridge-p3",
+            "dev-bridge-p2",
+            "dev-shadow-p3",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p3",
+            "dev-sort-p2",
+            "dev-bridge-p4",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p1",
+            "dev-seed-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-rain-p1",
+            "dev-rain-p3",
+            "dev-map-p2",
+            "dev-rain-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 0.3333333333333333
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-rain-p3",
+            "dev-shadow-p1",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p2",
+            "dev-rain-p1",
+            "dev-seed-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-library-p2",
+            "dev-rain-p2",
+            "dev-library-p4",
+            "dev-rain-p1",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p2",
+            "dev-map-p1",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-rain-p4",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-map-p2",
+            "dev-seed-p2",
+            "dev-map-p1"
+          ],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    },
+    "structure": {
+      "recall5": 0.9375,
+      "mrr10": 0.9375,
+      "unanswerable_correct": 3,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": 0.887,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p1",
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-shadow-p1",
+            "dev-bridge-p4",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-bridge-p1",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-sort-p1",
+            "dev-sort-p3",
+            "dev-bridge-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-bridge-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p1",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-shadow-p2",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-seed-p2",
+            "dev-shadow-p1",
+            "dev-seed-p3",
+            "dev-map-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-map-p3",
+            "dev-seed-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-shadow-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [
+            "dev-library-p2",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-map-p4",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-sort-p4",
+            "dev-sort-p3",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-rain-p2",
+            "dev-seed-p3",
+            "dev-bridge-p3",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-seed-p3",
+            "dev-seed-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-map-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-map-p3",
+            "dev-shadow-p3",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-library-p4",
+            "dev-bridge-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p1",
+            "dev-audio-p3",
+            "dev-audio-p2",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-seed-p4",
+            "dev-seed-p2",
+            "dev-sort-p3",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-shadow-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p4",
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p3",
+            "dev-sort-p3",
+            "dev-map-p2",
+            "dev-seed-p2",
+            "dev-shadow-p3",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-seed-p1",
+            "dev-map-p2",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-sort-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-map-p2",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-bridge-p2",
+            "dev-library-p4",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-map-p3",
+            "dev-shadow-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-sort-p4",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-library-p4",
+            "dev-sort-p1"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-shadow-p3",
+            "dev-audio-p4",
+            "dev-rain-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-map-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-shadow-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-map-p3",
+            "dev-map-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-library-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-seed-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p4",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-library-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-audio-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-bridge-p1",
+            "dev-bridge-p3",
+            "dev-seed-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-seed-p4",
+            "dev-bridge-p4",
+            "dev-seed-p1",
+            "dev-bridge-p1",
+            "dev-map-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-seed-p2",
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-rain-p3",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-rain-p1",
+            "dev-map-p4",
+            "dev-library-p4",
+            "dev-map-p2",
+            "dev-rain-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-seed-p4",
+            "dev-rain-p2",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-map-p2",
+            "dev-rain-p2",
+            "dev-seed-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    },
+    "bm25": {
+      "recall5": 0.9375,
+      "mrr10": 0.890625,
+      "unanswerable_correct": 3,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": 1.764,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-bridge-p1",
+            "dev-shadow-p1",
+            "dev-bridge-p4",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-sort-p1",
+            "dev-sort-p3",
+            "dev-bridge-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-audio-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-shadow-p2",
+            "dev-sort-p3",
+            "dev-library-p1",
+            "dev-audio-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-map-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-seed-p2",
+            "dev-shadow-p1",
+            "dev-seed-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-seed-p2",
+            "dev-shadow-p2",
+            "dev-bridge-p3",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-map-p1",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-seed-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p2",
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-sort-p3",
+            "dev-shadow-p2",
+            "dev-rain-p3",
+            "dev-audio-p2",
+            "dev-map-p4",
+            "dev-shadow-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 0.5
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-rain-p2",
+            "dev-seed-p3",
+            "dev-bridge-p3",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-seed-p3",
+            "dev-seed-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [
+            "dev-library-p4",
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-map-p3",
+            "dev-map-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p1",
+            "dev-audio-p3",
+            "dev-audio-p2",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-seed-p4",
+            "dev-seed-p2",
+            "dev-sort-p3",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p3",
+            "dev-audio-p4",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-shadow-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3",
+            "dev-audio-p4",
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p4",
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-seed-p2",
+            "dev-shadow-p3",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p2",
+            "dev-map-p2",
+            "dev-map-p1",
+            "dev-seed-p3",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-map-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-map-p2",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-library-p4",
+            "dev-bridge-p1",
+            "dev-bridge-p2",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-rain-p4",
+            "dev-library-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-shadow-p2",
+            "dev-sort-p4",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-library-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p1",
+            "dev-map-p4",
+            "dev-shadow-p3",
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-audio-p2",
+            "dev-seed-p2",
+            "dev-library-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-map-p3",
+            "dev-bridge-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-rain-p1",
+            "dev-shadow-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [
+            "dev-map-p4",
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-library-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-seed-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p3",
+            "dev-sort-p2",
+            "dev-sort-p4",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-library-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 0.5
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p2",
+            "dev-sort-p4",
+            "dev-sort-p1",
+            "dev-sort-p3",
+            "dev-bridge-p3",
+            "dev-library-p4",
+            "dev-library-p1",
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-shadow-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-bridge-p1",
+            "dev-bridge-p3",
+            "dev-seed-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-seed-p4",
+            "dev-bridge-p4",
+            "dev-seed-p1",
+            "dev-bridge-p1",
+            "dev-map-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-seed-p2",
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-rain-p3",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 0.5
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-rain-p1",
+            "dev-map-p4",
+            "dev-library-p4",
+            "dev-map-p2",
+            "dev-rain-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-shadow-p2",
+            "dev-rain-p2",
+            "dev-map-p1",
+            "dev-bridge-p1",
+            "dev-audio-p2",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-rain-p2",
+            "dev-library-p3",
+            "dev-audio-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-rain-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    },
+    "rerank": {
+      "recall5": 0.9375,
+      "mrr10": 0.9375,
+      "unanswerable_correct": 3,
+      "unanswerable_total": 8,
+      "queries": 40,
+      "rank_p95_ms": 1.773,
+      "rows": [
+        {
+          "id": "dev-seed-q1",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p1",
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-shadow-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q2",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p2",
+            "dev-seed-p4",
+            "dev-seed-p3",
+            "dev-seed-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-sort-p1",
+            "dev-sort-p3",
+            "dev-bridge-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q3",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p3",
+            "dev-seed-p4",
+            "dev-seed-p2",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-rain-p2",
+            "dev-map-p4",
+            "dev-bridge-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q4",
+          "status": "ok",
+          "hits": [
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-seed-p3",
+            "dev-seed-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-seed-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-rain-q1",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-map-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q2",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p2",
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-seed-p2",
+            "dev-shadow-p1",
+            "dev-seed-p3",
+            "dev-map-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q3",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p3",
+            "dev-rain-p4",
+            "dev-rain-p1",
+            "dev-rain-p2",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q4",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p3",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-rain-q5",
+          "status": "ok",
+          "hits": [
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-rain-p3",
+            "dev-rain-p1",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-seed-p1",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-shadow-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-library-q1",
+          "status": "ok",
+          "hits": [
+            "dev-library-p2",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p3",
+            "dev-map-p4",
+            "dev-shadow-p3",
+            "dev-sort-p3",
+            "dev-map-p3",
+            "dev-sort-p4",
+            "dev-bridge-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q2",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-shadow-p3",
+            "dev-bridge-p4",
+            "dev-rain-p2",
+            "dev-seed-p3",
+            "dev-bridge-p3",
+            "dev-seed-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q3",
+          "status": "ok",
+          "hits": [
+            "dev-library-p3",
+            "dev-library-p1",
+            "dev-library-p4",
+            "dev-library-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-seed-p3",
+            "dev-seed-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q4",
+          "status": "ok",
+          "hits": [
+            "dev-library-p4",
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-map-p3",
+            "dev-map-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-shadow-p3",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-library-q5",
+          "status": "ok",
+          "hits": [
+            "dev-library-p1",
+            "dev-library-p3",
+            "dev-library-p2",
+            "dev-library-p4",
+            "dev-bridge-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-audio-q1",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p1",
+            "dev-audio-p3",
+            "dev-audio-p2",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-seed-p4",
+            "dev-seed-p2",
+            "dev-sort-p3",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q2",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p2",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-shadow-p1",
+            "dev-seed-p2",
+            "dev-seed-p3",
+            "dev-shadow-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q3",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p3",
+            "dev-audio-p1",
+            "dev-audio-p4",
+            "dev-audio-p2",
+            "dev-bridge-p4",
+            "dev-shadow-p4",
+            "dev-seed-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q4",
+          "status": "ok",
+          "hits": [
+            "dev-audio-p4",
+            "dev-audio-p1",
+            "dev-audio-p2",
+            "dev-audio-p3",
+            "dev-map-p2",
+            "dev-sort-p3",
+            "dev-seed-p2",
+            "dev-shadow-p3",
+            "dev-sort-p4",
+            "dev-bridge-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-audio-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-bridge-q1",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-seed-p1",
+            "dev-map-p2",
+            "dev-shadow-p1",
+            "dev-map-p4",
+            "dev-seed-p4",
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q2",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-map-p2",
+            "dev-sort-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q3",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p3",
+            "dev-bridge-p4",
+            "dev-bridge-p1",
+            "dev-bridge-p2",
+            "dev-library-p4",
+            "dev-shadow-p3",
+            "dev-seed-p4",
+            "dev-audio-p4",
+            "dev-rain-p4",
+            "dev-map-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-bridge-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-bridge-q5",
+          "status": "ok",
+          "hits": [
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-bridge-p2",
+            "dev-bridge-p3",
+            "dev-sort-p4",
+            "dev-seed-p1",
+            "dev-seed-p4",
+            "dev-map-p4",
+            "dev-library-p4",
+            "dev-sort-p1"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-map-q1",
+          "status": "ok",
+          "hits": [
+            "dev-map-p3",
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-library-p4",
+            "dev-shadow-p3",
+            "dev-rain-p3",
+            "dev-audio-p4",
+            "dev-shadow-p4",
+            "dev-shadow-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q2",
+          "status": "ok",
+          "hits": [
+            "dev-map-p2",
+            "dev-map-p4",
+            "dev-map-p1",
+            "dev-map-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-shadow-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q3",
+          "status": "ok",
+          "hits": [
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q4",
+          "status": "ok",
+          "hits": [
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-map-p3",
+            "dev-map-p1",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-library-p4",
+            "dev-bridge-p1",
+            "dev-rain-p1",
+            "dev-seed-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-map-q5",
+          "status": "ok",
+          "hits": [],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-sort-q1",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p4",
+            "dev-audio-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-bridge-p4",
+            "dev-bridge-p3",
+            "dev-library-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q2",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-bridge-p3",
+            "dev-bridge-p1",
+            "dev-bridge-p4",
+            "dev-shadow-p3",
+            "dev-map-p2",
+            "dev-audio-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q3",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-sort-p4",
+            "dev-bridge-p4",
+            "dev-map-p2",
+            "dev-bridge-p1",
+            "dev-bridge-p3",
+            "dev-seed-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-sort-q4",
+          "status": "ok",
+          "hits": [],
+          "recall5": 0.0,
+          "mrr10": 0
+        },
+        {
+          "id": "dev-sort-q5",
+          "status": "ok",
+          "hits": [
+            "dev-sort-p1",
+            "dev-sort-p4",
+            "dev-sort-p2",
+            "dev-sort-p3",
+            "dev-seed-p4",
+            "dev-bridge-p4",
+            "dev-seed-p1",
+            "dev-bridge-p1",
+            "dev-map-p4",
+            "dev-bridge-p2"
+          ],
+          "recall5": null,
+          "mrr10": null
+        },
+        {
+          "id": "dev-shadow-q1",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p1",
+            "dev-shadow-p2",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-map-p4",
+            "dev-map-p2",
+            "dev-rain-p2",
+            "dev-rain-p1",
+            "dev-seed-p2",
+            "dev-rain-p3"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q2",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p3",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p2",
+            "dev-rain-p3",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p4",
+            "dev-sort-p4"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q3",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p2",
+            "dev-shadow-p1",
+            "dev-shadow-p4",
+            "dev-shadow-p3",
+            "dev-map-p3",
+            "dev-rain-p1",
+            "dev-map-p4",
+            "dev-library-p4",
+            "dev-map-p2",
+            "dev-rain-p2"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q4",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-rain-p2",
+            "dev-seed-p4",
+            "dev-map-p1"
+          ],
+          "recall5": 1.0,
+          "mrr10": 1.0
+        },
+        {
+          "id": "dev-shadow-q5",
+          "status": "ok",
+          "hits": [
+            "dev-shadow-p4",
+            "dev-shadow-p1",
+            "dev-shadow-p3",
+            "dev-shadow-p2",
+            "dev-map-p4",
+            "dev-rain-p2",
+            "dev-seed-p2",
+            "dev-rain-p4",
+            "dev-map-p2",
+            "dev-seed-p4"
+          ],
+          "recall5": null,
+          "mrr10": null
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "binary_sha256": "7e2260a9bf4d64abbbd96f99642bd0cf89b4743259e223009629c0f222631298",
+  "gateway_query_p95_ms": 2890.191,
+  "confirmed_cost_units": 401,
+  "additional_unknown_units": 0,
+  "candidate_selected": null,
+  "paired_intervals": {
+    "structure": [
+      {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.03125,
+        "lower95": -0.09375,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.010416666666666664,
+        "lower95": -0.09375,
+        "upper95": 0.0625,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    ],
+    "bm25": [
+      {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.03125,
+        "lower95": -0.09375,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.057291666666666664,
+        "lower95": -0.15104166666666666,
+        "upper95": 0.03125000000000001,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    ],
+    "rerank": [
+      {
+        "metric": "effective_recall",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.03125,
+        "lower95": -0.09375,
+        "upper95": 0.0,
+        "resamples": 2000,
+        "seed": 20261201
+      },
+      {
+        "metric": "mrr",
+        "population": "answerable",
+        "pairs": 32,
+        "mean_delta": -0.010416666666666664,
+        "lower95": -0.09375,
+        "upper95": 0.0625,
+        "resamples": 2000,
+        "seed": 20261201
+      }
+    ]
+  },
+  "decision": "Retain baseline; none of three development candidates qualifies. Formal questions not sent."
+}

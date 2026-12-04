@@ -1,0 +1,135 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI结果核对",
+    "version": "1.0.0"
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "paths": {
+    "/api/v1/learning-workspace/{conversation}/{turn}/evidence-review": {
+      "get": {
+        "operationId": "readEvidenceReview",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "conversation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          },
+          {
+            "name": "turn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "本人授权范围内的只读核对；不调用模型或修改成绩",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/EvidenceReview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不合法"
+          },
+          "401": {
+            "description": "会话无效"
+          },
+          "403": {
+            "description": "角色不允许"
+          },
+          "404": {
+            "description": "不存在或未授权"
+          },
+          "409": {
+            "description": "当前状态无法核对"
+          },
+          "503": {
+            "description": "读取不可用"
+          },
+          "504": {
+            "description": "请求超时"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission}/grading-reliability": {
+      "get": {
+        "operationId": "readGradingReview",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "本人授权范围内的只读核对；不调用模型或修改成绩",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schema.json#/$defs/GradingReview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不合法"
+          },
+          "401": {
+            "description": "会话无效"
+          },
+          "403": {
+            "description": "角色不允许"
+          },
+          "404": {
+            "description": "不存在或未授权"
+          },
+          "409": {
+            "description": "当前状态无法核对"
+          },
+          "503": {
+            "description": "读取不可用"
+          },
+          "504": {
+            "description": "请求超时"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

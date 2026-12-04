@@ -6,6 +6,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runSequence, acquireLock } from './gate-runner.mjs'
 import { isolateCompose } from './verification-resources.mjs'
+import {gateLimits} from './gate-limits.mjs'
+
+test('P0 approved whole-gate waits change only check and verify; limit drift refuses',()=>{
+  const contract=JSON.parse(readFileSync('docs/contracts/gate-wait-v2.json'))
+  assert.deepEqual(gateLimits(contract),{check:900000,audit:180000,'secret-scan':300000,verify:900000})
+  for(const field of ['limits_ms','previous_limits_ms'])for(const name of Object.keys(contract[field])) {
+    const bad=structuredClone(contract);bad[field][name]++;assert.throws(()=>gateLimits(bad))
+  }
+})
 
 const names = ['check', 'audit', 'secret-scan', 'verify']
 const step = (name, source = '', timeoutMs = 5000) => ({ name, command: process.execPath, args: ['-e', source], timeoutMs })
@@ -105,6 +114,10 @@ test('DO-SC-03/06 Make remains a thin npm wrapper, stable CI delegates complete 
   assert.match(ci, /run: npm ci/)
   assert.match(ci, /run: npm run setup/)
   assert.match(ci, /make gate/)
+  const jobMinutes=Number(ci.match(/timeout-minutes: (\d+)/)?.[1])
+  const stageLimits=JSON.parse(readFileSync('docs/contracts/gate-wait-v2.json')).limits_ms
+  assert.ok(jobMinutes*60000>=Object.values(stageLimits).reduce((sum,ms)=>sum+ms,0)+180000,'CI must leave time for every approved stage and setup')
+  assert.ok(jobMinutes<=45,'CI keeps a bounded overall job deadline')
   assert.doesNotMatch(ci, /continue-on-error|paths-ignore|\n\s+paths:/)
 })
 

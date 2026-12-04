@@ -1,0 +1,217 @@
+// Package runtimeapp assembles the default identity/TXT/task HTTP application
+// with six authorized document operations and an independent private worker.
+// It never performs DDL; parsing stays outside public HTTP/SQL transactions.
+package runtimeapp
+
+import (
+	"context"
+	"encoding/base64"
+	"encoding/hex"
+	"log/slog"
+	"net/http"
+	"sync"
+	"time"
+
+	"github.com/zwh9616/campus-claw-plus/backend/internal/config"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/documentparser"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/documentqueue"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/documents"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/httpserver"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/identityapp"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/materials"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/ocrreview"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/privateocr"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/semantic"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/semanticclient"
+)
+
+func New(ctx context.Context, lookup func(string) (string, bool), logger *slog.Logger) (http.Handler, func() error, error) {
+	return assemble(ctx, lookup, logger, true, true)
+}
+
+// NewOCR assembles the exact Target8 B candidate without performing DDL or
+// changing the default CLI. Atomic default activation is verified separately.
+func NewOCR(ctx context.Context, lookup func(string) (string, bool), logger *slog.Logger) (http.Handler, func() error, error) {
+	return assemble(ctx, lookup, logger, true, false)
+}
+
+// NewSemantic requires exact schema9 and the two backend gateway keys, like
+// the default constructor. Neither constructor upgrades a database.
+func NewSemantic(ctx context.Context, lookup func(string) (string, bool), logger *slog.Logger) (http.Handler, func() error, error) {
+	return assemble(ctx, lookup, logger, true, true)
+}
+
+func assemble(ctx context.Context, lookup func(string) (string, bool), logger *slog.Logger, withOCR, withSemantic bool) (http.Handler, func() error, error) {
+	cfg, e := config.ReadDocumentParser(lookup)
+	if e != nil {
+		return nil, nil, e
+	}
+	var ocr *privateocr.Client
+	var ocrToken string
+	if withOCR {
+		ocrCfg, err := config.ReadOCR(lookup)
+		if err != nil {
+			return nil, nil, err
+		}
+		if ocrCfg.Token == cfg.Token {
+			return nil, nil, privateocr.ErrConfig
+		}
+		ocr, e = privateocr.New(ocrCfg.URL, ocrCfg.Token)
+		if e != nil {
+			return nil, nil, e
+		}
+		ocrToken = ocrCfg.Token
+	}
+	var semanticCfg config.Semantic
+	if withSemantic {
+		semanticCfg, e = config.ReadSemantic(lookup)
+		if e == nil {
+			parserKey, _ := base64.RawURLEncoding.Strict().DecodeString(cfg.Token)
+			ocrKey, _ := base64.RawURLEncoding.Strict().DecodeString(ocrToken)
+			if semanticCfg.Token == hex.EncodeToString(parserKey) || semanticCfg.Token == hex.EncodeToString(ocrKey) {
+				e = semanticclient.ErrConfig
+			}
+		}
+		if e != nil {
+			if ocr != nil {
+				ocr.Close()
+			}
+			return nil, nil, e
+		}
+	}
+	client, e := documentparser.New(cfg.URL, cfg.Token)
+	if e != nil {
+		if ocr != nil {
+			ocr.Close()
+		}
+		return nil, nil, e
+	}
+	var model *semanticclient.Client
+	if withSemantic {
+		model, e = semanticclient.New(semanticCfg.URL, semanticCfg.Token)
+		if e != nil {
+			client.Close()
+			if ocr != nil {
+				ocr.Close()
+			}
+			return nil, nil, e
+		}
+	}
+	limiter := materials.NewLimiter(nil)
+	identityAssembly := identityapp.Assemble
+	if withOCR {
+		identityAssembly = identityapp.AssembleOCR
+	}
+	if withSemantic {
+		identityAssembly = identityapp.AssembleSemantic
+	}
+	handler, repo, auth, e := identityAssembly(ctx, lookup, logger, limiter)
+	if e != nil {
+		client.Close()
+		if ocr != nil {
+			ocr.Close()
+		}
+		if model != nil {
+			model.Close()
+		}
+		return nil, nil, e
+	}
+	origin, _ := lookup("AUTH_TRUSTED_ORIGIN")
+	handler = httpserver.DocumentsHandler(logger, auth, &documents.Service{Repo: repo, Healthy: client.Healthy, ImageOriginals: withOCR}, origin, limiter, handler)
+	if withOCR {
+		handler = httpserver.OCRHandler(logger, auth, &ocrreview.Store{DB: repo.DB, SemanticIndex: withSemantic}, origin, limiter, handler)
+	}
+	if withSemantic {
+		handler = httpserver.SemanticHandler(logger, auth, &semantic.SearchService{Repo: repo, Model: model}, repo, origin, limiter, handler)
+	}
+	workerCtx, cancel := context.WithCancel(ctx)
+	done := make(chan struct{})
+	ocrDone := make(chan struct{})
+	semanticDone := make(chan struct{})
+	if withSemantic {
+		go func() { defer close(semanticDone); (&semantic.Builder{Repo: repo, Model: model}).Run(workerCtx) }()
+	} else {
+		close(semanticDone)
+	}
+	if withOCR {
+		go func() {
+			defer close(ocrDone)
+			supervise(workerCtx, logger, "ocr_worker", func(ctx context.Context) error {
+				return (&ocrreview.Store{DB: repo.DB, SemanticIndex: withSemantic}).RunOCR(ctx, ocr.Recognize)
+			})
+		}()
+	} else {
+		close(ocrDone)
+	}
+	queue := &documentqueue.Store{DB: repo.DB, SemanticIndex: withSemantic}
+	parse := func(ctx context.Context, format string, data []byte) documentqueue.Result {
+		r := client.Parse(ctx, format, data)
+		locations := make([]documentqueue.Location, len(r.Locations))
+		for i, p := range r.Locations {
+			locations[i] = documentqueue.Location{Kind: p.Kind, Unit: p.Unit, Start: p.Start, End: p.End}
+		}
+		return documentqueue.Result{Status: r.Status, Body: r.Body, Failure: r.FailureReason, Pages: r.SourcePages, Locations: locations}
+	}
+	// No parser health RPC on startup or on old reads. Database failures are
+	// supervised independently; they do not silently disable the worker forever
+	// or stop identity/TXT HTTP. Every restart retains durable lease authority.
+	go func() {
+		defer close(done)
+		for {
+			if workerCtx.Err() != nil {
+				return
+			}
+			err := queue.Run(workerCtx, parse)
+			if workerCtx.Err() != nil {
+				return
+			}
+			if err != nil {
+				logger.Warn("document worker interrupted; retrying", "module", "document_worker", "request_id", nil)
+			}
+			timer := time.NewTimer(time.Second)
+			select {
+			case <-workerCtx.Done():
+				timer.Stop()
+				return
+			case <-timer.C:
+			}
+		}
+	}()
+	var once sync.Once
+	var closeError error
+	closeApp := func() error {
+		once.Do(func() {
+			cancel()
+			client.Close()
+			if ocr != nil {
+				ocr.Close()
+			}
+			if model != nil {
+				model.Close()
+			}
+			<-done
+			<-ocrDone
+			<-semanticDone
+			closeError = repo.DB.Close()
+		})
+		return closeError
+	}
+	return handler, closeApp, nil
+}
+
+// supervise keeps an independent durable worker alive across database outages;
+// neither an RPC health dependency nor failure details enter public health/logs.
+func supervise(ctx context.Context, logger *slog.Logger, module string, run func(context.Context) error) {
+	for ctx.Err() == nil {
+		if run(ctx) != nil && ctx.Err() == nil {
+			logger.Warn("worker interrupted; retrying", "module", module, "request_id", nil)
+		}
+		timer := time.NewTimer(time.Second)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return
+		case <-timer.C:
+		}
+	}
+}

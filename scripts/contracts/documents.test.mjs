@@ -12,10 +12,10 @@ const upload=a=>a.paths['/api/v1/documents'].post
 const search=a=>a.paths['/api/v1/document-search'].get
 function rejects(mutate){const a=copy(api);mutate(a);assert.throws(()=>validateOperationBoundary(a,register))}
 
-test('DI-SC-01/25 exactly six approved Document operations activate28 current without OCR/vector runtime',()=>{
+test('DI-SC-01/25 six compatible Document and seven OCR operations activate37 current with exact semantic modes',()=>{
  validateOperationBoundary(api,register)
- assert.equal(register.operations.filter(x=>x.status==='current').length,28)
- assert.equal(register.operations.filter(x=>x.owner==='04E'&&x.status==='current').length,6)
+ assert.equal(register.operations.filter(x=>x.status==='current').length,37)
+ assert.equal(register.operations.filter(x=>x.owner==='04E'&&x.status==='current').length,15)
  for(const mutate of [a=>upload(a)['x-contract-status']='frozen',a=>upload(a)['x-owner-change']='04',a=>delete a.paths['/api/v1/document-search'],a=>a.paths['/api/v1/documents'].delete=copy(upload(a)),a=>a.paths['/api/v1/ocr']={post:copy(upload(a))}])rejects(mutate)
  for(const mutate of [r=>r.operations.find(x=>x.owner==='04E').status='frozen',r=>r.operations.find(x=>x.owner==='04E').introduced_by='openspec/changes/unknown']){const r=copy(register);mutate(r);assert.throws(()=>validateOperationBoundary(api,r))}
 })

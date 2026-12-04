@@ -1,0 +1,237 @@
+{
+  "owner": "小张",
+  "scope": "DI-SC-03/04/06/14格式导入修复及真实原组件；非完整gate或五项完成",
+  "exit_code": 0,
+  "component_run": "campus-di-aa367bdd51e3",
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "cac42c74f87c96d7d76b71f9e9c089ffa5ad2469640738996e437cc948a9297e"
+  },
+  "tests": {
+    "groups": 8,
+    "clear_documents": 40,
+    "negative_classes": 25,
+    "max_cer": 0,
+    "max_document_ms": 5631,
+    "raw_sha256": "7482bd16f340b19724abb2449b482dda1bdf3392574a2c8acd54a73a714ced19"
+  },
+  "format_imports": {
+    "exit_code": 0,
+    "groups": 3,
+    "scope": "real isolated format imports and PDF mapping"
+  },
+  "full_gate": "pending",
+  "archive": {
+    "file": "originals.zip",
+    "bytes": 52075,
+    "sha256": "a82b5bdbaf9e39b5319dcff8e85b33e53290be2ad6d315a49e9b99177a86b1b9",
+    "entries": [
+      {
+        "path": "baseline/core.py",
+        "bytes": 11714,
+        "sha256": "20b21f7f5e56bc73bc9630b33ef64c4614d60a650e54e60918cf047e67034267"
+      },
+      {
+        "path": "docs/contracts/document-lazy-pdf.json",
+        "bytes": 1497,
+        "sha256": "a33f093050f35cc24c518858d36981a55272ad64efcb833eae6ee624b6654e87"
+      },
+      {
+        "path": "document-parser/core.py",
+        "bytes": 12015,
+        "sha256": "614e91863268d84c3a2290a5c0fe58823460bcc9b93affde5f1965bb3a27fae7"
+      },
+      {
+        "path": "document-parser/test_lazy_pdf.py",
+        "bytes": 2868,
+        "sha256": "a51a207152e6936e34267810f5f5d3d7ac3dc60202f72e99d5189dc93f474aa8"
+      },
+      {
+        "path": "output/document-parser/check/results.json",
+        "bytes": 41523,
+        "sha256": "060b4b666c6beee391e6b384ac74ffd279ef0a976bba8e5e0f7fd8e428d38a5e"
+      },
+      {
+        "path": "output/document-parser/check/tests.json",
+        "bytes": 7144,
+        "sha256": "7482bd16f340b19724abb2449b482dda1bdf3392574a2c8acd54a73a714ced19"
+      },
+      {
+        "path": "output/verification/compare-lazy-pdf.mjs",
+        "bytes": 3969,
+        "sha256": "46573eafbab13c22eab52d9ed65f13cc907f28088f26e328a09c5e14f38fce4a"
+      },
+      {
+        "path": "output/verification/docx-import-profile/imports.txt",
+        "bytes": 13400,
+        "sha256": "f4c79b4271268a7f059ec532fdfdf807f6635fedb0f37d2719a29799a5f4c14e"
+      },
+      {
+        "path": "output/verification/docx-import-profile/profile.txt",
+        "bytes": 4509,
+        "sha256": "b3e2593b416ca350561aeb04b54e3680bf645ada4893e7ba8ebfd5f4c03bdafb"
+      },
+      {
+        "path": "output/verification/docx-import-profile/profile_worker.py",
+        "bytes": 979,
+        "sha256": "7c7784eef6fd3d2fc74ca845b5140b198f6a41d19684059947dba2e2fa0e3833"
+      },
+      {
+        "path": "output/verification/docx-import-profile/results.json",
+        "bytes": 7336,
+        "sha256": "5ad80e0460ccb3fde7602f341aa3e855142a36a37019b14edcf7fca73a72d1f6"
+      },
+      {
+        "path": "output/verification/lazy-pdf-baseline-red.txt",
+        "bytes": 4794,
+        "sha256": "12271bf8d040585e389c7e17b68d4e1816d5eae08aa44fe3cdb79de4a488dd53"
+      },
+      {
+        "path": "output/verification/lazy-pdf/baseline-docx.json",
+        "bytes": 368,
+        "sha256": "870489e85c24bb01434e251bbd85aa5888d13604a0ffa779b7c55e3e30c9f872"
+      },
+      {
+        "path": "output/verification/lazy-pdf/baseline-docx.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/lazy-pdf/baseline-pdf.json",
+        "bytes": 281,
+        "sha256": "9ecd4ef032cf84acffa3b341057e416a7801dbf5a3c1e91341e48a4c50f93eb7"
+      },
+      {
+        "path": "output/verification/lazy-pdf/baseline-pdf.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/lazy-pdf/build.txt",
+        "bytes": 2243,
+        "sha256": "29e52a7ca33e13ff04b2729d121bcb5a10b12ff829e23cbeab78a39aba4d8771"
+      },
+      {
+        "path": "output/verification/lazy-pdf/candidate-docx.json",
+        "bytes": 368,
+        "sha256": "870489e85c24bb01434e251bbd85aa5888d13604a0ffa779b7c55e3e30c9f872"
+      },
+      {
+        "path": "output/verification/lazy-pdf/candidate-docx.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/lazy-pdf/candidate-pdf.json",
+        "bytes": 281,
+        "sha256": "9ecd4ef032cf84acffa3b341057e416a7801dbf5a3c1e91341e48a4c50f93eb7"
+      },
+      {
+        "path": "output/verification/lazy-pdf/candidate-pdf.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "output/verification/lazy-pdf/compare-driver.txt",
+        "bytes": 1785,
+        "sha256": "141b9c73c06f9bdc66b12954149a1835db3a1070d2e8fc213fa30a62aa3d06fc"
+      },
+      {
+        "path": "output/verification/lazy-pdf/comparison.json",
+        "bytes": 2185,
+        "sha256": "867249b748c7f2b3c78be3d65b438feb90ffa941ee35b2b71c162668b4661f42"
+      },
+      {
+        "path": "output/verification/lazy-pdf/component.txt",
+        "bytes": 374,
+        "sha256": "6a9917ed2bc24fe1e7a74c15112b584c4a2b9dff51f2879bd8370d332b2747f9"
+      },
+      {
+        "path": "output/verification/lazy-pdf/foundation.txt",
+        "bytes": 216,
+        "sha256": "00b2d7e434e06d1c96a5dabdcb98cff55579254a86c00a665da855c13fe8e5f5"
+      },
+      {
+        "path": "output/verification/lazy-pdf/green.txt",
+        "bytes": 566,
+        "sha256": "81501e4b155e45f02e6f6f418edd7763d59f9a0d6bcbfb0efccbd34693a6eefb"
+      },
+      {
+        "path": "output/verification/lazy-pdf/image-id.txt",
+        "bytes": 72,
+        "sha256": "c0b7900c1ecd5731d8a61dd3c37deca0d754c6107c59d4d729df094289693403"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation-driver.txt",
+        "bytes": 832,
+        "sha256": "d327cae3fdc8b025b1f2de4536b00daacc763af1082dc984ec24c64ab852a734"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/build-mutant.txt",
+        "bytes": 2304,
+        "sha256": "2086ca56b3b91c47990806bbb46ae96cde46655fe92d8f45fa39727ba3e78602"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/build-restored.txt",
+        "bytes": 2293,
+        "sha256": "cd4a1105dce233aac6cc6980c84c9f49bec6262cbe333f31d50a0341610154bc"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/green.txt",
+        "bytes": 557,
+        "sha256": "8524484a226dd561510d8ec6ad4756c45c7360b3ca6a85f89ef66850a97e37ba"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/mutant-image.txt",
+        "bytes": 72,
+        "sha256": "6fd5a3e50f8f8e03924c0f36be2040df29d782ff2b51e87dc9cb2d3756b5dd27"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/red.txt",
+        "bytes": 4705,
+        "sha256": "74610d0e2458dc6cc91ae020521fe9c3e05403dfb8407173c63f2b3d47445e27"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/restored-image.txt",
+        "bytes": 72,
+        "sha256": "c569153472c8e65abd223f07b36509efd2c2739e249a30aa740c7a1d58d9f732"
+      },
+      {
+        "path": "output/verification/lazy-pdf/mutation/results.json",
+        "bytes": 1124,
+        "sha256": "7944cc64eaf12fa765a2f55e15bf54efff54fcecc0449b524f8b6b32d74bbece"
+      },
+      {
+        "path": "output/verification/lazy-pdf/orchestration-tests.txt",
+        "bytes": 2154,
+        "sha256": "78b5c978bde19b128cca8d0142e4a347aa7181001a911faf54c4ec24c17d5874"
+      },
+      {
+        "path": "output/verification/lazy-pdf/profile-candidate.txt",
+        "bytes": 4337,
+        "sha256": "b7edf1f0703dc65db1de07f636a90a151dc1880c62f8128c1602d8cc5d7ef05e"
+      },
+      {
+        "path": "output/verification/mutate-lazy-pdf.mjs",
+        "bytes": 2734,
+        "sha256": "3b3b5c126809f9941402a0c313e1826e0985984201047474b4906c31cd67c0e1"
+      },
+      {
+        "path": "output/verification/profile-docx-imports.mjs",
+        "bytes": 4031,
+        "sha256": "fdfd660a7c0449f656bac81cfb4c962215c62a7829e337d29f3f2a6b9d4f0fb7"
+      },
+      {
+        "path": "scripts/check-document-parser.mjs",
+        "bytes": 12469,
+        "sha256": "8c01e9547252d1a26ec249046870f6b512c63671d1e75700a218f537cd44a263"
+      },
+      {
+        "path": "scripts/verify-service-batches.mjs",
+        "bytes": 5463,
+        "sha256": "9faf40d992bed7ac7fb24fb25e7870a05a25925dc49480aecbc5e31e2ecff1b5"
+      }
+    ]
+  }
+}

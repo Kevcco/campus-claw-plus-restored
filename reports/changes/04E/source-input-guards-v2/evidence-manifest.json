@@ -1,0 +1,191 @@
+{
+  "scope": "source-input-v2后续准确阶段证据：各22双系统，14份分别保留的实际HTTP双路径；Go9RPC/19domain及价格/长度保护",
+  "model_calls": 0,
+  "phase_retention": "windows/linux各7实际响应按阶段保留且逐份双路径校验；不以随后恢复阶段覆盖的JSON代先前验证输出",
+  "guards": "gateway auth and17185 input /Go price and input each red1/restored0",
+  "owner": "小张",
+  "exit_code": 0,
+  "members": [
+    {
+      "member": "results.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/results.json",
+      "bytes": 6572,
+      "sha256": "79d1405acc239c8c92574f24e2c3c916821f55085ca0b9bdc0cd8d60a103a897"
+    },
+    {
+      "member": "windows.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/windows.txt",
+      "bytes": 3178,
+      "sha256": "6c0d70ea918359c29bbefd88ccb796e4e2605b808061243349cbb7eba7c6ede6"
+    },
+    {
+      "member": "linux.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/linux.txt",
+      "bytes": 3151,
+      "sha256": "99fdabcb3ec512f61a775b38d6ba681dc90f032dadb53fc3b7b073bb939ae66d"
+    },
+    {
+      "member": "auth-red.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/auth-red.txt",
+      "bytes": 3703,
+      "sha256": "aec84f6cfb02cb6b787c9f93bebcf41f3cb38a4b6e7982aa29d327898f1c10db"
+    },
+    {
+      "member": "auth-restored.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/auth-restored.txt",
+      "bytes": 3151,
+      "sha256": "a74dfb6b4fa71c595afb56d60747c701dfecf3c2d5d50df2c8d0199f79abd9e0"
+    },
+    {
+      "member": "source-input-red.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/source-input-red.txt",
+      "bytes": 4463,
+      "sha256": "790d98975809e5732edbc0e8ffe2c2d246cac2b6f73085577cb64d102b0adc73"
+    },
+    {
+      "member": "source-input-restored.txt",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/source-input-restored.txt",
+      "bytes": 3151,
+      "sha256": "e4c1b161ca38f444f3f3ff8ca4831bfcc6b4688e5ca3fb177f33e60948e2aaba"
+    },
+    {
+      "member": "executed-source/model-service/gateway_core.py",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/model-service/gateway_core.py",
+      "bytes": 7934,
+      "sha256": "ab5c6652f3fbb06e0bd388a709fe8349b4f05b84e74f460779f56e1589a48d8b"
+    },
+    {
+      "member": "executed-source/model-service/embeddings.py",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/model-service/embeddings.py",
+      "bytes": 16006,
+      "sha256": "52dc27b1026f6240426ed5c41efbb268f197cdd6450375e7b191c66f9af6d499"
+    },
+    {
+      "member": "executed-source/model-service/test_runtime_source_inputs.py",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/model-service/test_runtime_source_inputs.py",
+      "bytes": 3411,
+      "sha256": "f4c95b6556d8f6787270e0732f02a9168adf274e9692f5ad4c2651bb108399df"
+    },
+    {
+      "member": "executed-source/scripts/check-model-gateway.mjs",
+      "origin": "scripts/check-model-gateway.mjs",
+      "bytes": 4906,
+      "sha256": "b3af9e6fea51e722cf32fd54c08d02c42a7c5888b741ad1d713554e93b3eab44"
+    },
+    {
+      "member": "executed-source/scripts/check-semantic-client.mjs",
+      "origin": "scripts/check-semantic-client.mjs",
+      "bytes": 3074,
+      "sha256": "57d1255b170b9aea4f92948cf3dbd7cded4693d4a3847f88caba7b423c807d13"
+    },
+    {
+      "member": "actual-http/windows/runTest.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/windows/runTest.json",
+      "bytes": 74441,
+      "sha256": "6a32414696083fddbd7446bd8d699458769ff391664c2e57eac84aea1d782517"
+    },
+    {
+      "member": "actual-http/windows/test_absolute_slow_header_deadline_no_provider.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/windows/test_absolute_slow_header_deadline_no_provider.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "member": "actual-http/windows/test_auth_before_json_and_no_paid_probe.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/windows/test_auth_before_json_and_no_paid_probe.json",
+      "bytes": 589,
+      "sha256": "8f2c8894b86877b3196de04e568166cdf65475747e83d76ef5b6fd3c88a6f466"
+    },
+    {
+      "member": "actual-http/windows/test_duplicate_auth_or_length_and_chunked_rejected.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/windows/test_duplicate_auth_or_length_and_chunked_rejected.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "member": "actual-http/windows/test_real_http_exact_response_and_closed_route.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/windows/test_real_http_exact_response_and_closed_route.json",
+      "bytes": 23182,
+      "sha256": "979635a76bb6cf57cfe59b1a6465dff28c94abb0258e0098a366dff35ff1d8d4"
+    },
+    {
+      "member": "actual-http/linux/runTest.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/linux/runTest.json",
+      "bytes": 74441,
+      "sha256": "6a32414696083fddbd7446bd8d699458769ff391664c2e57eac84aea1d782517"
+    },
+    {
+      "member": "actual-http/linux/test_absolute_slow_header_deadline_no_provider.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/linux/test_absolute_slow_header_deadline_no_provider.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "member": "actual-http/linux/test_auth_before_json_and_no_paid_probe.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/linux/test_auth_before_json_and_no_paid_probe.json",
+      "bytes": 589,
+      "sha256": "8f2c8894b86877b3196de04e568166cdf65475747e83d76ef5b6fd3c88a6f466"
+    },
+    {
+      "member": "actual-http/linux/test_duplicate_auth_or_length_and_chunked_rejected.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/linux/test_duplicate_auth_or_length_and_chunked_rejected.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "member": "actual-http/linux/test_real_http_exact_response_and_closed_route.json",
+      "origin": "output/model-gateway-component/campus-model-gateway-01f0d3a72b0e/evidence/linux/test_real_http_exact_response_and_closed_route.json",
+      "bytes": 23182,
+      "sha256": "ffe1cf534e90ab5015802e7c77b5b11b7eb6133816324744c575222b1422de79"
+    },
+    {
+      "member": "go-client/results.json",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/results.json",
+      "bytes": 59079,
+      "sha256": "49fa24345d6f764976bc9f08fcabbb88afaeb4612b9d83c76db2d6c43ac3feec"
+    },
+    {
+      "member": "go-client/normal.txt",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/normal.txt",
+      "bytes": 4528,
+      "sha256": "ff31527b4c758ce935955ea101f7282a79cc5c7386d64773b314c59ddc622dff"
+    },
+    {
+      "member": "go-client/price-red.txt",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/price-red.txt",
+      "bytes": 4636,
+      "sha256": "4986544c5874370d6f9cc1261c84cb01c3eb31f54b655a1704c8c11700653b44"
+    },
+    {
+      "member": "go-client/price-restored.txt",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/price-restored.txt",
+      "bytes": 4528,
+      "sha256": "1b9f0d50d7b9c4f7be0850b856c378381b484bfe0a2d4cd888e2f6f8030179f7"
+    },
+    {
+      "member": "go-client/document-bound-red.txt",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/document-bound-red.txt",
+      "bytes": 4648,
+      "sha256": "72feb033d52492c344e3494eedab18f26229fe8e43c21efcbae75a5a68cda1bf"
+    },
+    {
+      "member": "go-client/document-bound-restored.txt",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/document-bound-restored.txt",
+      "bytes": 4528,
+      "sha256": "41af9abfb9f251e696500119e0a8e1b17f130b1b804d27fce86254f3683ebd10"
+    },
+    {
+      "member": "go-client-source/client.go",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/backend/internal/semanticclient/client.go",
+      "bytes": 10424,
+      "sha256": "8aa58ccbb98a5f24012f6bef15ec311c427ea155f36fba39afc5996a10671c78"
+    },
+    {
+      "member": "go-client-source/client_test.go",
+      "origin": "output/semantic-client/campus-semantic-client-131ebf25f3cc/backend/internal/semanticclient/client_test.go",
+      "bytes": 11476,
+      "sha256": "c398773c7dd2f2bcc0f8a729418b7b76c7d5db0d6d48167e3ee2c2374b4b5263"
+    }
+  ],
+  "originals_sha256": "ea1dcb9bb9ef2add0e17e8d6b8f84dc1fbe6bc8c9f4c5c0d41f46d738faf05fd"
+}

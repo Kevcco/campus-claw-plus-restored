@@ -1,0 +1,11 @@
+{
+  "owner": "小张",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "scenarios": ["DI-SC-03", "DI-SC-04", "DI-SC-06", "DI-SC-14"],
+  "reason": "原DOCX worker实际profile加载50个pypdf模块，core导入累计约1.390秒，正文提取远小于导入；独立核心并发采样CPU累计160秒、节流约3秒、无OOM或所采压力事件。只修复不必要的格式间导入，不推定唯一超时原因。",
+  "baseline_core_sha256": "20b21f7f5e56bc73bc9630b33ef64c4614d60a650e54e60918cf047e67034267",
+  "change": "core模块本身与DOCX路径不导入pypdf；PDF入口按需导入原固定pypdf7.0.1。PDF专有异常只在PDF入口保持原映射，AES依赖异常仍encrypted，其余原PDF错误仍corrupt；原内存/不支持/资源处理保持。",
+  "unchanged": "不改正文规范化、页/块/出处、ZIP/XML安全、40份正例25类负例、金标准/CER评分、180秒核心/2秒启动/30秒单文档/600秒全gate。默认Target6、28current、15空active、服务和模型预算保持。OCR源码原生镜像及其10份识别实现不变。",
+  "verification": "实际隔离子进程阻断pypdf导入时DOCX可用且损坏DOCX正确拒绝；PDF仍要求真实依赖，恢复实际固定库后核对正常/损坏/AES。原基线镜像该新增守卫必须红，修复像绿；新guard与其源码纳入原组件检查/就绪/清理，所有原用例仍全跑。相同公开DOCX的原件/响应与依赖模块数及实际耗时另测，完整原gate仍必需。"
+}

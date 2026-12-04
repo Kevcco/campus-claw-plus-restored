@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-30",
+  "success": true,
+  "origin": "https://localhost:32821/app",
+  "scope": "既有两项OpenSpec的本机真实师生流程续验，不是重新正式质量评测",
+  "fixes": [
+    "模型技能选择仅接受当前授权目录中的精确ID，去重并保留最多3项；错误选择不再连带中断回答与记忆",
+    "作业反馈记忆把内部百分之一分转换为实际分值显示",
+    "拒绝把纠正助手和引用他人的话写为学生薄弱点",
+    "仅本项目外部工具网络改为独立小地址段，避免耗尽默认测试网络地址池",
+    "学习助手新增系统核实的记忆保存回执，读取失败可重试，切换会话无旧状态，遗忘后回执消失"
+  ],
+  "assistant": {
+    "general_and_followup": true,
+    "history_refresh_and_deployment": true,
+    "uploaded_txt_answers_and_missing_information": true,
+    "custom_prompt_observed_and_restored": true,
+    "memory_saved_corrected_cross_conversation_recalled_forgotten": true,
+    "preexisting_memories_unchanged": true,
+    "assistant_error_and_quoted_information_not_saved_as_learner_weakness": true,
+    "earlier_misattributed_test_note_removed": true,
+    "system_verified_memory_receipt": true,
+    "receipt_failure_retry_and_conversation_isolation": true,
+    "forgotten_source_receipt_removed": true
+  },
+  "mcp": {
+    "real_tools": [
+      "单位换算：300 cm = 3 m",
+      "算式核对：3×100=300成立"
+    ],
+    "two_completed_calls": true,
+    "disabled_tools_not_called": true,
+    "teacher_configuration_unchanged": true,
+    "external_public_provider_tested_this_round": false
+  },
+  "grading": {
+    "correct_png_score": 100,
+    "incorrect_png_score": 30,
+    "scanned_pdf_score": 100,
+    "teacher_adopt_without_retyping": true,
+    "student_auto_received_images": true,
+    "student_refresh_and_correction_persisted": true,
+    "student_write_denied": true,
+    "download_byte_comparisons": 6,
+    "role_viewports": 12,
+    "original_files_preserved": true
+  },
+  "gate": {
+    "marker": "gate-ui-v1",
+    "same_source": true,
+    "mode": "split-same-source-final",
+    "original_gate_results": [
+      {
+        "name": "check",
+        "exitCode": 0,
+        "reason": "passed",
+        "signal": null,
+        "durationMs": 532700
+      },
+      {
+        "name": "audit",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 8850
+      }
+    ],
+    "continued": {
+      "same_source": true,
+      "results": [
+        {
+          "name": "audit",
+          "exit_code": 0,
+          "seconds": 7.242122400000881,
+          "timeout_seconds": 180
+        },
+        {
+          "name": "secret-scan",
+          "exit_code": 0,
+          "seconds": 111.87116529999912,
+          "timeout_seconds": 300
+        },
+        {
+          "name": "verify",
+          "exit_code": 0,
+          "seconds": 490.8231522999995,
+          "timeout_seconds": 900
+        }
+      ],
+      "success": true,
+      "scope": "Original check passed; original audit/secret-scan/verify continued unchanged. Split same source, not same run."
+    }
+  },
+  "deployment": {
+    "success": true,
+    "old_image": "campus-classroom-journey-20261130:backend",
+    "new_image": "campus-classroom-journey-20261130:backend-memory-v2",
+    "changed_services": [
+      "backend"
+    ],
+    "schema_migration": false,
+    "old_tables_unchanged": true,
+    "dump_sha256": "b92a3592328074b99066d3bff5afbb6e4812b00cf13ef3811161c90e910bc4b6",
+    "encrypted_backup_bytes": 43189916,
+    "new_image_id": "sha256:35b7095678cf0bf4206b5f8b139b2552028fc183bc530c500c75dab21eb1dd97"
+  },
+  "original_classroom_healthy_services": 8,
+  "previous_environments_restored": 66,
+  "budget": {
+    "limit_cny": 20.0,
+    "charged_cny": 1.964914,
+    "held_cny": 0.646752,
+    "available_cny": 17.388334,
+    "charged_increase_cny": 0.14495,
+    "prior_unknown_holds_preserved": true
+  },
+  "answer_quality_complete": false,
+  "limits": [
+    "模型历史回答可能误述保存状态；已新增独立系统回执精确关联真实记忆，原回答保留，不声称模型口头状态已变得可靠。",
+    "通用讲解曾出现比例尺1:100错误，已在会话中更正为1:10000；并未证明模型整体教学质量通过",
+    "自动选路质量门槛未通过，仍关闭",
+    "扫描PDF的本地辅助OCR可能有误，本轮PDF评分使用Qwen原卷；未宣称PDF转录准确或正式质量通过",
+    "首次记忆失败及本轮免费检查和网络复验失败完整保留；没有重发旧正式评测题或删除付费标记",
+    "学习变更15/16及批改变更12/13维持，不替持有人确认页面体验或关闭自动质量待办"
+  ],
+  "git": {
+    "staged": false,
+    "committed": false,
+    "remote_operations": false
+  },
+  "previous_backend_gate": {
+    "marker": "gate-v4",
+    "same_source": true,
+    "mode": "split-same-source-final",
+    "original_check": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 792922
+      }
+    ],
+    "continued_stages": [
+      {
+        "name": "check:semantic-probe",
+        "exit_code": 0,
+        "seconds": 32.054270200000246,
+        "timeout_seconds": 600
+      },
+      {
+        "name": "audit",
+        "exit_code": 0,
+        "seconds": 9.372493400000167,
+        "timeout_seconds": 180
+      },
+      {
+        "name": "secret-scan",
+        "exit_code": 0,
+        "seconds": 161.44080609999946,
+        "timeout_seconds": 300
+      },
+      {
+        "name": "verify",
+        "exit_code": 1,
+        "seconds": 319.6009051000001,
+        "timeout_seconds": 900
+      }
+    ],
+    "final_full_verify": {
+      "exit_code": 0,
+      "seconds": 792.5044136999986,
+      "same_source": true,
+      "timeout_seconds": 900,
+      "scope": "Full original verify rerun after pausing original classroom; previous failed run preserved"
+    }
+  },
+  "frontend_deployment": {
+    "success": true,
+    "changed_services": [
+      "frontend"
+    ],
+    "schema_migration": false,
+    "old_image": "campus-classroom-p1-20261129:frontend",
+    "new_image": "campus-classroom-journey-20261130:frontend-memory-receipt",
+    "backend_unchanged": true,
+    "new_image_id": "sha256:500c7194bbbb53934d9890738cb5e1b445e9d308751366980997345f6e255e64"
+  }
+}

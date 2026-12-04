@@ -3,6 +3,10 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { parse } from 'yaml'
+import {loadRuntimeInputContract,validateContextTree} from './ocr-runtime-context.mjs'
+import {validateSemanticService} from './semantic-runtime-service.mjs'
+
+export const currentServices=['admin','backend','document-ocr','document-parser','frontend','model-gateway','mysql']
 
 export const runtimeSteps = ['scripts/verify-image-audits.mjs', 'scripts/verify-skeleton.mjs', 'scripts/verify-identity.mjs']
 export const evidencePaths = ['output/mysql-image-verify/results.json', 'output/application-image-verify/results.json',
@@ -22,6 +26,8 @@ export const assignmentRecoverySteps = ['AT-SC-20 build actual accepted schema4 
   'AT-SC-20 restore into independent v4 database', 'AT-SC-20 actual schema4/5 artifacts and restored identity/material bytes']
 export const assignmentHTTPSPhases = ['SC-01/02/03 real same-origin HTTPS, unique health, TLS rejection, login and revoked access',
   'account and class persist after database restart', 'same account and original password after full container recreation']
+export const ocrHTTPSPhases=['main','outage','persist','rebuilt']
+export const semanticHTTPSPhases=['main','persist','rebuilt']
 const passedGoTest = (output, name) => (output.match(new RegExp(`^--- PASS: ${name} \\(\\d+(?:\\.\\d+)?s\\)$`, 'gm')) ?? []).length === 1
 function successfulGoOutput(step, names) {
   assert.equal(step.exit_code, 0, 'Required real05 command failed')
@@ -35,6 +41,8 @@ const seconds = value => {
   return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000)
 }
 export function loadBatchInputs() {
+  const {profile,context}=loadRuntimeInputContract()
+  validateContextTree(context,profile.members)
   const registry = JSON.parse(readFileSync('deploy/service-batches.json', 'utf8'))
   const compose = parse(readFileSync('compose.yaml', 'utf8'))
   const config = JSON.parse(readFileSync('docs/contracts/config-register.json', 'utf8'))
@@ -50,7 +58,7 @@ export function auditedImageServices(mysql, applications, inventory) {
   assert.equal(applications.exit_code, 0, 'Application scans must pass before runtime')
   assert.equal(mysql.source_dockerfile_sha256, inventory.sources.find(s => s.service === 'mysql').dockerfile_sha256)
   const images = [{ service: 'mysql', ...mysql.summary }, ...applications.summaries.filter(s => s.service)]
-  assert.deepEqual(images.map(s => s.service).sort(), ['admin', 'backend', 'document-parser', 'frontend', 'mysql'])
+  assert.deepEqual(images.map(s => s.service).sort(), currentServices)
   return Object.fromEntries(images.map(image => {
     assert.match(image.image_id ?? '', /^sha256:[a-f0-9]{64}$/, 'Only immutable audited image IDs may run')
     assert.equal(image.HIGH, 0)
@@ -66,22 +74,23 @@ export function retainedImageTags(reports, started) {
     const report = reports[path]
     if (!report || Date.parse(report.time) < started || !Number.isFinite(Date.parse(report.time))) continue
     for (const tag of report.retained_tags ?? []) {
-      assert.match(tag, /^campus-(?:mysql-audit-[a-f0-9]{12}|app-audit-[a-f0-9]{12}-(?:backend|admin|frontend|document-parser)):verification$/, 'Cleanup is limited to this verification image tag format')
+      assert.match(tag, /^campus-(?:mysql-audit-[a-f0-9]{12}|app-audit-[a-f0-9]{12}-(?:backend|admin|frontend|document-parser|document-ocr|model-gateway)):verification$/, 'Cleanup is limited to this verification image tag format')
       tags.push(tag)
     }
   }
   return [...new Set(tags)]
 }
 
-// DO-SC-11/13: this index documents existing approved services; it cannot activate planned ones.
+// DO-SC-11/13: historical approvals stay historical. The explicit local04E
+// extension binds only the user-authorized frozen OCR candidate, never planned C/AI.
 export function validateBatch({ registry, compose, config, dockerfiles }) {
   assert.equal(registry.version, 1)
   assert.equal(registry.probe_timeout_ms, 3000)
   assert.equal(registry.deployment_wait_ms, 120000)
-  assert.ok(['pending_ge_review', 'reviewed'].includes(registry.review_status))
+  assert.ok(['pending_local_validation', 'reviewed'].includes(registry.review_status))
   const names = registry.services.map(s => s.name)
   assert.equal(new Set(names).size, names.length, 'Duplicate registered service')
-  assert.deepEqual([...names].sort(), ['admin', 'backend', 'document-parser', 'frontend', 'mysql'], 'Only the exact private parser service may be added')
+  assert.deepEqual([...names].sort(), currentServices, 'Only the exact parser/OCR service set is allowed')
   assert.deepEqual([...names].sort(), Object.keys(compose.services).sort(), 'Compose service inventory differs from batch')
   const changes = new Set(registry.changes.map(c => c.id))
   assert.equal(changes.size, registry.changes.length)
@@ -91,9 +100,12 @@ export function validateBatch({ registry, compose, config, dockerfiles }) {
     assert.match(change.integrated_commit, /^[a-f0-9]{40}$/, 'Integration commit must be explicit')
     assert.ok(Number.isInteger(change.pull_request) && change.pull_request > 0)
   }
+  assert.deepEqual(registry.changes.find(c=>c.id==='04E').local_extension,{
+    change:'openspec/changes/2026-11-13-materials-document-intelligence',owner:'小张',
+    contract:'docs/contracts/semantic-runtime-activation.json',authorization:'docs/contracts/local-development-scope.json',status:'local-unsubmitted-candidate'})
   const knownKeys = new Set(config.active.map(k => k.name))
   const declared = new Map(registry.services.map(s => [s.name, s]))
-  assert.deepEqual([...declared.get('frontend').changes].sort(), ['01', '02', '06'], 'Frontend must include the integrated materials pages')
+  assert.deepEqual([...declared.get('frontend').changes].sort(), ['01', '02', '04E', '06'], 'Frontend must include original materials and local OCR pages')
   for (const name of ['mysql', 'backend', 'admin']) {
     assert.deepEqual([...declared.get(name).changes].sort(), ['01', '04', '04E', '05'], 'Database consumers must cover accepted business and the exact document migration')
   }
@@ -112,11 +124,34 @@ export function validateBatch({ registry, compose, config, dockerfiles }) {
   assert.deepEqual(parser.cap_drop,['ALL']); assert.deepEqual(parser.security_opt,['no-new-privileges:true'])
   assert.deepEqual(parser.tmpfs,['/tmp:rw,noexec,nosuid,size=64m'])
   assert.deepEqual(declared.get('document-parser').config_keys,['DOCUMENT_PARSER_TOKEN'])
-  assert.deepEqual(declared.get('backend').optional_dependencies,['document-parser'])
+  // Runtime dependencies also cover offline tools and services that retry their
+  // own connections. Compose startup ordering alone cannot describe those.
+  const requiredDependencies = { admin: ['mysql'], backend: ['mysql'], frontend: ['backend'] }
+  const optionalDependencies = { backend: ['document-parser', 'document-ocr', 'model-gateway'] }
   const backendDependencies=compose.services.backend.depends_on??{}
   assert.ok(!(Array.isArray(backendDependencies)?backendDependencies:Object.keys(backendDependencies)).includes('document-parser'), 'Old HTTP must start independently of parser availability')
   assert.ok(!compose.services.frontend.networks.document_parse && !compose.services.mysql.networks.includes('document_parse') && !compose.services.admin.networks.includes('document_parse'))
-  const owner = { backend: 'backend', migration: 'admin', initializer: 'admin', nginx: 'frontend' }
+  const ocr=compose.services['document-ocr'],runtime=loadRuntimeInputContract()
+  assert.deepEqual(declared.get('document-ocr').changes,['04E'])
+  assert.equal(declared.get('document-ocr').build.context,runtime.context)
+  assert.equal(declared.get('document-ocr').build.dockerfile,runtime.context+'/Dockerfile')
+  assert.equal(sha256(dockerfiles[runtime.context+'/Dockerfile']),runtime.profile.members.Dockerfile.sha256)
+  assert.deepEqual(ocr.networks,['document_ocr'])
+  assert.deepEqual(compose.networks.document_ocr,{internal:true})
+  for(const field of ['ports','expose','env_file','volumes','command','entrypoint'])assert.equal(ocr[field],undefined,'OCR cannot override frozen image or obtain extra mounts/config')
+  assert.deepEqual(ocr.environment,{DOCUMENT_OCR_TOKEN:'${DOCUMENT_OCR_TOKEN:?Provide DOCUMENT_OCR_TOKEN}'})
+  assert.deepEqual(ocr.healthcheck.test,['CMD','python','-B','-I','/app/ocr_health.py'])
+  assert.equal(ocr.healthcheck.timeout,'1s')
+  assert.equal(ocr.stop_grace_period,'15s')
+  assert.equal(ocr.read_only,true);assert.equal(ocr.user,'65532:65532')
+  assert.equal(ocr.mem_limit,'512m');assert.equal(ocr.memswap_limit,'512m');assert.equal(ocr.cpus,1);assert.equal(ocr.pids_limit,32)
+  assert.deepEqual(ocr.cap_drop,['ALL']);assert.deepEqual(ocr.security_opt,['no-new-privileges:true'])
+  assert.deepEqual(ocr.tmpfs,['/tmp:rw,noexec,nosuid,size=64m'])
+  assert.deepEqual(declared.get('document-ocr').config_keys,['DOCUMENT_OCR_TOKEN'])
+  assert.ok(!(Array.isArray(backendDependencies)?backendDependencies:Object.keys(backendDependencies)).includes('document-ocr'),'Old HTTP must start independently of OCR')
+  for(const [name,service]of Object.entries(compose.services))if(!['backend','document-ocr'].includes(name))assert.ok(!(Array.isArray(service.networks)?service.networks:Object.keys(service.networks)).includes('document_ocr'),'OCR network must remain exclusive')
+  validateSemanticService(compose,declared)
+  const owner = { backend: 'backend', migration: 'admin', initializer: 'admin', nginx: 'frontend', 'model-gateway':'model-gateway' }
   for (const key of config.active) for (const consumer of key.consumers ?? []) {
     if (owner[consumer]) assert.ok(declared.get(owner[consumer]).config_keys.includes(key.name), 'Per-process configuration not covered')
   }
@@ -130,9 +165,18 @@ export function validateBatch({ registry, compose, config, dockerfiles }) {
     assert.equal(actual.build.target ?? null, service.build.target, 'Build target drift')
     assert.deepEqual(actual.profiles ?? [], service.profile ? [service.profile] : [], 'Service profile drift')
     assert.deepEqual((Array.isArray(actual.networks) ? actual.networks : Object.keys(actual.networks)).sort(), [...service.networks].sort(), 'Service network drift')
-    for (const dep of [...service.required_dependencies, ...service.optional_dependencies]) {
-      assert.ok(names.includes(dep) && dep !== service.name, 'Unregistered dependency')
+    assert.deepEqual(service.required_dependencies, requiredDependencies[service.name] ?? [],
+      'Required runtime dependencies differ for ' + service.name)
+    assert.deepEqual(service.optional_dependencies, optionalDependencies[service.name] ?? [],
+      'Optional runtime dependencies differ for ' + service.name)
+    const startup = actual.depends_on ?? {}
+    const startupNames = Array.isArray(startup) ? startup : Object.keys(startup)
+    for (const dependency of startupNames) {
+      assert.ok(service.required_dependencies.includes(dependency),
+        'Startup cannot require an optional or unrelated dependency: ' + service.name + '/' + dependency)
     }
+    if (service.name === 'frontend') assert.equal(startup.backend?.condition, 'service_healthy',
+      'Frontend startup must wait for a healthy backend')
     assert.ok(service.unavailable?.trim(), 'Dependency failure behavior missing')
     for (const key of service.config_keys) { assert.ok(knownKeys.has(key), 'Unregistered configuration key'); usedKeys.add(key) }
     if (service.probe === null) assert.equal(actual.healthcheck, undefined, 'Offline tool cannot claim healthy')
@@ -158,6 +202,39 @@ export function validateBatch({ registry, compose, config, dockerfiles }) {
   assert.ok(registry.pending.length && registry.pending.every(p => p.reason?.trim() && p.capability?.trim()))
   return { batch: registry.batch, review_status: registry.review_status, sources,
     probe_timeout_ms: registry.probe_timeout_ms, deployment_wait_ms: registry.deployment_wait_ms }
+}
+
+// Validate the November 23 receipt against its recorded deployment scope.
+// Today’s runtime verification has its own live-source and artifact checks.
+export function validateLocalBatchGate(report) {
+  const limits = { check: 600000, audit: 180000, 'secret-scan': 300000, verify: 600000 }
+  const { gate, recovery } = report
+  assert.deepEqual(report.original_limits_ms, limits)
+  assert.deepEqual(gate.stages.map(stage => stage.name), Object.keys(limits))
+  for (const phase of gate.stages) {
+    assert.equal(phase.exitCode, 0)
+    assert.equal(phase.reason, 'passed')
+    assert.ok(Number.isInteger(phase.durationMs) && phase.durationMs > 0 && phase.durationMs <= limits[phase.name])
+  }
+  assert.equal(gate.source_unchanged, true)
+  assert.match(gate.source.fingerprint, /^[0-9a-f]{64}$/)
+  assert.ok(Number.isFinite(Date.parse(gate.finished_at)))
+  const recordedServices = ['admin', 'backend', 'document-ocr', 'document-parser', 'frontend', 'model-gateway', 'mysql']
+  assert.deepEqual(gate.images.map(image => image.service).sort(), recordedServices)
+  for (const image of gate.images) {
+    assert.match(image.image_id, /^sha256:[0-9a-f]{64}$/)
+    assert.equal(image.HIGH, 0)
+    assert.equal(image.CRITICAL, 0)
+  }
+  assert.deepEqual(report.database, { target: 9, ddl_boundaries: 12, separate_restores: [8, 9] })
+  assert.equal(recovery.https_schema, 8)
+  assert.equal(recovery.response_contracts_exit_code, 0)
+  assert.equal(recovery.saved_sessions, 2)
+  assert.equal(recovery.rto_ms, gate.rollback_rto_ms)
+  assert.ok(Number.isFinite(recovery.rto_ms) && recovery.rto_ms > 0 && recovery.rto_ms < 3600000)
+  assert.equal(gate.synthetic_wallet_attempts, 0)
+  assert.equal(report.paid_model_calls, 0)
+  return { finishedAt: gate.finished_at, imageCount: gate.images.length, rollbackMs: recovery.rto_ms }
 }
 
 // Called only after the original three real verification programs returned zero.
@@ -189,7 +266,7 @@ export function validateRuntimeEvidence(reports, started, finished, inventory) {
   assert.deepEqual(wire.errors, [], 'Wiring errors block batch')
   const runtime = wire.results.find(s => s.label === 'DO-SC-13 actual runtime images and frontend exclude generated credentials' && s.exit_code === 0)
   assert.ok(runtime, 'Runtime image/privacy evidence missing')
-  for (const service of ['mysql', 'backend', 'frontend', 'document-parser']) {
+  for (const service of ['mysql', 'backend', 'frontend', 'document-parser','document-ocr','model-gateway']) {
     assert.equal(runtime.images?.find(s => s.service === service)?.image_id, images.find(s => s.service === service).image_id,
       'Running image differs from the scanned image')
   }
@@ -217,6 +294,34 @@ export function validateRuntimeEvidence(reports, started, finished, inventory) {
     successfulGoOutput(step, ['TestIDFWiring'])
     assert.ok(step.output.includes('AT-SC-01..08/21 default HTTPS authorization, durable 202 and genuine pending persistence passed'),
       'Default HTTPS must verify actual05 durable acceptance and pending persistence in every phase')
+  }
+  const isolation=required(wire.results,'DI-SC-19 actual OCR service isolation')
+  assert.equal(isolation.ocr_image,images.find(i=>i.service==='document-ocr').image_id)
+  assert.equal(isolation.backend_image,images.find(i=>i.service==='backend').image_id)
+  assert.deepEqual(isolation.network_members,['backend','document-ocr'])
+  for(const field of ['internal','nonroot','readonly'])assert.equal(isolation[field],true)
+  for(const field of ['host_ports','database_secrets','egress'])assert.equal(isolation[field],false)
+  assert.equal(isolation.memory_bytes,536870912);assert.equal(isolation.cpus,1);assert.equal(isolation.pids,32)
+  for(const phase of ocrHTTPSPhases) {
+    const step=required(wire.results,'DI default OCR '+phase)
+    successfulGoOutput(step,['TestOCRRuntimeProduction'])
+    assert.ok(step.output.includes('DI-SC-16..19 default HTTPS native OCR, reviewed revision2, original replay, immutable source and class-bound Unicode citation passed: '+phase),'Actual default OCR phase content is missing')
+  }
+  const semanticIsolation=required(wire.results,'DI-SC-23/24 actual synthetic gateway isolation')
+  assert.equal(semanticIsolation.image_id,images.find(i=>i.service==='model-gateway').image_id)
+  assert.equal(semanticIsolation.backend_image,images.find(i=>i.service==='backend').image_id)
+  assert.deepEqual(semanticIsolation.internal_model_members,['backend','model-gateway'])
+  assert.deepEqual(semanticIsolation.egress_members,['model-gateway'])
+  assert.equal(semanticIsolation.fixture_egress_internal,true)
+  assert.equal(semanticIsolation.host_ports,false);assert.equal(semanticIsolation.metadata_readonly,true)
+  assert.equal(semanticIsolation.backend_model_inputs,2);assert.equal(semanticIsolation.gateway_model_inputs,7)
+  assert.equal(semanticIsolation.project_wallet_mounted,false);assert.equal(semanticIsolation.provider_calls,0)
+  const wallet=required(wire.results,'DI-SC-24 synthetic wallet retained through default restart without model calls')
+  for(const field of ['charged','held','attempts'])assert.equal(wallet[field],0,'Ordinary verification must not dispatch or charge models')
+  for(const phase of semanticHTTPSPhases){
+    const step=required(wire.results,'DI default semantic '+phase)
+    successfulGoOutput(step,['TestSemanticDefaultProduction'])
+    assert.ok(step.output.includes('DI-SC-20/23/24 default HTTPS empty index rebuild, original receipt, role/class isolation and persistence passed: '+phase),'Actual default semantic phase content is missing')
   }
   return images.map(({ service, image_id, HIGH, CRITICAL }) => ({ service, image_id, HIGH, CRITICAL }))
 }

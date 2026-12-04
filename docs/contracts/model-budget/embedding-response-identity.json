@@ -1,0 +1,24 @@
+{
+  "status": "owner-frozen-exact-response-identity-v1",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "scenarios": [
+    "DI-SC-20",
+    "DI-SC-23",
+    "DI-SC-24"
+  ],
+  "request_model": "qwen/qwen3-embedding-8b",
+  "accepted_response_models": [
+    "qwen/qwen3-embedding-8b",
+    "Qwen/Qwen3-Embedding-8B"
+  ],
+  "canonical_index_model": "qwen/qwen3-embedding-8b",
+  "sources": [
+    "https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request.md",
+    "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+  ],
+  "reason": "首个实际付费V2回执费用可信但model不匹配，原严格拒绝保留；历史未保存实际model，不推断其值。官方Qwen作者同一8B模型使用准确大小写名称，路由ID使用小写；只允许这两个准确字符串，不做通用大小写/后缀/别名推断。后续真实回执才证明当前供应商是否返回该名称。",
+  "unchanged": "请求/供应商bf16/维度4096/上下文与输入/无fallback/数据策略/费用/原超时全部不变；索引一律使用唯一canonical模型身份；其他模型、缺失/裸名/不同大小或版本继续拒绝。模型不合规也记录并保留已经验证的实际费用，不把失败当免费。",
+  "diagnostic": "仅固定四个公开名称枚举可出现在诊断：两个接受名称与Qwen3-Embedding-8B/qwen3-embedding-8b两个仍不接受的裸名；其他值只标为unrecognized，不打印任意远端文字/完整响应或密钥。",
+  "activation": "显式组件和一次V3验证；不激活默认服务/公开语义API/新配置/schema9，不代表C1.2或质量通过。"
+}

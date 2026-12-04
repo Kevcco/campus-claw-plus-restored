@@ -1,0 +1,2498 @@
+{
+  "owner": "小张",
+  "status": "frozen-isolated-sdk-builder",
+  "frozen_date": "2026-11-19",
+  "runtime_activation": false,
+  "scope": "DI-SC-16/19 原生SDK重建组件；不修改已冻结五个OCR核心/语料/评分，不代表B安全或默认接线完成",
+  "base_image": "python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+  "pdfium_version": "159.0.8149.0",
+  "pdfium_commit": "6688c576fd851f4159c6fae39396da50939de110",
+  "chromium_commit": "c200194b2cb741dacfe95017eed1961eede512de",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 1073741824,
+    "pids": 64,
+    "jobs": 1,
+    "deadline_ms": 1800000,
+    "read_only_inputs": true,
+    "host_credentials": false
+  },
+  "archive_limits": {
+    "members": 100000,
+    "total_expanded_bytes": 536870912,
+    "file_bytes": 67108864
+  },
+  "maximum_library_bytes": 67108864,
+  "system_libraries": [
+    "freetype",
+    "icu",
+    "lcms2",
+    "libjpeg",
+    "libpng",
+    "libtiff",
+    "zlib",
+    "harfbuzz"
+  ],
+  "features": {
+    "pdf_enable_v8": false,
+    "pdf_enable_xfa": false,
+    "pdf_enable_brotli": false,
+    "pdf_use_skia": false,
+    "pdf_use_partition_alloc": false,
+    "pdf_enable_fontations": false,
+    "use_remoteexec": false
+  },
+  "build_adapter": "准确PyPI5.15.2原构建脚本，只替换准确离线checkout/版本发现；GN完整冻结wheel的私有工具运行库只用于构建。全部编解码/字体/ICU采用系统库，构建前逐键校验。仅应用source_patches逐字限定的GN系统JPEG头目标修补，其余保留原上游GCC适配；不允许网络fetch、任意新增库或算法修改。SDK必须动态系统zlib且不得使用哈希重命名GCC私库，组装/安全/质量另验。 GN生成后、编译前必须检查实际依赖图，拒绝内置LCMS/OpenJPEG/TIFF/JPEG/PNG/zlib/FreeType目标；不以配置布尔值替代。 固定FreeType2.15.0源码先离线编为共享库，经真实FT_Library_Version核对；SDK的pkg-config必须指向该前缀。允许明确--font-only组件构建，其产物绝不当作SDK成功；两阶段同原资源/时限，最终运行镜像不能携带旧2.14.3包，需单独准确组装/审计/质量。 2026-11-19小张在实施前修订：OpenJPEG仅使用准确PDFium源包已修复fork；构建前绑定四个安全关键文件SHA/README补丁清单，实际GN图必须含且仅允许该内置实现，最终不得动态回退系统libopenjp2。其余原生库仍按原系统/FreeType2.15规则。此修订源于逐字源码对照，不以OS扫描0覆盖缺失修补。",
+  "outputs": [
+    "libpdfium.so",
+    "build-result.json",
+    "args.gn",
+    "dynamic.txt",
+    "deps.txt",
+    "libfreetype.so.6",
+    "font-result.json",
+    "font-dynamic.txt",
+    "font-cmake-cache.txt",
+    "font-LICENSE.txt"
+  ],
+  "failure": "任一摘要/长度/路径/展开/签名/版本/构建/产物/动态zlib条件不满足则非零，不采用不完整SDK；超时/OOM保留原件。",
+  "inputs": [
+    {
+      "group": "apks",
+      "file": "zlib-1.4-r0.apk",
+      "bytes": 56761,
+      "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-1.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/zlib-1.4-r0.apk",
+      "package": "zlib",
+      "version": "1.4-r0",
+      "license": "Zlib",
+      "aports_commit": "bdf501c870a92a05c097857401f69c48c4810384"
+    },
+    {
+      "group": "apks",
+      "file": "libgcc-15.2.0-r5.apk",
+      "bytes": 80348,
+      "sha256": "393dcd32629f06d7d85409c272d142d0c082772d10b87ef55ee82f47de3be637",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libgcc-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libgcc-15.2.0-r5.apk",
+      "package": "libgcc",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "jansson-2.15.0-r0.apk",
+      "bytes": 48950,
+      "sha256": "7681b41486e1f2b2efce11875c839533464ae8857d30fc49130f0039c6585fdb",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/jansson-2.15.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/jansson-2.15.0-r0.apk",
+      "package": "jansson",
+      "version": "2.15.0-r0",
+      "license": "MIT",
+      "aports_commit": "88919740865a31680e7f1c4cb568dfd7a87e9f08"
+    },
+    {
+      "group": "apks",
+      "file": "libstdc++-15.2.0-r5.apk",
+      "bytes": 961295,
+      "sha256": "14c987b556f5385a5db18376e788c75f37d85321b8dc1920d926ea7daac1d6f6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libstdc++-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libstdc++-15.2.0-r5.apk",
+      "package": "libstdc++",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "binutils-2.45.1-r1.apk",
+      "bytes": 3229647,
+      "sha256": "15682887459d216585feb438bbfb7ec63e1f33e77c453f44637d2d9d8c35977d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/binutils-2.45.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/binutils-2.45.1-r1.apk",
+      "package": "binutils",
+      "version": "2.45.1-r1",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause",
+      "aports_commit": "673df4f3ce2e71e9bcfbf64939332917a35795fc"
+    },
+    {
+      "group": "apks",
+      "file": "libmagic-5.47-r2.apk",
+      "bytes": 526164,
+      "sha256": "1820acd299025619a848b19ac98c7996fd92c06965255898800b6a790a8b03a2",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmagic-5.47-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libmagic-5.47-r2.apk",
+      "package": "libmagic",
+      "version": "5.47-r2",
+      "license": "BSD-2-Clause",
+      "aports_commit": "a05d36fa86411cd0ce86d756f818e525d0eee1c3"
+    },
+    {
+      "group": "apks",
+      "file": "file-5.47-r2.apk",
+      "bytes": 9722,
+      "sha256": "4681c153c509aec126e2b9ea2c959730309b24a792d49fc8cc26fa5fa87e8fdd",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/file-5.47-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/file-5.47-r2.apk",
+      "package": "file",
+      "version": "5.47-r2",
+      "license": "BSD-2-Clause",
+      "aports_commit": "a05d36fa86411cd0ce86d756f818e525d0eee1c3"
+    },
+    {
+      "group": "apks",
+      "file": "libgcc-static-15.2.0-r5.apk",
+      "bytes": 2249602,
+      "sha256": "563244a562f5c48b921f7f0b4a571e373cfcba65175fe2d4f752c5f975738bcd",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libgcc-static-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libgcc-static-15.2.0-r5.apk",
+      "package": "libgcc-static",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "libgomp-15.2.0-r5.apk",
+      "bytes": 153729,
+      "sha256": "e7204aad00e31d544e0a34eac5a7eb7d3586d2b7b22afd6e5907189c4e0337cc",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libgomp-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libgomp-15.2.0-r5.apk",
+      "package": "libgomp",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "libatomic-15.2.0-r5.apk",
+      "bytes": 10241,
+      "sha256": "c5ec550c73dd7b4e81e206fdff3cf4c46b0ae1b29fec1db5cd4e12d88416abbf",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libatomic-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libatomic-15.2.0-r5.apk",
+      "package": "libatomic",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "gmp-6.3.0-r4.apk",
+      "bytes": 220074,
+      "sha256": "85323ef5bce8ff234736dc2d6592ea37aebdc6348a531e27430bdfe38364d256",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gmp-6.3.0-r4.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gmp-6.3.0-r4.apk",
+      "package": "gmp",
+      "version": "6.3.0-r4",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "aports_commit": "206e7b39f7884d62a174aba4d33a42454518c1c2"
+    },
+    {
+      "group": "apks",
+      "file": "isl26-0.26-r2.apk",
+      "bytes": 915985,
+      "sha256": "30999fb66e296c8ea7aa102cad0d3095519b3022abb622d2951dd29367310ea9",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/isl26-0.26-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/isl26-0.26-r2.apk",
+      "package": "isl26",
+      "version": "0.26-r2",
+      "license": "MIT",
+      "aports_commit": "4f94ecd650b5ea9d18882e45048ad78536fd3149"
+    },
+    {
+      "group": "apks",
+      "file": "mpfr4-4.2.2-r0.apk",
+      "bytes": 313348,
+      "sha256": "93620a803d416e8c05150fb14413796df14ea370322dff6bd106455deab15646",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/mpfr4-4.2.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/mpfr4-4.2.2-r0.apk",
+      "package": "mpfr4",
+      "version": "4.2.2-r0",
+      "license": "LGPL-3.0-or-later",
+      "aports_commit": "011955c827a3e7545ea82225e1f20c6a06617c7a"
+    },
+    {
+      "group": "apks",
+      "file": "mpc1-1.3.1-r1.apk",
+      "bytes": 48549,
+      "sha256": "c2247438e163f1c11646428f07576ceb3cf3167f9a9a5c6526021f778d77adb6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/mpc1-1.3.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/mpc1-1.3.1-r1.apk",
+      "package": "mpc1",
+      "version": "1.3.1-r1",
+      "license": "LGPL-3.0-or-later",
+      "aports_commit": "84a227baf001b6e0208e3352b294e4d7a40e93de"
+    },
+    {
+      "group": "apks",
+      "file": "gcc-15.2.0-r5.apk",
+      "bytes": 60496469,
+      "sha256": "d1d482472ed91240731c60dbae8176bc1e32e1dfb694856da6759f6d32716325",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gcc-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gcc-15.2.0-r5.apk",
+      "package": "gcc",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "libstdc++-dev-15.2.0-r5.apk",
+      "bytes": 4145023,
+      "sha256": "62ce308cdbf127dcac6eee1520a4ffec8dc98b30974653908842fe4cc7d90b43",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libstdc++-dev-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libstdc++-dev-15.2.0-r5.apk",
+      "package": "libstdc++-dev",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "musl-dev-1.2.6-r3.apk",
+      "bytes": 3422063,
+      "sha256": "310b51cff12e1d5ce5f135c558a82e2550427da5465bbd16c9ff9b05e63ee3d9",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/musl-dev-1.2.6-r3.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/musl-dev-1.2.6-r3.apk",
+      "package": "musl-dev",
+      "version": "1.2.6-r3",
+      "license": "MIT",
+      "aports_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
+    },
+    {
+      "group": "apks",
+      "file": "g++-15.2.0-r5.apk",
+      "bytes": 18449957,
+      "sha256": "35c39e8d3667d8603fe209dbafe67681c64b1cda66bf9c836bfb4d05b19a71fd",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/g++-15.2.0-r5.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/g++-15.2.0-r5.apk",
+      "package": "g++",
+      "version": "15.2.0-r5",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "aports_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+    },
+    {
+      "group": "apks",
+      "file": "make-4.4.1-r4.apk",
+      "bytes": 116285,
+      "sha256": "a916626a876f64c6b6fb32a6bf0fa93351d09fae0aa7684135642390da647e60",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/make-4.4.1-r4.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/make-4.4.1-r4.apk",
+      "package": "make",
+      "version": "4.4.1-r4",
+      "license": "GPL-3.0-or-later",
+      "aports_commit": "9368161bd37f74fb11747ba79197f8480aaca7dc"
+    },
+    {
+      "group": "apks",
+      "file": "fortify-headers-3.0.1-r2.apk",
+      "bytes": 7356,
+      "sha256": "5ffaebd9f141ac3e3fa0cc99f798f64b4c0aa16fb06a7a77e68f63f350fe23aa",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/fortify-headers-3.0.1-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/fortify-headers-3.0.1-r2.apk",
+      "package": "fortify-headers",
+      "version": "3.0.1-r2",
+      "license": "0BSD",
+      "aports_commit": "363be18be4b1f33af5a058990ba9b297e8fb547b"
+    },
+    {
+      "group": "apks",
+      "file": "patch-2.8.1-r0.apk",
+      "bytes": 69631,
+      "sha256": "9ea3be7dca8efce2031dbf3f885a54ad75515f2afe9a19e238d79e2ffbbe4240",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/patch-2.8.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/patch-2.8.1-r0.apk",
+      "package": "patch",
+      "version": "2.8.1-r0",
+      "license": "GPL-3.0-or-later",
+      "aports_commit": "5120e945a123efcb74ac4f3e9617165ea551c7d2"
+    },
+    {
+      "group": "apks",
+      "file": "build-base-0.5-r4.apk",
+      "bytes": 1340,
+      "sha256": "3ac72e74e96150995e8d797b6c33fc3b46d69e3667c47bd0ff25ce89f9fc4eaf",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/build-base-0.5-r4.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/build-base-0.5-r4.apk",
+      "package": "build-base",
+      "version": "0.5-r4",
+      "license": "MIT",
+      "aports_commit": "1eff03395e9533e60c804a7a21400e59d5c8a1bf"
+    },
+    {
+      "group": "apks",
+      "file": "acl-libs-2.3.2-r1.apk",
+      "bytes": 14335,
+      "sha256": "3f02851d586c25d97ba8b5b845615aacc209ae7eaeb6f7843eca76d85da2249d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/acl-libs-2.3.2-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/acl-libs-2.3.2-r1.apk",
+      "package": "acl-libs",
+      "version": "2.3.2-r1",
+      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "aports_commit": "8bac74716d06c84627ab02d101fd9d2bafd0a34c"
+    },
+    {
+      "group": "apks",
+      "file": "libexpat-2.10.0-r0.apk",
+      "bytes": 63634,
+      "sha256": "e7e7408ea787ed06d00159b0ff1f9b65a63cf634f36d9e0fa7512ce2c489a503",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libexpat-2.10.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libexpat-2.10.0-r0.apk",
+      "package": "libexpat",
+      "version": "2.10.0-r0",
+      "license": "MIT",
+      "aports_commit": "af0fa42036cd6e626768c0d65fddaa1d1b30cf21"
+    },
+    {
+      "group": "apks",
+      "file": "lz4-libs-1.10.0-r1.apk",
+      "bytes": 79080,
+      "sha256": "3ad4912ab8ecf5f6236fdb751f88243006b3a8f152684e455b781e16284dd298",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/lz4-libs-1.10.0-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/lz4-libs-1.10.0-r1.apk",
+      "package": "lz4-libs",
+      "version": "1.10.0-r1",
+      "license": "BSD-2-Clause AND GPL-2.0-or-later",
+      "aports_commit": "1f16962f34234a77fab0f4651459c4381b4a0cd6"
+    },
+    {
+      "group": "apks",
+      "file": "libarchive-3.8.11-r0.apk",
+      "bytes": 325544,
+      "sha256": "275ca3b65a540656c91f776a7e0f3ceee5240982218d16b6acba7d040f765599",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libarchive-3.8.11-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libarchive-3.8.11-r0.apk",
+      "package": "libarchive",
+      "version": "3.8.11-r0",
+      "license": "BSD-2-Clause AND BSD-3-Clause AND Public-Domain",
+      "aports_commit": "931582d4d89b89606f5dbecc5d3824efcd2fb8a1"
+    },
+    {
+      "group": "apks",
+      "file": "rhash-libs-1.4.6-r0.apk",
+      "bytes": 143468,
+      "sha256": "7d14a70040f83f40ae5ea8829e3eb58d82f06d959478658b81b30033d390651f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/rhash-libs-1.4.6-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/rhash-libs-1.4.6-r0.apk",
+      "package": "rhash-libs",
+      "version": "1.4.6-r0",
+      "license": "0BSD",
+      "aports_commit": "7ad813e19a1603a21358315d6ed5dd5de6343ade"
+    },
+    {
+      "group": "apks",
+      "file": "libuv-1.52.1-r0.apk",
+      "bytes": 99585,
+      "sha256": "a0074b92335b4d8b16c001a9a580caced88aa5de0552a02dc32a9ee0ed5aaa03",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libuv-1.52.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libuv-1.52.1-r0.apk",
+      "package": "libuv",
+      "version": "1.52.1-r0",
+      "license": "MIT",
+      "aports_commit": "8d19451845edceeab46dad1dbb903e55f5b918d5"
+    },
+    {
+      "group": "apks",
+      "file": "cmake-4.2.3-r0.apk",
+      "bytes": 23946975,
+      "sha256": "960e712886a5453c2c2573364ecc98c28fc7e081270396c5d9a69756caa102c8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/cmake-4.2.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/cmake-4.2.3-r0.apk",
+      "package": "cmake",
+      "version": "4.2.3-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "1eedad55aa2fbcfbaf5fe2ae36c2434b1244c167"
+    },
+    {
+      "group": "apks",
+      "file": "brotli-libs-1.2.1-r0.apk",
+      "bytes": 429435,
+      "sha256": "62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/brotli-libs-1.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/brotli-libs-1.2.1-r0.apk",
+      "package": "brotli-libs",
+      "version": "1.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4"
+    },
+    {
+      "group": "apks",
+      "file": "libpng-1.6.59-r0.apk",
+      "bytes": 95872,
+      "sha256": "d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpng-1.6.59-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpng-1.6.59-r0.apk",
+      "package": "libpng",
+      "version": "1.6.59-r0",
+      "license": "Libpng",
+      "aports_commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b"
+    },
+    {
+      "group": "apks",
+      "file": "freetype-2.14.3-r0.apk",
+      "bytes": 354367,
+      "sha256": "09d76fde675a9ca3cfeb83d72fb09cb2e9ccf79b2937daa05a1af9a37a6b7815",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/freetype-2.14.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/freetype-2.14.3-r0.apk",
+      "package": "freetype",
+      "version": "2.14.3-r0",
+      "license": "FTL OR GPL-2.0-or-later",
+      "aports_commit": "ad16b0afc1a315c4095a75ff72ebbe3cfa29b671"
+    },
+    {
+      "group": "apks",
+      "file": "pkgconf-2.5.1-r0.apk",
+      "bytes": 53905,
+      "sha256": "20cc47b76b82e9424a35ecc4fdd7bd904ef49ada1684214910fae31bc0cab737",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pkgconf-2.5.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pkgconf-2.5.1-r0.apk",
+      "package": "pkgconf",
+      "version": "2.5.1-r0",
+      "license": "ISC",
+      "aports_commit": "c6f80aa8e59c70d19e2d556c526f151656058536"
+    },
+    {
+      "group": "apks",
+      "file": "bzip2-dev-1.0.8-r6.apk",
+      "bytes": 3617,
+      "sha256": "38b1c8a4da3ef0bab15d2549016751a406d8ae33887d4b3956aa6643e1448d04",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/bzip2-dev-1.0.8-r6.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/bzip2-dev-1.0.8-r6.apk",
+      "package": "bzip2-dev",
+      "version": "1.0.8-r6",
+      "license": "bzip2-1.0.6",
+      "aports_commit": "33283848034c9885d984c8e8697c645c57324938"
+    },
+    {
+      "group": "apks",
+      "file": "brotli-1.2.1-r0.apk",
+      "bytes": 12844,
+      "sha256": "2e23ad581e6228d3fa554b2b0faff7f18252706c028545f9cc45799005da9ec2",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/brotli-1.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/brotli-1.2.1-r0.apk",
+      "package": "brotli",
+      "version": "1.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4"
+    },
+    {
+      "group": "apks",
+      "file": "brotli-dev-1.2.1-r0.apk",
+      "bytes": 14480,
+      "sha256": "0f3c6906b1c76293488b0dd4b61a29df2d0fea24c385e47f97e626197c1e6e92",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/brotli-dev-1.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/brotli-dev-1.2.1-r0.apk",
+      "package": "brotli-dev",
+      "version": "1.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4"
+    },
+    {
+      "group": "apks",
+      "file": "zlib-dev-1.4-r0.apk",
+      "bytes": 34787,
+      "sha256": "889ed6014fc9acb815a7755732d4099bd84b1176b4845853bb050361d8b876b2",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-dev-1.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/zlib-dev-1.4-r0.apk",
+      "package": "zlib-dev",
+      "version": "1.4-r0",
+      "license": "Zlib",
+      "aports_commit": "bdf501c870a92a05c097857401f69c48c4810384"
+    },
+    {
+      "group": "apks",
+      "file": "libpng-dev-1.6.59-r0.apk",
+      "bytes": 52497,
+      "sha256": "71731d72ac2bd884401d6322639d4da73de606759c0af19fe1f783f55d9f3688",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpng-dev-1.6.59-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpng-dev-1.6.59-r0.apk",
+      "package": "libpng-dev",
+      "version": "1.6.59-r0",
+      "license": "Libpng",
+      "aports_commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b"
+    },
+    {
+      "group": "apks",
+      "file": "freetype-dev-2.14.3-r0.apk",
+      "bytes": 195897,
+      "sha256": "423641ce2ebc18338c520ddabd64cd007d3f8a1e83b846d755e86f0a14addf3c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/freetype-dev-2.14.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/freetype-dev-2.14.3-r0.apk",
+      "package": "freetype-dev",
+      "version": "2.14.3-r0",
+      "license": "FTL OR GPL-2.0-or-later",
+      "aports_commit": "ad16b0afc1a315c4095a75ff72ebbe3cfa29b671"
+    },
+    {
+      "group": "apks",
+      "file": "c-ares-1.34.9-r0.apk",
+      "bytes": 113179,
+      "sha256": "3539a3e11c1ef1516117d8179a546ac882086e94e0d78ad51d687b3fa2b3b5f2",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/c-ares-1.34.9-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/c-ares-1.34.9-r0.apk",
+      "package": "c-ares",
+      "version": "1.34.9-r0",
+      "license": "MIT",
+      "aports_commit": "50f178d7a4c30ea44b54b7d4731ab58558c38b14"
+    },
+    {
+      "group": "apks",
+      "file": "libunistring-1.4.2-r0.apk",
+      "bytes": 743597,
+      "sha256": "3aa6030e603e34d96192742f327c0509f409c6769ce2e7b1463685dede38d714",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libunistring-1.4.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libunistring-1.4.2-r0.apk",
+      "package": "libunistring",
+      "version": "1.4.2-r0",
+      "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "aports_commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c"
+    },
+    {
+      "group": "apks",
+      "file": "libidn2-2.3.8-r0.apk",
+      "bytes": 104623,
+      "sha256": "7d038ac558dde464964b033ce5126dd2eaf84cc414dc15e77c5424a321d0ebee",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libidn2-2.3.8-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libidn2-2.3.8-r0.apk",
+      "package": "libidn2",
+      "version": "2.3.8-r0",
+      "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "aports_commit": "8240e09aa2fdd8f9979b2016be082273965aff0c"
+    },
+    {
+      "group": "apks",
+      "file": "nghttp2-libs-1.70.0-r0.apk",
+      "bytes": 63259,
+      "sha256": "f0c4014eb2f10308dcdfd84cd49c121673c7b78cb8182b6e7a1388d8ae112a3b",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/nghttp2-libs-1.70.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/nghttp2-libs-1.70.0-r0.apk",
+      "package": "nghttp2-libs",
+      "version": "1.70.0-r0",
+      "license": "MIT",
+      "aports_commit": "d5a34efc88bbe8d18737fda28125071c4aef8517"
+    },
+    {
+      "group": "apks",
+      "file": "libpsl-0.21.5-r3.apk",
+      "bytes": 54692,
+      "sha256": "ec665a344b6e887f00f0a47015cc732c3a281b69e84641dc8662ea234fde6cdb",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpsl-0.21.5-r3.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpsl-0.21.5-r3.apk",
+      "package": "libpsl",
+      "version": "0.21.5-r3",
+      "license": "MIT",
+      "aports_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+    },
+    {
+      "group": "apks",
+      "file": "libcurl-8.23.0-r0.apk",
+      "bytes": 364567,
+      "sha256": "1f70ca404818805a6465b615bbfe84ef861488a963d7e630108ebd7fbaa51665",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libcurl-8.23.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libcurl-8.23.0-r0.apk",
+      "package": "libcurl",
+      "version": "8.23.0-r0",
+      "license": "curl",
+      "aports_commit": "c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce"
+    },
+    {
+      "group": "apks",
+      "file": "pcre2-10.49-r0.apk",
+      "bytes": 323099,
+      "sha256": "2919897914820f42a17a8d7d37df310d2dfad1c82ebe5f539cc5c765f916752a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pcre2-10.49-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pcre2-10.49-r0.apk",
+      "package": "pcre2",
+      "version": "10.49-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95"
+    },
+    {
+      "group": "apks",
+      "file": "git-2.54.1-r0.apk",
+      "bytes": 3548109,
+      "sha256": "a8d6464152f823b28d80876142649bfddd8ac7959b5c24be9f8f7f2b5e2421dc",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/git-2.54.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/git-2.54.1-r0.apk",
+      "package": "git",
+      "version": "2.54.1-r0",
+      "license": "GPL-2.0-only",
+      "aports_commit": "e1bb2d7fd69b2bbed321077da3085b8195abef69"
+    },
+    {
+      "group": "apks",
+      "file": "git-init-template-2.54.1-r0.apk",
+      "bytes": 10826,
+      "sha256": "d64eeddb867cdb678944535e1e56d0438a9ca5114344cbf624abae31519f2afd",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/git-init-template-2.54.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/git-init-template-2.54.1-r0.apk",
+      "package": "git-init-template",
+      "version": "2.54.1-r0",
+      "license": "GPL-2.0-only",
+      "aports_commit": "e1bb2d7fd69b2bbed321077da3085b8195abef69"
+    },
+    {
+      "group": "apks",
+      "file": "libxau-1.0.12-r0.apk",
+      "bytes": 5612,
+      "sha256": "3506cdba7ed916a6f814a010fbb127dbfdae4147107f64a15f5fa2651c5d8510",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxau-1.0.12-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxau-1.0.12-r0.apk",
+      "package": "libxau",
+      "version": "1.0.12-r0",
+      "license": "MIT",
+      "aports_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+    },
+    {
+      "group": "apks",
+      "file": "libmd-1.2.0-r0.apk",
+      "bytes": 27352,
+      "sha256": "f6d68d072fcefc8edd4ffe3afc341ca391f8a9a209130628fb065d98b18a2792",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmd-1.2.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libmd-1.2.0-r0.apk",
+      "package": "libmd",
+      "version": "1.2.0-r0",
+      "license": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain",
+      "aports_commit": "87b78bc6890645c317d3167bdbb0187502d0cda9"
+    },
+    {
+      "group": "apks",
+      "file": "libbsd-0.12.2-r0.apk",
+      "bytes": 30407,
+      "sha256": "407597c04b41dbfe8a05b35d45a3453e32fae7df84aed3a06ff48dd4df1338b6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libbsd-0.12.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libbsd-0.12.2-r0.apk",
+      "package": "libbsd",
+      "version": "0.12.2-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "02365e78d654a7beb23fd35d7d69f4a649009ede"
+    },
+    {
+      "group": "apks",
+      "file": "libxdmcp-1.1.5-r1.apk",
+      "bytes": 9361,
+      "sha256": "2a93f44f3f85c1eda9ed53691c35d0742b5fcd8e0057cd7380934025936cbf6f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxdmcp-1.1.5-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxdmcp-1.1.5-r1.apk",
+      "package": "libxdmcp",
+      "version": "1.1.5-r1",
+      "license": "MIT",
+      "aports_commit": "614e9166706cec427fc3d907b8d981390a42e088"
+    },
+    {
+      "group": "apks",
+      "file": "libxcb-1.17.0-r2.apk",
+      "bytes": 236075,
+      "sha256": "7935d5ad9c7137b7b3f1292d62f55f7e0cc5c919155218c3060ea46503b3f211",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxcb-1.17.0-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxcb-1.17.0-r2.apk",
+      "package": "libxcb",
+      "version": "1.17.0-r2",
+      "license": "MIT",
+      "aports_commit": "5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1"
+    },
+    {
+      "group": "apks",
+      "file": "libx11-1.8.14-r0.apk",
+      "bytes": 867768,
+      "sha256": "016efc189c6d566061ffe206ed0780e32686c1a8c832a3917d35d2c66d61a40f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libx11-1.8.14-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libx11-1.8.14-r0.apk",
+      "package": "libx11",
+      "version": "1.8.14-r0",
+      "license": "X11",
+      "aports_commit": "e129d974905f6cf078e41390b58241a73519f572"
+    },
+    {
+      "group": "apks",
+      "file": "libxext-1.3.7-r0.apk",
+      "bytes": 25347,
+      "sha256": "8afe1ee6ab8cb656e12f20dc5b7fb2d4103faee4a38298b94f26ab52e597cbc8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxext-1.3.7-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxext-1.3.7-r0.apk",
+      "package": "libxext",
+      "version": "1.3.7-r0",
+      "license": "MIT",
+      "aports_commit": "4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942"
+    },
+    {
+      "group": "apks",
+      "file": "libxrender-0.9.13-r0.apk",
+      "bytes": 16232,
+      "sha256": "724aa6c6353e70869e0eb5aa5461e8fc0753b99db765de47a3ae238573dbdcf8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxrender-0.9.13-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxrender-0.9.13-r0.apk",
+      "package": "libxrender",
+      "version": "0.9.13-r0",
+      "license": "MIT",
+      "aports_commit": "5ccdccc7a1dbc47bea804a77db56dfecf31b10ad"
+    },
+    {
+      "group": "apks",
+      "file": "fontconfig-2.17.1-r1.apk",
+      "bytes": 163072,
+      "sha256": "7634cf2fb1066ec97c8f41ec90ec9f036540e056276b7bf9a10dc4ec9e44d238",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/fontconfig-2.17.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/fontconfig-2.17.1-r1.apk",
+      "package": "fontconfig",
+      "version": "2.17.1-r1",
+      "license": "MIT",
+      "aports_commit": "07061cb5a28861b108b09adc09ebd4fd962e549f"
+    },
+    {
+      "group": "apks",
+      "file": "pixman-0.46.4-r0.apk",
+      "bytes": 240294,
+      "sha256": "378550cbe348dda9b0733014375dba87a89f0077c5f3dbeba7dce8dbcdda707e",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pixman-0.46.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pixman-0.46.4-r0.apk",
+      "package": "pixman",
+      "version": "0.46.4-r0",
+      "license": "MIT",
+      "aports_commit": "9337ac809a431f004386ea3e279e3d55f770e7d3"
+    },
+    {
+      "group": "apks",
+      "file": "cairo-1.18.4-r1.apk",
+      "bytes": 514692,
+      "sha256": "23364d77506b5f60eae26daa0a5489cdee8bc100fcd010cd73774dfa5a7f9305",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/cairo-1.18.4-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/cairo-1.18.4-r1.apk",
+      "package": "cairo",
+      "version": "1.18.4-r1",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "e54632f6ef658146c2393a8cbd0368a3707d4991"
+    },
+    {
+      "group": "apks",
+      "file": "libintl-1.0-r0.apk",
+      "bytes": 39537,
+      "sha256": "cb03919cba5624b5e8759d04f3b31913b02585355988b914bc31de4746ff5ef6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libintl-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libintl-1.0-r0.apk",
+      "package": "libintl",
+      "version": "1.0-r0",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "libeconf-0.8.3-r0.apk",
+      "bytes": 26054,
+      "sha256": "2a791c7957961f830cf31b04f35f814a63afcf633badc9052425ff1cf2f64380",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libeconf-0.8.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libeconf-0.8.3-r0.apk",
+      "package": "libeconf",
+      "version": "0.8.3-r0",
+      "license": "MIT",
+      "aports_commit": "62db33049768522f381410614d59c7d732f72c3a"
+    },
+    {
+      "group": "apks",
+      "file": "libblkid-2.42.3-r1.apk",
+      "bytes": 98429,
+      "sha256": "2512c2bff496ac2b8561a3c814d21d35ce10cda579b3d410f9f96da93a5aaac1",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libblkid-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libblkid-2.42.3-r1.apk",
+      "package": "libblkid",
+      "version": "2.42.3-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "libmount-2.42.3-r1.apk",
+      "bytes": 134799,
+      "sha256": "e2ae003260f2c1ec13666c6e108d5e8e3d64974b0667166a02432bd3be263a7a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmount-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libmount-2.42.3-r1.apk",
+      "package": "libmount",
+      "version": "2.42.3-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "glib-2.88.1-r1.apk",
+      "bytes": 2061645,
+      "sha256": "2f32203b97789bc9a92e57e2d9b89eb2e6951b69534ba082a683c6e49031cb5d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/glib-2.88.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/glib-2.88.1-r1.apk",
+      "package": "glib",
+      "version": "2.88.1-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "bd96e2db11c9ba7d7795454d16af620d577614c7"
+    },
+    {
+      "group": "apks",
+      "file": "graphite2-1.3.14-r6.apk",
+      "bytes": 64762,
+      "sha256": "2caa36d901f79215753ce3b614818ca71596baf2bbb2c21b6eadcf073d81b552",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/graphite2-1.3.14-r6.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/graphite2-1.3.14-r6.apk",
+      "package": "graphite2",
+      "version": "1.3.14-r6",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "0016c47e531622da02431c8958156d300ba3ec12"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-13.2.1-r0.apk",
+      "bytes": 782321,
+      "sha256": "01f7862265ef2256bbadd0fc998df3d1243dee606df3bd8284471cf390f86f29",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-13.2.1-r0.apk",
+      "package": "harfbuzz",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-cairo-13.2.1-r0.apk",
+      "bytes": 18687,
+      "sha256": "f297a47f9909bb2e4f3be73c2a284f1259ca4590e2ca8f619cb8374b3bf55614",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-cairo-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-cairo-13.2.1-r0.apk",
+      "package": "harfbuzz-cairo",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-gobject-13.2.1-r0.apk",
+      "bytes": 24164,
+      "sha256": "ebdb23114afc9a37dae417cc19b99aa76c7a8199c42df9d901317ae77c06ad9f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-gobject-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-gobject-13.2.1-r0.apk",
+      "package": "harfbuzz-gobject",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "icu-data-en-78.1-r0.apk",
+      "bytes": 1025836,
+      "sha256": "7fc4d3abd06b6e3301c82e9f872e4555d4a41e2abc28087f4286aba01e5dd5a7",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/icu-data-en-78.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/icu-data-en-78.1-r0.apk",
+      "package": "icu-data-en",
+      "version": "78.1-r0",
+      "license": "ICU",
+      "aports_commit": "6755fdb21483ba250d374c3244f0f48bc63447e2"
+    },
+    {
+      "group": "apks",
+      "file": "icu-libs-78.1-r0.apk",
+      "bytes": 1949839,
+      "sha256": "ef9a3035f23886cf0da5869902c736a775cf3db151ae1ab7f1406e2a0f84bd64",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/icu-libs-78.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/icu-libs-78.1-r0.apk",
+      "package": "icu-libs",
+      "version": "78.1-r0",
+      "license": "ICU",
+      "aports_commit": "6755fdb21483ba250d374c3244f0f48bc63447e2"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-icu-13.2.1-r0.apk",
+      "bytes": 4535,
+      "sha256": "494d908992744644a495e6bf77c6a18f68b90a50d5f537d7a05019e996c6d26a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-icu-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-icu-13.2.1-r0.apk",
+      "package": "harfbuzz-icu",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-subset-13.2.1-r0.apk",
+      "bytes": 596276,
+      "sha256": "c5a566d7c0b1dc5ae55a919593802462ff641a2d93997a04dc78a5dbff48640c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-subset-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-subset-13.2.1-r0.apk",
+      "package": "harfbuzz-subset",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "cairo-tools-1.18.4-r1.apk",
+      "bytes": 7080,
+      "sha256": "194d6a55b9e5b1999859b820dac2c53c49905ae89adae103469c54fca1858e6f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/cairo-tools-1.18.4-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/cairo-tools-1.18.4-r1.apk",
+      "package": "cairo-tools",
+      "version": "1.18.4-r1",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "e54632f6ef658146c2393a8cbd0368a3707d4991"
+    },
+    {
+      "group": "apks",
+      "file": "cairo-gobject-1.18.4-r1.apk",
+      "bytes": 9384,
+      "sha256": "ec302c75a24edaa4a2f867cfb5eec85cf30efe184044bab6e2b9678840e2bc2a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/cairo-gobject-1.18.4-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/cairo-gobject-1.18.4-r1.apk",
+      "package": "cairo-gobject",
+      "version": "1.18.4-r1",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "e54632f6ef658146c2393a8cbd0368a3707d4991"
+    },
+    {
+      "group": "apks",
+      "file": "expat-2.10.0-r0.apk",
+      "bytes": 12952,
+      "sha256": "f6344485c6bde88611e8ce77c49ee12209de17468dedcca5e5fa767973bd6f37",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/expat-2.10.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/expat-2.10.0-r0.apk",
+      "package": "expat",
+      "version": "2.10.0-r0",
+      "license": "MIT",
+      "aports_commit": "af0fa42036cd6e626768c0d65fddaa1d1b30cf21"
+    },
+    {
+      "group": "apks",
+      "file": "expat-dev-2.10.0-r0.apk",
+      "bytes": 22196,
+      "sha256": "13eeeeaf7bb3260b156117559058ed12a491d5bc5516bcda7250e003fce1441d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/expat-dev-2.10.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/expat-dev-2.10.0-r0.apk",
+      "package": "expat-dev",
+      "version": "2.10.0-r0",
+      "license": "MIT",
+      "aports_commit": "af0fa42036cd6e626768c0d65fddaa1d1b30cf21"
+    },
+    {
+      "group": "apks",
+      "file": "fontconfig-dev-2.17.1-r1.apk",
+      "bytes": 11962,
+      "sha256": "5a2545628a11602590bc6131809d54cfa7d11ff6b746372869573c2f00c872c3",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/fontconfig-dev-2.17.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/fontconfig-dev-2.17.1-r1.apk",
+      "package": "fontconfig-dev",
+      "version": "2.17.1-r1",
+      "license": "MIT",
+      "aports_commit": "07061cb5a28861b108b09adc09ebd4fd962e549f"
+    },
+    {
+      "group": "apks",
+      "file": "libxml2-2.13.9-r2.apk",
+      "bytes": 495342,
+      "sha256": "4b2f986159c659f014b942fe8a5d70c67af475153ca826c3dd53389eea46a300",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-2.13.9-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxml2-2.13.9-r2.apk",
+      "package": "libxml2",
+      "version": "2.13.9-r2",
+      "license": "MIT",
+      "aports_commit": "f1bd5b6767a0e7fdda380c95138a1c938eb6e102"
+    },
+    {
+      "group": "apks",
+      "file": "libxml2-utils-2.13.9-r2.apk",
+      "bytes": 28097,
+      "sha256": "4c45089cd1999f300cf244c8f4c2c2673844c0a7e27d05e5484c8ac8cf6ea8df",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-utils-2.13.9-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxml2-utils-2.13.9-r2.apk",
+      "package": "libxml2-utils",
+      "version": "2.13.9-r2",
+      "license": "MIT",
+      "aports_commit": "f1bd5b6767a0e7fdda380c95138a1c938eb6e102"
+    },
+    {
+      "group": "apks",
+      "file": "docbook-xml-4.5-r10.apk",
+      "bytes": 348080,
+      "sha256": "f06f765672d6692cfa7c975c67bf672f11b1390096d8bdcf67e3321db2696dc9",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/docbook-xml-4.5-r10.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/docbook-xml-4.5-r10.apk",
+      "package": "docbook-xml",
+      "version": "4.5-r10",
+      "license": "MIT",
+      "aports_commit": "66446f0c76301646e0692e7f19153d16c7c119ca"
+    },
+    {
+      "group": "apks",
+      "file": "libxslt-1.1.43-r4.apk",
+      "bytes": 129876,
+      "sha256": "40e6cc7d09ce1e69421c2b37e1da4e9afef486843f21c3a79339cd6d93c1c617",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxslt-1.1.43-r4.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxslt-1.1.43-r4.apk",
+      "package": "libxslt",
+      "version": "1.1.43-r4",
+      "license": "X11",
+      "aports_commit": "e85ecba78539486bd0a685963ca5da3e1652fbd0"
+    },
+    {
+      "group": "apks",
+      "file": "docbook-xsl-ns-1.79.2-r13.apk",
+      "bytes": 1868184,
+      "sha256": "d52a790357efbbb9ec302b4519e7ad733c8e44528ac46c810a8f0204a0d56f05",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/docbook-xsl-ns-1.79.2-r13.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/docbook-xsl-ns-1.79.2-r13.apk",
+      "package": "docbook-xsl-ns",
+      "version": "1.79.2-r13",
+      "license": "LicenseRef-DMIT",
+      "aports_commit": "8f7563125e8501d5b6e416649b87051884249e8a"
+    },
+    {
+      "group": "apks",
+      "file": "docbook-xsl-nons-1.79.2-r13.apk",
+      "bytes": 1863440,
+      "sha256": "d85843564501114896e6a1a793d0c12a25ed75e81296846f395f75fa3b43672d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/docbook-xsl-nons-1.79.2-r13.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/docbook-xsl-nons-1.79.2-r13.apk",
+      "package": "docbook-xsl-nons",
+      "version": "1.79.2-r13",
+      "license": "LicenseRef-DMIT",
+      "aports_commit": "8f7563125e8501d5b6e416649b87051884249e8a"
+    },
+    {
+      "group": "apks",
+      "file": "docbook-xsl-1.79.2-r13.apk",
+      "bytes": 2761,
+      "sha256": "2ab5ad380baebdb14e0d8d0858ac4f16686eb437397e2d17dd9c6fed58414d2f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/docbook-xsl-1.79.2-r13.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/docbook-xsl-1.79.2-r13.apk",
+      "package": "docbook-xsl",
+      "version": "1.79.2-r13",
+      "license": "LicenseRef-DMIT",
+      "aports_commit": "8f7563125e8501d5b6e416649b87051884249e8a"
+    },
+    {
+      "group": "apks",
+      "file": "xz-5.8.4-r0.apk",
+      "bytes": 64573,
+      "sha256": "547866cbe6f4a93efc9cee3bba03629d37f5590446677bb800cf4eada4b22c7c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xz-5.8.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/xz-5.8.4-r0.apk",
+      "package": "xz",
+      "version": "5.8.4-r0",
+      "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "aports_commit": "0c088d609f9fe69eedd6b4c7f4b99cdad847c20a"
+    },
+    {
+      "group": "apks",
+      "file": "gettext-asprintf-1.0-r0.apk",
+      "bytes": 20149,
+      "sha256": "0b22141c93d735a66fc7ce9d3c8516e0c77322956d830ac5b56f9b62241b9c0b",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gettext-asprintf-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gettext-asprintf-1.0-r0.apk",
+      "package": "gettext-asprintf",
+      "version": "1.0-r0",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "gettext-libs-1.0-r0.apk",
+      "bytes": 380795,
+      "sha256": "2b68314ad47dee2f6082732fe2903f137a765ebee15abe0560867190aedd9fb6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gettext-libs-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gettext-libs-1.0-r0.apk",
+      "package": "gettext-libs",
+      "version": "1.0-r0",
+      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "gettext-envsubst-1.0-r0.apk",
+      "bytes": 21701,
+      "sha256": "0ced53382a73a55d60daec6d6f4b09cde3726cce34f0eb79278b79f8c669ce82",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gettext-envsubst-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gettext-envsubst-1.0-r0.apk",
+      "package": "gettext-envsubst",
+      "version": "1.0-r0",
+      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "gettext-1.0-r0.apk",
+      "bytes": 1994874,
+      "sha256": "4345072fe93cec9ba28178e62f50e47832d3683c26aac4e29012fd6b9f36d592",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gettext-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gettext-1.0-r0.apk",
+      "package": "gettext",
+      "version": "1.0-r0",
+      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "gettext-dev-1.0-r0.apk",
+      "bytes": 712657,
+      "sha256": "b818aafcf5f9b02797fd910a0c16b878813e5043428ff893f032ed90b057eed6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gettext-dev-1.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/gettext-dev-1.0-r0.apk",
+      "package": "gettext-dev",
+      "version": "1.0-r0",
+      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT",
+      "aports_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+    },
+    {
+      "group": "apks",
+      "file": "mpdecimal-4.0.1-r0.apk",
+      "bytes": 78803,
+      "sha256": "1278f374bbc8b4aad674244458cca5fc63e0780a921138eef400d5db64381a31",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/mpdecimal-4.0.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/mpdecimal-4.0.1-r0.apk",
+      "package": "mpdecimal",
+      "version": "4.0.1-r0",
+      "license": "BSD-2-Clause",
+      "aports_commit": "c0519b85456e9b838e3142e1d233aab0b433b476"
+    },
+    {
+      "group": "apks",
+      "file": "python3-3.14.10-r1.apk",
+      "bytes": 8414398,
+      "sha256": "32ae9c446a79f965f942ae704c5121fa4744c5fee76ec86955fe0fc9a6e6c412",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/python3-3.14.10-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/python3-3.14.10-r1.apk",
+      "package": "python3",
+      "version": "3.14.10-r1",
+      "license": "PSF-2.0",
+      "aports_commit": "831cfeb7301d5010c027905e42958312698f4e4a"
+    },
+    {
+      "group": "apks",
+      "file": "python3-pycache-pyc0-3.14.10-r1.apk",
+      "bytes": 4495572,
+      "sha256": "19a814d76898adbf90ec0f33ff1fd85fb8454be8615f4993fba0b69b7b978926",
+      "urls": [
+        "https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/main/x86_64/python3-pycache-pyc0-3.14.10-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/python3-pycache-pyc0-3.14.10-r1.apk",
+      "package": "python3-pycache-pyc0",
+      "version": "3.14.10-r1",
+      "license": "PSF-2.0",
+      "aports_commit": "831cfeb7301d5010c027905e42958312698f4e4a"
+    },
+    {
+      "group": "apks",
+      "file": "pyc-3.14.10-r1.apk",
+      "bytes": 1269,
+      "sha256": "8b1678559e6c29db978a923b611cd21a8bfda26d4814edefbb2d62a903bf7df8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pyc-3.14.10-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pyc-3.14.10-r1.apk",
+      "package": "pyc",
+      "version": "3.14.10-r1",
+      "license": "PSF-2.0",
+      "aports_commit": "831cfeb7301d5010c027905e42958312698f4e4a"
+    },
+    {
+      "group": "apks",
+      "file": "python3-pyc-3.14.10-r1.apk",
+      "bytes": 1316,
+      "sha256": "bc63349707d5658ee2d852e415846246b8d71ece5007120b1d2aee85b4a2ad0a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/python3-pyc-3.14.10-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/python3-pyc-3.14.10-r1.apk",
+      "package": "python3-pyc",
+      "version": "3.14.10-r1",
+      "license": "PSF-2.0",
+      "aports_commit": "831cfeb7301d5010c027905e42958312698f4e4a"
+    },
+    {
+      "group": "apks",
+      "file": "py3-parsing-3.3.2-r1.apk",
+      "bytes": 117462,
+      "sha256": "8e78c80984b9cc32f5ec86ec9f787fb5b3ac146ff5caf672fa654e8773e0d47c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/py3-parsing-3.3.2-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/py3-parsing-3.3.2-r1.apk",
+      "package": "py3-parsing",
+      "version": "3.3.2-r1",
+      "license": "MIT",
+      "aports_commit": "91175ae0a18da54ff1f4fbe77636c8d4ca7ec024"
+    },
+    {
+      "group": "apks",
+      "file": "py3-parsing-pyc-3.3.2-r1.apk",
+      "bytes": 225615,
+      "sha256": "d43aac2f5d86d63d5b414e53b30156b053a68fa28d877f1d8def8d39f02efdb3",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/py3-parsing-pyc-3.3.2-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/py3-parsing-pyc-3.3.2-r1.apk",
+      "package": "py3-parsing-pyc",
+      "version": "3.3.2-r1",
+      "license": "MIT",
+      "aports_commit": "91175ae0a18da54ff1f4fbe77636c8d4ca7ec024"
+    },
+    {
+      "group": "apks",
+      "file": "py3-packaging-26.2-r0.apk",
+      "bytes": 94553,
+      "sha256": "5288199fb9c2ac47cae5c4acc15468664c8e9adea014635d93f49f7e68c9d21c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/py3-packaging-26.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/py3-packaging-26.2-r0.apk",
+      "package": "py3-packaging",
+      "version": "26.2-r0",
+      "license": "Apache-2.0 AND BSD-2-Clause",
+      "aports_commit": "8752a7b58577daa7f37849591e675172eadb4055"
+    },
+    {
+      "group": "apks",
+      "file": "py3-packaging-pyc-26.2-r0.apk",
+      "bytes": 169963,
+      "sha256": "bd6912dd75f39e0acee1904f8a23dbee42a099ef22e19326fb6f19b5e5afbc56",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/py3-packaging-pyc-26.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/py3-packaging-pyc-26.2-r0.apk",
+      "package": "py3-packaging-pyc",
+      "version": "26.2-r0",
+      "license": "Apache-2.0 AND BSD-2-Clause",
+      "aports_commit": "8752a7b58577daa7f37849591e675172eadb4055"
+    },
+    {
+      "group": "apks",
+      "file": "linux-headers-7.0.0-r1.apk",
+      "bytes": 2000169,
+      "sha256": "c4535f3f0dc6fd4d80efa7ff2a7a72a2d3f8dae31e2587c0785cc3243889cdf2",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-headers-7.0.0-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/linux-headers-7.0.0-r1.apk",
+      "package": "linux-headers",
+      "version": "7.0.0-r1",
+      "license": "GPL-2.0-only",
+      "aports_commit": "4568bf119fd5a67f5d895a2a68a1dcf8b7bfa606"
+    },
+    {
+      "group": "apks",
+      "file": "libffi-dev-3.5.2-r1.apk",
+      "bytes": 92286,
+      "sha256": "2d70bc8758f9cac44c3456510b68b0ef03b2f762ead698af64e314a898846d17",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libffi-dev-3.5.2-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libffi-dev-3.5.2-r1.apk",
+      "package": "libffi-dev",
+      "version": "3.5.2-r1",
+      "license": "MIT",
+      "aports_commit": "2c2a7bb4a8b16066834e90402567b2c19403a790"
+    },
+    {
+      "group": "apks",
+      "file": "bsd-compat-headers-0.7.2-r6.apk",
+      "bytes": 12033,
+      "sha256": "185af20c670894721f8b5bc9be1294bd42cc698b4ab6b782880ff5cedbf98b98",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/bsd-compat-headers-0.7.2-r6.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/bsd-compat-headers-0.7.2-r6.apk",
+      "package": "bsd-compat-headers",
+      "version": "0.7.2-r6",
+      "license": "BSD-2-Clause AND BSD-3-Clause",
+      "aports_commit": "f578a91aef36679e703bd8badf6725cf838244da"
+    },
+    {
+      "group": "apks",
+      "file": "libformw-6.6_p20260516-r0.apk",
+      "bytes": 27416,
+      "sha256": "3a1d3bf08911655e3c7674931887a78867d57065e8156c95d21f6fdf8ee37d1d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libformw-6.6_p20260516-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libformw-6.6_p20260516-r0.apk",
+      "package": "libformw",
+      "version": "6.6_p20260516-r0",
+      "license": "X11",
+      "aports_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+    },
+    {
+      "group": "apks",
+      "file": "libmenuw-6.6_p20260516-r0.apk",
+      "bytes": 13852,
+      "sha256": "6a73daf427999bc74516fb0a4b1a6b11096f67817d10a067ab00e7f5e517e7c4",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmenuw-6.6_p20260516-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libmenuw-6.6_p20260516-r0.apk",
+      "package": "libmenuw",
+      "version": "6.6_p20260516-r0",
+      "license": "X11",
+      "aports_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+    },
+    {
+      "group": "apks",
+      "file": "libncurses++-6.6_p20260516-r0.apk",
+      "bytes": 24366,
+      "sha256": "4899499124fe34c4a28d4e77cc857d1646bb01538c839efb93cc823f1b92444e",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libncurses++-6.6_p20260516-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libncurses++-6.6_p20260516-r0.apk",
+      "package": "libncurses++",
+      "version": "6.6_p20260516-r0",
+      "license": "X11",
+      "aports_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+    },
+    {
+      "group": "apks",
+      "file": "ncurses-dev-6.6_p20260516-r0.apk",
+      "bytes": 72033,
+      "sha256": "f619c185ae571d0cc78b2f78e578f560a243a4153ae849de0c25564e73b98023",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/ncurses-dev-6.6_p20260516-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/ncurses-dev-6.6_p20260516-r0.apk",
+      "package": "ncurses-dev",
+      "version": "6.6_p20260516-r0",
+      "license": "X11",
+      "aports_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+    },
+    {
+      "group": "apks",
+      "file": "libedit-20260508.3.1-r1.apk",
+      "bytes": 76817,
+      "sha256": "dfb62b3fb06346a525ffea788c6a48a0581d61a89014f57885b84b1df5a365c0",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libedit-20260508.3.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libedit-20260508.3.1-r1.apk",
+      "package": "libedit",
+      "version": "20260508.3.1-r1",
+      "license": "BSD-3-Clause",
+      "aports_commit": "7c805161e588c028cdee3f19f500849fb2c75d42"
+    },
+    {
+      "group": "apks",
+      "file": "libedit-dev-20260508.3.1-r1.apk",
+      "bytes": 7779,
+      "sha256": "040f3782085c13c299cf4b17d1210805bbc1dad3bb9d5fbe3e640c2af96b1e21",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libedit-dev-20260508.3.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libedit-dev-20260508.3.1-r1.apk",
+      "package": "libedit-dev",
+      "version": "20260508.3.1-r1",
+      "license": "BSD-3-Clause",
+      "aports_commit": "7c805161e588c028cdee3f19f500849fb2c75d42"
+    },
+    {
+      "group": "apks",
+      "file": "libpcre2-16-10.49-r0.apk",
+      "bytes": 297655,
+      "sha256": "097f71794dfb16e1d9744e30abc6c6728394912547130735cdaee3bb83f1c8ad",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpcre2-16-10.49-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpcre2-16-10.49-r0.apk",
+      "package": "libpcre2-16",
+      "version": "10.49-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95"
+    },
+    {
+      "group": "apks",
+      "file": "libpcre2-32-10.49-r0.apk",
+      "bytes": 277442,
+      "sha256": "e52c784ee8ca15ca94e9ea58f189bdd436e2f99b3c4ed28aac91fb0306176f11",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpcre2-32-10.49-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libpcre2-32-10.49-r0.apk",
+      "package": "libpcre2-32",
+      "version": "10.49-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95"
+    },
+    {
+      "group": "apks",
+      "file": "pcre2-dev-10.49-r0.apk",
+      "bytes": 17176,
+      "sha256": "dafe5fb44f781ac26a2b722ac02dfc31a64c90bbb47c34c7447e4523bc0cb6c8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pcre2-dev-10.49-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pcre2-dev-10.49-r0.apk",
+      "package": "pcre2-dev",
+      "version": "10.49-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95"
+    },
+    {
+      "group": "apks",
+      "file": "libfdisk-2.42.3-r1.apk",
+      "bytes": 125583,
+      "sha256": "9775aae10e103c128e6b8424585f5d2dac6d8e8e386cc8365a46358ccd6aa7d0",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libfdisk-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libfdisk-2.42.3-r1.apk",
+      "package": "libfdisk",
+      "version": "2.42.3-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "skalibs-libs-2.15.0.0-r0.apk",
+      "bytes": 84969,
+      "sha256": "3301f6ccbeaea49cdd966c7e636898a8612fb8fe964a15f24f6d204b3944c3f3",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/skalibs-libs-2.15.0.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/skalibs-libs-2.15.0.0-r0.apk",
+      "package": "skalibs-libs",
+      "version": "2.15.0.0-r0",
+      "license": "ISC",
+      "aports_commit": "f148233038fa9b35932a7996df29f110b32c2160"
+    },
+    {
+      "group": "apks",
+      "file": "utmps-libs-0.1.3.3-r0.apk",
+      "bytes": 5206,
+      "sha256": "497f0f1cb51f0e6c1acc338fded0dc7722b1d43ea17bdb749f0d556794f8b2d8",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/utmps-libs-0.1.3.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/utmps-libs-0.1.3.3-r0.apk",
+      "package": "utmps-libs",
+      "version": "0.1.3.3-r0",
+      "license": "ISC",
+      "aports_commit": "900a4ecef77ae677eab8243b99f2c40cbf8ea35b"
+    },
+    {
+      "group": "apks",
+      "file": "linux-pam-1.7.1-r2.apk",
+      "bytes": 203565,
+      "sha256": "73c327468bfd849bf078fb3d59516f1adc54685682dec6386d8d9d75c00e939d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-pam-1.7.1-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/linux-pam-1.7.1-r2.apk",
+      "package": "linux-pam",
+      "version": "1.7.1-r2",
+      "license": "BSD-3-Clause",
+      "aports_commit": "b30bac94ff81d73cc5038f795cf60d82c2497a93"
+    },
+    {
+      "group": "apks",
+      "file": "liblastlog2-2.42.3-r1.apk",
+      "bytes": 9988,
+      "sha256": "09d27e6d1bbef602dedc25cdac922e5f61daed6aa8ac68b237e63edadf78984c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/liblastlog2-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/liblastlog2-2.42.3-r1.apk",
+      "package": "liblastlog2",
+      "version": "2.42.3-r1",
+      "license": "BSD-2-Clause",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "libsmartcols-2.42.3-r1.apk",
+      "bytes": 56244,
+      "sha256": "5e3a457257d9c0e6799ab5d544ca4f172c4e19e02adcde94c72343ed3f6d8b26",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libsmartcols-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libsmartcols-2.42.3-r1.apk",
+      "package": "libsmartcols",
+      "version": "2.42.3-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "sqlite-3.53.4-r0.apk",
+      "bytes": 1094286,
+      "sha256": "c51f4aae4fdbbec678639cdaa7af6758eef331dbf7299e2777fa7020b41ff194",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/sqlite-3.53.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/sqlite-3.53.4-r0.apk",
+      "package": "sqlite",
+      "version": "3.53.4-r0",
+      "license": "blessing",
+      "aports_commit": "a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016"
+    },
+    {
+      "group": "apks",
+      "file": "sqlite-dev-3.53.4-r0.apk",
+      "bytes": 186458,
+      "sha256": "c30a6155ebd456f37524242c2a60690e516666fa487fba6630280e7ecdf9442f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/sqlite-dev-3.53.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/sqlite-dev-3.53.4-r0.apk",
+      "package": "sqlite-dev",
+      "version": "3.53.4-r0",
+      "license": "blessing",
+      "aports_commit": "a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016"
+    },
+    {
+      "group": "apks",
+      "file": "util-linux-dev-2.42.3-r1.apk",
+      "bytes": 28206,
+      "sha256": "2c8d9fc69aaa85d9fb24bba9bb0efb38c06f11b368edd6385b66c0760c640d23",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/util-linux-dev-2.42.3-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/util-linux-dev-2.42.3-r1.apk",
+      "package": "util-linux-dev",
+      "version": "2.42.3-r1",
+      "license": "GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain",
+      "aports_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+    },
+    {
+      "group": "apks",
+      "file": "glib-dev-2.88.1-r1.apk",
+      "bytes": 1876587,
+      "sha256": "ad1c0a360a2effd1e2d905f2e4e90de53b05ff012cb9e900f49d7ba20f33161d",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/glib-dev-2.88.1-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/glib-dev-2.88.1-r1.apk",
+      "package": "glib-dev",
+      "version": "2.88.1-r1",
+      "license": "LGPL-2.1-or-later",
+      "aports_commit": "bd96e2db11c9ba7d7795454d16af620d577614c7"
+    },
+    {
+      "group": "apks",
+      "file": "pixman-dev-0.46.4-r0.apk",
+      "bytes": 12158,
+      "sha256": "2edda1c89519506bf5072552eb74aca859980aa3047aa7c53a6205d077ba7575",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pixman-dev-0.46.4-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/pixman-dev-0.46.4-r0.apk",
+      "package": "pixman-dev",
+      "version": "0.46.4-r0",
+      "license": "MIT",
+      "aports_commit": "9337ac809a431f004386ea3e279e3d55f770e7d3"
+    },
+    {
+      "group": "apks",
+      "file": "xorgproto-2025.1-r0.apk",
+      "bytes": 335462,
+      "sha256": "8e43324c60aa227a1a335aef357dc2c0c26afcc536952f992b4a32293d230d76",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xorgproto-2025.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/xorgproto-2025.1-r0.apk",
+      "package": "xorgproto",
+      "version": "2025.1-r0",
+      "license": "BSD-2-Clause AND MIT AND X11",
+      "aports_commit": "654aa98ac2c36279aebf88021b53ba169e4a1256"
+    },
+    {
+      "group": "apks",
+      "file": "libxau-dev-1.0.12-r0.apk",
+      "bytes": 3797,
+      "sha256": "3c5923a390aa2140fd1bc40d06fa744e9a300d95649ffb2da6a306f477aeecf3",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxau-dev-1.0.12-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxau-dev-1.0.12-r0.apk",
+      "package": "libxau-dev",
+      "version": "1.0.12-r0",
+      "license": "MIT",
+      "aports_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+    },
+    {
+      "group": "apks",
+      "file": "xcb-proto-1.17.0-r1.apk",
+      "bytes": 119714,
+      "sha256": "4cfcc8a35ed2d8528661efe1a530f4e2447eac72901df19776ae0a4ea9b4a80e",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xcb-proto-1.17.0-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/xcb-proto-1.17.0-r1.apk",
+      "package": "xcb-proto",
+      "version": "1.17.0-r1",
+      "license": "MIT",
+      "aports_commit": "cbbacac2617ec283ef9b2e37de542d9b20c10db4"
+    },
+    {
+      "group": "apks",
+      "file": "xcb-proto-pyc-1.17.0-r1.apk",
+      "bytes": 84231,
+      "sha256": "cf93d32d9ef93e33a9c004549f570992726449fe383dacc88596edc4db86562f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xcb-proto-pyc-1.17.0-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/xcb-proto-pyc-1.17.0-r1.apk",
+      "package": "xcb-proto-pyc",
+      "version": "1.17.0-r1",
+      "license": "MIT",
+      "aports_commit": "cbbacac2617ec283ef9b2e37de542d9b20c10db4"
+    },
+    {
+      "group": "apks",
+      "file": "libxdmcp-dev-1.1.5-r1.apk",
+      "bytes": 12040,
+      "sha256": "fe5105753cd02434813aa2ff0502024340ad6094dc858b42f6a88c6e2f13f1e4",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxdmcp-dev-1.1.5-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxdmcp-dev-1.1.5-r1.apk",
+      "package": "libxdmcp-dev",
+      "version": "1.1.5-r1",
+      "license": "MIT",
+      "aports_commit": "614e9166706cec427fc3d907b8d981390a42e088"
+    },
+    {
+      "group": "apks",
+      "file": "libxcb-dev-1.17.0-r2.apk",
+      "bytes": 193968,
+      "sha256": "6658de0d8836c0e60744edf4e315bf006cd18d24f0539e58b3f70e2eae0b93c7",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxcb-dev-1.17.0-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxcb-dev-1.17.0-r2.apk",
+      "package": "libxcb-dev",
+      "version": "1.17.0-r2",
+      "license": "MIT",
+      "aports_commit": "5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1"
+    },
+    {
+      "group": "apks",
+      "file": "xtrans-1.6.0-r0.apk",
+      "bytes": 50434,
+      "sha256": "a2d7e9227e5f6ddcb7819d8f1bd50a17673f5a87986d8a98118ad14e3377be4a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xtrans-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/xtrans-1.6.0-r0.apk",
+      "package": "xtrans",
+      "version": "1.6.0-r0",
+      "license": "MIT",
+      "aports_commit": "92d16f408d3300feb2919a98c9d25358920b308b"
+    },
+    {
+      "group": "apks",
+      "file": "libx11-dev-1.8.14-r0.apk",
+      "bytes": 53346,
+      "sha256": "e6f72a43c12c734fb76bee5e01856f42dbefc37cc4bacb52667fe31d858238fc",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libx11-dev-1.8.14-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libx11-dev-1.8.14-r0.apk",
+      "package": "libx11-dev",
+      "version": "1.8.14-r0",
+      "license": "X11",
+      "aports_commit": "e129d974905f6cf078e41390b58241a73519f572"
+    },
+    {
+      "group": "apks",
+      "file": "libxext-dev-1.3.7-r0.apk",
+      "bytes": 13740,
+      "sha256": "1ece3bac09c39b7b90baa87df1f2ecf7d2593a466ed18431d433bd16424438f9",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxext-dev-1.3.7-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxext-dev-1.3.7-r0.apk",
+      "package": "libxext-dev",
+      "version": "1.3.7-r0",
+      "license": "MIT",
+      "aports_commit": "4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942"
+    },
+    {
+      "group": "apks",
+      "file": "libxrender-dev-0.9.13-r0.apk",
+      "bytes": 24733,
+      "sha256": "ad49746c9c99c16eebba6875e9ecc4c30c6a129856ad9aab2e646fc8ced52773",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxrender-dev-0.9.13-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libxrender-dev-0.9.13-r0.apk",
+      "package": "libxrender-dev",
+      "version": "0.9.13-r0",
+      "license": "MIT",
+      "aports_commit": "5ccdccc7a1dbc47bea804a77db56dfecf31b10ad"
+    },
+    {
+      "group": "apks",
+      "file": "cairo-dev-1.18.4-r1.apk",
+      "bytes": 38384,
+      "sha256": "5ed67544a0b919ce4991586485135c4a7afaae8e2eeb9266866df96d823d1f33",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/cairo-dev-1.18.4-r1.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/cairo-dev-1.18.4-r1.apk",
+      "package": "cairo-dev",
+      "version": "1.18.4-r1",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "e54632f6ef658146c2393a8cbd0368a3707d4991"
+    },
+    {
+      "group": "apks",
+      "file": "graphite2-dev-1.3.14-r6.apk",
+      "bytes": 14792,
+      "sha256": "2733b864236d73148418941e8ae61d17217e7ae13e570136d2de47b4b4d51db6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/graphite2-dev-1.3.14-r6.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/graphite2-dev-1.3.14-r6.apk",
+      "package": "graphite2-dev",
+      "version": "1.3.14-r6",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "aports_commit": "0016c47e531622da02431c8958156d300ba3ec12"
+    },
+    {
+      "group": "apks",
+      "file": "icu-78.1-r0.apk",
+      "bytes": 275217,
+      "sha256": "610d573f63969c7f1070ef7d8517c174dedee9b0202b2eb58d8f4c936b79cc45",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/icu-78.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/icu-78.1-r0.apk",
+      "package": "icu",
+      "version": "78.1-r0",
+      "license": "ICU",
+      "aports_commit": "6755fdb21483ba250d374c3244f0f48bc63447e2"
+    },
+    {
+      "group": "apks",
+      "file": "icu-dev-78.1-r0.apk",
+      "bytes": 1070580,
+      "sha256": "3d1ed73b01a76b87685cb18ab88f98c30b565a845ce0017ef6bebf2e086c89af",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/icu-dev-78.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/icu-dev-78.1-r0.apk",
+      "package": "icu-dev",
+      "version": "78.1-r0",
+      "license": "ICU",
+      "aports_commit": "6755fdb21483ba250d374c3244f0f48bc63447e2"
+    },
+    {
+      "group": "apks",
+      "file": "harfbuzz-dev-13.2.1-r0.apk",
+      "bytes": 206187,
+      "sha256": "bc1cc0c15488260560135548fe684494cf0589b1e6e6138e8f7b19b950615029",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/harfbuzz-dev-13.2.1-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/harfbuzz-dev-13.2.1-r0.apk",
+      "package": "harfbuzz-dev",
+      "version": "13.2.1-r0",
+      "license": "MIT",
+      "aports_commit": "0e23da21a00fc68f2e5ddc352354a9d11d12ee24"
+    },
+    {
+      "group": "apks",
+      "file": "lcms2-2.19-r0.apk",
+      "bytes": 153297,
+      "sha256": "b4cb038af3c2f02bedd8456ae876c97ac0a9f29789add77871bfd6ce084ff136",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/lcms2-2.19-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/lcms2-2.19-r0.apk",
+      "package": "lcms2",
+      "version": "2.19-r0",
+      "license": "MIT",
+      "aports_commit": "b103184b887bd33a5672484a96704363084b2901"
+    },
+    {
+      "group": "apks",
+      "file": "lcms2-plugins-2.19-r0.apk",
+      "bytes": 26571,
+      "sha256": "3cf2f2a20aa780bac2c9f29659c2db90b1bc4df0859a2a0213c53a6100997fd7",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/lcms2-plugins-2.19-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/lcms2-plugins-2.19-r0.apk",
+      "package": "lcms2-plugins",
+      "version": "2.19-r0",
+      "license": "GPL-3.0-or-later",
+      "aports_commit": "b103184b887bd33a5672484a96704363084b2901"
+    },
+    {
+      "group": "apks",
+      "file": "libjpeg-turbo-3.1.3-r0.apk",
+      "bytes": 203552,
+      "sha256": "6299627dd0a9156a7463511e4915a6294dfb592d8b4bdf85e55265adf1b8ea04",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libjpeg-turbo-3.1.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libjpeg-turbo-3.1.3-r0.apk",
+      "package": "libjpeg-turbo",
+      "version": "3.1.3-r0",
+      "license": "BSD-3-Clause AND IJG AND Zlib",
+      "aports_commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd"
+    },
+    {
+      "group": "apks",
+      "file": "libturbojpeg-3.1.3-r0.apk",
+      "bytes": 261844,
+      "sha256": "758d0dde2d877ef540fa8fe521765c663746f148181be19b5f43219605cef8d3",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libturbojpeg-3.1.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libturbojpeg-3.1.3-r0.apk",
+      "package": "libturbojpeg",
+      "version": "3.1.3-r0",
+      "license": "BSD-3-Clause AND IJG AND Zlib",
+      "aports_commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd"
+    },
+    {
+      "group": "apks",
+      "file": "libjpeg-turbo-dev-3.1.3-r0.apk",
+      "bytes": 50226,
+      "sha256": "1538e8ca2b4b5ed1a41b2da69d72c88611bbbe6ca6f0fdd8268c9c7c1bdf147a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libjpeg-turbo-dev-3.1.3-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libjpeg-turbo-dev-3.1.3-r0.apk",
+      "package": "libjpeg-turbo-dev",
+      "version": "3.1.3-r0",
+      "license": "BSD-3-Clause AND IJG AND Zlib",
+      "aports_commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd"
+    },
+    {
+      "group": "apks",
+      "file": "libsharpyuv-1.6.0-r0.apk",
+      "bytes": 11999,
+      "sha256": "34621ff53f43030d24d1224fe9cb53b1590ab614cbce6080005cde703e6c874a",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libsharpyuv-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libsharpyuv-1.6.0-r0.apk",
+      "package": "libsharpyuv",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "libwebp-1.6.0-r0.apk",
+      "bytes": 276581,
+      "sha256": "dc50c0280348330bb113079331c4a35d85e28351c7baa9268ee346aad8398288",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libwebp-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libwebp-1.6.0-r0.apk",
+      "package": "libwebp",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "tiff-4.7.2-r0.apk",
+      "bytes": 170638,
+      "sha256": "757ce87ebe4923a6be9869d026e250958ca09696529c464781e8a91d2b81670b",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/tiff-4.7.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/tiff-4.7.2-r0.apk",
+      "package": "tiff",
+      "version": "4.7.2-r0",
+      "license": "libtiff",
+      "aports_commit": "bbcfbafeadf5dac4744d065ac69338c1b58fc0d1"
+    },
+    {
+      "group": "apks",
+      "file": "libtiffxx-4.7.2-r0.apk",
+      "bytes": 4680,
+      "sha256": "3b77490ac11d31b25a22860f3ac17156409556eb9f68632997a8af279b783f34",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libtiffxx-4.7.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libtiffxx-4.7.2-r0.apk",
+      "package": "libtiffxx",
+      "version": "4.7.2-r0",
+      "license": "libtiff",
+      "aports_commit": "bbcfbafeadf5dac4744d065ac69338c1b58fc0d1"
+    },
+    {
+      "group": "apks",
+      "file": "libwebpdecoder-1.6.0-r0.apk",
+      "bytes": 145922,
+      "sha256": "668bd396967e45fe787d0e3317eb0cd1b6666bdb54d41f6f958866ffe305db68",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libwebpdecoder-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libwebpdecoder-1.6.0-r0.apk",
+      "package": "libwebpdecoder",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "libwebpdemux-1.6.0-r0.apk",
+      "bytes": 9613,
+      "sha256": "a4fad211e35c4d87c44015259be007c1922868207cf75fec71127d1e5095b0da",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libwebpdemux-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libwebpdemux-1.6.0-r0.apk",
+      "package": "libwebpdemux",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "libwebpmux-1.6.0-r0.apk",
+      "bytes": 21182,
+      "sha256": "a1004424a4eb991f4db0cef3aa50a61d91f0221ce982d5fbd5e26ee87666558f",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libwebpmux-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libwebpmux-1.6.0-r0.apk",
+      "package": "libwebpmux",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "libwebp-dev-1.6.0-r0.apk",
+      "bytes": 30739,
+      "sha256": "9fda6d7550ff0d4f026a54d69954577a410fc755ef269e17d606c9923c17791b",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libwebp-dev-1.6.0-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/libwebp-dev-1.6.0-r0.apk",
+      "package": "libwebp-dev",
+      "version": "1.6.0-r0",
+      "license": "BSD-3-Clause",
+      "aports_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+    },
+    {
+      "group": "apks",
+      "file": "zstd-1.5.7-r2.apk",
+      "bytes": 129675,
+      "sha256": "774da060da278110a2075de01ecee04fb036033ec19de9f3c36f0283c150a487",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zstd-1.5.7-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/zstd-1.5.7-r2.apk",
+      "package": "zstd",
+      "version": "1.5.7-r2",
+      "license": "BSD-3-Clause OR GPL-2.0-or-later",
+      "aports_commit": "3c6e2ee2b16f403d53eab39c4426eb61f003c322"
+    },
+    {
+      "group": "apks",
+      "file": "zstd-dev-1.5.7-r2.apk",
+      "bytes": 54950,
+      "sha256": "1b548f46268e658cdd79fc65eb3e58e627d57d8694c3615f6e9490e6f70ba0cd",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zstd-dev-1.5.7-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/zstd-dev-1.5.7-r2.apk",
+      "package": "zstd-dev",
+      "version": "1.5.7-r2",
+      "license": "BSD-3-Clause OR GPL-2.0-or-later",
+      "aports_commit": "3c6e2ee2b16f403d53eab39c4426eb61f003c322"
+    },
+    {
+      "group": "apks",
+      "file": "tiff-dev-4.7.2-r0.apk",
+      "bytes": 32374,
+      "sha256": "a4c08eef954283a39949cdedbb0647980836bb2f76a6d8071c19ac07dacf6937",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/tiff-dev-4.7.2-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/tiff-dev-4.7.2-r0.apk",
+      "package": "tiff-dev",
+      "version": "4.7.2-r0",
+      "license": "libtiff",
+      "aports_commit": "bbcfbafeadf5dac4744d065ac69338c1b58fc0d1"
+    },
+    {
+      "group": "apks",
+      "file": "lcms2-dev-2.19-r0.apk",
+      "bytes": 32624,
+      "sha256": "b52845934afea325231a05a56dfadfc3300dd7db3f699ed1252ca6dfd0fe3f00",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/lcms2-dev-2.19-r0.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/lcms2-dev-2.19-r0.apk",
+      "package": "lcms2-dev",
+      "version": "2.19-r0",
+      "license": "MIT",
+      "aports_commit": "b103184b887bd33a5672484a96704363084b2901"
+    },
+    {
+      "group": "apks",
+      "file": "samurai-1.2-r8.apk",
+      "bytes": 29352,
+      "sha256": "f959c2baf5a6438bd7d74aa16b56c8526c116233052a71d598940e6f5b4400f9",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/samurai-1.2-r8.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/samurai-1.2-r8.apk",
+      "package": "samurai",
+      "version": "1.2-r8",
+      "license": "Apache-2.0",
+      "aports_commit": "d7d0e7c6dea902bafc0462da51e5e5a6c0b685d5"
+    },
+    {
+      "group": "apks",
+      "file": "openjpeg-2.5.4-r2.apk",
+      "bytes": 135575,
+      "sha256": "e7d2189cda2725a262e77c60c6306401e149c748aed187ca36a5be0b86ea2c8c",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/openjpeg-2.5.4-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/openjpeg-2.5.4-r2.apk",
+      "package": "openjpeg",
+      "version": "2.5.4-r2",
+      "license": "BSD-2-Clause",
+      "aports_commit": "b6d19fe5cb62ff83b899e224cd2408868fc21e5e"
+    },
+    {
+      "group": "apks",
+      "file": "openjpeg-tools-2.5.4-r2.apk",
+      "bytes": 137659,
+      "sha256": "1c509d9b4995b6995fc01c787d7ee7ac594ffed0237ba153f10b18666f096281",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/openjpeg-tools-2.5.4-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/openjpeg-tools-2.5.4-r2.apk",
+      "package": "openjpeg-tools",
+      "version": "2.5.4-r2",
+      "license": "BSD-2-Clause",
+      "aports_commit": "b6d19fe5cb62ff83b899e224cd2408868fc21e5e"
+    },
+    {
+      "group": "apks",
+      "file": "openjpeg-dev-2.5.4-r2.apk",
+      "bytes": 175628,
+      "sha256": "4d9e98911acfdaf85206cb628c8a9467b3b031dc9595fadf5c2e3ea99a341de6",
+      "urls": [
+        "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/openjpeg-dev-2.5.4-r2.apk"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/apks/openjpeg-dev-2.5.4-r2.apk",
+      "package": "openjpeg-dev",
+      "version": "2.5.4-r2",
+      "license": "BSD-2-Clause",
+      "aports_commit": "b6d19fe5cb62ff83b899e224cd2408868fc21e5e"
+    },
+    {
+      "group": "sources",
+      "file": "pdfium.tar.gz",
+      "bytes": 10799483,
+      "sha256": "2c80ff56eebd7d7a846a5ad8e57e41192e407f135bbb439ab8903dd74d40c120",
+      "urls": [
+        "https://pdfium.googlesource.com/pdfium/+archive/6688c576fd851f4159c6fae39396da50939de110.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/pdfium.tar.gz",
+      "repository": "https://pdfium.googlesource.com/pdfium",
+      "revision": "6688c576fd851f4159c6fae39396da50939de110",
+      "name": "pdfium"
+    },
+    {
+      "group": "sources",
+      "file": "build.tar.gz",
+      "bytes": 2023055,
+      "sha256": "5b237d7136fb672b0ea8e0caf627495a6b23edb1fecd0e395d8cb2efe5853c70",
+      "urls": [
+        "https://chromium.googlesource.com/chromium/src/build/+archive/0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/build.tar.gz",
+      "repository": "https://chromium.googlesource.com/chromium/src/build",
+      "revision": "0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6",
+      "name": "build"
+    },
+    {
+      "group": "sources",
+      "file": "abseil.tar.gz",
+      "bytes": 3286660,
+      "sha256": "91e88418d5654862f117c477ba95e6a6a6930ceade619c2ea09bb43018926c27",
+      "urls": [
+        "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp/+archive/56722f9eb6f40fb1a140caffd36e8f1f61b57aaf.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/abseil.tar.gz",
+      "repository": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp",
+      "revision": "56722f9eb6f40fb1a140caffd36e8f1f61b57aaf",
+      "name": "abseil"
+    },
+    {
+      "group": "sources",
+      "file": "fast_float.tar.gz",
+      "bytes": 158158,
+      "sha256": "541f96c2ad62555e6fee0c8c04cb1d41c2bf0b35b0fddce340470befad4e4432",
+      "urls": [
+        "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float/+archive/42f254836ee416ffcf2f4e6576260003ac33d48c.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/fast_float.tar.gz",
+      "repository": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float",
+      "revision": "42f254836ee416ffcf2f4e6576260003ac33d48c",
+      "name": "fast_float"
+    },
+    {
+      "group": "sources",
+      "file": "simdutf.tar.gz",
+      "bytes": 425709,
+      "sha256": "693625502a7b72e99cd0aa8e1cb48dcbd8cf079d93e46a2db6edd992f4b02cc2",
+      "urls": [
+        "https://chromium.googlesource.com/chromium/src/third_party/simdutf/+archive/f7356eed293f8208c40b3c1b344a50bd70971983.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/simdutf.tar.gz",
+      "repository": "https://chromium.googlesource.com/chromium/src/third_party/simdutf",
+      "revision": "f7356eed293f8208c40b3c1b344a50bd70971983",
+      "name": "simdutf"
+    },
+    {
+      "group": "sources",
+      "file": "dragonbox.tar.gz",
+      "bytes": 4235111,
+      "sha256": "1490f9134a692139aa6891e9c07b509b58b9f6c7a375781c44e45a6e11602421",
+      "urls": [
+        "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox/+archive/beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/dragonbox.tar.gz",
+      "repository": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox",
+      "revision": "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44",
+      "name": "dragonbox"
+    },
+    {
+      "group": "sources",
+      "file": "highway.tar.gz",
+      "bytes": 3704622,
+      "sha256": "3030b675afff2c515870c7a003dfcd1340d921b816d63f2a951c090e9c0344ac",
+      "urls": [
+        "https://chromium.googlesource.com/external/github.com/google/highway/+archive/2607d3b5b0113992fe84d3848859eae13b3b52c1.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/archives/highway.tar.gz",
+      "repository": "https://chromium.googlesource.com/external/github.com/google/highway",
+      "revision": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
+      "name": "highway"
+    },
+    {
+      "group": "sources",
+      "file": "pypdfium2-5.15.2.tar.gz",
+      "bytes": 696348,
+      "sha256": "0185193bbdf0cc39f0bf31954c25f12edb81048bcb628ea4fc3dccf8d2ce2aef",
+      "urls": [
+        "https://files.pythonhosted.org/packages/fb/47/8555ff96dd676dd7b2029b8c98a8afd255f5f9eef4a2f4a0445566a323bb/pypdfium2-5.15.2.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/pypdfium2-5.15.2-pypi.tar.gz",
+      "name": "builder",
+      "license": "Apache-2.0 OR BSD-3-Clause"
+    },
+    {
+      "group": "sources",
+      "file": "gn_dist-2612-py3-none-musllinux_1_2_x86_64.whl",
+      "bytes": 2886790,
+      "sha256": "bcd54cf41387c4b7875ab8aad8423c05edae32efe4baf3a65d7fcdf264c86817",
+      "urls": [
+        "https://files.pythonhosted.org/packages/57/7f/4b0877cccdeeb752512c5e402e5ea33d9a44c4a8721af864d39e4552830f/gn_dist-2612-py3-none-musllinux_1_2_x86_64.whl"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/gn_dist-2612-py3-none-musllinux_1_2_x86_64.whl",
+      "name": "gn",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "group": "sources",
+      "file": "generate_shim_headers.py",
+      "bytes": 3572,
+      "sha256": "21df5ac8b9e5d3831f97cc168f484164a6717c52023214ef203cc4a34c484724",
+      "urls": [
+        "https://chromium.googlesource.com/chromium/src/+/c200194b2cb741dacfe95017eed1961eede512de/tools/generate_shim_headers/generate_shim_headers.py?format=TEXT"
+      ],
+      "encoding": "base64",
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/generate_shim_headers.py",
+      "name": "shimheaders",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "group": "sources",
+      "name": "freetype_release",
+      "file": "freetype-2.15.0.tar.gz",
+      "bytes": 4262480,
+      "sha256": "9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64",
+      "urls": [
+        "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz"
+      ],
+      "legacy_cache": "output/ocr-native-provenance/sdk-source-preparation/freetype-2.15.0.tar.gz",
+      "license": "FTL OR GPL-2.0-or-later",
+      "checksum_source": "https://lists.nongnu.org/archive/html/freetype-announce/2026-10/msg00000.html"
+    }
+  ],
+  "source_patches": [
+    {
+      "file": "core/fxcodec/BUILD.gn",
+      "before_sha256": "9fd71948aaa691f454472affa27a75dc7905fb2ddc956a33ac4b846ad9fa429d",
+      "after_sha256": "0ddbf56bf2fd0e9930bc7903250793db3b3fa1f5f87a1943f98fb495f2c2c7bd",
+      "replace_from": "    public_deps += [ \"//third_party/libjpeg_turbo:libjpeg_headers\" ]",
+      "replace_to": "    # System JPEG mode: //third_party:jpeg supplies the system headers.",
+      "reason": "此构建固定并校验系统JPEG，删除只对vendored JPEG有意义的内部头目标；USE_SYSTEM_LIBJPEG仍由原系统目标定义，C++头和解码算法不改。"
+    },
+    {
+      "file": "core/fxcodec/BUILD.gn",
+      "before_sha256": "0ddbf56bf2fd0e9930bc7903250793db3b3fa1f5f87a1943f98fb495f2c2c7bd",
+      "after_sha256": "3b1648c308de009077df23df38bab4cd99c353e81db86ee1887885bc94251a98",
+      "replace_from": "  public_deps = [\n    \"../../third_party:fx_lcms2\",\n    \"../../third_party:libopenjpeg2\",\n    \"../fxcrt\",\n  ]\n  deps = [\n    \"../../third_party:lcms2\",\n    \"../../third_party:zlib\",\n    \"../fxge\",\n  ]",
+      "replace_to": "  public_deps = [\n    \"../../third_party:lcms2\",\n    \"../../third_party:libopenjpeg2\",\n    \"../fxcrt\",\n  ]\n  deps = [\n    \"../../third_party:zlib\",\n    \"../fxge\",\n  ]",
+      "reason": "经真正编译的依赖图/对象清单发现ICC无条件直连fx_lcms2；改为公开lcms2选择目标，以传播系统头宏并避免内置源码，算法不改。"
+    }
+  ],
+  "freetype_override": {
+    "version": "2.15.0",
+    "source": "freetype_release",
+    "prefix": "/build/freetype-install",
+    "reason": "原2.14.3系统包的安全补丁来源不足，改用维护者公告SHA256核验的2.15.0正式源码，原包只留构建工具层，不作为最终运行依赖。",
+    "flags": [
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DFT_REQUIRE_ZLIB=ON",
+      "-DFT_REQUIRE_BZIP2=ON",
+      "-DFT_REQUIRE_PNG=ON",
+      "-DFT_REQUIRE_BROTLI=ON",
+      "-DFT_DISABLE_HARFBUZZ=ON"
+    ],
+    "font_only_outputs": [
+      "libfreetype.so.6",
+      "font-result.json",
+      "font-dynamic.txt",
+      "font-cmake-cache.txt",
+      "font-LICENSE.txt"
+    ]
+  },
+  "required_dynamic_libraries": [
+    "libz.so.1",
+    "liblcms2.so.2",
+    "libfreetype.so.6"
+  ],
+  "bundled_libraries": [
+    "openjpeg"
+  ],
+  "bundled_openjpeg": {
+    "version": "2.5.4",
+    "upstream_revision": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+    "license": "BSD-2-Clause",
+    "reason": "准确官方Alpine2.5.4-r2虽回补OSV-2025-219/CVE-2026-6192，但缺少PDFium的0051/0052/0053修复；必须使用冻结PDFium源包自带已修复fork，不回退到该系统库。版本和补丁如实列SBOM，不冒称原版2.5.4无漏洞。",
+    "required_security_patches": [
+      "0047-opj_j2k_read_sod.patch",
+      "0050-opj_pi_initialise_encode_overflow.patch",
+      "0051-opj_j2k_copy_default_double_free.patch",
+      "0052-opj_j2k_copy_default_mcc_records.patch",
+      "0053-opj_copy_image_header.patch"
+    ],
+    "files": {
+      "third_party/libopenjpeg/README.pdfium": {
+        "bytes": 2903,
+        "sha256": "0819b88a0e2664e978e87aeee57dd30bc8c032a8719796813de5352c0364c10c"
+      },
+      "third_party/libopenjpeg/src/j2k.c": {
+        "bytes": 516585,
+        "sha256": "6f47b9b1051ae2b66aaee1c5ff139d760fa48e18b974783c0163611807ba1abd"
+      },
+      "third_party/libopenjpeg/src/image.c": {
+        "bytes": 9993,
+        "sha256": "afa33bcf1a6d0692ba0bb47fb569cbf749098f240f43be4efe44bc4e5687dd7f"
+      },
+      "third_party/libopenjpeg/src/image.h": {
+        "bytes": 2624,
+        "sha256": "7b7a1d0358975f7658a86551e8cd527e018ee24d7876f7e7fd22f8bd46bb8484"
+      }
+    }
+  },
+  "forbidden_dynamic_libraries": [
+    "libopenjp2.so.7"
+  ]
+}

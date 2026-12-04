@@ -1,0 +1,32 @@
+{
+  "status": "owner-frozen-post-storage-critical-order-v2",
+  "date": "2026-11-22",
+  "previous": {
+    "path": "docs/contracts/post-storage-check-schedule.json",
+    "sha256": "4cdf1dfd3b60d815fd7934aa1e0bf18a9b29049f72b05630f4a08c69c1bc21a4"
+  },
+  "maximum_suites": 2,
+  "root_timeout_ms": 600000,
+  "dispatch_order": [
+    "check:semantic-contract",
+    "check:model-budget",
+    "check:embedding-component",
+    "check:ocr-service",
+    "check:semantic-probe",
+    "check:development-calibration",
+    "check:semantic-source",
+    "check:semantic-evaluation"
+  ],
+  "original_members": [
+    "check:model-budget",
+    "check:ocr-service",
+    "check:semantic-source",
+    "check:semantic-evaluation",
+    "check:embedding-component",
+    "check:semantic-probe",
+    "check:development-calibration",
+    "check:semantic-contract"
+  ],
+  "reason": "Actual new check600454ms timeout reached SQL9 candidate constraints last; no assertion failure. Put independent longest SQL contract first, then budget/embedding. Keep exact original check expansion, every suite once, maximum2 concurrent, all old checks and stage budgets unchanged.",
+  "failure_evidence": "reports/changes/04E/semantic-response-write/gate-v2-timeout-manifest.json"
+}

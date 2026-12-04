@@ -1,0 +1,19 @@
+{
+  "provider": "aliyun-beijing-workspace",
+  "model": "qwen3-vl-plus",
+  "optional": true,
+  "transport": "system-dns-fixed-host-verified-https-no-redirect-no-retry",
+  "private_path": "/internal/vision-generations",
+  "max_input": 30000,
+  "max_output": 2048,
+  "max_pages": 12,
+  "max_page_pixels": 2000000,
+  "max_request_bytes": 33554432,
+  "total_deadline_seconds": 60,
+  "input_units_per_million": 1000000,
+  "output_units_per_million": 10000000,
+  "cache_hit_units_per_million": 200000,
+  "currency_unit": "micro-CNY",
+  "reserve_micro_cny": 50480,
+  "price_source": "https://help.aliyun.com/zh/model-studio/qwen3-vl-plus"
+}

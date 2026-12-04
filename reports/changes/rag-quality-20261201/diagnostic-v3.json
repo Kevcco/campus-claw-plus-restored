@@ -1,0 +1,81 @@
+{
+  "scope": "Isolated repaired entrypoint; two fresh development embeddings, not RAG quality admission",
+  "maximum_attempts": 2,
+  "reservation_ceiling_units": 8192,
+  "responses": [
+    {
+      "status": 504,
+      "duration_ms": 10024.044,
+      "reason": "model_timeout",
+      "usage": null,
+      "vectors": 0,
+      "attempt_state": "unknown"
+    },
+    {
+      "status": 200,
+      "duration_ms": 4375.597,
+      "reason": "ok",
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39,
+        "budget_units": 4,
+        "provider_cost_usd": "3.9E-7"
+      },
+      "vectors": 1,
+      "attempt_state": "settled"
+    }
+  ],
+  "cleanup": true,
+  "before": [
+    20000000,
+    1989719,
+    646752,
+    0
+  ],
+  "classroom_embedding_config_matches_prepared": false,
+  "image_id": "sha256:248234aa7df5cba4aa44ceb546c3184e74b399eae6479fe5bd23b490dd774135",
+  "entrypoint_sha256": "6ab99ec2410622313378ea9b05c652ad1e9f4fbe8722addca0b29ebf7cf931bf",
+  "completed": true,
+  "timings": [
+    {
+      "status": 504,
+      "duration_ms": 10011.897,
+      "reason": "model_timeout",
+      "model_timings": {
+        "elapsed_ms": 10010.868,
+        "stage": "headers",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.066,
+        "connect_tls_ms": 0.308,
+        "send_ms": 7.677
+      },
+      "attempt_state": "unknown"
+    },
+    {
+      "status": 200,
+      "duration_ms": 4362.766,
+      "reason": "ok",
+      "model_timings": {
+        "elapsed_ms": 4362.203,
+        "stage": "complete",
+        "operation_budget_seconds": 10,
+        "dns_ms": 0.047,
+        "connect_tls_ms": 0.431,
+        "send_ms": 7.204,
+        "headers_ms": 3822.068,
+        "body_ms": 503.096,
+        "response_bytes": 88545
+      },
+      "attempt_state": "settled"
+    }
+  ],
+  "clean_shutdown": true,
+  "after": [
+    20000000,
+    1989723,
+    650848,
+    0
+  ],
+  "budget_boundary_held": true,
+  "queries_succeeded": false
+}

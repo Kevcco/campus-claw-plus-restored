@@ -1,0 +1,597 @@
+{
+  "owner": "小张",
+  "scope": "prepared9及RuntimeLedger组件后的原完整本机门禁；不包含仍在忽略目录的网关候选/默认9/正式语义质量/持有人部署",
+  "exit_code": 0,
+  "gate_time": "2026-11-20T05:28:27.546Z",
+  "source": {
+    "head": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "fingerprint": "91426a8cbaaac8eeb99f2fd7a748b80a6644e1b8fda2fac5da77835c28a96d4b",
+    "paths": 4063,
+    "dirty": true
+  },
+  "stages": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 573461
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 6596
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 104342
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 363083
+    }
+  ],
+  "images": [
+    {
+      "service": "mysql",
+      "image_id": "sha256:9eb87dfddff6d58d3942ba67e5c8e5c708a6831a52550f4c1e4564f5bf943145",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "admin",
+      "image_id": "sha256:4903d9b7cbf283ada35be9d698927ae64628158131263fdc06b92f1f49cb4769",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "backend",
+      "image_id": "sha256:465d35fc985aeeaf22453616fea57eb9fbf160aa6d4ba9b039e173b684b3ce63",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "frontend",
+      "image_id": "sha256:d3e6b5f1619c3fe0875cb56f0550e28e9387af6b28f6bb51d803d16ad6dc4b23",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-parser",
+      "image_id": "sha256:10ec7eb6d645228f7dc65e2c995b629e730fbd4de4f753e30373fd85fe3bc5c8",
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    {
+      "service": "document-ocr",
+      "image_id": "sha256:e0bc70e54af46f335769c54165952791995631497cf68ca9ad287cb67797936f",
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  ],
+  "cleanup": [
+    {
+      "tag": "campus-mysql-audit-0e953986717a:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1101
+    },
+    {
+      "tag": "campus-app-audit-767fe736bb5c-backend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1342
+    },
+    {
+      "tag": "campus-app-audit-767fe736bb5c-admin:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 928
+    },
+    {
+      "tag": "campus-app-audit-767fe736bb5c-frontend:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 852
+    },
+    {
+      "tag": "campus-app-audit-767fe736bb5c-document-parser:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 382
+    },
+    {
+      "tag": "campus-app-audit-767fe736bb5c-document-ocr:verification",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 334
+    }
+  ],
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_note": "这是本轮门禁后真实状态；此前最后已核状态相同，不伪造本轮紧邻启动前采样。所有检查均未执行项目推理。",
+  "model_calls": 0,
+  "archive_sha256": "753189dfee6db48dc12d944a736462afe82b3717e8d5939113f848bc5cc6017b",
+  "members": [
+    {
+      "path": "output/application-image-verify/admin.json",
+      "bytes": 6552,
+      "sha256": "1cc2b9c9397257f655cddcafb4dc9b3a92de058e0b654d92f5543c69105c4141"
+    },
+    {
+      "path": "output/application-image-verify/backend.json",
+      "bytes": 7075,
+      "sha256": "9b5c2d975b2dae3447eb919aea1f4ce310332016168e0f6f98a1b8591f3f3f34"
+    },
+    {
+      "path": "output/application-image-verify/document-ocr.json",
+      "bytes": 124140,
+      "sha256": "264ee554c75f1e1cdce415183c3079c9f75667cbaba9cbe228d508ee3bd6dfa4"
+    },
+    {
+      "path": "output/application-image-verify/document-parser.json",
+      "bytes": 89588,
+      "sha256": "58c6114d95a01f88c92ddea1cc77830894f394671974ac2ad94018c5d6cb0ec5"
+    },
+    {
+      "path": "output/application-image-verify/frontend.json",
+      "bytes": 162296,
+      "sha256": "4ed6ddd95be0aee2fa70e8eb297d6b9a46385bd8fbc27e036c98a1d18e5cb30e"
+    },
+    {
+      "path": "output/application-image-verify/results.json",
+      "bytes": 22135,
+      "sha256": "ab6728c542e7237a7740ea357a24807eb0b91c55c409074cbb352a1feb51cbeb"
+    },
+    {
+      "path": "output/document-parser/scan/parser.json",
+      "bytes": 89417,
+      "sha256": "ffc48613f623e8ac0438090218656e5fada61b57b2d6d3edd37777172db4b978"
+    },
+    {
+      "path": "output/document-parser/scan/results.json",
+      "bytes": 46609,
+      "sha256": "a91d7b9a91189286286865d9f317cd59562596f4c59fe692031a786a64834067"
+    },
+    {
+      "path": "output/document-parser/scan/tests.json",
+      "bytes": 7128,
+      "sha256": "c946bd9db56e20dc5d0b27493892f2b707a0ac1046b91fe1d132f0bc8b46748c"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/address-red.txt",
+      "bytes": 803,
+      "sha256": "acec595e90e62a79c8990f2a016449400f9a70b69b82dbe3aa2ba0f9ae8be892"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/address-restored.txt",
+      "bytes": 226,
+      "sha256": "2bf0ae18e310dbe7162ba420faaa82cbf95ae0b270f85d9ddc1bcbca90da4470"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/certificates.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/identity-red.txt",
+      "bytes": 817,
+      "sha256": "00ff3de5e0fc5b92d1a31fe8dbeb43848cd39a66abb14dd068100f6434c71d45"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/identity-restored.txt",
+      "bytes": 233,
+      "sha256": "ff0e341d2741e5948e5b09ff2e671b95a61ba9a0e3fcf014674932dcca5b5962"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/price-red.txt",
+      "bytes": 926,
+      "sha256": "d3fb62d55ae1a2d9557059fa13c6ba171f7e738dae6cb9d65c5cc3085d42efba"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/price-restored.txt",
+      "bytes": 270,
+      "sha256": "98f299d27c3f73272ac2cb6ec988e109199a9196646eea4adf49aa091f84cdce"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/receipt-cap-red.txt",
+      "bytes": 930,
+      "sha256": "cfd5a287fdb4d25337a1a308736f673ea7addee0277b329ea13fd2e54e828312"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/receipt-cap-restored.txt",
+      "bytes": 260,
+      "sha256": "2fcd58b28989650c29cfafae59129306ef7b0bf8226bc2918bad1e446d1737b5"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/results.json",
+      "bytes": 7461,
+      "sha256": "484407a477fdcf203249fc53928896b74b851f306451e91095bbb06a85a155b4"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/tests.txt",
+      "bytes": 7857,
+      "sha256": "e2d33c4d9ac462514feaec2d0ab7bf6e3c99ae636cd3c4731c1d57a49c436d27"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/timer-red.txt",
+      "bytes": 831,
+      "sha256": "6af55791a90a1803aef934a0148ef251733fdc98a115f2f1700a35bc962972b8"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/timer-restored.txt",
+      "bytes": 238,
+      "sha256": "03684d7e31d596dbab9c4fa56f7fbe008878db9b195c94211d32f35c294d1455"
+    },
+    {
+      "path": "output/embedding-component/campus-embedding-component-16c3b7e7c2db/windows.txt",
+      "bytes": 7921,
+      "sha256": "e9a493172fb0c85b26f80762e7d52440dfa08485a94f6466eb524c36a1c294a3"
+    },
+    {
+      "path": "output/identity/results.json",
+      "bytes": 30824,
+      "sha256": "3c36e14246042debf4932b993bdad3d41dd6876b3b1151313f9829d572fc7237"
+    },
+    {
+      "path": "output/identity-wiring/results.json",
+      "bytes": 337870,
+      "sha256": "df16ee18f69d3de461b0447ae4c68a34c5c71a677608ed929168aba570456ecd"
+    },
+    {
+      "path": "output/integration-checks/results.json",
+      "bytes": 1766,
+      "sha256": "671e488d6bba35927bc0584e9e5e1908fd4a299ae202e875831f1ffc7e606201"
+    },
+    {
+      "path": "output/mysql-image-verify/mysql.json",
+      "bytes": 1185175,
+      "sha256": "30dd2dfc1c8afa7b3be97b0e504516fcfbc0c132e5d5e7a40d22330822ac6355"
+    },
+    {
+      "path": "output/mysql-image-verify/results.json",
+      "bytes": 11396,
+      "sha256": "e0e9f2ff254a2f3252340d6ef89fbdf33b7f9877a433617a9421ee4e9442b371"
+    },
+    {
+      "path": "output/npm-audit/results.json",
+      "bytes": 1997,
+      "sha256": "51d8fbb45a0f46e8f83f1f158e7cd2e788a3a3aa24905198b1efcb6e6259997f"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/effective-ignore",
+      "bytes": 26926,
+      "sha256": "abc96da417c858aa1d15725cd83aa9fee4d56fab2667cf69e0421cf237863a2b"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/inputs.json",
+      "bytes": 740679,
+      "sha256": "4dd4b2e74d31db88ecfcfea42d43eb8d8a16f8f256e73e62527ab78584150ceb"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/project-prefix-ignore",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/project-prefix.toml",
+      "bytes": 239,
+      "sha256": "99f55ff58f45725ec4f272ae85344e1ef624dc29dfba7d7aae2756da2190642e"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/public-source-project-prefix.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/public-source-project-prefix.txt",
+      "bytes": 83,
+      "sha256": "a8a7ec221e8429305837c9cff7015ae4bede6a1573b9422d7428f9379e2b6e9f"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/public-source.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/public-source.txt",
+      "bytes": 83,
+      "sha256": "141d64ac9e71fb2fb907041a45c5381a355c7fc056bfbb725ca5b19950140833"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/results.json",
+      "bytes": 1620,
+      "sha256": "b165c709cd2f986e82f7e5372aa8c5e81e70d149a8f9da62b49426bdedd62753"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/scanner-version.txt",
+      "bytes": 7,
+      "sha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-ignore",
+      "bytes": 120,
+      "sha256": "d28004b948f0bd880055873377b95c485849eb289f29eeed807b9217150cbea2"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-new-credential-red.json",
+      "bytes": 527,
+      "sha256": "80ee6bc8da77eb9a4df57fe9bcb94166323a755798af9b475fdeae0bd28baacc"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-new-credential-red.txt",
+      "bytes": 77,
+      "sha256": "9f32e8971176d700123239d505eca75d36777346fe171199089f43c1e7926093"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-default-gap.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-default-gap.txt",
+      "bytes": 77,
+      "sha256": "8df239d25dcfc995043daba1b04102f8461af70f78cbb133604491350a2a8490"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-extra-red.json",
+      "bytes": 495,
+      "sha256": "2b195d97a2e5bfb1085254c0b9c59bff1d18d08f328d6f1a2c43faa9a03ff88d"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-extra-red.txt",
+      "bytes": 77,
+      "sha256": "a2f49b88cc1eb28cfa70c64ec870349f5ab39448d666360e8c81dc6d689c233c"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-restored-green.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-prefix-restored-green.txt",
+      "bytes": 77,
+      "sha256": "dc3d380786b487fbf68da55074f3280dd4417e8b1d69f797ea1f40a2400422d7"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-restored-green.txt",
+      "bytes": 40,
+      "sha256": "7ab18835e0cd3ff68d7110474c28812003b34b1523ef998e26172baf13545fd9"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-review.json",
+      "bytes": 2524,
+      "sha256": "0338b7899a868aee3f9b17030e6eb8897f1c7bd4884b80c7d726504facc4c2ed"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-reviewed-green.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-reviewed-green.txt",
+      "bytes": 77,
+      "sha256": "8cdeae799094aca1245f93a579671b11f8236d8322770dbd41e85018d12911a9"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-same-line-red.txt",
+      "bytes": 58,
+      "sha256": "7915f236497b63b2105ad670bf997734bbb441a96ec271a2db01cbd2953efb4d"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-scanner-restored-green.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "output/public-secret-scan/campus-public-scan-3751daf84684/selftest-scanner-restored-green.txt",
+      "bytes": 77,
+      "sha256": "bad15036cb1b4afe7be02cf5ec764d3d3c7287e863416a4af26724978be1ee7a"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-ccdf31cdfd77/linux.txt",
+      "bytes": 1382,
+      "sha256": "1bacbf85012a2b4adf9a0b7b71c3c51c2881f22c6aefaaebb3b6a81dff5cbf1e"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-ccdf31cdfd77/marker-red.txt",
+      "bytes": 4146,
+      "sha256": "a726739f3968a920c3eb7f5df3a0d3104c1f1bf70c3c70e5bfd54f21633cad93"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-ccdf31cdfd77/marker-restored.txt",
+      "bytes": 1382,
+      "sha256": "5a062032b13af2573237ce16a264ab247da76a836a9a743c1bffab48e485c1b3"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-ccdf31cdfd77/results.json",
+      "bytes": 1642,
+      "sha256": "b3d1f40f3a3a0a91ef772baaf8d71a7f218fe758e105619874f34d51ebe16ec7"
+    },
+    {
+      "path": "output/runtime-wallet/campus-runtime-wallet-ccdf31cdfd77/windows.txt",
+      "bytes": 1396,
+      "sha256": "a413eaf05994f1d7ef62ab90946bd652fc7625f5a32edd046faa4082f46ab02d"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/budget-after.json",
+      "bytes": 126,
+      "sha256": "a985cfdb7ba0069427992ceb3491aa58441b24549e1ac6ef2d4451123ae731c8"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/current-gate-result.json",
+      "bytes": 647,
+      "sha256": "b1102d14e12e01c5a5fb8a81d36d26e80184b5584cabf76f9daf9c7df6bd1453"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/current-gate.txt",
+      "bytes": 68634,
+      "sha256": "579e8b361b2bcada0884b680bf3af4146bdeba49af6026292210cdde0fd15a03"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/fingerprint.py",
+      "bytes": 1172,
+      "sha256": "520c801b6a9ec85e7e1bdfff662a165cea9c7665233fdfdd264a7a5aaa50bf5d"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/gate-source-after.json",
+      "bytes": 802001,
+      "sha256": "cfa91db71888e4413bf3023395862ccf7d705f1af2c59181ac3c86986a637522"
+    },
+    {
+      "path": "output/runtime-wallet-preparation/gate-source-before.json",
+      "bytes": 802001,
+      "sha256": "cfa91db71888e4413bf3023395862ccf7d705f1af2c59181ac3c86986a637522"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-26e375e77959/formal-guard-red.txt",
+      "bytes": 2096,
+      "sha256": "1d764ad975f491e90a577401c603b80fcdf3aeaa6d4968511c9342e77bc2d43b"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-26e375e77959/formal-guard-restored.txt",
+      "bytes": 258,
+      "sha256": "e01801a5ebefca48c8d3b4897127790b444bd206e94621317282cb28bce24cf2"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-26e375e77959/normal.txt",
+      "bytes": 2078,
+      "sha256": "90124575a47f0daf5c5d721b217cd2c3fb1c0d587da8d02eb942beadf2dfe430"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-26e375e77959/real-recovery-ledger.txt",
+      "bytes": 295,
+      "sha256": "d79e6da5bc474e1f183a8cb006d5b9032d25b093329530ecca78f313c74c11ca"
+    },
+    {
+      "path": "output/semantic-calibration-check/campus-calibration-check-26e375e77959/results.json",
+      "bytes": 3367,
+      "sha256": "3d885159a53027bad73b443a2d8acd30550f6a9bc24c3b20da981295c4c6d346"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-28615c2ec498/normal.txt",
+      "bytes": 1049,
+      "sha256": "54f650666a9ae2f7278d13896438f5998ef55392ec75ed2c421505866709c79a"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-28615c2ec498/results.json",
+      "bytes": 3507,
+      "sha256": "65467400f7b7de3f869569245efad7e25d011722b8a2ffd80d418b15d083df9a"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-28615c2ec498/unicode-range-red.txt",
+      "bytes": 2111,
+      "sha256": "1f11b4ff9ffb8509f9b7c4f1dfd955e31356790112cab9d3d89bbf8f8b24d2c2"
+    },
+    {
+      "path": "output/semantic-contract/campus-semantic-contract-28615c2ec498/unicode-range-restored.txt",
+      "bytes": 1047,
+      "sha256": "a719934e6290f00a9eb6d302e0b026e050d36432d22eae57c4c428a066cd5494"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/config.txt",
+      "bytes": 335,
+      "sha256": "5893a9c2c35d67b2d8b3db019c44ea4c0ba1ece45a8376f2882b18ae380e87d0"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/normal.txt",
+      "bytes": 1477,
+      "sha256": "4630b3938ca088eeac72331aa0c1b77b118bab7a5a9c7991008e87e422103d89"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/prepare.txt",
+      "bytes": 390,
+      "sha256": "cebe78ea1cc6cc0da2be103bb5946c2585d5a42a4e6ed5d11ba24b9c4cd9ace9"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/question-red.txt",
+      "bytes": 846,
+      "sha256": "9d18b8b000196c7258f2e2b9b8be6407a817555c618a7a00a2d2c8f8b2945f47"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/question-restored.txt",
+      "bytes": 783,
+      "sha256": "94a7e083e7b398a944534823dc9bc9f9cfe9e91fd02362a3b777bd4cd64896f7"
+    },
+    {
+      "path": "output/semantic-probe-check/campus-probe-check-9daf4cb402ca/results.json",
+      "bytes": 3315,
+      "sha256": "c7b80f9bb8c83bdab406eac007fab3137ec9cd9e726cd04f3a6041acb072ffb7"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5825ef9bb843/extract.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5825ef9bb843/gap-red.txt",
+      "bytes": 242,
+      "sha256": "2e946901c0df69b4f12492e1b7c29c44af980b09c65abfeb37bbf79733cd4f8f"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5825ef9bb843/gap-restored.txt",
+      "bytes": 163,
+      "sha256": "6ad5cdc86b21d90eab9b48aad78185fbb578b4498c241e29394b62ca8d40e45e"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5825ef9bb843/normal.txt",
+      "bytes": 1085,
+      "sha256": "5b5ece593ffbadb9b912ff1b608f555dc11c2ff7960d7dde6fdbee26058de002"
+    },
+    {
+      "path": "output/semantic-ranking/campus-semantic-rank-5825ef9bb843/results.json",
+      "bytes": 2062,
+      "sha256": "6b8e0c9aa3cd4a17e2e6507cb810ac775a0f0b5c3ce502d7485a2f9fcf61111c"
+    },
+    {
+      "path": "output/semantic-storage-contract/campus-semantic-ddl-aad3db38b74d/results.json",
+      "bytes": 25769,
+      "sha256": "73d4087c606c412cf3bb60624735c371b9b37cc4e826cc2daf1f6e65740d2f52"
+    },
+    {
+      "path": "output/service-batches/results.json",
+      "bytes": 11077,
+      "sha256": "46f5277f1aba078bc2417e79c0268088c369028dc0c37575bc8ccd29e4f320a5"
+    },
+    {
+      "path": "output/verification/gate-results.json",
+      "bytes": 647,
+      "sha256": "b1102d14e12e01c5a5fb8a81d36d26e80184b5584cabf76f9daf9c7df6bd1453"
+    },
+    {
+      "path": "scripts/check-semantic-ranking.mjs",
+      "bytes": 7448,
+      "sha256": "3dfb02a75944e4492033be926a8453d07ea5aac6d6a4a609552184ec37b21e1d"
+    },
+    {
+      "path": "scripts/public-secret-review.test.mjs",
+      "bytes": 2761,
+      "sha256": "32853b48ac99eb0bd7f05a7a9f0adc301c69461b66b617cc6dfd158bad5f11ad"
+    },
+    {
+      "path": "scripts/semantic-contract.mjs",
+      "bytes": 7901,
+      "sha256": "64475234997b5a44bf3c6afb9be12da5130e41be71d16f8835c15ce7bb3036fb"
+    },
+    {
+      "path": "scripts/semantic-contract.test.mjs",
+      "bytes": 11462,
+      "sha256": "7e53b198fbf663294f95318f2f0ec8cb9a2bc4d63e85a4024dcb3587f24d53b4"
+    }
+  ]
+}

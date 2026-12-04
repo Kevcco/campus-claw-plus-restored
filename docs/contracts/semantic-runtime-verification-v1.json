@@ -1,0 +1,45 @@
+{
+  "owner": "小张",
+  "date": "2026-11-21",
+  "status": "owner-frozen-exact9-runtime-verification",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": [
+    "DI-SC-15",
+    "DI-SC-22",
+    "DI-SC-23",
+    "DI-SC-25"
+  ],
+  "reason": "独立原SQL脚本在默认9下实跑失败，TestDIOCRBackupRestoreAndActualSixEightMatrix仍用当前identity-admin当schema8制品。保留失败，不把当前9失败误记旧8恢复通过。",
+  "current_target": 9,
+  "retained8": {
+    "path": "reports/changes/10/security-maintenance-20261120/schema8-retention.json",
+    "sha256": "442521ad708a24fe4f361060250a259d7799134f3b7321a90ef6bd9252a94c52",
+    "source": "从已封存准确镜像tar按全文件SHA+OCI root blob/配置/层摘要读取/server与/identity-admin；不改Target或重新编译来假称已审8。",
+    "roles": {
+      "pre09-server": "backend",
+      "pre09-admin": "admin"
+    },
+    "extracted_artifacts": [
+      {
+        "role": "pre09-server",
+        "service": "backend",
+        "image_id": "sha256:0fafb011e831544bd0b50de27e457d2d2f50a00ee9797af7576c78b4086961cb",
+        "archive_sha256": "d54e8ed2f0d5306db50fb22d4a97e0167f6159b3a2ec6cb81a39bcba7664d93e",
+        "binary_sha256": "27a1f4888231147f0fc2a80b95ca6365a2b01572db86003f1fb5c26af0f8b432",
+        "bytes": 8982652
+      },
+      {
+        "role": "pre09-admin",
+        "service": "admin",
+        "image_id": "sha256:50933c27ac7c5a7e0fe90f87ff82a126ec5922d211848606e750c5183fde4a55",
+        "archive_sha256": "d6fea72bd2597fe97e7f97ecf0356d9de0b459ba7eef00aa734b8cb2407ac4f4",
+        "binary_sha256": "74e4867b86035f799a2eee622bacaf6e052001f197f1edbf264df65333e9e79e",
+        "bytes": 6934652
+      }
+    ]
+  },
+  "history": "原5→6与6↔8全部SQL/真实会话/原件/原202/dirty/修复/断言保留。只在严格核验pre09角色元数据后，把历史current8标签映射到真实pre09；原始报告仍保存真实名字与哈希。",
+  "new_checks": "当前9独立server/admin用原新源码构建，测试环境仅给语法有效的内部URL/假token使配置检查成立，无真实模型钥或出站；增加实际8拒绝9/9拒绝8/9接受9与旧资料会话回执读取矩阵。原prepared9四组/12边界/strict drift红绿/8与9独立备份恢复纳入运行SQL组，必须当轮完整通过。",
+  "limits": "保留原root verify600秒、每运行组590秒、原三个入口和所有旧场景；缺真实制品或摘要漂移必须失败，无旧6替代8或门禁放宽。",
+  "not_claimed": "此SQL/CLI证明不能代替准确已审8制品的HTTPS恢复，后者仍独立待验。当前真实模型5秒等待选择待答，不新增付费调用。"
+}

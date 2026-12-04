@@ -1,0 +1,25 @@
+{
+  "scope": "Historical fixture reader only. Previous hashes/snapshots unchanged; live production validators still reject historical plans. Explicit visual candidate transition, not a wildcard allowance.",
+  "inputs": {
+    "backend/cmd/identity-admin/main.go": {
+      "previous_candidate_sha256": "a36306e7b3b69979b088a0daf79a4e14141076c7d7c27ea31151ce94be2590f4",
+      "current_sha256": "00e84903a4c88873c880b8b94bfebc7ae0d2ba544561e7674d013f54214a3764"
+    },
+    "backend/internal/mysqlstore/assignments.go": {
+      "previous_candidate_sha256": "1967f9c7a6f94d179dd2b7cd9462b0961b9d58fef6cd787131c094956d620319",
+      "current_sha256": "ff7ad8251f5d49c87f9712422c2e2a9f73c77d39d48179f72dea7a22c0288e58"
+    },
+    "backend/internal/mysqlstore/store.go": {
+      "previous_candidate_sha256": "8f088560f5d3c9c9e9fc6d65b4da784394cc767ec2a22d9bf0f6cd80608b3659",
+      "current_sha256": "08950098fd029d7c2501ccf0fdf5ad5e8d1c47a14f4c28c0c0ee853596b1a18d"
+    },
+    "backend/internal/runtimeapp/app.go": {
+      "previous_candidate_sha256": "97b0678d915c5e175e1f704e290b0f5992699ed8f532b71435938a0d1d00dc9e",
+      "current_sha256": "a3462eeea63e44b98cee380169a0e9963deb3c6d1534ac98562404d8d2060949"
+    },
+    "frontend/src/assignments/Pages.tsx": {
+      "previous_candidate_sha256": "777f59cb4033be92526327a3b3fd25b6e23162f28772c146be00b72857637021",
+      "current_sha256": "7acae716bf559de194915722bce5e4b2d3501e3e948db554ca6a92aa2caf0293"
+    }
+  }
+}

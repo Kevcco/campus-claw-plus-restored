@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/classscope"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/publicaudit"
 	"strconv"
 	"time"
 
@@ -142,6 +144,9 @@ func (s *Store) CreateMaterial(ctx context.Context, p identity.Principal, key st
 	if err != nil {
 		return m, false, err
 	}
+	if err = publicaudit.RecordWrite(ctx, tx); err != nil {
+		return m, false, identity.ErrUnavailable
+	}
 	if err = tx.Commit(); err != nil {
 		return m, false, materialError(ctx, err)
 	}
@@ -181,12 +186,26 @@ func (s *Store) IndexMaterial(ctx context.Context, p identity.Principal, id stri
 	if err != nil {
 		// Rollback is complete before marking failed; never overwrite another ready commit.
 		tx.Rollback()
-		_, markErr := s.DB.ExecContext(ctx, "UPDATE materials SET index_status='failed' WHERE id=? AND class_id=? AND version=1 AND index_status IN ('pending','failed')", id, p.ClassID)
+		failureTx, markErr := s.DB.BeginTx(ctx, nil)
 		if markErr != nil {
+			return out, materialError(ctx, markErr)
+		}
+		defer failureTx.Rollback()
+		_, markErr = failureTx.ExecContext(ctx, "UPDATE materials SET index_status='failed' WHERE id=? AND class_id=? AND version=1 AND index_status IN ('pending','failed')", id, p.ClassID)
+		if markErr != nil {
+			return out, materialError(ctx, markErr)
+		}
+		if markErr = publicaudit.RecordWrite(ctx, failureTx); markErr != nil {
+			return out, identity.ErrUnavailable
+		}
+		if markErr = failureTx.Commit(); markErr != nil {
 			return out, materialError(ctx, markErr)
 		}
 		current, e := visibleMaterial(ctx, s.DB, p, id, false)
 		return current.Material, e
+	}
+	if err = publicaudit.RecordWrite(ctx, tx); err != nil {
+		return out, identity.ErrUnavailable
 	}
 	if err = tx.Commit(); err != nil {
 		return out, materialError(ctx, err)
@@ -204,10 +223,17 @@ func (s *Store) SearchMaterials(ctx context.Context, p identity.Principal, q str
 		return out, materialError(ctx, err)
 	}
 	defer tx.Rollback()
+	filter, args := "TRUE", []any{}
+	if scope := classscope.From(ctx); scope != nil {
+		filter, args = courseScopeSQL("m", "material", scope.Node, scope.References)
+	}
+	values := []any{p.ClassID, p.ClassID, q}
+	values = append(values, args...)
+	values = append(values, top)
 	rows, err := tx.QueryContext(ctx, `SELECT c.material_id,c.id,c.material_version,m.title,c.ordinal,c.char_start,c.char_end,c.quote
 FROM material_chunks c JOIN materials m ON m.id=c.material_id
-WHERE c.class_id=? AND m.class_id=? AND m.index_status='ready' AND INSTR(CAST(c.quote AS BINARY),CAST(? AS BINARY))>0
-ORDER BY m.id DESC,c.ordinal ASC,c.id ASC LIMIT ?`, p.ClassID, p.ClassID, q, top)
+WHERE c.class_id=? AND m.class_id=? AND m.index_status='ready' AND INSTR(CAST(c.quote AS BINARY),CAST(? AS BINARY))>0 AND `+filter+`
+ORDER BY m.id DESC,c.ordinal ASC,c.id ASC LIMIT ?`, values...)
 	if err != nil {
 		return out, materialError(ctx, err)
 	}

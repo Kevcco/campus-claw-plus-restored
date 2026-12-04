@@ -1,0 +1,38 @@
+{
+  "owner": "小张",
+  "status": "frozen-source-pipeline-candidate",
+  "date": "2026-11-19",
+  "scenarios": [
+    "DI-SC-16",
+    "DI-SC-18",
+    "DI-SC-19"
+  ],
+  "runtime_activation": false,
+  "image_id": "sha256:4786343e09db6017761cefbed47adec59807ea927e3a15e72cdb75a876263572",
+  "runtime_profile": "docs/contracts/ocr-v2/source-runtime.json",
+  "runtime_profile_sha256": "53a296f48097a4d47b7f325bdbb8e53a75e2a36575949854da36f9157f840a05",
+  "listener": "scripts/ocr-selected-rpc-driver.py",
+  "listener_sha256": "19278729a314f0016aceff1c2ea2ef1907a71b897e94ccbfd7a7aeb6fa0aa2f5",
+  "command": "node scripts/check-ocr-revisions.mjs <准确image_id> --source-runtime",
+  "service": {
+    "workdir": "/app",
+    "user": "65532:65532",
+    "host_bind_mounts": 0,
+    "code": "仅镜像/app内10文件；固定监听启动器以python -B -c传入，不覆盖识别实现",
+    "probe": [
+      "python",
+      "-B",
+      "/tools/runtime_inside.py",
+      "verify"
+    ],
+    "network": "独占internal网络，仅本轮MySQL和Go探针，无主机端口",
+    "memory_bytes": 536870912,
+    "cpus": 1,
+    "pids": 32,
+    "tmpfs_bytes": 67108864,
+    "readonly": true
+  },
+  "preconditions": "准确成功构建报告绑定当前运行合同；当前识别代码SHA一致；准确同镜像最新实扫及未到NextUpdate的漏洞库、HIGH/CRITICAL为0、清理成功；实扫不代替内嵌源码漏洞审计",
+  "verification": "保留13组真实SQL事务、PDF与混合三页/实际取消/持久worker/教师校对/学生检索、14开发图片及原合同/元数据/边界拒绝；正例CER<=5%、负例至少9/10提示。镜像内同服务真实SDK/字体ABI/10代码/33模型及配置文件核对，检查实际UID/资源/无宿主挂载。独占Go容器准确命名并全等待清理。",
+  "scope": "仅prepared7独占测试库；默认Target6、28current、15空active不变。旧--selected精确候选543守卫不改。无盲测调参、付费模型、持有人库操作或B整体完成声明。"
+}

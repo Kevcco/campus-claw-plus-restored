@@ -26,14 +26,14 @@ export async function browserProof({ directory, port, playwrightPath, markFailed
     context=await firefox.launchPersistentContext(profile,{headless:true,acceptDownloads:true,viewport:{width:1440,height:900},firefoxUserPrefs:{'network.dns.forceResolve':'127.0.0.1','network.proxy.type':0,'security.enterprise_roots.enabled':false}})
     proof.browser=context.browser().version()
     const page=await context.newPage();page.setDefaultTimeout(20000)
-    await page.goto(origin+'/');await page.getByRole('heading',{name:'CampusClawPlus',exact:true}).waitFor();mark('默认发布HTTPS入口在正常CA/SAN校验下可用')
+    await page.goto(origin+'/');await page.getByRole('link',{name:'登录并进入班级',exact:true}).waitFor();mark('默认发布HTTPS入口在正常CA/SAN校验下可用')
     const wrong=await context.newPage();await assert.rejects(wrong.goto('https://127.0.0.1:'+port+'/'));await wrong.close();mark('浏览器拒绝错误SAN，没有跳过证书验证')
     async function login(user) {
       await page.goto(origin+'/login');await page.getByLabel('用户名').fill(user.username);await page.locator('#password').fill(user.password)
       const accepted=page.waitForResponse(response=>response.url().endsWith('/auth/login')&&response.status()===200)
       await page.getByRole('button',{name:'登录',exact:true}).click()
       const identity=await (await accepted).json();privateValues.push(identity.access_token)
-      await page.getByRole('heading',{name:'工作台',exact:true}).waitFor()
+      await page.getByRole('heading',{name:identity.principal.role==='teacher'?'教学工作台':'学习工作台',exact:true}).waitFor()
       return identity
     }
     async function logout() {
@@ -57,8 +57,8 @@ export async function browserProof({ directory, port, playwrightPath, markFailed
     proof.queryBoundary={codepoints:2000,...boundary}
     assert.equal(boundary.status,200,'2000-codepoint keyword contract through actual HTTPS gateway');assert.equal(boundary.mode,'keyword');assert.equal(boundary.oversizedCodepoints,400);assert.equal(boundary.oversizedRequestLine,414)
     mark('默认HTTPS合法2000非BMP码点成功，2001码点400，超过32KiB请求行仍414')
-    await page.getByRole('link',{name:'查看班级资料',exact:true}).click();await page.getByRole('link',{name:'上传资料',exact:true}).click()
-    await page.getByLabel('标题',{exact:false}).fill(title);await page.getByLabel('文本文件',{exact:false}).setInputFiles({name:'lesson.TXT',mimeType:'text/plain',buffer:raw})
+    await page.getByRole('link',{name:'查看资料',exact:true}).click();await page.getByRole('link',{name:'上传资料',exact:true}).click()
+    await page.getByLabel('标题',{exact:false}).fill(title);await page.getByLabel('资料文件',{exact:false}).setInputFiles({name:'lesson.TXT',mimeType:'text/plain',buffer:raw})
     const uploaded=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/v1/materials'&&response.request().method()==='POST')
     await page.getByRole('button',{name:'上传资料',exact:true}).click()
     const uploadResponse=await uploaded;assert.equal(uploadResponse.status(),201);const item=await uploadResponse.json();assert.match(item.id,/^[1-9][0-9]*$/)
@@ -73,7 +73,7 @@ export async function browserProof({ directory, port, playwrightPath, markFailed
     await logout()
     for(const index of [1,2]) {
       const identity=await login(seed.users[index]);assert.equal(identity.principal.class_id,firstClass)
-      await page.getByRole('link',{name:'查看班级资料',exact:true}).click();await page.getByLabel('关键词',{exact:true}).fill('𠮷📚');await page.getByLabel('关键词',{exact:true}).press('Enter')
+      await page.getByRole('link',{name:'查看资料',exact:true}).click();await page.getByLabel('关键词',{exact:true}).fill('𠮷📚');await page.getByLabel('关键词',{exact:true}).press('Enter')
       await page.locator('.material-citations a').first().click();await page.locator('.material-body mark').waitFor();assert.match(await page.locator('mark').innerText(),/𠮷📚/)
       assert.equal(await page.getByRole('button',{name:'重新处理',exact:true}).count(),0)
       const event=page.waitForEvent('download');await page.getByRole('button',{name:'下载原文件',exact:true}).click();const download=await event

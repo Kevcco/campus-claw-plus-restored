@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campusclaw.invalid/contracts/ocr/v2/OCRSource.schema.json",
+  "title": "OCRSourceV2",
+  "type": "object",
+  "properties": {
+    "status": {
+      "$ref": "https://campusclaw.invalid/contracts/draft/ocr/OCRResult.schema.json#/oneOf/0/properties/status"
+    },
+    "engine": {
+      "const": "tesseract-5.5.4-fast-8741641-osd6-script"
+    },
+    "body": {
+      "$ref": "https://campusclaw.invalid/contracts/draft/ocr/OCRResult.schema.json#/oneOf/0/properties/body"
+    },
+    "pages": {
+      "$ref": "https://campusclaw.invalid/contracts/draft/ocr/OCRResult.schema.json#/oneOf/0/properties/pages",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "text_layer"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "words": {
+                  "type": "array",
+                  "maxItems": 0
+                },
+                "rotation_applied": {
+                  "const": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "words": {
+                  "type": "array",
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "quality": {
+      "$ref": "https://campusclaw.invalid/contracts/draft/ocr/OCRResult.schema.json#/oneOf/0/properties/quality"
+    }
+  },
+  "required": [
+    "status",
+    "engine",
+    "body",
+    "pages",
+    "quality"
+  ],
+  "additionalProperties": false
+}

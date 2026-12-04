@@ -1,0 +1,556 @@
+
+> campus-claw-plus@0.0.1 gate
+> node scripts/gate.mjs
+
+
+Gate: check
+
+> campus-claw-plus@0.0.1 check
+> npm run check:foundation && npm run check:ocr-corpus && npm run check:ocr-draft && npm run check:gate && npm run check:contracts && npm run check:service-batches && npm run check:identity-wiring && npm run check:frontend-auth && npm run typecheck && npm run build && npm run check:sample-isolation && npm run check:backend && npm run check:spec && npm run check:document-parser && npm run check:document-storage-contract && npm run check:ocr-revisions && npm run check:ocr-migration && npm run check:ocr-public && npm run check:ocr-image-storage && npm run check:ocr-image-migration && npm run check:ocr-image-public && npm run check:model-budget
+
+
+> campus-claw-plus@0.0.1 check:foundation
+> node scripts/check-foundation.mjs
+
+Foundation: rule/skill entry points exist, sample keys are empty, .env is ignored, Nginx runtime digest matches its register.
+This check is separate from real authorization review and full-history secret scanning.
+
+> campus-claw-plus@0.0.1 check:ocr-corpus
+> node scripts/check-ocr-corpus.mjs && node --test scripts/ocr-corpus.test.mjs scripts/ocr-quality.test.mjs && node scripts/check-ocr-quality-profile.mjs && node scripts/check-ocr-v2.mjs && node --test scripts/ocr-v2-corpus.test.mjs && node scripts/check-ocr-selected-contract.mjs
+
+DI-SC-16/17 frozen inputs: {"pages":64,"blind":50,"negative":10,"development_positive":4,"boxes":100,"pdfs":3,"quality_measured":false}
+✔ DI-SC-16/17 fixed 50 blind, 10 negatives, independent development and 100 boxes (143.6421ms)
+✔ DI-SC-16 sample loss, split leakage, digest changes and relaxed limits are rejected (148.3689ms)
+✔ DI-SC-17 wrong coordinate frame, area, quote and PDF page binding cannot pass (11.6713ms)
+✔ DI-SC-16 scoring retains case/punctuation and uses codepoints and micro denominators (1.051ms)
+✔ DI-SC-17 IoU handles overlap boundaries and rejects malformed boxes (0.4063ms)
+✔ DI-SC-16 separate scorer counts substitutions/deletions/insertions and deterministic alignment (1.7586ms)
+✔ DI-SC-17 repeated words use global character position, not best geometry or first text match (1.4568ms)
+✔ DI-SC-17 split words union boxes without using gold geometry during matching (1.338ms)
+✔ DI-SC-16/17 missing pages, empty/duplicated denominators and omitted boxes cannot pass (0.989ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 560.6773
+DI-SC-16/17: recognition and scoring configuration frozen before first blind run; no production activation
+DI-SC-16/17 frozen v2 candidate and holdout: { blind: 50, negative: 10, boxes: 100, pdfs: 2 }
+✔ DI-SC-16/17 fresh50 blind, original10 negatives, source100 boxes and separate25-page scanned PDFs (140.966ms)
+✔ DI-SC-16/17 omissions, duplicated IDs, leaked splits, altered quotes/frames and file bytes fail closed (217.841ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 585.8209
+DI-SC-16/17/19 selected core bytes, 7 real HTTP snapshots, mixed fixtures and public compatibility: passed (static replay, not a new native run)
+
+> campus-claw-plus@0.0.1 check:ocr-draft
+> node --test scripts/ocr-draft-contract.test.mjs scripts/ocr-private-contract.test.mjs scripts/ocr-public-contract.test.mjs scripts/ocr-image-public-contract.test.mjs && node --test scripts/ocr-tsv.test.mjs && node scripts/check-ocr-raster.mjs
+
+✔ DI-SC-16/17 private draft single-source 2020-12 and OpenAPI paths accept only closed bounded data (6.4972ms)
+✔ DI-SC-17 semantic pixel/range/quote/order/bbox guards reject structurally valid false citations (10.219ms)
+✔ DI-SC-18 review requires explicit acknowledgement, bounded content and server authority/CAS (9.2413ms)
+✔ DI-SC-25 candidate is explicitly draft and cannot activate current endpoints/config/migration (8.0122ms)
+✔ DI-SC-02/17/18 image originals explicitly freeze six compatible operations without default activation (4.4052ms)
+✔ DI-SC-02/09/18 real image HTTP snapshots pass standalone and OpenAPI paths; fake ready/source metadata fail (1218.8949ms)
+✔ DI-SC-16/19 private OCR exact fixed origin, canonical auth and three bounded binary media (21.3015ms)
+✔ DI-SC-17/19 exact HTTP status and single-source success/failure data agree (1338.0184ms)
+✔ DI-SC-17/18 v2 source uses old single-source fields and keeps both historical and selected engine markers closed (64.7732ms)
+✔ DI-SC-18 public revision/status/citation single-source and OpenAPI agree on closed bounded resources (13.2713ms)
+✔ DI-SC-05/18 status preserves existing 200-page PDF metadata without raising the OCR page limit (0.8132ms)
+✔ DI-SC-17/18 semantic Unicode byte budgets and immutable URLs reject valid-schema false claims (38.858ms)
+✔ DI-SC-19 exact seven operations freeze request/response budgets without production activation (2.4819ms)
+✔ DI-SC-18/19 exact public error envelope, 201/202 Locations and no-store apply (78.4849ms)
+✔ DI-SC-25 frozen public component binds only explicit local single-source files (5.6511ms)
+✔ DI-SC-17/18 public original source accepts the two exact engine versions without rewriting historical payloads (42.6376ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3352.0601
+✔ DI-SC-17 actual TSV shape yields original boxes and Unicode codepoint quotes across pages (8.2117ms)
+✔ DI-SC-17 malformed, forged boxes, nonfinite confidence, unordered and empty TSV fail closed (14.3934ms)
+✔ DI-SC-18 low raw confidence remains a review result and never publishes ready (0.7903ms)
+✔ DI-SC-17 real engine whitespace word rows are layout rather than fabricated text (0.9686ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.8972
+{"request_id": "1dcfcb4102e944128514e0597865587e", "path": "/health", "status": 401, "duration_ms": 1}
+{"request_id": "d12e2a6ddb9a486aadff8a5e7bf1dcbd", "path": "/health", "status": 200, "duration_ms": 1}
+{"request_id": "8c928de310254201a2482d6dd21ec0a1", "path": "unknown", "status": 404, "duration_ms": 1}
+{"request_id": "8d94a8f1d585493a87db0cb3e4336fe6", "path": "unknown", "status": 400, "duration_ms": 1}
+{"request_id": "6ae3024a6ca44c66876c457d72848121", "path": "/internal/ocr", "status": 503, "duration_ms": 1}
+{"request_id": "6727f28b6c16401f97f62515cea43db0", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "69aca7f49d29414a90ccc9daadb58bb2", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "fd9c1e6dafe349d0a7460d0f2b99c65a", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "767161c772dc44cbaa9efdb98e628221", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "5f74bc4cdf6f4e40b75e73fc11353659", "path": "/internal/ocr", "status": 422, "duration_ms": 1}
+{"request_id": "66ee9617aa62469c992badbcb762050f", "path": "/internal/ocr", "status": 400, "duration_ms": 1}
+{"request_id": "eeed0ce800a3435b9f83754c6a7ccd1a", "path": "/internal/ocr", "status": 422, "duration_ms": 29}
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.067s
+
+OK
+
+> campus-claw-plus@0.0.1 check:gate
+> node --test scripts/gate.test.mjs
+
+✔ DO-SC-03 serial success executes all stages in order (561.9541ms)
+✔ DO-SC-04 check failure preserves exit code and prevents subsequent execution (124.8651ms)
+✔ DO-SC-04 audit failure preserves exit code and prevents subsequent execution (280.5057ms)
+✔ DO-SC-04 secret-scan failure preserves exit code and prevents subsequent execution (457.2605ms)
+✔ DO-SC-04 verify failure preserves exit code and prevents subsequent execution (807.2164ms)
+✔ DO-SC-05 missing executable is failure, not a skipped pass (35.7333ms)
+✔ DO-SC-05 signalled child cannot pass (141.4007ms)
+✔ DO-SC-05 timeout terminates stage and fails closed (772.2538ms)
+✔ DO-SC-05 cancellation before and during a stage prevents later commands (667.9313ms)
+✔ DO-SC-05 concurrent calls in one checkout fail without stealing its lock (14.4951ms)
+✔ DO-SC-05 different runs isolate images and atomically assigned ports; keep contract/probes (1.805ms)
+✔ DO-SC-03/06 Make remains a thin npm wrapper, stable CI delegates complete gate (1.0617ms)
+✔ DO-SC-05 Make installation failure stops setup; -j does not run targets concurrently (43.7483ms)
+ℹ GNU Make unavailable: real Make execution unverified here; use npm gate. CI and Docker test environment must execute this case.
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4139.3446
+
+> campus-claw-plus@0.0.1 check:contracts
+> node scripts/check-contracts.mjs && node --test scripts/contracts/validate.test.mjs scripts/contracts/identity-phase.test.mjs scripts/contracts/materials.test.mjs scripts/contracts/assignments.test.mjs scripts/contracts/documents.test.mjs scripts/contracts/document-integration.test.mjs scripts/contracts/document-integration-preflight.test.mjs
+
+Contracts: 49 schemas; 225 positive/negative fixtures, 6 semantic inputs and 43 generated boundary cases agree in both paths; 198 operation examples;28 current identity/health/material/assignment/document operations. OCR/vector/hybrid runtime operations remain absent.
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ AT-SC-01 nine operations retain their migration5 prefix with exact appended DI migration6 (55.679ms)
+✔ AT-SC-02/03/08 actions, owner chain and original class precede all business conditions (49.3577ms)
+✔ AT-SC-04 input framing, exact parameters, independent quota and error responses stay closed (50.0923ms)
+✔ AT-SC-05..08 only committed authorized same-payload records replay the original 202 before new conditions (51.6226ms)
+✔ AT-SC-06 canonical payload bytes and digest match five independently generated Go vectors (12.0806ms)
+✔ AT-SC-04 request byte cap is distinct from codepoint cap; deadline equality fails (4.0143ms)
+✔ AT-SC-02/03 consistent pages sort created time before exact string ID tie-breaks (1.3438ms)
+✔ AT-SC-09..19 task mechanism declarations forbid fake production execution, stale CAS and cancellation revival (94.8459ms)
+✔ AT-SC-09/13..18 Task snapshots preserve safe errors, counts, version and cancellation flags (1.9887ms)
+✔ AT-SC-13/14/15 pending cannot requeue an exhausted third claim (0.3767ms)
+✔ DI-SC-14/15 candidate preflight failure creates no temporary credential file (401.6362ms)
+DI-SC-02..06/14/15: 31 private dual-path cases; exact private parser/worker and six public Document operations, embedded migration6;28 current.
+✔ DI-SC-19 prepared migration7 binds both SQL files and one exact structure snapshot without activating Target7 (154.8931ms)
+✔ DI-SC-15 prepared8 exact registration rejects omissions, extra paths, digest drift and default activation (202.2826ms)
+✔ DI-SC-01/11 public activation cannot read unknown files or rehash away auth and original operations (34.3701ms)
+✔ DI-SC-14 canonical exact internal URL and random token examples; no runtime config reads (4.1631ms)
+✔ DI-SC-01/14 exact private activation, replay ordering and bounded RPC cannot drift (147.1025ms)
+✔ DI-SC-15 candidate exact DDL/hash and composite owner/location FKs remain guarded (154.698ms)
+✔ DI-SC-14 private activation binds all four LF inputs, original thirteen keys and exact unapproved dependencies (42.8636ms)
+✔ DI-SC-02..06/14 private Schema/OpenAPI dual paths and semantic failures (1025.7412ms)
+✔ DI-SC-15 exact6 runtime metadata cannot weaken old SQL, entry-point target or restore boundary by rehashing (81.1747ms)
+✔ DI-SC-15 migration runtime SHA binds portable LF bytes even when CRLF is rehashed locally (25.6251ms)
+✔ DI-SC-14 contract references cannot fetch URLs or escape local Schema files (41.4969ms)
+✔ DI-SC-01/25 exactly six approved Document operations activate28 current without OCR/vector runtime (47.7067ms)
+✔ DI-SC-02/11 authorization, private downloads and strict input declarations cannot weaken (68.964ms)
+✔ DI-SC-02/06/14 upload and expanded parser resource declarations stay bounded (57.0197ms)
+✔ DI-SC-07/10 original 202, atomic job, shared quota and CAS retry declarations are exact (75.3313ms)
+✔ DI-SC-12 keyword only, snapshot and dependency errors cannot silently change (47.1132ms)
+✔ DI-SC-12 actual normalized q and page schemas reject type, bounds and default drift (36.0678ms)
+✔ DI-SC-02 binary envelope examples test byte/title limits; no real parsing claim (28.1808ms)
+✔ DI-SC-03/04/05 page/block boundaries and exact Unicode quote require persisted source (5.7563ms)
+✔ ICF-SC-01/02 active identity health is unique and anonymous; no skeleton fallback (96.9694ms)
+✔ ICF-SC-03/04 activation preserves required, process-separated secret metadata (90.1828ms)
+✔ ICF-SC-05/06 available SQL rejects duplicates, forward dependencies and false deployment claims (60.3684ms)
+✔ MR-SC-01/02 six implemented contracts preserve activation and identity/class/role declarations (110.0551ms)
+✔ MR-SC-03/04/05/06 wire declarations reject unknown inputs, missing quotas, wrong replay and download headers (110.958ms)
+✔ MR-SC-07/08/10 dependency failures must remain 503/504, not a successful empty search (29.7474ms)
+✔ MR-SC-04 Unicode examples enforce original UTF-8 bytes, normalized whitespace and title codepoints (20.4167ms)
+✔ MR-SC-01/03 material examples preserve original byte size, canonical detail and unique pagination (4.7521ms)
+✔ MR-SC-03/09 optional query defaults remain 1/20 and keyword/4 in sole-source schemas (4.4706ms)
+✔ MR-SC-09/10 citation examples bind codepoint range, exact quote, source/version, URL and literal query (3.5882ms)
+✔ BC-SC-06 accepts trusted rubric, rejects incorrect grading, stale and missing context (8.6495ms)
+✔ BC-SC-05 nonempty Citation codepoint range (0.4744ms)
+✔ BC-SC-08/14 terminal sequence, cancellation and disconnected persistence (1.5676ms)
+✔ BC-SC-10 MCP exception remains exact, disabled and subject to both future reviews (1.9766ms)
+✔ BC-SC-09 registered empty keys only; no weakening historical HTTP_PORT requirement (76.4319ms)
+✔ DI-SC-14 exact parser outbound exception cannot widen origin, approvals, redirect or network constraints (3.1371ms)
+✔ BC-SC-18 planned operations and anonymous auth bypass cannot enter OpenAPI (300.1862ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3246.4528
+
+> campus-claw-plus@0.0.1 check:service-batches
+> node scripts/check-service-batches.mjs && node --test scripts/service-batches.test.mjs scripts/document-migration-evidence.test.mjs scripts/document-runtime-evidence.test.mjs scripts/document-http-evidence.test.mjs && node --test scripts/runtime-batch-runner.test.mjs
+
+DO-SC-11/13: identity-materials-assignment-tasks-private-document-worker, 5 registered services; pinned image sources and <=3s probes. Runtime and Ge review remain separate.
+✔ DI-SC-11..14 public HTTP needs all real ordered stages and production test result (12.104ms)
+✔ DI-SC-07..12 skipped missing duplicate nested or failed public SQL tests block (13.4985ms)
+✔ DI-SC-15 exact real migration groups and every stopped5/interrupted6/restored5 phase required (9.2096ms)
+✔ DI-SC-15 missing/nested/duplicate PASS, skips and omitted DDL interruption block verification (0.84ms)
+✔ DI-SC-15 binary/dump identity, real RTO and separate database data boundary cannot be omitted (14.6837ms)
+✔ DI-SC-14 actual persisted corpus and all recovery stages require full evidence (1.7317ms)
+✔ DI-SC-07/10 skip/fail/duplicate/out-of-order phases and success text cannot substitute for real worker execution (15.467ms)
+✔ DI-SC-03/14 wrong corpus, image, isolation or recovery attempt cannot pass (1.9813ms)
+✔ DO-SC-13 runtime evidence binds removed and new inputs while excluding ignored files (3487.834ms)
+✔ DO-SC-11/13 current batch covers only real approved services/configuration and pinned sources (47.3548ms)
+✔ DO-SC-11 unregistered services, wrong build target/network and inactive keys block check (97.5323ms)
+✔ DO-SC-12 exactly3s probes pass while4s/image drift and unpinned base fail (64.8034ms)
+✔ DI-SC-14 private parser cannot gain ports, DB secrets, public network, extra resources or startup dependency (107.0561ms)
+✔ DO-SC-11/12 current real reports produce four immutable artifact IDs; fixtures are structural tests only (13.3604ms)
+✔ DO-SC-11/13 stale/missing/failed evidence, source mismatch and high vulnerabilities block (126.8723ms)
+✔ DO-SC-11/12 every real05 SQL/worker suite and recovery step is mandatory; zero exit without tests is insufficient (1032.106ms)
+✔ DO-SC-12 each real HTTPS phase must prove05 pending persistence, without failed/skipped/nested substitute tests (140.6993ms)
+✔ DO-SC-12 backup success text and duplicate HTTPS phases cannot substitute for real complete evidence (18.6652ms)
+✔ DO-SC-11/12 repeated required top-level PASS records cannot satisfy unique real05 execution evidence (228.526ms)
+✔ DO-SC-03/11 npm verify retains the original three real programs and CI retains the new summary (2.6305ms)
+✔ DO-SC-11 exact audited IDs are selected with no pulls; incomplete/unsafe scans cannot start runtime (67.634ms)
+✔ DO-SC-11 verification cleanup excludes old reports and unrelated image references (16.6894ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6204.7897
+✔ DI-SC-14 real runtime children wait for images, then must overlap to pass (548.6455ms)
+✔ DI-SC-14 failed prerequisite blocks both; failed sibling still waits for real cleanup (705.2648ms)
+✔ DI-SC-14 actual timeout and cancellation remain failures; both children terminate (1586.2339ms)
+✔ DI-SC-14 offline candidate overlaps HTTPS only after images; original SQL waits for its completion (545.567ms)
+✔ DI-SC-14 offline failure cannot pass or skip original suites and cleanup; image failure blocks all three (781.7686ms)
+✔ DI-SC-14 actual offline timeout and cancellation remain nonzero and await original sibling termination (2074.3626ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6488.47
+
+> campus-claw-plus@0.0.1 check:identity-wiring
+> node --test scripts/identity-wiring.test.mjs scripts/application-image-report.test.mjs scripts/local-system.test.mjs scripts/local-seed.test.mjs
+
+✔ IDF-SC-17 complete application coverage accepts a clean actual runtime report (3.0645ms)
+✔ IDF-SC-17 a vulnerability or absent binary coverage cannot become a scan pass (2.7137ms)
+✔ IDF-SC-18 required input, hostname and exact proxy boundaries (25.1994ms)
+✔ IDF-SC-17/18 isolated wiring keeps secrets, ports and current phase separated (30.6721ms)
+✔ IDF-SC-18 verification reserves distinct data/ingress subnets without consuming exhausted default pools (1.2486ms)
+✔ FPS-SC-06 local overlay exposes no independent port or secrets and preserves the default template (4.7148ms)
+✔ FPS-SC-04/05/06 pairing, authorization, canonical role and shared upstream outcomes (151.3775ms)
+✔ local installation accepts its own saved scope (1.1024ms)
+✔ local installation rejects other project, path, and origin (2.3974ms)
+✔ local installation rejects invalid ports and schema versions (8.0373ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 787.1107
+
+> campus-claw-plus@0.0.1 check:frontend-auth
+> node --experimental-strip-types --test frontend/tests/auth.test.mjs frontend/tests/reviewer-auth.test.mjs frontend/tests/materials.test.mjs frontend/tests/documents.test.mjs frontend/tests/catalog.test.mjs frontend/tests/assignments.test.mjs frontend/tests/ocr.test.mjs frontend/tests/ocr-session.test.mjs
+
+✔ AFF-SC-01/02 contracts preserve original text and 19-digit string IDs (29.4273ms)
+✔ AFF-SC-01/03 field and encoded byte boundaries fail before transport (67.4484ms)
+✔ AFF-SC-05 malformed responses, wrong resources and unknown routes are rejected (6.2618ms)
+✔ AFF-SC-01/02/04 nine operations use fixed paths, methods, versions and private credentials (19.7679ms)
+✔ AFF-SC-01/05 role guards prevent any write request (4.7508ms)
+✔ AFF-SC-03 duplicate writes are blocked; uncertain submission only replays explicitly with original payload/key (2.2957ms)
+✔ AFF-SC-03/04 documented errors are sanitized, conflict codes retained as conflicts, cooldown blocks requests (18.4906ms)
+✔ AFF-SC-05 read 401 recovers once; write 401 never resends automatically (11.3172ms)
+✔ AFF-SC-05 caller cancellation and cleared context reject delayed responses (3.2555ms)
+✔ AFF-SC-04 valid state actions and invalid task semantics (0.5604ms)
+✔ AFF-SC-03/06 ten-second bound rejects fetchers which ignore abort without automatic retry (0.878ms)
+✔ FEF-SC-03 login bounds, unchanged input, duplicate clicks and private credentials (83.7777ms)
+✔ FEF-SC-03/09 uniform 401, Retry-After and malformed CSRF are fail closed (9.8677ms)
+✔ FPS-SC-04/05 shortcut uses the session flow and shares the manual login write lock and cooldown (7.8803ms)
+✔ FEF-SC-04/05 recover order, one refresh and one replay, no logout after contention (5.6538ms)
+✔ FEF-SC-06 switch role and int64 boundaries, retain original class only after verification (12.9714ms)
+✔ FEF-SC-07 late old class response is discarded and writes are serialized (8.4232ms)
+✔ FEF-SC-07/08 uncertain writes never replay; 204 and 401 clear identity (6.7014ms)
+✔ FEF-SC-09 malformed response cannot install identity or leak the response body (0.7613ms)
+✔ FPS-SC-09 mixed pages preserve both identities, order and unequal page counts (4.6131ms)
+✔ FPS-SC-09/10 one failed source can resume the same page without replaying the successful source (0.6747ms)
+✔ FPS-SC-07/10 search retains the successful match, retries only failed search and rejects late results (1.462ms)
+✔ FPS-SC-08 shared picker dispatches exactly one write and keeps the retry key and bytes (2.9924ms)
+✔ DI-SC-02/05 Document states, UTF codepoints, exact milliseconds and nullable fields are closed (10.7661ms)
+✔ DI-SC-02 binary selection validates extension/signature, size and title without decoding PDF as text (15.7348ms)
+✔ DI-SC-11/12 six fixed operations preserve bearer isolation, literal search and binary headers (64.034ms)
+✔ DI-SC-07/11 writes never auto-replay, explicit same-key retry remains possible and binary failures are rejected (7.9677ms)
+✔ DI-SC-11 invalid routes/parameters and student writes fail before business requests; context reset rejects late data (6.0713ms)
+✔ MF-SC-01/02/07 invalid routes/IDs/queries fail before network, ID stays a string (56.1754ms)
+✔ MF-SC-02 fixed pagination/keyword request and no exposed credentials (3.3155ms)
+✔ MF-SC-06/09 malformed material/page/citation/body are rejected (2.7423ms)
+✔ MF-SC-03 upload validates Go whitespace/UTF-8/control/byte/codepoint boundaries and preserves file (4.7947ms)
+✔ MF-SC-03/04 multipart boundary/browser bytes and duplicate write/manual same-key confirmation (4.5394ms)
+✔ MF-SC-07/09 GET 401 recovers one time then replays, second 401 clears identity (13.8367ms)
+✔ MF-SC-07/09 recovery into a different class never replays material request (2.1219ms)
+✔ MF-SC-09 upload/download 401 recover credentials but never automatically replay (2.1521ms)
+✔ MF-SC-08 context reset discards a response even when fetch ignores cancellation (0.9885ms)
+✔ MF-SC-08 external notification aborts immediately during material 401 recovery (5.3058ms)
+✔ MF-SC-07 student writes fail locally; 403 rechecks identity (2.8797ms)
+✔ MF-SC-09 404/409/413/429/503/504 give safe errors, Retry-After survives (6.7197ms)
+✔ MF-SC-09 deadline is 10000ms and bounds a fetch which ignores AbortSignal (18.5703ms)
+✔ MF-SC-06 download returns original bytes with no URL token (2.4172ms)
+✔ MF-SC-04/08 same-identity background refresh keeps the material form context authenticated (1.1362ms)
+✔ MF-SC-08/09 delayed old-token 401 reuses recovered credentials while another read is in flight (3.6537ms)
+✔ MF-SC-08/09 delayed download 401 does not refresh again or replay the download (5.5736ms)
+✔ DI-SC-18/19 session-bound OCR uses private bearer, real empty POST and closed conflict errors (50.8519ms)
+✔ DI-SC-18 a write 401 recovers identity but never automatically replays the original review (3.8083ms)
+✔ DI-SC-18 private reads recover once and stale context cannot deliver an old OCR response (6.9154ms)
+✔ DI-SC-19 explicit transport refuses external/normalized escape paths and invalid byte budgets before fetching (2.2404ms)
+✔ DI-SC-02/18 original download extension keeps PNG/JPEG bytes and rejects mismatched attachment identity (8.8429ms)
+✔ DI-SC-05/18 frontend agrees with both frozen schema paths and preserves 200-page original status (318.251ms)
+✔ DI-SC-17/18 source words use Unicode offsets and immutable original raster boxes (3.1878ms)
+✔ DI-SC-18 reviewed page membership and historical citations are checked against fixed revisions (2.2003ms)
+✔ DI-SC-18 review validates full byte limits, preserves whitespace and snapshots caller mutation (75.5232ms)
+✔ DI-SC-18/19 seven operations keep exact paths, empty POST bodies, accepted revisions and Unicode query (1.4892ms)
+✔ DI-SC-18 private source and writes stop before transport for students; no automatic replay of lost receipts (0.8578ms)
+✔ FEF-SC-07/08 reviewer: late successful identity cannot resurrect a logged-out session (35.7263ms)
+✔ FEF-SC-04/08 reviewer: revoked access and refresh hide identity without retrying or logging out another session (3.0276ms)
+✔ FEF-SC-07 reviewer: another tab changing context invalidates an already pending old identity response (2.0756ms)
+✔ FEF-SC-05/08 reviewer: logout obtains CSRF for the current shared cookie after another tab refreshes (1.2067ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2096.6665
+
+> campus-claw-plus@0.0.1 typecheck
+> npm run typecheck --prefix frontend
+
+
+> @campus-claw-plus/frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+> campus-claw-plus@0.0.1 build
+> npm run build --prefix frontend
+
+
+> @campus-claw-plus/frontend@0.0.1 build
+> tsc --noEmit && node build.mjs build
+
+
+> campus-claw-plus@0.0.1 check:sample-isolation
+> node scripts/check-sample-isolation.mjs
+
+FEF-SC-13: production excludes samples; normal dev rejects test entry; explicit samples mode serves it.
+
+> campus-claw-plus@0.0.1 check:backend
+> node scripts/check-backend.mjs
+
+?   	github.com/zwh9616/campus-claw-plus/backend/cmd/identity-admin	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/cmd/server	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/assignments	0.020s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/config	0.020s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documentparser	0.681s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documentqueue	0.023s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/documents	0.038s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/httpserver	16.568s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/identity	0.215s
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/identityapp	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/integration/fixture	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/integration/wiring	0.035s
+?   	github.com/zwh9616/campus-claw-plus/backend/internal/integration/wiringfixture	[no test files]
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/materials	0.035s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/migrations	0.035s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/mysqlstore	0.038s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/observability	0.034s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/ocrreview	0.045s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/privateocr	1.055s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/probe	3.060s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/runtimeapp	0.008s
+ok  	github.com/zwh9616/campus-claw-plus/backend/internal/strictjson	0.009s
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-0900ac78539b	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-0ee7b0c0cadb	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-1b6694bcc065	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-1c0b795c5e32	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-4dae7dfebe4d	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-4e17cb8a2ff6	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-587660dafade	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-70a13014c4b4	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-73cc2e247e7b	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-7b1cbeb98702	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-81783c3a6233	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-8aed7f6e81fc	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-8fe1af22d9f5	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-a76864cbebe2	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-d8c833d8e13a	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-dd31b90a03d7	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-e3e8576138ce	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-f2fd35c36aec	[no test files]
+?   	github.com/zwh9616/campus-claw-plus/backend/output/campus-parser-client-f48a136f844d	[no test files]
+
+> campus-claw-plus@0.0.1 check:spec
+> node --test scripts/openspec-glob.test.mjs && openspec validate --all --strict
+
+✔ FPS OpenSpec artifact discovery retains sorting, file filtering and path containment (204.4662ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 560.9857
+- Validating...
+✓ change/2026-11-04-business-contracts
+✓ change/2026-11-05-delivery-observability
+✓ change/2026-11-05-reviewer-fix-workflow
+✓ change/2026-11-06-identity-public-contracts
+✓ change/2026-11-13-materials-document-intelligence
+✓ spec/assignment-tasks
+✓ change/complete-assignment-frontend
+✓ spec/frontend-foundation
+✓ spec/identity-foundation
+✓ spec/materials-frontend
+✓ spec/materials-retrieval
+✓ change/polish-frontend-and-add-seed-login
+✓ spec/project-bootstrap
+Totals: 13 passed, 0 failed (13 items)
+
+> campus-claw-plus@0.0.1 check:document-parser
+> node --test scripts/independent-checks.test.mjs && node scripts/check-document-parser.mjs
+
+✔ DI-SC-14 all isolated checks start before any completes; all results required (5.5066ms)
+✔ DI-SC-14 real child failure does not return before siblings finish and propagates (581.1679ms)
+✔ DI-SC-14 synchronous failure, timeout and missing executable never turn into success (191.6254ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1020.9287
+Document parser build pinned candidate: exit 0
+Document parser record immutable image: exit 0
+Document parser private HTTP adapter real corpus and boundary tests: exit 0
+Document parser actual authenticated health and startup process tests: exit 0
+Document parser actual bounded acceptance: exit 0
+
+> campus-claw-plus@0.0.1 check:document-storage-contract
+> node scripts/check-document-storage-contract.mjs
+
+Document DDL actual database version: passed
+Document DDL fresh isolated schema only: passed
+Document DDL published table baseline 000001_identity_users_classes.up.sql: passed
+Document DDL published table baseline 000002_identity_sessions.up.sql: passed
+Document DDL published table baseline 000003_identity_auth_audit.up.sql: passed
+Document DDL published table baseline 000004_materials_retrieval.up.sql: passed
+Document DDL published table baseline 000005_assignment_tasks.up.sql: passed
+Document DDL inspect isolated table count: passed
+Document DDL exact five candidate DDL: passed
+Document DDL inspect isolated table count: passed
+Document DDL inspect six candidate FK constraints: passed
+Document DDL inspect eleven enforced candidate CHECK constraints: passed
+Document DDL synthetic identity keys only: passed
+Document DDL queued documents for two distinct classes: passed
+Document DDL Unicode codepoint body and valid ready state: passed
+Document DDL non-BMP page positions and chunk: passed
+Document DDL actual MySQL counts emoji as one codepoint: passed
+Document DDL ready PDF cannot omit page count: expected reject
+Document DDL ready cannot omit body: expected reject
+Document DDL fourth parse attempt: expected reject
+Document DDL original byte count mismatch: expected reject
+Document DDL Word cannot use PDF page count: expected reject
+Document DDL location cross-class composite FK: expected reject
+Document DDL location cross-version composite FK: expected reject
+Document DDL PDF logical unit exceeds page bound: expected reject
+Document DDL empty source range: expected reject
+Document DDL chunk cross-class FK: expected reject
+Document DDL chunk Unicode range mismatch: expected reject
+Document DDL valid leased owner epoch: passed
+Document DDL leased owner cannot be null: expected reject
+Document DDL leased epoch cannot be zero: expected reject
+Document DDL binary idempotency key case remains distinct: passed
+Document DDL same scoped key cannot duplicate: expected reject
+Document DDL snapshot cannot bind another creator: expected reject
+Document DDL closed original response must be JSON: expected reject
+Document DDL same-length wrong quote requires application recheck (rolled back): passed
+Document DDL original quote survived rollback: passed
+Document DDL remove only synthetic candidate rows: passed
+Document DDL candidate reverse DDL only after all five are empty: passed
+Document DDL inspect isolated table count: passed
+
+> campus-claw-plus@0.0.1 check:ocr-revisions
+> node scripts/check-ocr-revisions.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-migration
+> node scripts/check-ocr-migration.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-public
+> node scripts/check-ocr-public.mjs
+
+
+> campus-claw-plus@0.0.1 check:ocr-image-storage
+> node scripts/check-ocr-image-storage.mjs
+
+actual version: passed
+baseline 000001_identity_users_classes.up.sql: passed
+baseline 000002_identity_sessions.up.sql: passed
+baseline 000003_identity_auth_audit.up.sql: passed
+baseline 000004_materials_retrieval.up.sql: passed
+baseline 000005_assignment_tasks.up.sql: passed
+baseline 000006_documents.up.sql: passed
+baseline 000007_ocr_revisions.up.sql: passed
+two classes and synthetic user: passed
+old ready PDF, Word and scanned PDF: passed
+old metadata/raw bytes snapshot: passed
+candidate single atomic ALTER: passed
+capture source-bound image table snapshot: passed
+old metadata/raw bytes snapshot: passed
+PNG/JPEG needs_ocr admission without fake parse attempt: passed
+image cannot become ready: rejected as required
+image cannot become parse queued: rejected as required
+image cannot consume parse attempt: rejected as required
+image page count is exactly one: rejected as required
+NULL cannot evade image page constraint: rejected as required
+image cannot fabricate original body: rejected as required
+image original version immutable: rejected as required
+raw length still enforced: rejected as required
+old Word still cannot needs_ocr: rejected as required
+old PDF ready requires pages: rejected as required
+old PDF cannot zero-attempt needs_ocr: rejected as required
+old Word ready requires body: rejected as required
+original source cross-class FK: rejected as required
+existing OCR composite FK accepts image original: passed
+old metadata/raw bytes snapshot: passed
+four original CHECK constraints retained: passed
+no parse jobs created: passed
+
+> campus-claw-plus@0.0.1 check:ocr-image-migration
+> node scripts/check-ocr-image-migration-contract.mjs && node scripts/check-ocr-image-migration.mjs
+
+DI-SC-15/17/25: prepared8 exact SQL/snapshot, published1..7 immutable, default Target6
+
+> campus-claw-plus@0.0.1 check:ocr-image-public
+> node scripts/check-ocr-image-public.mjs
+
+Gate check: timeout, exit=124
+Not run: audit, secret-scan, verify

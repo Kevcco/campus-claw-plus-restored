@@ -1,0 +1,23 @@
+{
+  "status": "owner-frozen-explicit-development-probe",
+  "owner": "小张",
+  "date": "2026-11-20",
+  "change": "2026-11-13-materials-document-intelligence",
+  "scenarios": ["DI-SC-20", "DI-SC-23", "DI-SC-24"],
+  "scope": "仅一次真实embedding连通/费用开发探针，不激活默认服务、后端出站、公开接口、配置环境键或schema9，不代表C1.2整体完成或语义质量通过。用户现有模型服务及共享20CNY授权适用，无新额度。",
+  "input": {"archive": "document-parser/testdata/semantic-v2/candidate-inputs.zip", "archive_sha256": "9eb30648437d404e43cbe05cbc56ec480a8f2939fbb584778bd55c02e99d81fa", "document": "python-c09-a", "chunk": "python-c09-a:p4", "cohort": "development", "format": "title+LF+authoritative quote", "input_sha256": "e11466318c341409f2ffca7873167570f522ff64f5d8f444a2378ef651e6e568", "utf8_bytes": 230, "license": "Allen B. Downey / Think Python3 / CC-BY-NC-SA4.0，完整署名/来源/许可随已冻结语料保留；无学生隐私、正式题或相关集合"},
+  "configuration": {
+    "input_kind": "explicit-private-file-fields-not-process-environment",
+    "file": "output/model-service/.env",
+    "required_fields": ["MODEL_SERVICE_EMBEDDING_BASE_URL", "MODEL_SERVICE_EMBEDDING_API_KEY", "MODEL_SERVICE_EMBEDDING_MODEL", "MODEL_SERVICE_BUDGET_CURRENCY", "MODEL_SERVICE_BUDGET_TOTAL_LIMIT"],
+    "ignored_chat_fields": ["MODEL_SERVICE_CHAT_BASE_URL", "MODEL_SERVICE_CHAT_API_KEY", "MODEL_SERVICE_CHAT_MODEL"],
+    "validation": "普通非链接64KiB内文本；拒绝未知/重复/插值/多行/控制字符。准确base https://openrouter.ai/api/v1（可一个末尾斜线）、qwen/qwen3-embedding-8b、CNY及精确20；钥ASCII16..4096。只把embedding钥写入一次容器stdin，不入环境/argv/镜像/文件或日志，chat字段不导出。不更改用户原文件或根active17/空样例。缺失/非法在发送前拒绝，异常只固定标签。"
+  },
+  "outbound": {"origin": "https://openrouter.ai", "metadata_path": "/api/v1/models/qwen/qwen3-embedding-8b/endpoints", "inference_path": "/api/v1/embeddings", "policy": "只在显式探针的独占临时bridge网络，backend/parser/OCR均不加入；无宿主端口/代理/重定向，采用已验原生公网DNS校验、IP固定和严格CA/SAN/SNI/Host。metadata GET不带认证、最大256KiB/8秒，必须实际匹配当前Nebius/bf16、模型、4096维配置和prompt<=0.00000001USD/token/零completion；POST复用embedding-component.json准确无fallback/data_collection=deny/max_price约束。data_collection不被描述为账户日志关闭或绝对零保留。"},
+  "budget": "必须从lifecycle-v1固定真实project卷及独立ready身份绑定启动，不接受test账本/路径/额度覆盖。一个输入按原模型最大上下文预留4096CNY微元（0.004096元），不是预计实际费用。原生可信账单成功才结算；缺失/超时/不明确全部保留，不自动释放/重试。单次attempt保存在独立用户绑定目录embedding-preflight-v1.json，wx/fsync创建后无自动重跑，即使失败也保留，不按output清理重新生成。",
+  "resources": "固定Python3.14.10镜像/128MiB/1CPU/32PIDs/UID65532/只读root/全cap-drop/no-new-privileges/16MiB noexec tmpfs；仅挂准确只读源码/公开开发输入、固定真实账本和本轮输出目录，不挂整个用户配置、Docker socket或其他卷。Docker create后真实inspect核对镜像/网络/挂载/权限再单次start -ai，stdin无TTY，重启策略no。",
+  "evidence": "公开准备只记录输入/源码/合同SHA及来源；运行只记录固定错误标签、账本前后实际金额/attempt状态、可信原生tokens/USD费/向上CNY记账、模型维度/向量范数/SHA/耗时。向量只写忽略目录小文件，不能把合成测试结果当真实质量。stdout必须排除实际钥，未知回执如实记录保留额度；终态以实际进程/容器exit及账本查询证明，不凭marker推断成功。",
+  "cleanup": "只清理本轮拥有者标签/准确ID容器和专属网络并等待退出，绝不删除/修改真实账本卷、独立绑定或一次attempt记录；不动现有预览/持有人库。",
+  "paid_model_calls_authorized": 1,
+  "default_runtime_activation": false
+}

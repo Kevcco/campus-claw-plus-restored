@@ -1,0 +1,25 @@
+{
+  "owner": "小张",
+  "gate": {
+    "time": "2026-11-19T20:51:16.173Z",
+    "node": "v25.2.1",
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 35752
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "source_fingerprint": "ff1c89c9e2fde4f3e0675d34cd438a4bb1719c046583dbd9db48e447a0472fac",
+  "scope": "原完整gate在OCR SDK保护处Docker子进程无正常退出码，后续三段未执行；原命令原时限单独复跑0不是完整gate通过",
+  "archive_sha256": "da5a018534b4fc33c4e60b66b8dd64ed3fa44f0f8e27f844b675f491e053e597"
+}

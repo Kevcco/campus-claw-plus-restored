@@ -1,0 +1,61 @@
+{
+  "success": true,
+  "images": [
+    {
+      "service": "admin",
+      "image": "sha256:4b2d297fe8f8c36a25fd8abf08661da1fa3d5258cbe9b0b48bfa75c5264a0457",
+      "scan_sha256": "12176726eee2e45c45236cab8013846604ec7c48bf023e69261bc516572fd90d",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "backend",
+      "image": "sha256:9d966990fff7d746e31380be10e501d9768fbc0f1b8498b51ed14578f0cb7292",
+      "scan_sha256": "8adef897210737d4e2cc27b38651d7a528b87e160161e66f30204a2d00607969",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "document-ocr",
+      "image": "sha256:13ad9e5b8c1bb73fc476cfdd86e183069ef79b8642236d7a46c3aee81a8f5f06",
+      "scan_sha256": "36cc93c3b7d58fc12d3c9b3741fbaebd14ddb0fdb441780f809a54037cd5bd46",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "document-parser",
+      "image": "sha256:8d05a9967945c546b9366fda3008a5fab9e9e61691ffd4f804060518402f8787",
+      "scan_sha256": "f56d32b49021ec07e3e0c1431e307ac11041a591f226afb614234787e3d9e495",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "frontend",
+      "image": "sha256:a6d595544b1e09b42ed9d541f4c946c5a24d360302383f6ed566875adc6f4281",
+      "scan_sha256": "6b21b5a687c3c5d156a30148bb1d314f5ca2ae2c2418e09560b0f0c2c3ea5c2d",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "model-gateway",
+      "image": "sha256:8245c638bee0cc4ba960d178b42d8fba9420f8382a85968d2e4dbf5f8f5a8d66",
+      "scan_sha256": "cd940e9f964c6a6796b4ffd130d60331599d546038724b8bc2f097d36b878320",
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "service": "mysql",
+      "image": "sha256:adc4768d88e88f257b92e818d6a7ae880a0920ac40a09aa42a639eac36f9e7be",
+      "scan_sha256": "a20a43e1a8b551c7acf6f21d1a03b5271e21fbd927d56d26e3957181502fd368",
+      "high": 0,
+      "critical": 0
+    }
+  ],
+  "scope": "Six unchanged exact candidate artifacts retain successful same-database security-v3 scans; seventh MySQL exact artifact validates all120 identities, eleven Oracle signatures, unchanged binaries/config, HIGH/CRITICAL zero.",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-02T13:06:31.321709542Z",
+    "UpdatedAt": "2026-12-01T13:06:31.321709952Z",
+    "DownloadedAt": "2026-12-01T13:19:55.782430508Z"
+  }
+}

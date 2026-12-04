@@ -1,0 +1,138 @@
+{
+  "scope": "本轮完整门禁失败原件；不得引用旧HTTPS或批次JSON为当前成功",
+  "exit_code": 124,
+  "source": {
+    "commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+    "dirty": true,
+    "fingerprint": "e79ef40400fc972b2d288aa1f54a9ab94ca037fef2fe23483ee645faa781ceaa"
+  },
+  "durations_ms": {
+    "check": 536512,
+    "audit": 8331,
+    "secret-scan": 35840,
+    "verify": 600577
+  },
+  "component_run": "campus-di-b0189f24adc6",
+  "component_exit_code": 1,
+  "failed_checks": [
+    {
+      "label": "actual authenticated health and startup process tests",
+      "duration_ms": 8079,
+      "exit_code": 1
+    },
+    {
+      "label": "actual bounded acceptance",
+      "duration_ms": 180293,
+      "exit_code": null
+    }
+  ],
+  "excluded": {
+    "batch": "missing",
+    "wiring": "stale 2026-11-19T00:13:25.835Z",
+    "component_tests": "missing",
+    "component_scan": "missing"
+  },
+  "all_owned_cleanup": true,
+  "archive": {
+    "file": "gate-failure-originals.zip",
+    "bytes": 184798,
+    "sha256": "7a8d43287fa617fbd4e7f5a4a582dbdce83b076db89afe4ff0a787605b5da22d",
+    "entries": [
+      {
+        "path": "output/application-image-verify/admin.json",
+        "bytes": 6551,
+        "sha256": "80534f75b2eba8a173d991faee259e46eba9b05f81b880c9baac830f81663738"
+      },
+      {
+        "path": "output/application-image-verify/backend.json",
+        "bytes": 7075,
+        "sha256": "9d2bedf6877ac217bffcca6700e42726fd09304a50f801e8424ef247cf9aa433"
+      },
+      {
+        "path": "output/application-image-verify/document-parser.json",
+        "bytes": 89588,
+        "sha256": "451ae67bc1d57d97545aa73159c90c3eff40ecc480c7c245f71da9571d242ac4"
+      },
+      {
+        "path": "output/application-image-verify/frontend.json",
+        "bytes": 162295,
+        "sha256": "f48f58ddacb548e2e702344febbf76452acb5104e0625c27aeb3273545c6b924"
+      },
+      {
+        "path": "output/application-image-verify/results.json",
+        "bytes": 16401,
+        "sha256": "56452e46524ef6bc7e69de24ca09b6f1859ea23196fe66d27a66464d96fca30d"
+      },
+      {
+        "path": "output/document-parser/scan/results.json",
+        "bytes": 35821,
+        "sha256": "334eddd8b6461a11e9b5a462045a39762b046ab14b0c8277a2d40e18abe06441"
+      },
+      {
+        "path": "output/identity/results.json",
+        "bytes": 27275,
+        "sha256": "35068982f0dee2804aa34b047b8adf2512d8a6418136901bc442a15b0e64974c"
+      },
+      {
+        "path": "output/integration-checks/results.json",
+        "bytes": 1768,
+        "sha256": "78369a9ee0a78f66fd1e2f7f250262a228769a7811674f77e412459f721b9ab9"
+      },
+      {
+        "path": "output/mysql-image-verify/mysql.json",
+        "bytes": 1185194,
+        "sha256": "02635b3d812f222687c419df621ba84c04a2df3cebce47d4e4fa194e323d8351"
+      },
+      {
+        "path": "output/mysql-image-verify/results.json",
+        "bytes": 11039,
+        "sha256": "294ba3b07b198086bdb09d8a3fb2d6f5334a1db80e4659ebda6c641704b0cce2"
+      },
+      {
+        "path": "output/npm-audit/results.json",
+        "bytes": 1997,
+        "sha256": "61d7b2f264c49063486f4e66e2bc6a5f463bb3b6b6ef20f9f51730013cce830b"
+      },
+      {
+        "path": "output/verification/gate-results.json",
+        "bytes": 651,
+        "sha256": "c888335b8b4d7b755b82a7c4a795379986ff8c605e92b2c4e242f1665609328e"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/cleanup.json",
+        "bytes": 2099,
+        "sha256": "a9a16efa6e0c6b1cfe88afc6d6a7b437ea13f484ad558fb2bdb857b6754d3c5c"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/gate.txt",
+        "bytes": 54516,
+        "sha256": "04dcbcb5415e6c8774b2add5de9de117cf40e75709826304caaf46a2177936b4"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/git-fetch.txt",
+        "bytes": 213,
+        "sha256": "9fe4f7cabcd5b5d5bcc1b20f6eab7a5d3311d9260b7c1e7b1860ee912474ecaa"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/remote-status.json",
+        "bytes": 119,
+        "sha256": "a656c7eb7b7cc087a1ad4e57dc7fcd7b887377d8dae7ae87c9b371d4561474ae"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/resource-observation.json",
+        "bytes": 1726,
+        "sha256": "d90d9aa4a897bd8faea4b2ddfe1effd171d44bb4ef2f830cd887325c5851d119"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/source-after.json",
+        "bytes": 147,
+        "sha256": "49a586fa8b54757074e36ae3f25533732d9f588274dbe324b44a6b5b56b52b7b"
+      },
+      {
+        "path": "output/verification/source-pipeline-gate/source.json",
+        "bytes": 147,
+        "sha256": "49a586fa8b54757074e36ae3f25533732d9f588274dbe324b44a6b5b56b52b7b"
+      }
+    ]
+  }
+}

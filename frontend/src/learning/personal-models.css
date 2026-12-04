@@ -1,0 +1,18 @@
+.models-intro,.personal-model-row>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.models-intro h2,.personal-model-row h3{margin:0 0 8px}.models-intro p,.personal-model-row header p{margin:0;color:var(--muted,#647080)}
+.personal-model-row{padding:24px 0;border-bottom:1px solid #e7e9ef;min-width:0}.personal-model-row:last-child{border-bottom:0}
+.model-source{flex:none;padding:5px 9px;border-radius:6px;background:#f7f8fa;font-size:13px}.model-source.active{background:#eef2ff;color:#354fa6}
+.model-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:16px 0 8px}.model-summary small{color:#647080}
+.model-summary span:first-child,.model-endpoint{overflow-wrap:anywhere}.model-endpoint{margin:8px 0;color:#647080;font-size:13px}
+.model-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin:20px 0 16px}
+.model-fields label{display:flex;flex-direction:column;gap:8px;min-width:0}.model-fields input{width:100%;min-width:0;box-sizing:border-box;height:40px}
+.personal-model-row fieldset{border:0;margin:0;padding:0;min-width:0}.model-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.model-actions button{min-height:40px}
+.model-note{margin:12px 0 0;overflow-wrap:anywhere}.model-help{margin-top:16px;color:#647080}.model-help summary{cursor:pointer;color:#354fa6}.model-help p{max-width:90ch;line-height:1.6}
+@media(max-width:850px){.model-fields{grid-template-columns:1fr}.personal-model-row>header,.models-intro{flex-wrap:wrap}.model-summary{align-items:flex-start;flex-direction:column}}
+
+/* Scope controls above the shared settings form rules. */
+.account-content .personal-model-row form{padding:16px;margin-top:16px}
+.account-content .personal-model-row .model-fields{margin:0 0 16px;align-items:end}
+.account-content .personal-model-row .model-fields>label{margin:0;line-height:20px}
+.account-content .personal-model-row .model-fields input{height:40px;min-height:40px;margin:0}
+.account-content .personal-model-row .model-actions button{height:40px;min-height:40px}

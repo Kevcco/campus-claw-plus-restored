@@ -1,0 +1,221 @@
+{
+  "owner": "小张",
+  "exit_code": 0,
+  "scope": "准确候选制品OS实扫/运行绑定/无网络健康/空闲PID1停机；非默认七服务、真实模型或C2完成",
+  "image_id": "sha256:ba8a63b330820f980314d5cd3f5a8e418b94aa7df695d03023f668439127bcbb",
+  "runtime": {
+    "python": "3.14.10",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "uid": 65532,
+    "files": [
+      "budget.py",
+      "embeddings.py",
+      "gateway_core.py",
+      "gateway_http.py",
+      "gateway_main.py",
+      "google_embeddings.py",
+      "profile-v1.json",
+      "runtime_wallet.py"
+    ],
+    "ca_sha256": "5961c0a3c65459931c023e0075c09733f09aea4ca439cb85bc4a08bb4f3f568b"
+  },
+  "audit": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "raw_sha256": "fcce8265428e1dd79edc2b6084ee1de7d5e6293602912e2abb471a3dc542dcf3",
+    "coverage": "actual OS inventory; official pinned CPython runtime verified by version/image/closed file probe, not a fabricated Python package finding"
+  },
+  "effective_config": {
+    "memory": 134217728,
+    "swap": 134217728,
+    "readonly": true,
+    "network": "none",
+    "pids": 32,
+    "cpu": 1000000000,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security": [
+      "no-new-privileges"
+    ],
+    "ports": {},
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=16m"
+    }
+  },
+  "missing_config_cases": 7,
+  "stop_ms": 215,
+  "process": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "stopped": true
+  },
+  "private_values_absent": true,
+  "budget_before": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "budget_after": {
+    "scope": "project",
+    "currency": "CNY",
+    "limit_units": 20000000,
+    "charged": 2788,
+    "held": 65536,
+    "available": 19931676,
+    "breached": false
+  },
+  "retained_local_image_tar": {
+    "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/image.tar",
+    "sha256": "4a9c31f0d73306aedec55b9b194163d43ecb9c4044fd4cd73037f32b34952057"
+  },
+  "archive_sha256": "4e52f8c71f810232af108bf9ca2343021bb0551577c64c01619d888c22f2529f",
+  "members": [
+    {
+      "path": "docs/contracts/semantic-v1/gateway-image-v1.json",
+      "bytes": 2004,
+      "sha256": "ccd70c9cb9114b1d795bc1c10baf135fd660fb40744d632e0ab88d62761438be"
+    },
+    {
+      "path": "model-service/Dockerfile",
+      "bytes": 663,
+      "sha256": "1108ed9a3be3f22fc6b35bcb11d0ebe190c052f85887ce60fbfe50dc0ff2eaee"
+    },
+    {
+      "path": "model-service/gateway_http.py",
+      "bytes": 6102,
+      "sha256": "807ee2dbab4582cdbf0af8ec998a82d6a6e0bb77e3cb6d4724cccca8fbf97347"
+    },
+    {
+      "path": "model-service/gateway_main.py",
+      "bytes": 4722,
+      "sha256": "4102d3aad5d930203b263d6c1f33daaf8c88418da7c4b209b3e2b15c59cffb37"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/auth-red.txt",
+      "bytes": 2975,
+      "sha256": "729f6c1b2cb9697a3167754f466df6775b57b7ab0899de96eb584234f5613905"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/auth-restored.txt",
+      "bytes": 2423,
+      "sha256": "30cf8cf83be9ece36d7de2aa5da396d74d40ebe4fdefb80f3060a34eec825760"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/evidence/test_absolute_slow_header_deadline_no_provider.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/evidence/test_auth_before_json_and_no_paid_probe.json",
+      "bytes": 589,
+      "sha256": "8f2c8894b86877b3196de04e568166cdf65475747e83d76ef5b6fd3c88a6f466"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/evidence/test_duplicate_auth_or_length_and_chunked_rejected.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/evidence/test_real_http_exact_response_and_closed_route.json",
+      "bytes": 23182,
+      "sha256": "53ffdaf552695dc0d199fa4881b830555f31f1c36cd2fa37fa14d00c96f6a247"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/linux.txt",
+      "bytes": 2423,
+      "sha256": "76858c135bc5210523622e9f8232964c84c69fe461f15831a5d67d413fc47fff"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/results.json",
+      "bytes": 5952,
+      "sha256": "990d8a34003259980030a6f9b15ceb26d4b8b7d9f9dba7e64715434dd338f0d2"
+    },
+    {
+      "path": "output/model-gateway-component/campus-model-gateway-a0bcef949858/windows.txt",
+      "bytes": 2446,
+      "sha256": "baf735221813565faab1d3dc2ca9e7d49a661a9ab15cbe90f25157e7fb128d60"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/1.txt",
+      "bytes": 1888,
+      "sha256": "d04077babdcf9806cff103323b97841afd3b4e5fc0515536da293dad625885f2"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/13.txt",
+      "bytes": 65,
+      "sha256": "8e4829b7a0744eadb4079fe432ccce644ec772687d578d3422c825ae8a4614c4"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/14.txt",
+      "bytes": 225,
+      "sha256": "0aa95a70e55a60d0439ab178740f728d1a585a4b9a29d71426feae9d7d8f61c3"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/15.txt",
+      "bytes": 91,
+      "sha256": "8a3b1ca57d2c2c4878d40cc0f6b5faff4c954e25ea9af7f747600b1afff82eda"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/16.txt",
+      "bytes": 389,
+      "sha256": "f5325213f0337657322f33ecd49533c2174a01ad4cc7f4bbb2ba035d6aa8ff00"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/2.txt",
+      "bytes": 72,
+      "sha256": "4e9ed403fa7a221a48dd992ba93ffb85d62c2721789bf607f5b71545094688f0"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/3.txt",
+      "bytes": 319,
+      "sha256": "9d45ecb11679aa38265658be538d11730112742657aad200cdacea8dd739535a"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/4.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/5.txt",
+      "bytes": 653,
+      "sha256": "386c0d3650473263499e8044e1619d965c05e5d586b82fb68042feff655c106b"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/results.json",
+      "bytes": 6421,
+      "sha256": "59ededf4a5be0f0e8fb08d0806a8a0509e94d3e1958356d4743c814c48058605"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/runtime-logs.txt",
+      "bytes": 299,
+      "sha256": "5edf30454cf1b304449ea040df5e8dafe19b339c7056f9e9499b36ddf9d42922"
+    },
+    {
+      "path": "output/model-gateway-runtime/campus-gateway-runtime-5a98e7ecf359/scan.json",
+      "bytes": 88906,
+      "sha256": "fcce8265428e1dd79edc2b6084ee1de7d5e6293602912e2abb471a3dc542dcf3"
+    },
+    {
+      "path": "scripts/model-gateway-context.mjs",
+      "bytes": 1422,
+      "sha256": "62f6dfa0d8d70b9408a2a6f342a6713df61e12e56ae950c34a5f94327c511048"
+    },
+    {
+      "path": "scripts/verify-model-gateway.mjs",
+      "bytes": 9555,
+      "sha256": "8678b7beaff31708f6c7a830961ca537d9dddc5108ca2031aeb8caafef3dad46"
+    }
+  ],
+  "remaining": [
+    "活动请求PID1停机/完整内外网隔离",
+    "实际模型/持久索引/公开HTTP/页面",
+    "C3正式质量/权限/性能",
+    "默认C2原子激活和新完整gate/扫描"
+  ]
+}

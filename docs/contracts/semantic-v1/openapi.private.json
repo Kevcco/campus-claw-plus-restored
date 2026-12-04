@@ -1,0 +1,376 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "04E私有有界模型网关冻结候选",
+    "version": "1.0.0"
+  },
+  "x-runtime-activation": false,
+  "servers": [
+    {
+      "url": "http://model-gateway:8093"
+    }
+  ],
+  "security": [
+    {
+      "internalBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "internalBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Request": {
+        "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Request"
+      },
+      "Response": {
+        "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Response"
+      },
+      "Error": {
+        "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+      },
+      "Health": {
+        "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Health"
+      }
+    }
+  },
+  "paths": {
+    "/internal/embeddings": {
+      "post": {
+        "operationId": "embedSemanticInputs",
+        "x-contract-status": "frozen",
+        "x-runtime-activation": false,
+        "responses": {
+          "200": {
+            "description": "可信费用已结算且向量完整",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "invalid_request"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "unauthenticated"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "attempt_exists"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "busy"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "model_unavailable",
+                            "budget_unavailable",
+                            "budget_exhausted",
+                            "billing_unconfirmed",
+                            "billing_limit_breached"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "静态本地错误；不回显正文或上游信息",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "model_timeout"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "x-max-bytes": 1048576,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Request"
+              }
+            }
+          }
+        },
+        "x-query-budget-ms": 10000,
+        "x-document-budget-ms": 20000
+      }
+    },
+    "/internal/health": {
+      "get": {
+        "operationId": "modelGatewayHealth",
+        "x-contract-status": "frozen",
+        "x-runtime-activation": false,
+        "responses": {
+          "200": {
+            "description": "只检查本地账本绑定及固定profile，不请求模型",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Health"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证或绑定不可用",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "unauthenticated"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "未认证或绑定不可用",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                },
+                "x-required": true
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "https://campusclaw.invalid/contracts/semantic/private-v1.schema.json#/$defs/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "model_unavailable",
+                            "budget_unavailable",
+                            "budget_exhausted",
+                            "billing_unconfirmed",
+                            "billing_limit_breached"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-empty-body": true,
+        "x-total-budget-ms": 500
+      }
+    }
+  }
+}

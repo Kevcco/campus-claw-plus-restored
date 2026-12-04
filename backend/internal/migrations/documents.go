@@ -2,6 +2,8 @@ package migrations
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"regexp"
 	"sort"
@@ -21,7 +23,7 @@ var explicitEnumCharset = regexp.MustCompile("(?m)^(  `[^`]+` enum\\(.*\\)) CHAR
 // exactly redundant enum charset syntax are ignored; column/index/FK order,
 // FK database, defaults, CHECK expressions,
 // enforcement, collations and table options must match the approved definition.
-func (e Executor) documentStructure(ctx context.Context, table string) error {
+func (e Executor) documentStructure(ctx context.Context, table string, version int) error {
 	data, err := files.ReadFile("document-structure.json")
 	if err != nil {
 		return ErrState
@@ -29,6 +31,25 @@ func (e Executor) documentStructure(ctx context.Context, table string) error {
 	var expected map[string]string
 	if json.Unmarshal(data, &expected) != nil || len(expected) != 5 || expected[table] == "" {
 		return ErrState
+	}
+	if table == "documents" && version >= 8 {
+		raw, err := files.ReadFile("image-original-structure.json")
+		if err != nil {
+			return ErrState
+		}
+		digest := sha256.Sum256(raw)
+		var image map[string]string
+		if hex.EncodeToString(digest[:]) != imageOriginalStructureSHA || json.Unmarshal(raw, &image) != nil || len(image) != 1 || image[table] == "" {
+			return ErrState
+		}
+		expected[table] = image[table]
+	}
+	if table == "document_chunks" && version >= 9 {
+		semantic, err := semanticDefinitions()
+		if err != nil {
+			return err
+		}
+		expected[table] = semantic[table]
 	}
 	var name, actual, engine, rowFormat string
 	if e.DB.QueryRowContext(ctx, "SELECT ENGINE,ROW_FORMAT FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME=?", e.Database, table).Scan(&engine, &rowFormat) != nil || engine != "InnoDB" || rowFormat != "Dynamic" {

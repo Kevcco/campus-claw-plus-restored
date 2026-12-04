@@ -1,0 +1,175 @@
+[
+  {
+    "local_run": "audit54-20261122-230406",
+    "source_before": "84f4cf4d9bed44cc14612f45cdee330b181f92f93bdc7a071b25aaed28112a9a",
+    "source_after": "84f4cf4d9bed44cc14612f45cdee330b181f92f93bdc7a071b25aaed28112a9a",
+    "result_sha256": "99d28c55ecd1affbfbecea7b2ac6fdd5245924e7f628ca6fbc94e26d5582d085",
+    "gate": {
+      "time": "2026-11-22T15:05:10.631Z",
+      "node": "v25.2.1",
+      "exitCode": 1,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 57731
+        }
+      ],
+      "notRun": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    }
+  },
+  {
+    "local_run": "audit54-20261122-230820",
+    "source_before": "cc9326cd0e41ff0688774bc0cd9efe4d50d303b1f85e6e2dc9f5d82d260aca93",
+    "source_after": "cc9326cd0e41ff0688774bc0cd9efe4d50d303b1f85e6e2dc9f5d82d260aca93",
+    "result_sha256": "58fc4cb4402a8f8949c55e9d09ccd845dfc0af3299804d6de3e3e409908414aa",
+    "gate": {
+      "time": "2026-11-22T15:18:24.986Z",
+      "node": "v25.2.1",
+      "exitCode": 124,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600509
+        }
+      ],
+      "notRun": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    }
+  },
+  {
+    "local_run": "audit54-20261122-232221",
+    "source_before": "5f73fc86260b3e3a4a6cd30458d8afdef2da5e9661c77bccc0089ee0685e1fe8",
+    "source_after": "5f73fc86260b3e3a4a6cd30458d8afdef2da5e9661c77bccc0089ee0685e1fe8",
+    "result_sha256": "c43a3a6bdb902fc3804da4290335e47cea06dc3fc671d4920b903e22af105f66",
+    "gate": {
+      "time": "2026-11-22T15:32:28.035Z",
+      "node": "v25.2.1",
+      "exitCode": 1,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 591639
+        },
+        {
+          "name": "audit",
+          "exitCode": 1,
+          "reason": "failed",
+          "signal": null,
+          "durationMs": 10599
+        }
+      ],
+      "notRun": [
+        "secret-scan",
+        "verify"
+      ]
+    }
+  },
+  {
+    "local_run": "audit54-20261122-233346",
+    "source_before": "5f73fc86260b3e3a4a6cd30458d8afdef2da5e9661c77bccc0089ee0685e1fe8",
+    "source_after": "5f73fc86260b3e3a4a6cd30458d8afdef2da5e9661c77bccc0089ee0685e1fe8",
+    "result_sha256": "f7d719b35b11c9af6bc01513878ef1b70d089b0e75c9948157058dd7ff03604b",
+    "gate": {
+      "time": "2026-11-22T15:56:04.500Z",
+      "node": "v25.2.1",
+      "exitCode": 124,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 590542
+        },
+        {
+          "name": "audit",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 5075
+        },
+        {
+          "name": "secret-scan",
+          "exitCode": 0,
+          "reason": "passed",
+          "signal": null,
+          "durationMs": 137852
+        },
+        {
+          "name": "verify",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 600491
+        }
+      ],
+      "notRun": []
+    }
+  },
+  {
+    "local_run": "audit54-20261122-235959",
+    "source_before": "3c0cbede4ae26427608a2098a2bd981f4c26e599bbc5d7769697a84f26656ec2",
+    "source_after": "3c0cbede4ae26427608a2098a2bd981f4c26e599bbc5d7769697a84f26656ec2",
+    "result_sha256": "4212aecea9270416b525bac3d91949246c9cd75cfe5b138604674e9215d73106",
+    "gate": {
+      "time": "2026-11-22T16:10:05.557Z",
+      "node": "v25.2.1",
+      "exitCode": 124,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 601492
+        }
+      ],
+      "notRun": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    }
+  },
+  {
+    "local_run": "audit54-20261123-001407",
+    "source_before": "a05208cbd05580ab9327455e3708761c5ed97d3ebce30d00e5d11cdbed4df1c1",
+    "source_after": "a05208cbd05580ab9327455e3708761c5ed97d3ebce30d00e5d11cdbed4df1c1",
+    "result_sha256": "3e200a7bfa4ead0da02dcf481e07cc8755d5718b326ff5ccf950e8b434c56556",
+    "gate": {
+      "time": "2026-11-22T16:24:22.691Z",
+      "node": "v25.2.1",
+      "exitCode": 124,
+      "results": [
+        {
+          "name": "check",
+          "exitCode": 124,
+          "reason": "timeout",
+          "signal": null,
+          "durationMs": 601032
+        }
+      ],
+      "notRun": [
+        "audit",
+        "secret-scan",
+        "verify"
+      ]
+    }
+  }
+]

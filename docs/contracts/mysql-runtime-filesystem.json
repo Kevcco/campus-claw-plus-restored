@@ -1,0 +1,72 @@
+{
+  "owner": "小张/zwh9616",
+  "status": "owner-frozen",
+  "date": "2026-11-19",
+  "scenario": "IDF-SC-14/17/18 and DO-SC-11..13",
+  "source_base": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "before_dockerfile_sha256": "a274a353e18a4be9d7e1d26ebb1294b1192891bf2fc6c752b5043a79d8008aaf",
+  "runtime_config": {
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "GOSU_VERSION=1.19",
+      "MYSQL_MAJOR=8.4",
+      "MYSQL_VERSION=8.4.13-1.el9",
+      "MYSQL_SHELL_VERSION=8.4.10-1.el9"
+    ],
+    "User": null,
+    "WorkingDir": "/",
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "mysqld"
+    ],
+    "ExposedPorts": {
+      "3306/tcp": {},
+      "33060/tcp": {}
+    },
+    "Volumes": {
+      "/var/lib/mysql": {}
+    },
+    "StopSignal": null,
+    "Healthcheck": null,
+    "OnBuild": null,
+    "Shell": null,
+    "Labels": null
+  },
+  "final_filesystem_layers": 1,
+  "filesystem_proof": {
+    "entries": 5785,
+    "inventory_sha256": "0cf833bbeec49fcd8bda9af63f2bbef514b8395618e784b6b5431820dfc65ddd",
+    "attributes": "type, byte content, mode, uid/gid, hard/symbolic link targets and non-time xattrs",
+    "excluded_docker_generated_paths": [
+      "etc/hostname",
+      "etc/hosts",
+      "etc/resolv.conf"
+    ],
+    "differences": []
+  },
+  "scanner_proof": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "identities": 120,
+    "inventory_equal": true,
+    "identity_inventory_sha256": "d9aaa621acc116b96d6c250d07feaa17366576c753fb686bafb6decd6988f166",
+    "identity_fields": [
+      "result.Class",
+      "result.Type",
+      "Name",
+      "Version",
+      "Release",
+      "Epoch",
+      "Arch"
+    ]
+  },
+  "invariants": [
+    "Preserve original pinned build/RPM signature/hash checks and all active files; final scratch stage only materializes the complete runtime filesystem.",
+    "Preserve exact original env/entrypoint/commands/ports/volume/workdir/user/stop/health/labels metadata. No filesystem subsetting or package-metadata deletion.",
+    "MySQL8.4.13, patched four Oracle libraries, real Go1.27.3 gosu UID/GID999, licenses, TLS, SQL and migrations unchanged.",
+    "Only deleted layer payload is omitted. Prototype equality and120 package identities checked; normal actual image scan/runtime/backup gates must still pass.",
+    "No change to Target6/current28/active15 or operator databases; original600-second verify remains. No remote release claim."
+  ]
+}

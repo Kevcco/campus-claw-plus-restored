@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-11-19T05:11:45.592972+00:00",
+  "source_commit": "d005b5e89d526842e035394e7bc526d07c1b6a52",
+  "uncommitted_source": true,
+  "permission": "用户明确允许临时只读子助手；不提交、不访问远端、不调用项目配置模型服务",
+  "runs": [
+    {
+      "agent": "/root/bc_cold_readonly",
+      "fork_turns": "none",
+      "state": "completed",
+      "input": "input.txt",
+      "output": "first-output.md",
+      "followup": null
+    },
+    {
+      "agent": "/root/bc_cold_after_review",
+      "fork_turns": "none",
+      "state": "completed",
+      "input": "input.txt",
+      "output": "second-output.md",
+      "followup": "second-followup.txt",
+      "after_owner_review": true
+    }
+  ],
+  "no_history": "两次spawn明确fork_turns=none；操作约束不含业务答案；未向第二助手传第一助手答案；第二助手原报告另明确未读父助手审查报告",
+  "reading": "UTF-8/LF保存工具返回文本，文件末尾补换行；不是另一人/机器/用户侧新聊天/远端批准",
+  "scenarios": [
+    "BC-SC-01",
+    "BC-SC-19",
+    "BC-SC-20"
+  ],
+  "result": "本机文档独立阅读通过；BC-SC-19/20仅文档责任与语义，不是08/09功能验收",
+  "remote_and_archive": "历史#13批准/合入已核对；没有新远端动作；3.2归档仍待",
+  "reviewed_files": [
+    {
+      "path": "openspec/changes/2026-11-04-business-contracts/proposal.md",
+      "sha256": "f5f121a8e18c4dbcfabd08ff5c5ad160b3975e9aedfe4a367e4533c008f43d7c"
+    },
+    {
+      "path": "openspec/changes/2026-11-04-business-contracts/design.md",
+      "sha256": "da64c462d878e7375ec543d2d1ae5147b745ee849a86e4d58294cc87d704549f"
+    },
+    {
+      "path": "openspec/changes/2026-11-04-business-contracts/tasks.md",
+      "sha256": "4eb7940155efd66025d50b62511cd31fe0af9ab3159f368de63721330a478298"
+    },
+    {
+      "path": "openspec/changes/2026-11-04-business-contracts/specs/business-contracts/spec.md",
+      "sha256": "c3354094ceb0f21b2a6c61157c262cf445475fec0a43d72bb157007b2fc6927a"
+    },
+    {
+      "path": "openspec/changes/2026-11-04-business-contracts/specs/project-bootstrap/spec.md",
+      "sha256": "bfeb4f21d0fbbe9d66a000d636ce1ab869a2e5779b04758072bfad0c6e0bc093"
+    }
+  ],
+  "records": {
+    "first-output.md": {
+      "bytes": 2892,
+      "sha256": "523b331770e2aa6af88e5695959a5a53a095e2db1a54b392a17df1ed6795ad19"
+    },
+    "input.txt": {
+      "bytes": 222,
+      "sha256": "d1cf46b3edd3a7e51ff16a9b3df63b4ec1d34007db2b33f1a9e69a98e84e502f"
+    },
+    "reviewed-source.zip": {
+      "bytes": 27248,
+      "sha256": "ce7bebf753ba07474a5f3bac18d332db472b462c9482b0e9647c9f9142cb9126"
+    },
+    "second-followup.txt": {
+      "bytes": 144,
+      "sha256": "4222fa949e2a6cb8cd8a0d9368f87f0d4bdc65b8e1a120b5b3a2dc245c21d298"
+    },
+    "second-output.md": {
+      "bytes": 2574,
+      "sha256": "b1a9a30af0d150127c6770e88c584778f19db40141ff9b9b8bb0a85c5e2fa20d"
+    }
+  },
+  "narrative_revision": {
+    "previous_readme_sha256": "6feafdbcbab03e3a33ee41d8cc7a66edd7d22821748e722d629a4b5a675a012b",
+    "reason": "历史核对发现#13审查/合入早已完成；修正待新远端批准的过期叙述，原始输入输出和受读源不改"
+  },
+  "history_check": {
+    "checked_at": "2026-11-19T05:15:53.546711+00:00",
+    "pr": 13,
+    "review": 5810408080,
+    "source_head": "d5dccb6dd563d27b993bd8e653abaaf48937dd0f",
+    "merge": "e3c2f477157687f33188c68ade295bed207ed429",
+    "merge_tree_equals_approved_head": true,
+    "ancestor_of_local_head": true,
+    "d0_text_unchanged": true,
+    "bc07_text_unchanged": true,
+    "comparison": "只对UTF-8章节统一LF后比较文本；不替代受读源整个文件逐SHA，不改SQL/运行字节验证",
+    "evidence": [
+      {
+        "path": "reports/changes/proposal-closeout-2026-11-18/historical-verification.json",
+        "sha256": "ce18c5b86c3f4b86697dfe6f58bb8d81dc34828ffb2b59eb57fa96668c95a59d"
+      },
+      {
+        "path": "reports/changes/10/A/main-secret-scan-recovery-2026-11-07.md",
+        "sha256": "ed91b0077f2d9a07393da24cdcea795f9ad01f64829cf50e4aedea926b9b5351"
+      }
+    ],
+    "online_calls": false,
+    "current_ci_revalidation": false
+  },
+  "narrative_document": {
+    "path": "README.md",
+    "previous_manifest_record": {
+      "bytes": 2332,
+      "sha256": "1fd814723caa6717cf92ec95fed9247aab8b6dacf7cfa9a1544352dbc8c31d37"
+    },
+    "bytes": 2620,
+    "sha256": "5c048324a8d34f77d3f4dd1ddb115477539d3b42e287dad35465bc5e46ecc9a9",
+    "scope": "最终收口叙述，不是独立阅读原始输入；原始输入/输出/受读源由records固定"
+  }
+}

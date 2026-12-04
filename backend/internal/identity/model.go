@@ -8,6 +8,7 @@ import (
 )
 
 var (
+	ErrPersonalModel   = errors.New("个人模型调用失败，请检查模型设置；未切换平台模型")
 	ErrInvalid         = errors.New("VALIDATION_ERROR")
 	ErrUnauthenticated = errors.New("UNAUTHENTICATED")
 	ErrForbidden       = errors.New("FORBIDDEN")
@@ -32,8 +33,9 @@ type AuthSession struct {
 	Principal   Principal `json:"principal"`
 }
 type Issued struct {
-	Body    AuthSession
-	Refresh string
+	Body         AuthSession
+	Refresh      string
+	CookieMaxAge *int
 }
 type User struct {
 	ID, Username, PasswordHash, Role string
@@ -46,6 +48,7 @@ type Session struct {
 	RefreshHash              []byte
 	RefreshExpires           time.Time
 	Revoked                  bool
+	Policy                   *SessionPolicy
 }
 type Access struct {
 	Hash      []byte
