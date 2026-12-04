@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-04T05:13:56.354856+00:00",
+  "reviewer": "小陈 / Kevcco（AI辅助）",
+  "source_head": "6954d6eb57cb7b0fad761f83773a0443581b306f",
+  "base_pr3": "1b81a14253ef99f01b62a998eb9b6f7e7d171558",
+  "historical_tests_before": {
+    "tests": 29,
+    "pass": 18,
+    "fail": 11
+  },
+  "historical_tests_after": {
+    "tests": 30,
+    "pass": 30,
+    "fail": 0
+  },
+  "frontend_gate": {
+    "tests": 126,
+    "pass": 126
+  },
+  "all_frontend": {
+    "tests": 138,
+    "pass": 138
+  },
+  "public_contracts": {
+    "tests": 60,
+    "pass": 60
+  },
+  "strict_specs": {
+    "passed": 41,
+    "failed": 0
+  },
+  "go_unit_and_vet": "passed using local Go1.27.3; Docker isolated integration uses registered Go1.27.4 image",
+  "model_input_tests": {
+    "tests": 5,
+    "pass": 5
+  },
+  "docker_results": {
+    "source_head": "6954d6eb57cb7b0fad761f83773a0443581b306f",
+    "node": "v22.23.4",
+    "docker": "Docker version 28.3.3, build 980b856",
+    "compose": "Docker Compose version v2.39.1",
+    "audit_exit": 0,
+    "assistant_exit": 0,
+    "historical_green": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "model_type": "controlled provider in isolated integration tests; no paid external model calls",
+    "running_containers_after": [],
+    "patch_sources": {
+      "package.json": "1b2fa5d78d8f71a6800464724071cf905c20c768cfadc8acd1d6fabeb3a60407",
+      "scripts/public-audit-history.mjs": "52d7e60892ee99830c0630ad2bf17fba85e5736b744c227036e7cb1459888895",
+      "scripts/semantic-lifecycle.test.mjs": "7d74dc98ca833d577190da5384161e9bf6ba3d4af96127af288fe8fab4edeb3f"
+    }
+  },
+  "npm_advisories": {
+    "low": 4,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "full_gate": "not run for this modified working tree; original PR4 CI failed, PR3 CI success is a separate version",
+  "paid_model_calls": 0,
+  "files": [
+    {
+      "path": "local-checks.zip",
+      "bytes": 25293,
+      "sha256": "f69ba5865fc2d8239ddd25934eda856aa2a07879c5653dbc4f164716b8327071"
+    },
+    {
+      "path": "docker-originals.tar.gz",
+      "bytes": 7244,
+      "sha256": "94e5162009d137fd7c17a27601dab40948974f6bf8714406bd67ffd8d16e21ea"
+    },
+    {
+      "path": "temporary-access-cleanup.json",
+      "bytes": 214,
+      "sha256": "9765a35326f240cdf386ef8e56e020fb397395cf1e7fe0b450abacff8273ecaa"
+    }
+  ]
+}

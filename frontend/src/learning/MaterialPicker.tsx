@@ -16,8 +16,13 @@ export function MaterialPicker({ catalog, personal, selected, teacher, finish, c
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
-    return () => element.close()
+    return () => { if (element.open) element.close() }
   }, [])
+
+  function close(action: () => void) {
+    dialog.current?.close()
+    action()
+  }
 
   function choose(item: MaterialChoice, checked: boolean) {
     setDraft(old => {
@@ -35,9 +40,9 @@ export function MaterialPicker({ catalog, personal, selected, teacher, finish, c
     </label>
   }
   return <dialog className="material-picker" ref={dialog} aria-labelledby="material-picker-heading"
-    onCancel={event => { event.preventDefault(); cancel() }}>
+    onCancel={event => { event.preventDefault(); close(cancel) }}>
     <div className="picker-header"><h2 id="material-picker-heading">添加已有资料</h2>
-      <button type="button" onClick={cancel}>取消</button></div>
+      <button type="button" onClick={() => close(cancel)}>取消</button></div>
     <div className="material-scopes" role="group" aria-label="选择资料来源">
       <button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>本班资料</button>
       <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>我的笔记</button>
@@ -49,7 +54,7 @@ export function MaterialPicker({ catalog, personal, selected, teacher, finish, c
         : <ClassChoices catalog={catalog} teacher={teacher} option={option}/>}
     </div>
     <div className="picker-footer"><span role="status">已选 {draft.length} / {maxMaterialChoices}</span>
-      <button className="primary" type="button" onClick={() => finish(draft)}>使用所选资料</button></div>
+      <button className="primary" type="button" onClick={() => close(() => finish(draft))}>使用所选资料</button></div>
   </dialog>
 }
 

@@ -246,8 +246,12 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
             <li key={item.kind + item.id}><span>{item.kind === 'personal' ? '我的笔记' : '本班资料'} · {item.name}</span>
               <button type="button" disabled={running || checking} aria-label={'移除 ' + item.name}
                 onClick={() => setSources(old => old.filter(other => !sameMaterial(other, item)))}>×</button></li>)}</ul>}
+          {sources.length > 0 && <p id="assistant-source-scope" className="muted">选用资料时会单独处理本轮问题。追问请写清前提，或移除所选资料后沿用前文。</p>}
           <label htmlFor="assistant-question" className="visually-hidden">发消息</label>
-          <textarea rows={2} id="assistant-question" value={question} placeholder={role === 'teacher' ? '描述教学需求，或接着上一条讨论…' : '输入问题，或接着上一条追问…'} maxLength={2000} required onChange={e => setQuestion(e.target.value)} />
+          <textarea rows={2} id="assistant-question" value={question}
+            aria-describedby={sources.length > 0 ? 'assistant-source-scope' : undefined}
+            placeholder={sources.length > 0 ? '输入一个完整问题…' : role === 'teacher' ? '描述教学需求，或接着上一条讨论…' : '输入问题，或接着上一条追问…'}
+            maxLength={2000} required onChange={e => setQuestion(e.target.value)} />
           <div className="composer-actions">
             <button type="button" disabled={running || checking} aria-haspopup="dialog" onClick={() => setPicking(true)}>添加已有资料</button>
             <label className="attach-file">附上文件<input type="file" accept=".txt,.pdf,.docx,.png,.jpg,.jpeg" disabled={running||checking||files.length>=6} onChange={e=>{const file=e.target.files?.[0];e.target.value='';void attach(file)}}/></label>

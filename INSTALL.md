@@ -46,6 +46,16 @@ python scripts/campus.py up --name trial --demo-accounts
 
 不带 `--name` 时名字是 `demo`。`stop` 只停这一套容器，保留数据库卷。请保管 `output/portable/<名字>/` 和对应 Docker 数据卷；不要只删配置目录，也不要执行 `docker compose down -v` 来“重启”，否则会丢失数据库或解密密钥。
 
+### 已装课堂添加个人笔记与资料选择
+
+从同一源码目录更新到包含该功能的版本，使用原安装名运行以下命令。默认安装使用 `demo`。
+
+```sh
+python scripts/campus.py upgrade-assistant-materials --name demo
+```
+
+命令只构建管理、后端和前端镜像，先在现有数据库增建个人笔记表，再更新服务。原数据库卷、账号、证书、端口和模型配置继续使用。启动未通过时会尝试启动原镜像，增建的表保留以便重试。执行成功后刷新页面，常规启停继续使用 `up` 和 `stop`。第一步是备份该站点的数据库和安装目录。
+
 ## 一条命令检查并发、越权和事务
 
 ```sh

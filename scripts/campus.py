@@ -13,6 +13,7 @@ import secrets
 import shutil
 import socket
 import sys
+from tempfile import TemporaryDirectory
 
 from portable_support import ROOT, run, builder, build, capacity, toolchain, ensure_image
 
@@ -109,11 +110,19 @@ def check_ownership(site):
                 raise RuntimeError('Resource belongs to another owner: '+kind)
 
 
-def compose(directory, site, args, *, input=None, timeout=180, label='compose'):
-    check_ownership(site)
-    path = directory/'compose.json'
+def installation_compose(directory, site):
+    compose_hash = site.get('compose_sha256', '')
+    if not re.fullmatch('[a-f0-9]{64}', compose_hash):
+        raise RuntimeError('Compose differs from installation manifest; refusing resource changes')
+    path = directory/(f'compose-{compose_hash}.json' if site.get('versioned_compose') else 'compose.json')
     if digest(path) != site.get('compose_sha256'):
         raise RuntimeError('Compose differs from installation manifest; refusing resource changes')
+    return path
+
+
+def compose(directory, site, args, *, input=None, timeout=180, label='compose'):
+    check_ownership(site)
+    path = installation_compose(directory, site)
     return run(['docker', 'compose', '-p', site['project'], '-f', path, *args], input=input,
                timeout=timeout, log=directory/(label+'.log'))
 
@@ -187,9 +196,8 @@ def prepare_credentials(directory, site):
     return proxy_ip, mcp_ip
 
 
-def prepare_contexts(directory):
-    contexts = directory/'build'; contexts.mkdir(exist_ok=True)
-    backend = contexts/'backend'; backend.mkdir(exist_ok=True)
+def prepare_backend_context(contexts):
+    backend = contexts/'backend'; backend.mkdir(parents=True, exist_ok=True)
     for name in ['cmd', 'internal', 'vendor']:
         shutil.copytree(ROOT/'backend'/name, backend/name, dirs_exist_ok=True)
     for name in ['go.mod', 'go.sum']:
@@ -201,6 +209,12 @@ def prepare_contexts(directory):
         if target != 'backend':
             text = '\n'.join(line for line in text.splitlines() if not line.startswith('HEALTHCHECK'))+'\n'
         write(backend/(target+'.Dockerfile'), text.replace('CGO_ENABLED=0 go build', 'GOMAXPROCS=2 CGO_ENABLED=0 go build -p=1'))
+    return backend
+
+
+def prepare_contexts(directory):
+    contexts = directory/'build'
+    prepare_backend_context(contexts)
     gateway = contexts/'gateway'; gateway.mkdir(exist_ok=True)
     names = ['budget.py','embeddings.py','google_embeddings.py','transport_pool.py','runtime_wallet.py',
              'gateway_core.py','gateway_http.py','gateway_main.py','generation.py','vision.py','personal_models.py','personal_main.py']
@@ -359,9 +373,49 @@ def initialize(directory,site):
     json_write(directory/'site.json',site)
 
 
+def upgrade_assistant_materials(directory, site):
+    if not site.get('ready') or not site.get('installed'):
+        raise RuntimeError('Finish the original installation before upgrading')
+
+    document = json.loads(installation_compose(directory, site).read_bytes())
+    capacity(docker_min=4096, host_min=1536)
+    work = directory/'assistant-materials-build'
+    work.mkdir(exist_ok=True)
+    images = dict(site['images'])
+    with TemporaryDirectory(dir=work) as attempt, builder(work, site['owner'], keep_failed_cache=True) as name:
+        backend = prepare_backend_context(Path(attempt))
+        targets = [('admin', backend, backend/'admin.Dockerfile', []),
+                   ('backend', backend, backend/'backend.Dockerfile', []),
+                   ('frontend', ROOT/'frontend', None, ['--build-arg', 'CAMPUS_LEARNING_UI=1'])]
+        for service, context, dockerfile, extra in targets:
+            tag = site['project']+':assistant-materials-'+service
+            build(name, context, tag, directory/('upgrade-build-'+service+'.log'), dockerfile=dockerfile, extra=extra)
+            image = run(['docker', 'image', 'inspect', '--format', '{{.Id}}', tag]).stdout.decode().strip()
+            if not re.fullmatch('sha256:[a-f0-9]{64}', image):
+                raise RuntimeError('Build did not return an immutable image ID for '+service)
+            images[service] = image
+            document['services'][service]['image'] = image
+
+    raw = (json.dumps(document, ensure_ascii=False, indent=2)+'\n').encode('utf-8')
+    manifest_hash = hashlib.sha256(raw).hexdigest()
+    write(directory/f'compose-{manifest_hash}.json', raw)
+    candidate = dict(site, images=images, compose_sha256=manifest_hash, versioned_compose=True)
+    up = ['up', '-d', '--no-build', '--pull', 'never', '--wait', '--wait-timeout', '120']
+    compose(directory, site, [*up, 'mysql'], label='upgrade-mysql')
+    compose(directory, candidate, ['run', '--rm', '--no-deps', '-T', 'admin', 'assistant-install'], label='upgrade-assistant-install')
+    try:
+        compose(directory, candidate, up, label='upgrade-start')
+        pending = directory/'site-upgrade.json'
+        json_write(pending, candidate)
+        pending.replace(directory/'site.json')
+    except (Exception, KeyboardInterrupt):
+        compose(directory, site, up, label='upgrade-rollback-start')
+        raise
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['up','status','stop','check'])
+    parser.add_argument('action',choices=['up','status','stop','check','upgrade-assistant-materials'])
     parser.add_argument('--name',default='demo')
     parser.add_argument('--port',type=int)
     parser.add_argument('--demo-accounts',action='store_true',help='Enable four local demo sign-ins for a NEW installation')
@@ -371,6 +425,8 @@ def main():
         if args.port or args.demo_accounts: raise ValueError('--port and --demo-accounts only apply to an installation')
         import verify_risk
         return verify_risk.main([])
+    if args.action=='upgrade-assistant-materials' and (args.port or args.demo_accounts):
+        raise ValueError('Use the existing site name without port or demo-account options')
     directory=state_path(args.name)
     run(['docker','compose','version']);run(['docker','buildx','version'])
     with lock(directory):
@@ -384,7 +440,10 @@ def main():
             if args.demo_accounts and not site.get('demo_accounts'):raise ValueError('Use a new --name to enable demo accounts; existing installations are preserved')
             if args.port and str(args.port)!=site['origin'].rsplit(':',1)[1]:
                 raise ValueError('Existing installation keeps its port; use another --name for a separate installation')
-        if args.action=='up':
+        if args.action=='upgrade-assistant-materials':
+            upgrade_assistant_materials(directory, site)
+            print('Upgraded: '+site['origin']+'/app')
+        elif args.action=='up':
             if not site.get('ready',False):
                 capacity(docker_min=4096,host_min=1536)
                 proxy,mcp=prepare_credentials(directory,site)
