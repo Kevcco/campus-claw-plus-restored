@@ -1,0 +1,53 @@
+name: PR 4 portable upgrade verification
+
+on:
+  push:
+    branches: [codex/verify-portable-upgrade-20261204]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BASELINE: '48f3b65abb21ceb18ba36cab38beffa5d7cf406b'
+      CANDIDATE: 'f0fa368c30dd820250c72413d5e0b76396aa60e0'
+      SITE: acceptance-pr4-ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check runner Docker and memory
+        run: |
+          python3 --version
+          docker version --format '{{.Server.Version}}'
+          docker compose version
+          free -m
+          df -h "$GITHUB_WORKSPACE" /var/lib/docker
+          awk '/^MemAvailable:/ { print "available_kib=" $2; exit($2 < 4194304) }' /proc/meminfo
+      - name: Install the PR 3 baseline
+        run: |
+          git switch --detach "$BASELINE"
+          test "$(git rev-parse HEAD)" = "$BASELINE"
+          python3 scripts/campus.py up --name "$SITE"
+      - name: Upgrade and verify existing records over HTTPS
+        run: |
+          git switch --detach "$CANDIDATE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          python3 scripts/verify_portable_install.py --name "$SITE" --assistant-materials-upgrade
+      - name: Stop disposable classroom
+        if: always()
+        run: |
+          if [ -f "output/portable/$SITE/site.json" ]; then
+            python3 scripts/campus.py stop --name "$SITE"
+          fi
+      - name: Retain verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr4-portable-upgrade-receipt
+          path: output/portable/acceptance-pr4-ci/verification.json
+          if-no-files-found: ignore
