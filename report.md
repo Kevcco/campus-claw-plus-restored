@@ -70,6 +70,8 @@ CampusClawPlus 帮助高中师生连起答疑、作业和复习。学生提问�
 
 ## 5 门禁与演示
 
+`.github/workflows/check.yml` 在拉取请求和推送到 `main` 时触发。Ubuntu 上的 `check` 作业安装依赖后执行 `make gate`，由 `Makefile` 调用 `npm run gate`，再由 `scripts/gate.mjs` 依次运行 `check`、`audit`、`secret-scan`、`verify`。任一阶段失败，作业失败。`main` 的分支保护要求 PR 分支包含最新主干、必需的 `check` 作业通过，并获得至少一位有写权限的审查者批准，管理员也受约束。
+
 在仓库根目录运行 `npm run gate`。2026年12月8日16:39（北京时间）的本地演示工作区中，`check`、`audit`、`secret-scan`、`verify` 四项退出码均为0，无跳过项。该回执对应当时的本地源码和环境，本报告 PR 的检查结果由 GitHub 对该提交另行生成。[本地回执](reports/course/gate-results-20261208.json) · [CI 工作流](.github/workflows/check.yml)
 
 本仓库 PR #4 的必需检查曾失败。修订并同步主干后，同一 PR 的检查通过，随后合入。可以对照两次运行的提交和结论查验。自动批改选路保持关闭，新一轮正式 AI 质量评测仍待验。[失败运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47252686125) · [通过运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47288703916) · [合入记录](https://github.com/Kevcco/campus-claw-plus-restored/pull/4)
