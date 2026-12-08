@@ -12,6 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/assignments"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
@@ -147,8 +148,11 @@ func (s *Store) AssignmentFile(ctx context.Context, p identity.Principal, id str
 			scope = "f.class_id=? AND f.student_id=? AND ?='student' AND f.submission_id IS NULL"
 			suffix = " FOR UPDATE"
 		}
-		var err error
-		out, err = scanAssignmentFile(tx.QueryRowContext(ctx, "SELECT "+assignmentFileColumns+",f.original FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE "+scope+" AND f.id=?"+suffix, p.ClassID, p.UserID, p.Role, id), true)
+		visible, args, err := assignmentaccess.CompatibleScope(ctx, tx, p)
+		if err != nil {
+			return materialError(ctx, err)
+		}
+		out, err = scanAssignmentFile(tx.QueryRowContext(ctx, "SELECT "+assignmentFileColumns+",f.original FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE "+visible+" AND "+scope+" AND f.id=?"+suffix, append(args, p.ClassID, p.UserID, p.Role, id)...), true)
 		if err != nil {
 			return materialError(ctx, err)
 		}

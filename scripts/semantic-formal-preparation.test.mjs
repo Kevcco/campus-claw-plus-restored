@@ -37,10 +37,12 @@ test('Assignment follow-up retains exact live source and historical snapshot che
  const rows=JSON.parse(readFileSync('reports/changes/assignment-boundaries-20261126/historical-current-bindings.json')).inputs
  assert.equal(Object.keys(rows).length,7)
  for(const path of Object.keys(rows)){
-  const original=readBeforePublicAudit(path)
+  const snapshots=[]
+  const original=readBeforePublicAudit(path,p=>{if(p!==path)snapshots.push(p);return readFileSync(p)})
   assert.ok(original.length>0)
+  assert.ok(snapshots.length>0)
   assert.throws(()=>readBeforePublicAudit(path,p=>p===path?Buffer.from('changed live source'):readFileSync(p)),/Changed (public audit|classroom) candidate/)
-  assert.throws(()=>readBeforePublicAudit(path,p=>p===path?readFileSync(p):Buffer.from('changed historical source')),/Changed pre-(audit|classroom) snapshot/)
+  assert.throws(()=>readBeforePublicAudit(path,p=>p===snapshots.at(-1)?Buffer.from('changed historical source'):readFileSync(p)),/Changed pre-(audit|classroom) snapshot/)
  }
 })
 

@@ -1,0 +1,1397 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "知识点定向复练",
+    "version": "1.0.0",
+    "description": "当前身份和班级取自 Bearer 会话。读取接口只接受 GET 并拒绝正文；仅候选与草稿列表支持列出的查询参数。教师来自其他源的写请求被拒绝。"
+  },
+  "security": [
+    {
+      "sessionBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "sessionBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,18}$"
+      },
+      "Subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?$",
+        "not": {
+          "const": "待归类"
+        }
+      },
+      "Topic": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f](?:[^\\u0000-\\u001f\\u007f-\\u009f]*[^\\s\\u0000-\\u001f\\u007f-\\u009f])?$",
+        "not": {
+          "const": "待归类"
+        }
+      },
+      "Days": {
+        "type": "string",
+        "enum": [
+          "7",
+          "30"
+        ]
+      },
+      "Instant": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "MaybeId": {
+        "oneOf": [
+          {
+            "const": ""
+          },
+          {
+            "$ref": "#/components/schemas/Id"
+          }
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "submission_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "publication_version": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "criterion_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "rubric_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "submission_id",
+          "publication_version",
+          "criterion_id",
+          "rubric_version",
+          "title",
+          "description"
+        ]
+      },
+      "Student": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "student_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "student_id",
+          "sources"
+        ]
+      },
+      "Question": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "criterion": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "max_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "text",
+          "criterion",
+          "max_score"
+        ]
+      },
+      "ReadyQuestion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 8000,
+            "pattern": "\\S"
+          },
+          "criterion": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "max_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "text",
+          "criterion",
+          "max_score"
+        ]
+      },
+      "CreateDraft": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "days": {
+            "$ref": "#/components/schemas/Days"
+          },
+          "as_of": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "deadline": {
+            "oneOf": [
+              {
+                "const": ""
+              },
+              {
+                "$ref": "#/components/schemas/Instant"
+              }
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "maxItems": 2
+          },
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Student"
+            }
+          },
+          "material_id": {
+            "$ref": "#/components/schemas/MaybeId"
+          },
+          "material_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expected_version": {
+            "const": 0
+          }
+        },
+        "required": [
+          "subject",
+          "topic",
+          "days",
+          "as_of"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "material_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "material_id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "material_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "material_version"
+              ]
+            },
+            "else": {
+              "properties": {
+                "material_version": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EditDraft": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "days": {
+            "$ref": "#/components/schemas/Days"
+          },
+          "as_of": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "deadline": {
+            "oneOf": [
+              {
+                "const": ""
+              },
+              {
+                "$ref": "#/components/schemas/Instant"
+              }
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "maxItems": 2
+          },
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Student"
+            }
+          },
+          "material_id": {
+            "$ref": "#/components/schemas/MaybeId"
+          },
+          "material_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "subject",
+          "topic",
+          "days",
+          "as_of",
+          "expected_version"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "material_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "material_id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "material_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "material_version"
+              ]
+            },
+            "else": {
+              "properties": {
+                "material_version": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Draft": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "days": {
+            "$ref": "#/components/schemas/Days"
+          },
+          "as_of": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "deadline": {
+            "oneOf": [
+              {
+                "const": ""
+              },
+              {
+                "$ref": "#/components/schemas/Instant"
+              }
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "maxItems": 2
+          },
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Student"
+            }
+          },
+          "material_id": {
+            "$ref": "#/components/schemas/MaybeId"
+          },
+          "material_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "assignment_id": {
+            "$ref": "#/components/schemas/MaybeId"
+          }
+        },
+        "required": [
+          "subject",
+          "topic",
+          "days",
+          "as_of",
+          "title",
+          "deadline",
+          "questions",
+          "students",
+          "material_id",
+          "material_version",
+          "id",
+          "version",
+          "assignment_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "material_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "material_id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "material_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "material_version"
+              ]
+            },
+            "else": {
+              "properties": {
+                "material_version": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CandidatePage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Student"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "as_of",
+          "page",
+          "total",
+          "items"
+        ]
+      },
+      "DraftPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Draft"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "page",
+          "total",
+          "items"
+        ]
+      },
+      "Confirm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "request_id",
+          "expected_version"
+        ]
+      },
+      "Published": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "assignment_id"
+        ]
+      },
+      "Suggestion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadyQuestion"
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "material_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "material_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "questions",
+          "material_id",
+          "material_version",
+          "excerpt",
+          "offset"
+        ]
+      },
+      "ProgressStudent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "student_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "submitted",
+              "published"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "submission_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "publication_version": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "criterion_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "available": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "submission_id",
+                "publication_version",
+                "criterion_id",
+                "available"
+              ]
+            }
+          },
+          "submissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "submission_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "published": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "submission_id",
+                "published"
+              ]
+            }
+          }
+        },
+        "required": [
+          "student_id",
+          "name",
+          "state",
+          "sources",
+          "submissions"
+        ]
+      },
+      "Progress": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProgressStudent"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "assignment_id",
+          "students"
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "assignment_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "assignment_id",
+                "title"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {}
+              },
+              "details": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fields",
+              "details"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ]
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "输入无效或携带未支持的查询字段",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "需要登录",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "身份或来源没有权限",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "资源不可访问或不存在",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "依赖不可用",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "请求正文超过限制",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "版本、名单、来源或请求冲突",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "建议内容无效",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "模型额度不足",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "依赖超时",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PublishConflict": {
+        "description": "草稿版本冲突或所选扣分依据变化。PRACTICE_SELECTION_CHANGED 的消息列出需核对的原选择，其他冲突使用 CONFLICT。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "changed": {
+                "value": {
+                  "error": {
+                    "code": "PRACTICE_SELECTION_CHANGED",
+                    "message": "学生编号 9 的扣分依据或在班状态已更新，请刷新候选名单并重新确认。",
+                    "fields": [],
+                    "details": null
+                  },
+                  "request_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/learning-workspace/practice/candidates": {
+      "get": {
+        "operationId": "practiceCandidates",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "查询会话所属班的当前扣分项，按学生去重，每页20人。翻页时传回首次响应的 as_of；仅接受声明的查询字段。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Subject"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Topic"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Days"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Instant"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/learning-workspace/practice/drafts": {
+      "get": {
+        "operationId": "listPracticeDrafts",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "仅列出本人当前班级的草稿和已发布记录。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createPracticeDraft",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "创建本人私有的可编辑草稿，允许暂缺题目、名单、评分标准和截止时间。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDraft"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/practice/drafts/{draft_id}": {
+      "parameters": [
+        {
+          "name": "draft_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readPracticeDraft",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "仅草稿创建者在原班级可读。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "editPracticeDraft",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "以预期版本保存整份草稿。版本过期或已发布则拒绝覆盖。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditDraft"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/practice/drafts/{draft_id}/generate": {
+      "parameters": [
+        {
+          "name": "draft_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "generatePracticeQuestions",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "仅从草稿绑定的本班已就绪讲义摘录生成建议。成功重放返回原结果；同一草稿版本有发送结果未确认时拒绝重复调用。教师手动采用。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Suggestion"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/practice/drafts/{draft_id}/publish": {
+      "parameters": [
+        {
+          "name": "draft_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "publishPractice",
+        "x-roles": [
+          "teacher"
+        ],
+        "description": "原子确认草稿版本、名单和来源，创建一份定向作业与评分标准。重复相同发布键和版本返回同一作业；同键改版本或用新键重复确认已发布草稿均被拒绝。题目总分上限100000。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Published"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/PublishConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/practice/assignments/{assignment_id}": {
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "practiceProgress",
+        "x-roles": [
+          "teacher",
+          "student"
+        ],
+        "description": "教师可查本班接收名单与进度；学生仅能读本人行。同班未选、外班及普通作业均返回404。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/learning-workspace/practice/from/{submission_id}/{publication_version}/{criterion_id}": {
+      "parameters": [
+        {
+          "name": "submission_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        {
+          "name": "publication_version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 9007199254740991
+          }
+        },
+        {
+          "name": "criterion_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "practiceLinks",
+        "x-roles": [
+          "student"
+        ],
+        "description": "仅学生按本人当前已发布扣分项读取相联复练。来源撤回或已过期返回404。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Links"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    }
+  }
+}

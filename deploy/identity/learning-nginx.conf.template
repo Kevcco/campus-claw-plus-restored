@@ -20,6 +20,10 @@ http {
         location = /health { include /etc/nginx/identity-proxy.conf; }
         location ^~ /api/ {
             include /etc/nginx/identity-proxy.conf;
+            location ~ ^/api/v1/learning-workspace/practice/drafts/[1-9][0-9]*/generate$ {
+                proxy_pass http://backend:${HTTP_PORT};
+                proxy_read_timeout 65s;
+            }
             location ~ ^/api/v1/(?:(?:learning-workspace|assignments)/[1-9][0-9]*/files|learning-workspace/rechecks/(?:from/[1-9][0-9]*/[1-9][0-9]*/[1-9][0-9]*|[1-9][0-9]*/submit)|conversations/[1-9][0-9]*/skills/guided-solving|submissions/[1-9][0-9]*/grade/publications/[1-9][0-9]*/mistakes/[1-9][0-9]*/explanation)$ {
                 proxy_pass http://backend:${HTTP_PORT};
                 proxy_read_timeout 65s;

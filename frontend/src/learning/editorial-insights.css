@@ -57,7 +57,8 @@
   color: inherit;
   font: inherit;
 }
-.editorial-insights .editorial-metrics button:hover { text-decoration: underline; }
+.editorial-insights .editorial-metrics button:hover,
+.editorial-insights .editorial-details-action:hover { text-decoration: underline; }
 .editorial-insights .insight-window { gap: .5rem 1rem; }
 .editorial-insights .insight-window label { display: flex; align-items: center; gap: .5rem; }
 .editorial-insights .insight-window > button { margin-inline-start: auto; }
@@ -151,9 +152,7 @@
 .editorial-insights .editorial-focus-copy { padding: 1rem 1.1rem; }
 .editorial-insights .editorial-focus-copy h3 { margin: .15rem 0; font-size: 1.7rem; }
 .editorial-insights .editorial-focus-copy p { margin: .4rem 0; color: var(--editorial-muted); font-size: .875rem; }
-.account-content .editorial-insights .editorial-focus-copy .editorial-details-action {
-  width: 100%;
-  border: 0;
+.editorial-insights .editorial-focus-copy a.editorial-practice-action {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -167,7 +166,14 @@
   font-weight: 600;
   text-decoration: none;
 }
-.account-content .editorial-insights .editorial-details-action:hover { background: var(--color-brand-hover); }
+.editorial-insights .editorial-focus-copy a.editorial-practice-action:hover { background: var(--color-brand-hover); }
+.account-content .editorial-insights .editorial-focus-copy .editorial-details-action {
+  margin-top: .4rem;
+  padding: .35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--editorial-action);
+}
 .editorial-insights .insight-section {
   background: transparent;
   padding: 1.15rem 0 0;

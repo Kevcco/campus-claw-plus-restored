@@ -139,10 +139,10 @@ export function PersonalSettings({ client, section, role = 'student' }: { role?:
             <div className="preference-details">
               <label>{teacher ? '任教年级' : '我的年级'}<input maxLength={320} value={value.grade} placeholder="例如：高一"
                 onChange={event => setValue({ ...value, grade: event.target.value })} /></label>
-              <label>{teacher ? '教学进度' : '学习进度'}<input maxLength={320} value={value.progress} placeholder={teacher ? '例如：正在讲一元二次方程' : '例如：正在学一元二次方程'}
+              <label>{teacher ? '教学进度' : '学习进度'}<input maxLength={320} value={value.progress} placeholder={teacher ? '例如：刚讲完函数的定义域' : '例如：正在学函数的定义域'}
                 onChange={event => setValue({ ...value, progress: event.target.value })} /></label>
               <label className="topics-field">{teacher ? '教学重点知识点' : '想多练习的知识点'}<textarea rows={2} maxLength={320} value={value.topics}
-                placeholder="例如：分式化简、单位换算" onChange={event => setValue({ ...value, topics: event.target.value })} /></label>
+                placeholder="例如：速度与时间图像、议论文中的论据" onChange={event => setValue({ ...value, topics: event.target.value })} /></label>
             </div>
           </section>
           <div hidden={panel !== 'equipment'}><AssistantEquipment profile={value} update={setValue} /></div>

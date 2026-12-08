@@ -10,6 +10,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/assignments"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
@@ -64,7 +65,11 @@ func (s *Store) FileTranscription(ctx context.Context, p identity.Principal, id,
 		if write {
 			suffix = " FOR UPDATE"
 		}
-		e := tx.QueryRowContext(ctx, `SELECT f.student_id,f.submission_id,f.media_type,f.assignment_version,a.version,a.deadline FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE f.id=? AND f.class_id=? AND (f.student_id=? OR (?='teacher' AND f.submission_id IS NOT NULL))`+suffix, id, p.ClassID, p.UserID, p.Role).Scan(&owner, &submission, &kind, &fileVersion, &currentVersion, &deadline)
+		visible, args, e := assignmentaccess.CompatibleScope(ctx, tx, p)
+		if e != nil {
+			return materialError(ctx, e)
+		}
+		e = tx.QueryRowContext(ctx, `SELECT f.student_id,f.submission_id,f.media_type,f.assignment_version,a.version,a.deadline FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE `+visible+` AND f.id=? AND (f.student_id=? OR (?='teacher' AND f.submission_id IS NOT NULL))`+suffix, append(args, id, p.UserID, p.Role)...).Scan(&owner, &submission, &kind, &fileVersion, &currentVersion, &deadline)
 		if e != nil {
 			return materialError(ctx, e)
 		}
@@ -151,7 +156,11 @@ func (s *Store) FinishFileTranscription(ctx context.Context, p identity.Principa
 		var fv, av uint64
 		var submission sql.NullString
 		var storedAttempt, storedState string
-		e := tx.QueryRowContext(ctx, `SELECT a.deadline,f.assignment_version,a.version,f.submission_id FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE f.id=? AND f.class_id=? AND f.student_id=? FOR UPDATE`, id, p.ClassID, p.UserID).Scan(&deadline, &fv, &av, &submission)
+		visible, args, e := assignmentaccess.CompatibleScope(ctx, tx, p)
+		if e != nil {
+			return materialError(ctx, e)
+		}
+		e = tx.QueryRowContext(ctx, `SELECT a.deadline,f.assignment_version,a.version,f.submission_id FROM assignment_files f JOIN assignments a ON a.id=f.assignment_id AND a.class_id=f.class_id WHERE `+visible+` AND f.id=? AND f.student_id=? FOR UPDATE`, append(args, id, p.UserID)...).Scan(&deadline, &fv, &av, &submission)
 		if e != nil {
 			return materialError(ctx, e)
 		}

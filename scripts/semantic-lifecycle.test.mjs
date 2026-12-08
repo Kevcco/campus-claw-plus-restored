@@ -1,10 +1,45 @@
 import {readPreDNSApplication} from './dns-preparation-history.mjs'
-import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy,readBeforeMaterialSelection,readBeforeLearningInsights} from './public-audit-history.mjs'
+import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy,readBeforeMaterialSelection,readBeforeLearningInsights,readBeforeKnowledgePointPractice,readBeforeClassroomUpdates} from './public-audit-history.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {test} from 'node:test'
 import {reviewLifecycleCalls,validateLifecycleContract,validateBrowserSuccessPredecessor,reviewProcessRecoveryCalls,validateProcessRecoveryContract} from './semantic-default-browser.mjs'
+
+test('Classroom updates preserve the previously pinned inputs and reject current or historical drift', () => {
+  const {inputs} = JSON.parse(readFileSync('reports/changes/classroom-subjects-20261208/historical-current-bindings.json'))
+  assert.equal(Object.keys(inputs).length, 9)
+  for (const [path, entry] of Object.entries(inputs)) {
+    assert.deepEqual(readBeforeClassroomUpdates(path), readFileSync(entry.snapshot))
+    readBeforePublicAudit(path)
+    for (const target of [path, entry.snapshot]) {
+      const corrupt = file => file === target ? Buffer.from('changed bytes') : readFileSync(file)
+      assert.throws(() => readBeforePublicAudit(path, corrupt), /Changed .* (candidate|snapshot)/)
+    }
+  }
+})
+
+test('Knowledge-point practice preserves its previous candidate and detects independent source or snapshot drift', () => {
+  const manifest = JSON.parse(readFileSync('reports/changes/knowledge-point-practice-20261206/historical-current-bindings.json'))
+  assert.equal(manifest.previous_commit, 'be8be4215948872fbbf034e9a763540bb8b8b761')
+  assert.deepEqual(Object.keys(manifest.inputs).sort(), [
+    'backend/internal/httpserver/learning_workspace.go',
+    'backend/internal/mysqlstore/assignments.go',
+    'frontend/src/assignments/Pages.tsx',
+    'frontend/src/auth/client.ts',
+    'frontend/src/learning/workspace.ts',
+    'frontend/src/pages/App.tsx',
+    'model-service/generation.py',
+    'scripts/verify-assistant-local.mjs',
+  ])
+  for (const [path, row] of Object.entries(manifest.inputs)) {
+    assert.deepEqual(readBeforeKnowledgePointPractice(path), readFileSync(row.snapshot))
+    for (const target of [path, row.snapshot]) {
+      const corrupt = file => file === target ? Buffer.concat([readFileSync(file),Buffer.from('drift')]) : readFileSync(file)
+      assert.throws(() => readBeforeKnowledgePointPractice(path, corrupt), /Changed .* (candidate|snapshot)/)
+    }
+  }
+})
 
 test('Dependency maintenance preserves the old manifest and rejects version rollback and unrelated changes', () => {
   const path = 'package.json'
@@ -125,7 +160,8 @@ test('VI-01 phone repair extends one exact historical source binding without cha
   assert.equal(rows[path].previous_candidate_sha256,old.current_sha256)
   readBeforePublicAudit(path)
   assert.throws(()=>readBeforePublicAudit(path,p=>p===path?Buffer.from('different live bytes'):readFileSync(p)),/Changed classroom candidate/)
-  assert.throws(()=>readBeforePublicAudit(path,p=>p===path?readFileSync(p):Buffer.from('different snapshot')),/Changed pre-classroom snapshot/)
+ const classroomSnapshot='reports/changes/10/B/before-classroom/assignment-pages.tsx.txt'
+ assert.throws(()=>readBeforePublicAudit(path,p=>p===classroomSnapshot?Buffer.from('different snapshot'):readFileSync(p)),/Changed pre-classroom snapshot/)
 })
 
 test('DI-SC-24 lifecycle binds real application bytes, natural60s lease and all unchanged time/budget caps',()=>{

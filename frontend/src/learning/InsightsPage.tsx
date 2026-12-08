@@ -1,3 +1,4 @@
+import { feedbackLink } from './review-links'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Principal } from '../auth/client'
@@ -7,6 +8,7 @@ import type { LearningClient } from './client'
 import { insightParams, queryFromURL, stateNames } from './insights'
 import type { HelpSource, InsightData, InsightQuery, InsightsView, InsightState } from './insights'
 import './insights.css'
+import { practiceURL } from './practice'
 import './editorial-insights.css'
 
 export function useLocationQuery(){
@@ -68,6 +70,9 @@ function TeacherTopicLedger({data, filters, drill}:{data:InsightData; filters:In
   const limit = 10
   const visible = expanded ? data.topics : data.topics.slice(0, limit)
   const rows = selected && !visible.includes(selected) ? [...visible, selected] : visible
+  const practice = selected?.subject && selected.topic && selected.mistakes > 0 && filters.days !== 'all'
+    ? practiceURL({subject:selected.subject, topic:selected.topic, days:filters.days}) : undefined
+
   function selectTopic(row:Topic) {
     select(row)
     const list = listRef.current, panel = focusRef.current
@@ -100,7 +105,9 @@ function TeacherTopicLedger({data, filters, drill}:{data:InsightData; filters:In
         <h3>{selected ? topicName(selected.topic) : '暂无可选知识点'}</h3>
         {selected ? <>
           {selected.mistakes > 0 && <p>{selected.mistakes} 项扣分中，{selected.mistakes === selected.corrected ? '已全部订正' : '还有 '+(selected.mistakes-selected.corrected)+' 项待订正'}。</p>}
-          <button type="button" className="editorial-details-action" onClick={()=>drill({subject:selected.subject,topic:selected.topic})}>查看扣分明细 <span aria-hidden="true">→</span></button>
+          {practice ? <Link to={practice} className="editorial-practice-action">安排复练 <span aria-hidden="true">→</span></Link>
+            : <p className="editorial-unavailable">{!selected.subject || !selected.topic ? '补全学科与知识点标注后可安排复练。' : '当前范围内没有可安排复练的扣分项。'}</p>}
+          <button type="button" className="editorial-details-action" onClick={()=>drill({subject:selected.subject,topic:selected.topic})}>查看扣分明细</button>
           <button type="button" className="editorial-back-to-list" onClick={()=>
             listRef.current?.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus()}>返回知识点列表</button>
         </> : <p>可调整统计范围，查看其他已发布的反馈。</p>}
@@ -159,14 +166,14 @@ export function InsightsPage({client,principal,view,search,renderDetail}:{
         <div><dt>已订正</dt><dd><button type="button" onClick={()=>drill({state:'corrected'})} aria-label={'查看已订正的 '+data.totals.corrected+' 项扣分'}>{data.totals.corrected}</button></dd></div>
         <div><dt>已标注知识点</dt><dd>{data.topics.filter(row=>row.topic).length}</dd></div>
       </dl>}
-    </header> : <header className="journey-heading"><div><h1>{head}</h1>
+    </header> : <header className="journey-heading"><div><h2>{head}</h2>
       <p>{notebook?'从已发布的扣分项回看作答、订正和复测。':'根据本人已发布反馈和复测结果查看进步。'}</p></div>
       <button type="button" onClick={()=>refresh(r=>r+1)}>刷新记录</button></header>}
-    <nav className="journey-tabs" aria-label={teacher?'教学活动视图':'复习内容'}>
-      {teacher?<Link to="/app/activity">教学活动</Link>:<><Link to="/app/review?view=notebook" current={notebook}>错题本</Link>
-        <Link to="/app/review?view=grades">成绩记录</Link></>}
+    {teacher && <nav className="journey-tabs" aria-label="教学活动视图">
+      <Link to="/app/activity">教学活动</Link>
       <Link to={overviewPath(teacher)} current={!notebook}>{teacher?'学科概览':'学情分析'}</Link>
-    </nav>
+      {teacher&&<Link to={practiceURL()}>我安排的复练</Link>}
+    </nav>}
     <div className="insight-window"><label>统计范围 <select value={filters.days} onChange={e=>{setShowAllTopics(false);navigate(url({days:e.target.value as InsightQuery['days'],page:1}))}}>
       {notebook&&<option value="all">全部时间</option>}<option value="7">最近 7 天</option><option value="30">最近 30 天</option>
     </select></label>{data&&<small>按反馈发布时间统计，学科与知识点采用教师当前标注。更新于 {classroomTime(data.as_of)}</small>}
@@ -210,7 +217,7 @@ export function InsightsPage({client,principal,view,search,renderDetail}:{
               <h3>{row.description}</h3><p>{row.title} · {points(row.score)} / {points(row.max_score)} 分</p>
               <small>反馈{row.published_at?'发布于 '+classroomTime(row.published_at):'发布时间未记录'} · 第 {row.publication_version} 版</small>
               {deduction&&<p className="insight-status">{row.corrected?'已订正':'待订正'}{row.corrected_at&&' · '+classroomTime(row.corrected_at)}<span>{row.recheck_result?stateNames[row.recheck_result]:'暂无已评阅复测'}{row.rechecked_at&&' · '+classroomTime(row.rechecked_at)}</span></p>}
-            </div><Link to={teacher||!deduction?'/app/submissions/'+source.submission:path+'?'+target}>{teacher||!deduction?'查看原反馈':'查看并订正'}</Link>
+            </div><Link to={teacher?'/app/submissions/'+source.submission:!deduction?feedbackLink(source.submission,url(filters)):path+'?'+target}>{teacher||!deduction?'查看原反馈':'查看并订正'}</Link>
             {chosen===row&&renderDetail&&!teacher&&deduction&&renderDetail(source,url(filters))}
             </li>})}</ol>}
         {data.total>20&&<nav className="assignment-pagination" aria-label="评分项分页"><button disabled={filters.page<=1} onClick={()=>update({page:filters.page-1})}>上一页</button>

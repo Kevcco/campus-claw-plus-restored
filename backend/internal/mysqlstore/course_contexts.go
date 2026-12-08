@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/classscope"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/materials"
@@ -250,7 +251,13 @@ func (s *Store) CourseContents(ctx context.Context, p identity.Principal, kind, 
 		} else if node != "all" {
 			filter, args = courseScopeSQL("c", kind, node, nil)
 		}
-		values := []any{kind, p.ClassID, before, before}
+		var values []any
+		if kind == "assignment" {
+			visible, scopeArgs := assignmentaccess.Scope(p)
+			table = "(SELECT a.id,a.title,a.class_id FROM assignments a WHERE " + visible + ")"
+			values = scopeArgs
+		}
+		values = append(values, kind, p.ClassID, before, before)
 		values = append(values, args...)
 		rows, e := tx.QueryContext(ctx, `SELECT c.id,c.title,COALESCE(l.node_id,''),COALESCE(l.version,0) FROM `+table+` c LEFT JOIN classroom_course_links l ON l.class_id=c.class_id AND l.kind=? AND l.content_id=c.id WHERE c.class_id=? AND (?='0' OR c.id<?) AND `+filter+` ORDER BY c.id DESC LIMIT 20`, values...)
 		if e != nil {

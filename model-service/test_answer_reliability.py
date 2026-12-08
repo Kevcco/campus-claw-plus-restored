@@ -48,6 +48,17 @@ class AnswerReliabilityTests(unittest.TestCase):
         self.assertEqual(json.loads(platform['messages'][1]['content'])['sources'],data['sources'])
         self.assertEqual(platform['response_format'],{'type':'json_object'})
 
+    def test_practice_question_keeps_the_selected_passage_in_the_user_message(self):
+        data = {'attempt_id': 'c'*32, 'purpose': 'knowledge-point-practice',
+                'question': '请起草复练题', 'sources': ['{"topic":"通分","excerpt":"讲义摘录示例"}']}
+        provider = Provider('', Profile('deepseek-flash', 20000, 128, 1, 1, 1))
+        platform = json.loads(provider.payload(data))
+        personal, _ = payload({'purpose': 'chat', 'model': 'custom-chat'}, data)
+        self.assertEqual(platform['messages'], personal['messages'])
+        self.assertNotIn('讲义摘录示例', platform['messages'][0]['content'])
+        self.assertEqual(json.loads(platform['messages'][1]['content'])['sources'], data['sources'])
+        self.assertEqual(platform['response_format'], {'type': 'json_object'})
+
     def test_empty_evidence_scope_is_derived_on_both_paths(self):
         provider=Provider('',Profile('deepseek-flash',20000,128,1,1,1))
         for excerpts,files,empty in [([],{},True),(['[资料1]记录'],{},False),([] ,{'a':'[资料1]附件内容'},False)]:

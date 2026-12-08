@@ -9,7 +9,7 @@ const labels: Record<ModelPurpose, string> = { chat: '对话模型', vision: '�
 const descriptions: Record<ModelPurpose, string> = { chat: '助手对话、技能与讲解；教师配置也用于文字批改。', vision: '图片识别与看图讲解；作业批改使用布置作业教师的配置。', embedding: '用于资料语义检索，须与当前课堂索引匹配。' }
 const states: Record<string, string> = { untested: '尚未测试', ready: '测试通过', auth_failed: '密钥认证失败', unsupported: '地址、模型或能力不兼容', unavailable: '无法连接服务', unknown: '调用结果或费用未确认，请先查看供应商记录', deleted: '未配置' }
 const presets: Record<ModelPurpose, { endpoint: string; model: string }> = {
-  chat: { endpoint: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  chat: { endpoint: 'https://api.deepseek.com', model: 'deepseek-flash' },
   vision: { endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen3-vl-plus' },
   embedding: { endpoint: 'https://openrouter.ai/api/v1', model: 'qwen/qwen3-embedding-8b' },
 }
