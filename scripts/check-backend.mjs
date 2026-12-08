@@ -32,11 +32,11 @@ if (!local.error && local.status === 0 && local.stdout.includes('go'+toolchain.g
     } else snapshotAllowed = false
   }
   if (process.platform==='win32' && snapshotAllowed) {
-    // Windows bind mounts make thousands of Go source reads expensive. Build a
-    // local immutable COPY layer; verify every registered source byte in that
-    // layer before running the exact same vet/test/build commands. The cache
-    // contains compiled public source only, never test outcomes or credentials.
+    // Copy only enumerated source files into a disposable Docker volume. This
+    // uses the already pinned Go image directly, and avoids Docker build-context
+    // transformations and repeated Go source reads on a Windows bind mount.
     const name='campus-backend-check-'+randomBytes(6).toString('hex'),folder=resolve('output/backend-check',name)
+    const sourceVolume=name+'-source'
     mkdirSync(folder,{recursive:true})
     const list=spawnSync('git',['ls-files','-z','--cached','--others','--exclude-standard','--','backend/'],{encoding:'utf8'})
     if(list.status!==0)throw Error('Cannot enumerate backend source')
@@ -44,22 +44,36 @@ if (!local.error && local.status === 0 && local.stdout.includes('go'+toolchain.g
     const paths=[...new Set(list.stdout.split('\0').filter(path=>path&&existsSync(path)&&lstatSync(path).isFile()))].sort()
     if(!paths.length||paths.some(path=>/[\r\n\\]/.test(path)))throw Error('Invalid source manifest')
     const before=paths.map(path=>({path,sha256:hash(path)}))
-    writeFileSync(resolve(folder,'source.sha256'),before.map(row=>row.sha256+'  '+row.path.slice('backend/'.length)).join('\n')+'\n')
-    let code=1,built=false
+    const relativePath=path=>path.slice('backend/'.length)
+    writeFileSync(resolve(folder,'source.sha256'),before.map(row=>row.sha256+'  '+relativePath(row.path)).join('\n')+'\n')
+    writeFileSync(resolve(folder,'source.list'),paths.map(relativePath).join('\0')+'\0')
+    let code=1,volumeCreated=false
     try {
-      const build=spawnSync('docker',['build','--pull=false','--network=none','--label','campus.backend.check='+name,'-t',name+':source','-f','-',resolve('backend')],
-        {input:'FROM '+goImage+'\nCOPY . /src\n',stdio:['pipe','inherit','inherit'],timeout:60000})
-      if(build.status!==0)throw Error('Backend immutable source preparation failed');built=true
+      const created=spawnSync('docker',['volume','create','--label','campus.backend.check='+name,sourceVolume],{stdio:'inherit',timeout:10000})
+      if(created.error)throw created.error
+      if(created.status!==0)throw Error('Backend source volume creation failed')
+      volumeCreated=true
+      const prepare=spawnSync('docker',['run','--rm','--name',name+'-prepare','--label','campus.backend.check='+name,'--network','none','--read-only',
+        '--mount','type=bind,source='+resolve('backend')+',target=/source,readonly',
+        '--mount','type=bind,source='+folder+',target=/input,readonly',
+        '--mount','type=volume,source='+sourceVolume+',target=/src,volume-nocopy','-w','/source',goImage,'sh','-ec',
+        'xargs -0 -r cp --parents --target-directory=/src -- < /input/source.list && cd /src && sha256sum --quiet -c /input/source.sha256'],
+        {stdio:'inherit',timeout:60000})
+      if(prepare.error)throw prepare.error
+      if(prepare.status!==0)throw Error('Backend immutable source preparation failed')
       const child=spawnSync('docker',['run','--rm','--name',name,'--label','campus.backend.check='+name,'--network','none','--read-only','--tmpfs','/tmp:rw,exec,nosuid,size=512m',
         '--mount','type=bind,source='+resolve(folder,'source.sha256')+',target=/input/source.sha256,readonly',
-        '-e','GOTOOLCHAIN=local','-v','campus-claw-plus-go-cache:/root/.cache/go-build','-w','/src',name+':source','sh','-c',
+        '--mount','type=volume,source='+sourceVolume+',target=/src,readonly,volume-nocopy',
+        '-e','GOTOOLCHAIN=local','-v','campus-claw-plus-go-cache:/root/.cache/go-build','-w','/src',goImage,'sh','-c',
         'sha256sum --quiet -c /input/source.sha256 && if (printf x >> /src/go.mod) 2>/dev/null; then exit 81; fi; sha256sum --quiet -c /input/source.sha256 && go vet ./... && go test -shuffle=on ./... && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /tmp/server ./cmd/server'],{stdio:'inherit'})
       code=child.status??1
       if(before.some(row=>hash(row.path)!==row.sha256))throw Error('Backend source changed while checking')
     } catch(error) { code=1;throw error } finally {
-      const removed=spawnSync('docker',['rm','-f',name],{encoding:'utf8',timeout:10000})
-      if(removed.status!==0&&!removed.stderr?.includes('No such container'))code=1
-      if(built&&spawnSync('docker',['image','rm',name+':source'],{stdio:'inherit',timeout:15000}).status!==0)code=1
+      for(const container of [name+'-prepare',name]) {
+        const removed=spawnSync('docker',['rm','-f',container],{encoding:'utf8',timeout:10000})
+        if(removed.status!==0&&!removed.stderr?.includes('No such container'))code=1
+      }
+      if(volumeCreated&&spawnSync('docker',['volume','rm',sourceVolume],{stdio:'inherit',timeout:15000}).status!==0)code=1
       writeFileSync(resolve(folder,'result.json'),JSON.stringify({exit_code:code,source_files:before.length,source_unchanged:before.every(row=>hash(row.path)===row.sha256),read_only_snapshot_verified:code===0,all_original_commands_retained:true},null,2)+'\n')
     }
     process.exit(code)

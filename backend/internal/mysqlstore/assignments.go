@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/assignments"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
@@ -131,11 +132,15 @@ func scanAssignment(row interface{ Scan(...any) error }) (a assignments.Assignme
 	return
 }
 func visibleAssignment(ctx context.Context, tx *sql.Tx, p identity.Principal, id string, lock bool) (assignments.Assignment, error) {
-	q := "SELECT " + assignmentColumns + " FROM assignments WHERE id=? AND class_id=?"
+	where, args, err := assignmentaccess.CompatibleScope(ctx, tx, p)
+	if err != nil {
+		return assignments.Assignment{}, materialError(ctx, err)
+	}
+	q := "SELECT " + assignmentColumns + " FROM assignments a WHERE " + where + " AND a.id=?"
 	if lock {
 		q += " FOR UPDATE"
 	}
-	a, e := scanAssignment(tx.QueryRowContext(ctx, q, id, p.ClassID))
+	a, e := scanAssignment(tx.QueryRowContext(ctx, q, append(args, id)...))
 	return a, materialError(ctx, e)
 }
 func (s *Store) GetAssignment(ctx context.Context, p identity.Principal, id string) (a assignments.Assignment, e error) {
@@ -184,13 +189,18 @@ func (s *Store) CreateAssignment(ctx context.Context, p identity.Principal, in a
 func (s *Store) ListAssignments(ctx context.Context, p identity.Principal, page, size int) (out assignments.Page[assignments.Assignment], e error) {
 	out = assignments.Page[assignments.Assignment]{Items: []assignments.Assignment{}, Page: page, PageSize: size}
 	e = s.assignmentTx(ctx, p, false, func(ctx context.Context, tx *sql.Tx) error {
-		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM assignments WHERE class_id=?", p.ClassID).Scan(&out.Total); err != nil {
+		where, args, err := assignmentaccess.CompatibleScope(ctx, tx, p)
+		if err != nil {
+			return materialError(ctx, err)
+		}
+		from := " FROM assignments a WHERE " + where
+		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*)"+from, args...).Scan(&out.Total); err != nil {
 			return materialError(ctx, err)
 		}
 		if err := s.assignmentHook(ctx, "list-assignments-count", 0); err != nil {
 			return err
 		}
-		rows, err := tx.QueryContext(ctx, "SELECT "+assignmentColumns+" FROM assignments WHERE class_id=? ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?", p.ClassID, size, (int64(page)-1)*int64(size))
+		rows, err := tx.QueryContext(ctx, "SELECT "+assignmentColumns+from+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?", append(args, size, (int64(page)-1)*int64(size))...)
 		if err != nil {
 			return materialError(ctx, err)
 		}

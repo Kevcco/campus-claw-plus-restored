@@ -9,8 +9,8 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
     <header className="system-header"><Link className="system-brand" to="/"><Book /><span>CampusClawPlus</span></Link><Link to={signedIn ? '/app' : '/login'}>{signedIn ? '进入工作台' : '登录'}</Link></header>
     <main className="system-main">
       <section className="system-intro">
-        <div><p className="system-subtitle">校园学习与教学空间</p><h1>从课堂提问，到订正进步</h1>
-          <p className="system-description">学生查资料、问问题、交作业和订正；教师准备教学资料、布置作业、批阅并发布反馈。</p>
+        <div><p className="system-subtitle">高中学习与教学空间</p><h1>从课堂提问，到订正进步</h1>
+          <p className="system-description">读一份讲义，带着卡住的那一步向学习助手提问。完成作业后，回到老师的反馈，看看自己的推导或论证可以怎样改进。</p>
           <Link className="system-primary" to={signedIn ? '/app' : '/login'}>{signedIn ? '进入工作台' : '登录并进入班级'}</Link>
           <p className="muted help">请使用班级提供的账号。</p>
         </div>

@@ -56,11 +56,14 @@ var personalMaterialsMigration string
 //go:embed 013_learning_labels.sql
 var learningLabelsMigration string
 
+//go:embed 014_practice.sql
+var practiceMigration string
+
 type Store struct{ DB *sql.DB }
 
 // Install runs only from an explicit offline command against a provisioned database.
 func (s Store) Install(ctx context.Context) error {
-	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration+";"+personalMaterialsMigration+";"+learningLabelsMigration, ";") {
+	for _, statement := range strings.Split(migration+";"+workspaceMigration+";"+notesMigration+";"+titlesMigration+";"+capabilitiesMigration+";"+connectionsMigration+";"+evidenceMigration+";"+personalModelsMigration+";"+teachingMigration+";"+rechecksMigration+";"+coursesMigration+";"+personalMaterialsMigration+";"+learningLabelsMigration+";"+practiceMigration+";"+practiceGenerationsMigration+";"+materialSubjectsMigration, ";") {
 		if strings.TrimSpace(statement) == "" {
 			continue
 		}
@@ -72,6 +75,13 @@ func (s Store) Install(ctx context.Context) error {
 }
 
 func (s Store) Check(ctx context.Context) error {
+	materialRows, err := s.DB.QueryContext(ctx, "SELECT class_id, kind, resource_id, subject FROM learning_material_subjects LIMIT 0")
+	if err != nil {
+		return err
+	}
+	if err = materialRows.Close(); err != nil {
+		return err
+	}
 	rows, err := s.DB.QueryContext(ctx, `SELECT c.user_id,c.class_id,t.client_message_id,t.message_digest,
 t.attempt_id,t.status,t.body,t.last_seq,t.version,t.error_code,t.deadline_at,t.updated_at,sv.skill_id,sv.version,sv.body,st.request_id,st.digest,st.state,st.answer,st.created_at,fr.submission_id,fr.publication_version,sk.selection
 FROM assistant_conversations c JOIN assistant_turns t ON t.conversation_id=c.id LEFT JOIN assistant_questions q ON q.turn_id=t.id LEFT JOIN assistant_profiles p ON p.user_id=c.user_id AND p.class_id=c.class_id LEFT JOIN assistant_files f ON f.conversation_id=c.id LEFT JOIN assistant_learning_notes n ON n.user_id=c.user_id AND n.class_id=c.class_id LEFT JOIN assistant_skill_versions sv ON sv.user_id=c.user_id AND sv.class_id=c.class_id LEFT JOIN assistant_skill_trials st ON st.user_id=c.user_id AND st.class_id=c.class_id LEFT JOIN assistant_feedback_reads fr ON fr.user_id=c.user_id AND fr.class_id=c.class_id LEFT JOIN assistant_turn_skills sk ON sk.turn_id=t.id LIMIT 0`)
@@ -125,6 +135,15 @@ FROM assistant_conversations c JOIN assistant_turns t ON t.conversation_id=c.id 
 	}
 	rows, err = s.DB.QueryContext(ctx, `SELECT p.id,p.user_id,p.class_id,p.name,p.body,p.upload_digest,s.assignment_id,s.class_id,s.subject,t.assignment_id,t.class_id,t.assignment_version,t.rubric_version,t.criterion_id,t.topic
 FROM assistant_personal_materials p LEFT JOIN learning_assignment_subjects s ON FALSE LEFT JOIN learning_criterion_topics t ON FALSE LIMIT 0`)
+	if err != nil {
+		return err
+	}
+	if err = rows.Close(); err != nil {
+		return err
+	}
+	rows, err = s.DB.QueryContext(ctx, `SELECT d.teacher_id,d.version,d.body,d.publish_key,a.class_id,r.student_id,o.publication_version,o.criterion_id,o.rubric_version,
+g.draft_id,g.expected_version,g.request_id,g.attempt_id,g.state,g.suggestion FROM practice_drafts d LEFT JOIN practice_assignments a ON FALSE
+LEFT JOIN practice_recipients r ON FALSE LEFT JOIN practice_origins o ON FALSE LEFT JOIN practice_generation_attempts g ON FALSE LIMIT 0`)
 	if err != nil {
 		return err
 	}

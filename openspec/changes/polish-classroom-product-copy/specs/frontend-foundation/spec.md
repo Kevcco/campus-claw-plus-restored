@@ -22,3 +22,7 @@
 #### Scenario: PC-05 Current README and historical evidence
 - **WHEN** 新使用者阅读README
 - **THEN** 可找到当前安装、使用、验证和限制；旧正文可从历史入口完整查阅，失败记录与未完成事项不伪装为通过
+
+#### Scenario: PC-06 High school classroom audience
+- **WHEN** 高中学生或任课教师打开产品首页或填写学习、教学偏好
+- **THEN** 首页说明高中课堂的使用场景，填写示例采用高中知识点。演示课堂可以使用高一内容，用户仍可填写自己的实际年级与学习进度。

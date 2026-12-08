@@ -227,7 +227,7 @@ func assembleFeatures(ctx context.Context, lookup func(string) (string, bool), l
 			repo.DB.Close()
 			return nil, nil, err
 		}
-		workspace := &httpserver.Workspace{Store: store, Parse: client.Parse, Models: gateway}
+		workspace := &httpserver.Workspace{Store: store, Parse: client.Parse, Models: gateway, SubjectCatalog: repo}
 		if path, _ := lookup("MCP_CREDENTIAL_KEY_FILE"); path != "" {
 			workspace.Vault, err = externalmcp.LoadVault(path)
 			if err != nil {

@@ -18,6 +18,8 @@ from tempfile import TemporaryDirectory
 from portable_support import ROOT, run, builder, build, capacity, toolchain, ensure_image
 
 OWNER = 'campus.portable.owner'
+CLASSROOM_NGINX = ROOT/'deploy/identity/learning-nginx.conf.template'
+NGINX_TEMPLATE_TARGET = '/etc/nginx/templates/nginx.conf.template'
 SERVICES = ['mysql', 'backend', 'frontend', 'document-parser', 'document-ocr', 'model-gateway', 'mcp', 'units']
 
 
@@ -317,7 +319,7 @@ def compose_config(directory, site, proxy_ip, mcp_ip):
             'NGINX_ENVSUBST_OUTPUT_DIR':'/etc/nginx','NGINX_ENVSUBST_FILTER':'^(IDENTITY_HTTPS_HOST|HTTP_PORT)$$',
             'NGINX_ENTRYPOINT_WORKER_PROCESSES_AUTOTUNE':'1'},
         ports=['127.0.0.1:'+site['origin'].rsplit(':',1)[1]+':443'],
-        volumes=[bind(ROOT/'deploy/identity/nginx.conf.template','/etc/nginx/templates/nginx.conf.template'),
+        volumes=[bind(CLASSROOM_NGINX, NGINX_TEMPLATE_TARGET),
                  bind(ROOT/'deploy/identity/production-proxy.conf.template','/etc/nginx/templates/identity-proxy.conf.template'),
                  bind(directory/'credentials/https.pem','/run/https/cert.pem'),bind(directory/'credentials/https.key','/run/https/key.pem')],
         depends_on={'backend':{'condition':'service_healthy'}},healthcheck=health(['nginx','-t']))
@@ -378,6 +380,9 @@ def upgrade_assistant_materials(directory, site):
         raise RuntimeError('Finish the original installation before upgrading')
 
     document = json.loads(installation_compose(directory, site).read_bytes())
+    for mount in document['services']['frontend']['volumes']:
+        if mount['target'] == NGINX_TEMPLATE_TARGET:
+            mount['source'] = str(CLASSROOM_NGINX)
     capacity(docker_min=4096, host_min=1536)
     work = directory/'assistant-materials-build'
     work.mkdir(exist_ok=True)

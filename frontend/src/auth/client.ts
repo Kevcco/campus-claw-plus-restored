@@ -1,4 +1,4 @@
-import { bounded, shape, validId } from '../shared/values.ts'
+import { bounded, object, shape, validId } from '../shared/values.ts'
 import {parseDeviceSessions} from './session-policy.ts'
 import { parseDetail, parseMaterial, parsePage, parseSearch, trimSpace, validateUpload } from '../materials/contracts.ts'
 import type { UploadPayload } from '../materials/contracts.ts'
@@ -460,7 +460,7 @@ export function createAuthClient<T = undefined>(fetcher: typeof fetch = (...args
   }
   async function assignmentRequest(path: string, success: number | readonly number[], caller?: AbortSignal, body?: object, key?: string, role?: 'teacher' | 'student', methodOverride?: 'GET' | 'POST' | 'PUT', maximum = 4 * 1024 * 1024): Promise<unknown> {
     const method = methodOverride ?? (body ? 'POST' : 'GET'), writing = method !== 'GET'
-    const learningSkill = method === 'POST' && (path === '/api/v1/learning-workspace/skills/trial' || /^\/api\/v1\/learning-workspace\/rechecks\/(?:from\/[1-9]\d*\/[1-9]\d*\/[1-9]\d*|[1-9]\d*\/submit)$/.test(path) || /^\/api\/v1\/learning-workspace\/teaching\/drafts\/[1-9]\d*\/generate$/.test(path) || /^\/api\/v1\/conversations\/[1-9]\d*\/skills\/guided-solving$/.test(path) ||
+    const learningSkill = method === 'POST' && (/^\/api\/v1\/learning-workspace\/practice\/drafts\/[1-9]\d*\/generate$/.test(path) || path === '/api/v1/learning-workspace/skills/trial' || /^\/api\/v1\/learning-workspace\/rechecks\/(?:from\/[1-9]\d*\/[1-9]\d*\/[1-9]\d*|[1-9]\d*\/submit)$/.test(path) || /^\/api\/v1\/learning-workspace\/teaching\/drafts\/[1-9]\d*\/generate$/.test(path) || /^\/api\/v1\/conversations\/[1-9]\d*\/skills\/guided-solving$/.test(path) ||
       /^\/api\/v1\/submissions\/[1-9]\d*\/grade\/publications\/[1-9]\d*\/mistakes\/[1-9]\d*\/explanation$/.test(path))
     const semanticOperation = methodOverride && (path === '/api/v1/document-index/rebuilds' ? 'rebuild' : path === '/api/v1/document-index' || path.startsWith('/api/v1/document-index?') ? 'status' : path.startsWith('/api/v1/document-search?') ? 'search' : undefined)
     const active = materialIdentity(), id = epoch
@@ -515,10 +515,15 @@ export function createAuthClient<T = undefined>(fetcher: typeof fetch = (...args
           const conflictCodes = key || semanticOperation === 'rebuild' ? ['IDEMPOTENCY_CONFLICT', 'CONFLICT']
             : path.endsWith('/cancel') ? ['CONFLICT', 'TASK_TERMINAL'] : methodOverride ? ['CONFLICT']
               : path.endsWith('/retry') ? ['CONFLICT', 'TASK_TERMINAL', 'RETRY_EXHAUSTED'] : []
-          if (!allowed.includes(status) || !shape(data, ['error', 'request_id']) || !hex(data.request_id) ||
+          const practiceCode = path.startsWith('/api/v1/learning-workspace/practice/') && object(data) && object(data.error)
+            ? String(data.error.code) : ''
+          const practiceFailure: Record<string,number> = {PRACTICE_SELECTION_CHANGED:409,PRACTICE_SOURCE_CHANGED:409,PRACTICE_GENERATION_UNKNOWN:409,PRACTICE_SUGGESTION_UNAVAILABLE:422,BUDGET_UNAVAILABLE:429}
+          const knownPracticeFailure = Object.hasOwn(practiceFailure,practiceCode) && practiceFailure[practiceCode]===status
+          if ((!allowed.includes(status) && !knownPracticeFailure) || !shape(data, ['error', 'request_id']) || !hex(data.request_id) ||
             !shape(data.error, ['code', 'message', 'fields', 'details']) || !bounded(data.error.message, 1, 256) || data.error.details !== null ||
             !Array.isArray(data.error.fields) || !data.error.fields.every(f => shape(f, ['field', 'reason']) && bounded(f.field, 1, 64) && bounded(f.reason, 1, 256)) ||
-            !(status === 409 ? conflictCodes.includes(data.error.code as string) : data.error.code === codes[status])) throw formatError()
+            (!knownPracticeFailure && !(status === 409 ? conflictCodes.includes(data.error.code as string) : data.error.code === codes[status]))) throw formatError()
+          if (knownPracticeFailure) throw new AuthError(status,data.error.message,data.request_id)
           if (semanticOperation && data.request_id !== response.headers.get('X-Request-ID')) throw formatError()
           const messages: Record<number, string> = { 400: '输入有误，请核对字段和截止时间。', 401: '会话已失效，请重新验证。', 403: '当前身份不能执行此操作。',
             404: '记录不存在或当前不可查看。', 409: key ? '提交冲突，请刷新作业、核对截止时间及已有记录。' : '任务状态已变化，请根据最新状态决定下一步。',

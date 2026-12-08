@@ -2,7 +2,7 @@
 
 源码仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。
 
-面向教师和学生的作业批阅与学习辅助系统。学生提交作业、查看反馈并订正；教师核对 AI 建议后发布成绩。学习助手支持资料检索、图片讲解、会话历史和个人模型配置。
+面向高中学生与任课教师的作业批阅和学习辅助系统。学生提交作业、查看反馈并订正；教师核对 AI 建议后发布成绩。学习助手支持资料检索、图片讲解、会话历史和个人模型配置。
 
 ## 安装与打开
 
@@ -19,6 +19,8 @@ python scripts/campus.py up --name trial --demo-accounts
 ```
 
 完整环境要求、证书说明和故障处理见 [INSTALL.md](INSTALL.md)。更新页面后按 **Ctrl + F5**。
+
+旧课堂的 `upgrade-assistant-materials` 仅更新管理程序、后端和前端，会继续使用旧模型网关。要试用知识点复练的 AI 出题，可用一个未使用的安装名启动本次前后端和模型网关，例如 `python scripts/campus.py up --name practice-trial --demo-accounts`。新课堂有独立的数据卷。
 
 新安装不附带平台模型密钥。使用 AI 前，在“个人模型”中填写自己的服务地址、模型名称和 API Key，测试后启用；测试和实际调用可能产生供应商费用。
 
@@ -58,8 +60,8 @@ python scripts/campus.py check
 | --- | --- |
 | [代码导读](reports/course/code-guide.md) | 前端、后端、数据库、文档处理、模型网关和脚本的职责 |
 | [OpenSpec](openspec/) | 主规约、变更提案、设计、任务和归档 |
-| [工程规范](docs/standards/) | 前端、测试、安全与部署约定 |
-| [项目报告](report.md) | 课程要求的六节报告及证据入口 |
+| [工程规范](docs/standards/) | [暖陶书页界面规范](docs/standards/frontend-visual.md)、测试、安全与部署约定 |
+| [项目报告](report.md) | 课程要求的六节报告及证据入口，另附[课堂汇报 PPT](reports/course/presentation/classroom-talk.pptx) 和[三人逐页演讲稿](reports/course/presentation/speaker-notes.docx) |
 | [验收记录](reports/changes/) | 实测、失败、恢复和部署记录 |
 | [历史 README](README.history-20261203.md) | 整理前原文，保留历史阶段和原相对链接，不代表当前状态 |
 

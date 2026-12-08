@@ -3,6 +3,9 @@ import { SubjectField } from '../learning/AssignmentLabels'
 import { validLearningLabel } from '../learning/assignment-labels'
 import type { AssignmentLabelsClient } from '../learning/assignment-labels'
 import { classroomTime } from '../components/time'
+import { SubjectBrowser } from '../learning/SubjectBrowser'
+import type { SubjectCatalogClient } from '../learning/subjects'
+import { reviewReturnPath } from '../learning/review-links'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AuthError } from '../auth/client'
@@ -15,6 +18,7 @@ import { FileOriginal, SubmittedFiles } from './Files'
 import { Transcription } from './Transcription'
 import { attachmentReviewAnswer, canCancel, canRetry, createFieldError, taskLabel, validateCreate, validateSubmit } from './contracts'
 import { FeedbackPanel, RubricPanel } from '../learning/Feedback'
+import { AssignmentPractice } from '../learning/PracticeLinks'
 import type { LearningClient } from '../learning/client'
 import { FeedbackQueuePanel } from '../learning/FeedbackQueue'
 import { ReviewNavigation } from '../learning/ReviewNavigation'
@@ -51,7 +55,16 @@ export function Pager({ data, busy, change }: { data: Page<unknown>; busy: boole
   return <nav className="assignment-pagination" aria-label="分页">{pages > 1 && <button disabled={busy || data.page === 1} onClick={() => change(data.page - 1)}>上一页</button>}
     <span>第 {data.page} 页 · 共 {pages} 页</span>{pages > 1 && <button disabled={busy || data.page >= pages} onClick={() => change(data.page + 1)}>下一页</button>}</nav>
 }
-export function AssignmentList({ client, principal, className }: { client: AssignmentClient; principal: Principal; className?: string }) {
+export function AssignmentList({ client, principal, className, subjects }: { client: AssignmentClient; principal: Principal; className?: string; subjects?: SubjectCatalogClient }) {
+  if (!subjects) return <LegacyAssignmentList client={client} principal={principal} className={className}/>
+  return <div className="assignment-page">
+    <header className="assignment-heading"><div><p className="muted">{className || '当前班级'}</p><h1>{roleCopy(principal.role).assignments}</h1></div>
+      {principal.role === 'teacher' && <Link className="primary" to="/app/assignments/new">布置作业</Link>}
+    </header>
+    <SubjectBrowser api={subjects} catalog="assignments" teacher={principal.role === 'teacher'}/>
+  </div>
+}
+function LegacyAssignmentList({ client, principal, className }: { client: AssignmentClient; principal: Principal; className?: string }) {
   const [page, setPage] = useState(1)
   const result = useResource(signal => client.list(page, signal), [page])
   return <div className="assignment-page"><header className="assignment-heading"><div><p className="muted">{className || '当前班级'}</p><h1>{roleCopy(principal.role).assignments}</h1></div>
@@ -208,6 +221,7 @@ export function AssignmentView({ client, principal, id, learning }: { client: As
       {principal.role === 'student' && <AnswerForm client={client} assignment={result.data} refresh={result.refresh} />}
       {learning && principal.role === 'teacher' && result.data.teacher_id === principal.user_id && <RubricPanel client={learning} assignment={result.data} />}
       </div></div>
+      {learning&&<AssignmentPractice api={learning.workspace.practice} assignment={id} teacher={principal.role==='teacher'}/> }
       {learning&&principal.role==='teacher'?<FeedbackQueuePanel client={learning} teacher assignment={id}/>:<SubmissionHistory client={client} id={id} teacher={principal.role === 'teacher'} />}</>}
   </div>
 }
@@ -248,7 +262,8 @@ export function SubmissionView({ client, principal, id, learning }: { client: As
   const teacher = principal.role === 'teacher'
   const owner = useResource(signal => learning && teacher && assignmentId ? client.detail(assignmentId, signal) : Promise.resolve(undefined),
     [learning, teacher, assignmentId])
-  return <div className="assignment-page"><Link to="/app/assignments">返回{roleCopy(principal.role).assignments}</Link><h1>{teacher ? '作业批阅' : '作答与反馈'}</h1><ReadState {...result} retry={result.refresh} />
+  const reviewReturn = !teacher ? reviewReturnPath(new URLSearchParams(location.search).get('review')) : undefined
+  return <div className="assignment-page"><Link to={reviewReturn ?? '/app/assignments'}>{reviewReturn ? '返回我的复习' : '返回'+roleCopy(principal.role).assignments}</Link><h1>{teacher ? '作业批阅' : '作答与反馈'}</h1><ReadState {...result} retry={result.refresh} />
     {result.data && <>{teacher&&learning&&<ReviewNavigation client={learning} assignment={result.data.assignment_id} current={id}/>}<p role="status">答案已受理</p><dl className="submission-meta"><div><dt>提交编号</dt><dd>{result.data.id}</dd></div><div><dt>学生编号</dt><dd>{result.data.student_id}</dd></div><div><dt>提交时间</dt><dd>{localTime(result.data.created_at)}</dd></div></dl>
       <Link to={'/app/assignments/' + result.data.assignment_id}>返回所属作业与提交记录</Link><nav className="review-mobile-tabs" aria-label={teacher ? '批阅面板' : '作答与反馈'}><button aria-pressed={panel==='original'} onClick={()=>setPanel('original')}>原件与答案</button><button aria-pressed={panel==='feedback'} onClick={()=>setPanel('feedback')}>{teacher ? '批改与复核' : '成绩与反馈'}</button></nav><div className="assignment-detail-grid submission-detail-grid" data-active-panel={panel}><section className="panel"><h2>{teacher ? '学生作答' : '我的作答'}</h2><p className="muted">以下包含提交文字与附件识别文字，请以原文件为准。</p><div className="assignment-body submission-answer">{result.data.answer}</div><SubmittedFiles client={client} id={result.data.id}/></section><div className="assignment-work">
       <TaskStatus key={result.data.id} client={client} principal={principal} submission={result.data} />

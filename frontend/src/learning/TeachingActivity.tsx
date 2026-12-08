@@ -9,8 +9,12 @@ import { InsightsPage, useLocationQuery } from './InsightsPage'
 
 const kinds={all:'全部活动',assignment:'布置作业',submission:'学生提交',publication:'发布反馈',grading:'批改调用',indexing:'索引调用'}
 const states={all:'全部状态',succeeded:'已完成',failed:'失败',unknown:'结果未知',running:'进行中'}
-export function TeachingActivity({client,principal}:{client:LearningClient;principal:Principal}){
+import { PracticePage } from './PracticePage'
+import type { CatalogClient } from '../materials/catalog'
+
+export function TeachingActivity({client,principal,materials}:{client:LearningClient;principal:Principal;materials:CatalogClient['materials']}){
  const search=useLocationQuery()
+ if(principal.role==='teacher'&&new URLSearchParams(search).get('view')==='practice')return <PracticePage api={client.workspace.practice} materials={materials} search={search}/>
  if(principal.role==='teacher'&&new URLSearchParams(search).get('view')==='insights')return <InsightsPage client={client} principal={principal} view="insights" search={search}/>
  return <ActivityLog client={client} principal={principal}/>
 }

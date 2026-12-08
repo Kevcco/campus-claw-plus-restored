@@ -1,9 +1,29 @@
 """Acceptance and negative cases for the bounded verifier, never touch Docker."""
+import os
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+from portable_images import build_contexts
 from verify_risk import admission, runtime_guard, validate_load, owned_name, completed_tests, REQUIRED
 
 
 class RiskGuards(unittest.TestCase):
+    def test_cached_oci_layout_has_no_drive_prefix_on_windows(self):
+        project = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='oci-context-test-', dir=project) as directory:
+            fixture = Path(directory)
+            dockerfile = fixture / 'Dockerfile'
+            image = 'golang@sha256:' + 'a' * 64
+            dockerfile.write_text('FROM ' + image + '\n', encoding='utf-8')
+            layout = fixture / 'layout'
+            with patch('portable_images.local_base', return_value=layout) as cached:
+                text, flags = build_contexts(dockerfile, fixture, None, None)
+            self.assertEqual(cached.call_args.args[0], image)
+            self.assertEqual(text, 'FROM portable-base-0\n')
+            expected = layout.relative_to(project) if os.name == 'nt' else layout
+            self.assertEqual(flags, ['--build-context', 'portable-base-0=oci-layout://' + expected.as_posix() + ':base'])
+
     def test_startup_capacity_independent_of_existing_projects(self):
         for rows in [[], [dict(project='unrelated')], [dict(project='other')]*12]:
             admission(rows,3584,2048)

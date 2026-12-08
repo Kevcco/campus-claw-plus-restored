@@ -5,6 +5,7 @@ import SwaggerParser from '@apidevtools/swagger-parser'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import './learning-insights.mjs'
+import './knowledge-point-practice.mjs'
 test('TA optional readonly contract is closed and rejects scope/denominator tricks',async()=>{
  const folder='docs/contracts/teaching-activity-v1/',schema=JSON.parse(readFileSync(folder+'schema.json')),api=await SwaggerParser.dereference(folder+'openapi.json')
  assert.deepEqual(Object.keys(api.paths),['/api/v1/classroom/activity']);assert.deepEqual(Object.keys(api.paths['/api/v1/classroom/activity']),['get'])

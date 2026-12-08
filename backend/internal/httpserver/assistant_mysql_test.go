@@ -112,6 +112,7 @@ func TestAssistantIsolatedHTTPSMySQL(t *testing.T) {
 	if err = migration.Up(ctx, 9); err != nil {
 		t.Fatal(err)
 	}
+	t.Run("standalone assignment scope before classroom upgrade", func(t *testing.T) { testStandaloneAssignmentScope(t, db) })
 	repo := assistant.Store{DB: db}
 	if err = repo.Install(ctx); err != nil {
 		t.Fatal(err)
@@ -438,6 +439,7 @@ VALUES(?,?,?,1,0,0,?,?)`, source.id, source.id, source.id, len([]rune(source.bod
 	t.Run("OWR retired APIs reject without mutation or model dispatch", func(t *testing.T) { testRetiredWorkspaces(t, repo) })
 	t.Run("RR private questions immutable answers and versioned evidence", func(t *testing.T) { testReviewRechecks(t, repo) })
 	t.Run("learning insights current items and private help", func(t *testing.T) { testLearningInsights(t, repo) })
+	t.Run("targeted assignment visibility and replay", func(t *testing.T) { testTargetedAssignmentAccess(t, repo) })
 }
 
 func TestAssistantCrashFixture(t *testing.T) {

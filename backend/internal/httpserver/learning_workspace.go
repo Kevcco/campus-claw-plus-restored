@@ -29,19 +29,20 @@ import (
 )
 
 type Workspace struct {
-	Models        *assistant.Gateway
-	Vault         *externalmcp.Vault
-	Transcriber   assistant.Generator
-	VisualRender  func(context.Context, string, []byte) ([]assistant.VisionPage, error)
-	Planner       assistant.Generator
-	Network       *classroommcp.ClassroomNetwork
-	Reviews       bool
-	Store         assistant.Store
-	Parse         func(context.Context, string, []byte) documentparser.Result
-	Recognize     func(context.Context, []byte) ([]byte, string)
-	RecognizeLine func(context.Context, []byte) ([]byte, string)
-	Tool          arithmeticChecker
-	ToolClass     string
+	SubjectCatalog *mysqlstore.Store
+	Models         *assistant.Gateway
+	Vault          *externalmcp.Vault
+	Transcriber    assistant.Generator
+	VisualRender   func(context.Context, string, []byte) ([]assistant.VisionPage, error)
+	Planner        assistant.Generator
+	Network        *classroommcp.ClassroomNetwork
+	Reviews        bool
+	Store          assistant.Store
+	Parse          func(context.Context, string, []byte) documentparser.Result
+	Recognize      func(context.Context, []byte) ([]byte, string)
+	RecognizeLine  func(context.Context, []byte) ([]byte, string)
+	Tool           arithmeticChecker
+	ToolClass      string
 }
 
 func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
@@ -71,7 +72,7 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	tail := strings.TrimPrefix(r.URL.Path, "/api/v1/learning-workspace/")
 	parts := strings.Split(tail, "/")
 	before := "0"
-	if r.URL.RawQuery != "" && tail != "insights" {
+	if r.URL.RawQuery != "" && tail != "insights" && parts[0] != "practice" && parts[0] != "subjects" {
 		before = r.URL.Query().Get("before")
 		if r.Method != "GET" || !materials.ValidID(before) || r.URL.RawQuery != "before="+before || tail == "profile" {
 			writeIdentityError(w, identity.ErrInvalid)
@@ -81,6 +82,14 @@ func (h *assistantHTTP) workspaceAPI(w http.ResponseWriter, r *http.Request) {
 	s := h.workspace.Store
 	var out any
 	switch {
+	case parts[0] == "subjects":
+		out, err = h.workspace.subjectCatalogAPI(ctx, r, p, parts)
+	case parts[0] == "practice" && h.workspace.Reviews:
+		out, err = h.practiceAPI(ctx, r, p, parts)
+		if err != nil {
+			writePracticeError(w, err)
+			return
+		}
 	case tail == "insights" && r.Method == http.MethodGet && h.workspace.Reviews:
 		out, err = h.workspace.learningInsights(ctx, r, p)
 	case parts[0] == "personal-materials":

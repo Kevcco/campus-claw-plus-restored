@@ -1,0 +1,196 @@
+/* Shared by the public site and signed-in classroom. */
+:root {
+  --editorial-paper: #fbf6eb;
+  --editorial-surface: #fffaf2;
+  --editorial-tint: #f1e6d4;
+  --editorial-ink: #342a20;
+  --editorial-muted: #716456;
+  --editorial-rule: #cfc2ae;
+  --editorial-accent: #a4492e;
+  --editorial-action: #983e26;
+  --editorial-focus: #88381f;
+  --editorial-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --desk-serif: var(--editorial-serif);
+  --desk-nav: var(--editorial-action);
+  --desk-lime: var(--editorial-tint);
+  --desk-soft: var(--editorial-tint);
+  --color-brand: var(--editorial-action);
+  --color-brand-hover: #80321e;
+  --color-brand-pressed: #692818;
+  --color-brand-soft: var(--editorial-tint);
+  --color-page: var(--editorial-paper);
+  --color-surface: var(--editorial-surface);
+  --color-text: var(--editorial-ink);
+  --color-text-muted: var(--editorial-muted);
+  --color-divider: var(--editorial-rule);
+  --color-control-border: #907d68;
+  --color-focus: var(--editorial-focus);
+  --ink: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --accent: var(--editorial-accent);
+  --line: var(--editorial-rule);
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+}
+
+/* Older classroom widgets also resolve desk tokens on their content container. */
+:root, .account-content {
+  --desk-paper: var(--editorial-paper);
+  --desk-surface: var(--editorial-surface);
+  --desk-ink: var(--editorial-ink);
+  --desk-muted: var(--editorial-muted);
+  --desk-rule: var(--editorial-rule);
+  --desk-accent: var(--editorial-accent);
+}
+
+body, .system-home, .desk-content { background: var(--editorial-paper); }
+.system-home h2, .login-content h1, .login-content h2,
+.account-content h1, .account-content h2,
+.account-content :is(.page-heading, .assignment-page, .desk-title) h1 {
+  font-family: var(--editorial-serif);
+  color: var(--editorial-ink);
+}
+.account-content h1, .account-content :is(.page-heading, .assignment-page, .desk-title) h1 {
+  font-size: clamp(1.65rem, 1.2rem + 1.25vw, 2.55rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.system-brand, .login-content .app-brand a, .desk-rail .app-brand a {
+  font-family: var(--editorial-serif);
+  color: var(--editorial-ink);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.app-brand a::before {
+  color: var(--editorial-surface);
+  background: var(--editorial-action);
+  font: italic 700 1.45rem/1 var(--editorial-serif);
+  border-radius: 2px 7px 2px 2px;
+}
+
+/* Public masthead and account entry. */
+.system-header { border-bottom: 2px solid var(--editorial-ink); }
+.system-intro h1 {
+  font-family: var(--editorial-serif);
+  font-size: clamp(2.1rem, 1.2rem + 3vw, 3.8rem);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.system-notebook {
+  border-radius: 2px;
+  background: var(--editorial-tint);
+  border-top: 3px solid var(--editorial-accent);
+}
+.system-audience > div { background: var(--editorial-surface); }
+.login-layout {
+  background-color: var(--editorial-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(133 104 62 / 7%) 35px 36px);
+}
+.login-content .app-brand { margin-bottom: 1rem; }
+.login-content .app-brand a { gap: .55rem; }
+.login-content h1 {
+  border-top: 2px solid var(--editorial-ink);
+  padding-top: 1.1rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+.login-content .panel, .login-content .experience-accounts {
+  background: var(--editorial-surface);
+  border: 1px solid var(--editorial-rule);
+  border-radius: 3px;
+}
+.login-content .panel { box-shadow: 0 4px 0 var(--editorial-tint); }
+.login-content .experience-accounts { padding: 1.1rem 1.4rem; }
+.login-content .remember-device input { accent-color: var(--editorial-action); }
+
+/* The brand and live classroom name form the two ends of the masthead. */
+.desk-rail { background: var(--editorial-tint); }
+.desk-rail .app-brand a { font-size: 1.08rem; }
+.desk-class {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--editorial-rule);
+  border-radius: 0;
+  padding: 0 0 1.1rem;
+}
+.desk-rail nav a { color: var(--editorial-muted); border-radius: 3px; }
+.desk-rail nav a:hover { background: var(--editorial-surface); color: var(--editorial-ink); }
+.desk-rail nav a[aria-current=page] {
+  background: var(--editorial-surface);
+  color: var(--editorial-action);
+  box-shadow: inset 3px 0 var(--editorial-accent);
+}
+.desk-topbar {
+  background: var(--editorial-paper);
+  border-bottom: 2px solid var(--editorial-ink);
+}
+.desk-topbar > .classroom-name {
+  font: 700 1.05rem/1.45 var(--editorial-serif);
+  color: var(--editorial-ink);
+}
+.desk-topbar > a:hover { color: var(--editorial-action); }
+.desk-stats {
+  background: transparent;
+  border-block: 1px solid var(--editorial-ink);
+}
+.desk-stats strong, .activity-stats strong { font-family: var(--editorial-serif); }
+.desk-panel {
+  border-radius: 3px;
+  background: var(--editorial-surface);
+  border-top: 2px solid var(--editorial-ink);
+}
+.desk-bar meter { background: var(--editorial-tint); }
+.desk-bar meter::-webkit-meter-bar { background: var(--editorial-tint); }
+.desk-bar meter::-webkit-meter-optimum-value { background: var(--editorial-accent); }
+.desk-bar meter::-moz-meter-bar { background: var(--editorial-accent); }
+
+/* Shared controls and reading surfaces; status/error colours retain their meaning. */
+.account-content button:not(.primary):not([aria-pressed=true]),
+.account-content input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.account-content select, .account-content textarea { background-color: var(--editorial-surface); }
+.account-content button:not(.primary):not(.icon-button):not([aria-pressed=true]),
+.note-upload, .search-management > summary { border-color: var(--color-control-border); }
+.account-content button:not(:disabled):hover { border-color: var(--editorial-accent); }
+.account-content button.primary:hover:not(:disabled) { background: var(--color-brand-hover); }
+.account-content :focus-visible, .desk-rail :focus-visible,
+.desk-topbar :focus-visible, .login-content :focus-visible {
+  outline: 2px solid var(--editorial-focus);
+  outline-offset: 3px;
+}
+.account-content :is(.capability-card, .feedback-queue, .learning-answer, .review-detail,
+  .progress-records, .review-filters, .manual-review, .equipment-card, .learned-topics),
+.account-content .review-filters > a, .account-content .review-list > li,
+.account-content .assignment-page :is(.panel, .section), .profile-form .preference-panel,
+.account-content dialog, .page-help > p, .note-upload { background-color: var(--editorial-surface); }
+.account-content .material-list > li, .queue-list > li { background: transparent; }
+.account-content :is(.semantic-index, .history-panel, .history-list, .settings-sections,
+  .capability-icon, .capability-example, .external-editor, .original-viewer, .grading-evidence,
+  .submission-upload, .learning-question), .account-content .manual-review > summary,
+.account-content .review-filters > a:hover, .answer-files article,
+.assignment-page th, .review-comment, .tool-example small { background-color: var(--editorial-tint); }
+.account-content .review-list > li.selected, .account-content .history-list button[aria-current=page],
+.account-content .journey-tabs [aria-pressed=true], .settings-sections button[aria-pressed=true],
+.search-management[open] > summary {
+  background: var(--editorial-tint);
+  color: var(--editorial-action);
+  border-color: var(--editorial-accent);
+}
+.account-content .learning-conversation > form {
+  background: var(--editorial-surface);
+  border-color: var(--color-control-border);
+}
+.account-content dialog::backdrop { background: rgb(52 42 32 / 40%); }
+
+@media (min-width: 651px) {
+  .desk-rail { padding-top: 0; }
+  .desk-rail .app-brand {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    border-bottom: 2px solid var(--editorial-ink);
+  }
+}
+@media (max-width: 650px) {
+  .desk-rail nav { padding: 4px 3px 6px; }
+  .desk-rail nav a[aria-current=page] { box-shadow: inset 0 -2px var(--editorial-accent); }
+  .desk-topbar > .classroom-name { font-size: .9rem; }
+}

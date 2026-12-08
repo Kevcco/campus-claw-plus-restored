@@ -1,5 +1,6 @@
 import test from 'node:test'
 import './insights-cases.mjs'
+import './practice-cases.mjs'
 import './assignment-labels-cases.mjs'
 import assert from 'node:assert/strict'
 import {parseTeachingActivity} from '../src/learning/teaching-activity.ts'

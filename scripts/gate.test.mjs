@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runSequence, acquireLock } from './gate-runner.mjs'
 import { isolateCompose } from './verification-resources.mjs'
-import {gateLimits} from './gate-limits.mjs'
+import { gateLimits, gateRunConfiguration } from './gate-limits.mjs'
 
 test('P0 approved whole-gate waits change only check and verify; limit drift refuses',()=>{
   const contract=JSON.parse(readFileSync('docs/contracts/gate-wait-v2.json'))
@@ -14,6 +14,18 @@ test('P0 approved whole-gate waits change only check and verify; limit drift ref
   for(const field of ['limits_ms','previous_limits_ms'])for(const name of Object.keys(contract[field])) {
     const bad=structuredClone(contract);bad[field][name]++;assert.throws(()=>gateLimits(bad))
   }
+})
+
+test('local gate waits 25 minutes for check only; either CI marker selects the original limits', () => {
+  const ciLimits = gateLimits()
+  assert.deepEqual(gateRunConfiguration({}), {
+    profile: 'local', limits: { ...ciLimits, check: 1500000 },
+  })
+  for (const environment of [{ CI: 'true' }, { GITHUB_ACTIONS: 'true' }]) {
+    assert.deepEqual(gateRunConfiguration(environment), { profile: 'ci', limits: ciLimits })
+  }
+  assert.throws(() => gateRunConfiguration({}, { check_timeout_ms: 1500001 }))
+  assert.throws(() => gateRunConfiguration({}, { check_timeout_ms: 1500000, verify: 1500000 }))
 })
 
 const names = ['check', 'audit', 'secret-scan', 'verify']

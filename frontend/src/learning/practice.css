@@ -1,0 +1,71 @@
+.practice-page {
+  width: min(100%, 70rem);
+  margin-inline: auto;
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.practice-page .practice-title {
+  display: block;
+  margin-block: 1.25rem 1.5rem;
+  padding-block-end: 1.25rem;
+  border-bottom: 4px double var(--editorial-ink);
+}
+.practice-title h1 { font-family: var(--editorial-serif); }
+.practice-title p { margin: .45rem 0 0; color: var(--editorial-muted); }
+.practice-drafts { margin: 0; padding: 0; list-style: none; }
+.practice-drafts > li {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem 1rem; padding: .85rem 0;
+  border-bottom: 1px solid var(--editorial-rule); overflow-wrap: anywhere;
+}
+.practice-drafts > li > span { color: var(--editorial-muted); }
+.practice-nav, .practice-actions, .practice-linked header, .practice-fields header {
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+}
+.practice-nav { margin-block-end: 1rem; }
+.practice-fields { border: 0; padding: 0; margin: 0; min-inline-size: 0; display: grid; gap: 1rem; }
+.practice-fields > section, .practice-linked, .practice-suggestion {
+  min-width: 0; padding: clamp(.85rem, 2vw, 1.5rem);
+  border: 1px solid var(--editorial-rule); border-radius: 4px;
+  background: var(--editorial-surface); overflow-wrap: anywhere;
+}
+.practice-fields > .practice-roster { background: var(--editorial-tint); }
+.practice-compose > .practice-actions { margin-block-end: .75rem; }
+.practice-roster header span { color: var(--editorial-muted); font-variant-numeric: tabular-nums; }
+.practice-fields > .practice-confirm { border-inline-start: 4px solid var(--editorial-action); }
+.practice-fields section > header, .practice-linked header { justify-content: space-between; }
+.practice-fields h2, .practice-linked h2 { margin-block: 0 .8rem; }
+.practice-fields label { display: grid; gap: .35rem; margin-block: .65rem; }
+.practice-fields input:not([type=checkbox]), .practice-fields textarea, .practice-fields select {
+  box-sizing: border-box; width: 100%; max-width: 100%; font: inherit;
+}
+.practice-fields textarea { resize: vertical; }
+.practice-candidates { list-style: none; padding: 0; display: grid; gap: .35rem; }
+.practice-candidates > li { display: flex; gap: .8rem; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--editorial-rule); padding-block: .35rem; }
+.practice-candidates .practice-recipient {
+  display: inline-grid; grid-template-columns: 18px minmax(0, 1fr); gap: .55rem;
+  align-items: center; min-height: 44px; min-width: 0; max-width: 100%; margin: 0; cursor: pointer;
+}
+.practice-recipient input[type=checkbox] {
+  box-sizing: border-box; width: 18px; height: 18px; min-width: 18px; min-height: 18px;
+  margin: 0; padding: 0; justify-self: start;
+}
+.practice-question { min-width: 0; margin: 1rem 0; padding: 0; border: 0; border-top: 1px solid var(--editorial-rule); }
+.practice-question legend { padding-inline-end: .65rem; color: var(--editorial-accent); font-weight: 600; }
+.practice-suggestion { margin-block: .75rem; background: var(--editorial-paper); }
+.practice-suggestion blockquote { margin-inline: 0; padding-inline-start: .8rem; border-inline-start: .2rem solid var(--editorial-accent); white-space: pre-wrap; }
+.practice-linked { margin-block: 1rem; }
+.practice-linked li { margin-block: .4rem; }
+@media(max-width: 40rem) {
+  .practice-page button { max-width: 100%; white-space: normal; }
+  .practice-candidates > li { display: block; }
+}
+@container (min-width: 52rem) {
+  .practice-fields {
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.7fr);
+    align-items: start;
+  }
+  .practice-fields > .practice-actions, .practice-fields > .practice-confirm {
+    grid-column: 1 / -1;
+  }
+}
