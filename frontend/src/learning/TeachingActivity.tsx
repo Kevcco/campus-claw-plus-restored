@@ -5,10 +5,16 @@ import {Link} from '../components/ui'
 import {classroomTime,fullClassroomTime} from '../components/time'
 import {parseTeachingActivity,type TeachingActivityData} from './teaching-activity'
 import './teaching-activity.css'
+import { InsightsPage, useLocationQuery } from './InsightsPage'
 
 const kinds={all:'全部活动',assignment:'布置作业',submission:'学生提交',publication:'发布反馈',grading:'批改调用',indexing:'索引调用'}
 const states={all:'全部状态',succeeded:'已完成',failed:'失败',unknown:'结果未知',running:'进行中'}
 export function TeachingActivity({client,principal}:{client:LearningClient;principal:Principal}){
+ const search=useLocationQuery()
+ if(principal.role==='teacher'&&new URLSearchParams(search).get('view')==='insights')return <InsightsPage client={client} principal={principal} view="insights" search={search}/>
+ return <ActivityLog client={client} principal={principal}/>
+}
+function ActivityLog({client,principal}:{client:LearningClient;principal:Principal}){
  const [days,setDays]=useState(7),[kind,setKind]=useState('all'),[state,setState]=useState('all'),[page,setPage]=useState(1),[revision,reload]=useState(0)
  const [data,setData]=useState<TeachingActivityData>(),[failed,setFailed]=useState(false)
  useEffect(()=>{
@@ -21,6 +27,7 @@ export function TeachingActivity({client,principal}:{client:LearningClient;princ
  if(principal.role!=='teacher')return <p role="alert">教学活动仅供任课教师查看。</p>
  function choose(k:string,s='all'){setKind(k);setState(s);setPage(1)}
  return <div className="teaching-activity"><header className="journey-heading"><div><h1>教学活动</h1><p>当前班级中你布置的作业，以及你发起的资料索引调用。</p></div><button onClick={()=>reload(x=>x+1)}>刷新</button></header>
+  <nav className="insight-links" aria-label="教学概览"><Link to="/app/activity?view=insights">班级学科概览</Link></nav>
   <div className="review-filters"><label>时间范围<select value={days} onChange={e=>{setDays(Number(e.target.value));setPage(1)}}><option value={7}>最近 7 天</option><option value={30}>最近 30 天</option></select></label><label>活动类型<select value={kind} onChange={e=>choose(e.target.value)}>{Object.entries(kinds).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label><label>状态<select value={state} onChange={e=>choose(kind,e.target.value)}>{Object.entries(states).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label></div>
   {failed?<p role="alert">教学活动暂时无法读取，请重试。原有作业和批阅入口仍可使用。</p>:!data?<p role="status">正在读取教学记录…</p>:<>
    <p className="journey-caption">统计时间：{classroomTime(data.from)} — {classroomTime(data.as_of)}；截至本次读取。</p>

@@ -39,6 +39,9 @@ const normal = (operation, status) => operation.responses[status].content['appli
 const checks = [
   ['message', post.requestBody.content['application/json'].schema, {client_message_id:'message-fixture-1',content:'问题'}, {client_message_id:'message-fixture-1',content:'\n'}],
   ['message', post.requestBody.content['application/json'].schema,
+    {client_message_id:'mistake-question-1',content:'我卡在通分这一步。',personal:true,mistake_source:{submission_id:'2',publication_version:3,criterion_id:'1'}},
+    {client_message_id:'mistake-question-1',content:'我卡在通分这一步。',personal:false,mistake_source:{submission_id:'2',publication_version:3,criterion_id:'1'}}],
+  ['message', post.requestBody.content['application/json'].schema,
     {client_message_id:'message-fixture-2',content:'笔记里的例子',personal:true,sources:[{kind:'personal',id:'1'},{kind:'text',id:'1'}]},
     {client_message_id:'message-fixture-2',content:'笔记里的例子',personal:false,sources:[{kind:'personal',id:'1'}]}],
   ['created', normal(paths[base].post,201), {conversation_id:'1'}, {conversation_id:'0'}],

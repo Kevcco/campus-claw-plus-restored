@@ -424,7 +424,8 @@ func (s *Store) SavePublicationCorrection(ctx context.Context, p identity.Princi
 			return identity.ErrUnavailable
 		}
 		_, err = tx.ExecContext(ctx, `INSERT INTO correction_receipts
- (submission_id,publication_version,criterion_id,request_key,digest,receipt) VALUES(?,?,?,?,?,?)`,
+ (submission_id,publication_version,criterion_id,request_key,digest,receipt)
+ VALUES(?,?,?,?,?,JSON_SET(CONVERT(? USING utf8mb4),'$.saved_at',DATE_FORMAT(UTC_TIMESTAMP(3),'%Y-%m-%dT%H:%i:%s.%fZ')))`,
 			id, publication, criterion, []byte(key), digest[:], raw)
 		return materialError(ctx, err)
 	})

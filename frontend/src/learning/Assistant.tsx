@@ -21,8 +21,10 @@ import { MaterialPicker } from './MaterialPicker'
 import type { CatalogClient } from '../materials/catalog'
 import { sameMaterial } from '../materials/personal-materials'
 import type { MaterialChoice, MaterialReference } from '../materials/personal-materials'
+import { loadHelpDraft, readHelpSource } from './insights'
+import type { HelpAssignments, HelpSource } from './insights'
 
-type ReadStream = (id: string, body: { client_message_id: string; content: string; personal?: boolean; sources?: MaterialReference[] },
+type ReadStream = (id: string, body: { client_message_id: string; content: string; personal?: boolean; sources?: MaterialReference[]; mistake_source?:{submission_id:string;publication_version:number;criterion_id:string} },
   consume: (response: Response, signal: AbortSignal) => Promise<void>, caller?: AbortSignal) => Promise<void>
 type Display = { code?:string; skills?:SkillSelection[]|null;local: string; turn?: string; question: string; text: string; citations: Citation[]; status: TurnStatus | 'interrupted' | 'starting' }
 const statusText: Record<Display['status'], string> = {
@@ -35,8 +37,8 @@ const restored = () => {
   return validId(conversation) && (!turn || validId(turn)) ? { conversation, turn } : undefined
 }
 
-export function AssistantPage({ client, catalog, stream, openCitation, role = 'student' }: {
-  role?: ClassroomRole; client: LearningClient; catalog: CatalogClient; stream: ReadStream; openCitation: (citation: Citation) => void
+export function AssistantPage({ client, assignments, catalog, stream, openCitation, role = 'student' }: {
+  role?: ClassroomRole; client: LearningClient; assignments:HelpAssignments; catalog: CatalogClient; stream: ReadStream; openCitation: (citation: Citation) => void
 }) {
   const [turns, setTurns] = useState<Display[]>([])
   const root = useRef<HTMLDivElement>(null)
@@ -44,6 +46,7 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
   const followBottom = useRef(true)
   const prependScroll = useRef<{ top: number; height: number }>()
   const [question, setQuestion] = useState('')
+  const [helpSource,setHelpSource]=useState<HelpSource>()
   const [error, setError] = useState(''), [notice, setNotice] = useState('')
   const [sessions,setSessions] = useState<Array<{id:string;title:string}>>([])
   const [files,setFiles] = useState<string[]>([])
@@ -65,9 +68,18 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
     lifetime.current = controller
     void list(controller.signal)
     const previous = restored()
-    if (previous) void open(previous.conversation,controller.signal)
+    const source=role==='student'?readHelpSource(new URLSearchParams(location.search)):undefined
+    if (source) {
+      setChecking(true)
+      void loadHelpDraft(client,assignments,source,controller.signal).then(draft=>{
+        if(controller.signal.aborted)return
+        setHelpSource(source);setQuestion(draft)
+        setNotice('已根据原作答和反馈准备草稿，可以修改后发送。')
+      }).catch(()=>{if(!controller.signal.aborted)setError('这份反馈暂不可用，请返回错题本重新选择。')})
+        .finally(()=>{if(!controller.signal.aborted)setChecking(false)})
+    } else if (previous) void open(previous.conversation,controller.signal)
     return () => {controller.abort();operation.current=false}
-  }, [client])
+  }, [client,assignments,role])
 
   useEffect(() => {
     const panel = transcript.current
@@ -104,13 +116,14 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
       if (before && transcript.current) prependScroll.current = { top: transcript.current.scrollTop, height: transcript.current.scrollHeight }
       else followBottom.current = true
       setTurns(old=>before?[...rows,...old]:rows);setMoreTurns(rows.length===20);setFiles(saved.files)
-      if(!before){setQuestion('');setNotice('');currentTurn.current=rows.at(-1)?.turn; history.replaceState(history.state,'',location.pathname+'#'+id+(currentTurn.current?':'+currentTurn.current:''))}
+      if(!before){setHelpSource(undefined);setQuestion('');setNotice('');currentTurn.current=rows.at(-1)?.turn; history.replaceState(history.state,'',location.pathname+'#'+id+(currentTurn.current?':'+currentTurn.current:''))}
     } catch(e){if(!signal.aborted)setError(message(e))}
     finally{if(!signal.aborted){operation.current=false;setChecking(false)}}
   }
   function fresh() {
     if(operation.current)return
     conversation.current=undefined;currentTurn.current=undefined
+    setHelpSource(undefined)
     setTurns([]);setFiles([]);setSources([]);setQuestion('');setMoreTurns(false);setNotice('');setError('')
     history.replaceState(history.state,'',location.pathname)
   }
@@ -151,9 +164,11 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
     try {
       const id = await ensureConversation(signal)
       const references = sources.map(({ kind, id }) => ({ kind, id }))
-      await stream(id, { client_message_id: local, content, personal:true, ...(references.length ? { sources: references } : {}) }, (response, bounded) => consumeAssistant(response, bounded, id, frame => {
+      const mistake=helpSource?{submission_id:helpSource.submission,publication_version:helpSource.publication,criterion_id:helpSource.criterion}:undefined
+      await stream(id, { client_message_id: local, content, personal:true, ...(mistake?{mistake_source:mistake}:{}), ...(references.length ? { sources: references } : {}) }, (response, bounded) => consumeAssistant(response, bounded, id, frame => {
         signal.throwIfAborted()
         if (frame.kind === 'meta') {
+          setHelpSource(undefined)
           currentTurn.current = frame.turn
           history.replaceState(history.state, '', location.pathname + '#' + id + ':' + frame.turn)
           update(local, previous => ({ ...previous, turn: frame.turn, citations: frame.citations, status: 'generating' }))
@@ -170,7 +185,7 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
         const rejected = !currentTurn.current && e instanceof AuthError && [400, 403, 404].includes(e.status)
         update(local, previous => ({ ...previous, status: rejected ? 'failed' : 'interrupted' }))
         if (!currentTurn.current) setQuestion(content)
-        setError(rejected && sources.length ? '问题未发送。请重新核对所选资料是否可用，或移除后再发送。' :
+        setError(rejected && helpSource ? '问题未发送，请返回错题本核对原反馈，或清空这份草稿。' : rejected && sources.length ? '问题未发送。请重新核对所选资料是否可用，或移除后再发送。' :
           currentTurn.current || rejected ? message(e) : '生成状态尚未确认。请核对问题后决定是否发送新消息。')
       }
     } finally { operation.current = false; if (!signal.aborted) {setRunning(false);void list(signal)} }
@@ -241,6 +256,8 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
         {notice && <p role="status">{notice}</p>}
         {error && <p className="learning-error" role="alert">{error}</p>}
         <form onSubmit={submit}>
+          {helpSource&&<p className="insight-draft">来自我的错题本 · 反馈第 {helpSource.publication} 版
+            <button type="button" disabled={running||checking} onClick={()=>{setHelpSource(undefined);setQuestion('');setNotice('');setError('');history.replaceState(history.state,'',location.pathname)}}>清空错题草稿</button></p>}
           {files.length>0 && <p>本会话文件 · {files.join('、')}</p>}
           {sources.length > 0 && <ul className="chosen-materials" aria-label="提问使用的资料">{sources.map(item =>
             <li key={item.kind + item.id}><span>{item.kind === 'personal' ? '我的笔记' : '本班资料'} · {item.name}</span>
@@ -248,7 +265,7 @@ export function AssistantPage({ client, catalog, stream, openCitation, role = 's
                 onClick={() => setSources(old => old.filter(other => !sameMaterial(other, item)))}>×</button></li>)}</ul>}
           {sources.length > 0 && <p id="assistant-source-scope" className="muted">选用资料时会单独处理本轮问题。追问请写清前提，或移除所选资料后沿用前文。</p>}
           <label htmlFor="assistant-question" className="visually-hidden">发消息</label>
-          <textarea rows={2} id="assistant-question" value={question}
+          <textarea rows={2} id="assistant-question" value={question} disabled={checking}
             aria-describedby={sources.length > 0 ? 'assistant-source-scope' : undefined}
             placeholder={sources.length > 0 ? '输入一个完整问题…' : role === 'teacher' ? '描述教学需求，或接着上一条讨论…' : '输入问题，或接着上一条追问…'}
             maxLength={2000} required onChange={e => setQuestion(e.target.value)} />
