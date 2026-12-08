@@ -1,10 +1,44 @@
 import {readPreDNSApplication} from './dns-preparation-history.mjs'
-import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy,readBeforeMaterialSelection} from './public-audit-history.mjs'
+import {readBeforePublicAudit,readBeforePersonalModels,readBeforeTrialExperience,readBeforeProductCopy,readBeforeMaterialSelection,readBeforeLearningInsights} from './public-audit-history.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {test} from 'node:test'
 import {reviewLifecycleCalls,validateLifecycleContract,validateBrowserSuccessPredecessor,reviewProcessRecoveryCalls,validateProcessRecoveryContract} from './semantic-default-browser.mjs'
+
+test('Dependency maintenance preserves the old manifest and rejects version rollback and unrelated changes', () => {
+  const path = 'package.json'
+  const current = readFileSync(path, 'utf8')
+  const previous = readBeforeLearningInsights(path).toString('utf8')
+  assert.equal(JSON.parse(previous).overrides['@fission-ai/openspec']['cross-spawn'], '7.1.0')
+  assert.equal(previous.replace('"cross-spawn": "7.1.0"', '"cross-spawn": "7.1.1"'), current)
+  for (const altered of [previous, current.replace('"audit":', '"discarded-audit":')]) {
+    assert.throws(() => readBeforePublicAudit(path, p => p === path ? Buffer.from(altered) : readFileSync(p)), /Changed classroom candidate/)
+  }
+})
+
+test('Learning insights projection rejects changes to every live input and every prior snapshot',()=>{
+  const bindings=JSON.parse(readFileSync('reports/changes/learning-insights-20261204/historical-current-bindings.json'))
+  assert.equal(bindings.previous_commit,'229f026e3fd1cbeb56bac69bcbf7ba149bc144e4')
+  assert.deepEqual(Object.keys(bindings.inputs).sort(),[
+    'backend/internal/httpserver/learning_workspace.go',
+    'backend/internal/mysqlstore/grade_review.go',
+    'frontend/src/assignments/Pages.tsx',
+    'frontend/src/components/WorkspaceOverview.tsx',
+    'frontend/src/learning/Assistant.tsx',
+    'frontend/src/learning/Feedback.tsx',
+    'frontend/src/learning/workspace.ts',
+    'frontend/src/pages/App.tsx',
+    'scripts/verify-assistant-local.mjs',
+  ])
+  for(const [path,row] of Object.entries(bindings.inputs)){
+    assert.deepEqual(readBeforeLearningInsights(path),readFileSync(row.snapshot))
+    for(const target of [path,row.snapshot]){
+      const altered=p=>p===target?Buffer.concat([readFileSync(p),Buffer.from('\nchanged')]):readFileSync(p)
+      assert.throws(()=>readBeforeLearningInsights(path,altered),/Changed .* (candidate|snapshot)/)
+    }
+  }
+})
 
 test('Material selection preserves each prior input while rejecting changed live and archived bytes',()=>{
  const rows=JSON.parse(readFileSync('reports/changes/assistant-material-selection-review-20261204/historical-current-bindings.json')).inputs

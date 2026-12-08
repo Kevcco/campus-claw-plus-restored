@@ -437,6 +437,7 @@ VALUES(?,?,?,1,0,0,?,?)`, source.id, source.id, source.id, len([]rune(source.bod
 	t.Run("explicit sources ownership excerpts and model inputs", func(t *testing.T) { testSelectedSources(t, repo, auth) })
 	t.Run("OWR retired APIs reject without mutation or model dispatch", func(t *testing.T) { testRetiredWorkspaces(t, repo) })
 	t.Run("RR private questions immutable answers and versioned evidence", func(t *testing.T) { testReviewRechecks(t, repo) })
+	t.Run("learning insights current items and private help", func(t *testing.T) { testLearningInsights(t, repo) })
 }
 
 func TestAssistantCrashFixture(t *testing.T) {

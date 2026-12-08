@@ -10,7 +10,12 @@ export function loadSystemSecurity(read = path => readFileSync(path)) {
  const patch=JSON.parse(read('docs/contracts/frontend-system-security-20261202.json'))
  assert.equal(patch.source_before,'libcrypto3=3.5.9-r2 libssl3=3.5.9-r2')
  assert.equal(patch.source_after,'libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32')
- const current=read('frontend/Dockerfile').toString('utf8')
+ const xz=JSON.parse(read('docs/contracts/frontend-xz-maintenance-20261208.json'))
+ const live=read('frontend/Dockerfile').toString('utf8')
+ assert.equal(sha(live),xz.source_after_sha256)
+ assert.equal(live.split(' xz-libs=5.8.5-r0').length,2)
+ const current=live.replace(' xz-libs=5.8.5-r0','')
+ assert.equal(sha(current),xz.source_before_sha256)
  assert.equal(sha(current),patch.source_after_sha256)
  assert.equal(current.split(patch.source_after).length,2)
  const before=current.replace(patch.source_after,patch.source_before)
@@ -102,13 +107,24 @@ export function loadFrontendMaintenance(read = path => readFileSync(path)) {
   return profile
 }
 
-export function validateFrontendInventory(report) {
+export function validateFrontendInventory(report, { historical = false } = {}) {
   loadFrontendMaintenance()
   const profile = loadCurrentFrontendSecurity()
   const identities = report.Results.flatMap(result => (result.Packages ?? []).map(pkg => [result.Class ?? null, result.Type ?? null,
     pkg.Name, pkg.Version ?? null, pkg.Release ?? null, pkg.Epoch ?? null, pkg.Arch ?? null]))
     .sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : JSON.stringify(a) > JSON.stringify(b) ? 1 : 0)
   const system=loadSystemSecurity()
+  if (!historical) {
+    const xz=JSON.parse(readFileSync('docs/contracts/frontend-xz-maintenance-20261208.json'))
+    assert.equal(xz.before,'5.8.4-r0')
+    assert.equal(xz.after,'5.8.5-r0')
+    assert.equal(xz.inventory_count,71)
+    assert.equal(identities.length,xz.inventory_count)
+    assert.equal(sha(JSON.stringify(identities)),xz.inventory_sha256,'Exact xz maintenance inventory required')
+    const xzPackage=identities.find(row=>row[2]==='xz-libs')
+    assert.equal(xzPackage?.[3],xz.after)
+    xzPackage[3]=xz.before
+  }
   assert.equal(identities.length,system.inventory_count)
   assert.equal(sha(JSON.stringify(identities)),system.inventory_sha256,'Exact patched system inventory required')
   for(const c of system.allowed_changes){const i=identities.findIndex(row=>JSON.stringify(row)===JSON.stringify(c.after));assert.ok(i>=0);identities[i]=c.before}

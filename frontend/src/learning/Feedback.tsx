@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { AssignmentLabels } from './AssignmentLabels'
 import type { FormEvent } from 'react'
 import { AuthError } from '../auth/client'
 import type { Principal } from '../auth/client'
@@ -67,7 +68,7 @@ export function RubricPanel({ client, assignment }: { client: LearningClient; as
   function edit(index: number, field: 'label' | 'points', text: string) {
     setRows(current => current.map((row, i) => i === index ? { ...row, [field]: text } : row))
   }
-  return <section className="section learning-section rubric-section">
+  return <><section className="section learning-section rubric-section">
     <header className="rubric-heading"><h2>评分标准</h2>{loaded && <span className={saved ? 'rubric-state saved' : 'rubric-state'}>{saved ? '已保存' : '未设置'}</span>}</header>
     {reading && <p role="status">正在读取评分标准…</p>}
     {!reading && !loaded && <><p role="alert">{error || '评分标准读取失败。'}</p><button type="button" onClick={()=>void read(lifetime.current.signal)}>重新读取评分标准</button></>}
@@ -99,7 +100,7 @@ export function RubricPanel({ client, assignment }: { client: LearningClient; as
     {loaded && error && <p className="learning-error" role="alert">{error}</p>}
     {loaded && conflict && <button type="button" onClick={async()=>{await read(lifetime.current.signal);if(!lifetime.current.signal.aborted)setConflict(false)}}>重新读取当前标准</button>}
     {loaded&&saved&&<VisualMode client={client} assignment={assignment.id}/>}
-  </section>
+  </section><AssignmentLabels client={client.workspace.assignmentLabels} id={assignment.id} latest={saved?.rubric_version}/></>
 }
 
 export function FeedbackPanel({ client, submission, principal, canReview }: {

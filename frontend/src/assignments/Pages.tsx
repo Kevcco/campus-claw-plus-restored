@@ -1,4 +1,7 @@
 import { roleCopy } from '../components/role-copy'
+import { SubjectField } from '../learning/AssignmentLabels'
+import { validLearningLabel } from '../learning/assignment-labels'
+import type { AssignmentLabelsClient } from '../learning/assignment-labels'
 import { classroomTime } from '../components/time'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -59,7 +62,8 @@ export function AssignmentList({ client, principal, className }: { client: Assig
       <Pager data={result.data} busy={result.busy} change={setPage} /></>}
   </div>
 }
-export function AssignmentCreate({ client, principal, className }: { client: AssignmentClient; principal: Principal; className?: string }) {
+export function AssignmentCreate({ client, principal, className, labels }: { client: AssignmentClient; principal: Principal; className?: string; labels?: AssignmentLabelsClient }) {
+  const [subject,setSubject]=useState(''),[created,setCreated]=useState('')
   const [title, setTitle] = useState(''), [description, setDescription] = useState(''), [deadline, setDeadline] = useState('')
   const [error, setError] = useState<AuthError>(), [busy, setBusy] = useState(false), [uncertain, setUncertain] = useState(false)
   const [touched, setTouched] = useState<Record<string, boolean>>({})
@@ -71,18 +75,32 @@ export function AssignmentCreate({ client, principal, className }: { client: Ass
     e.preventDefault()
     if (lock.current || wait || uncertain || principal.role !== 'teacher') return
     const signal = lifetime.current.signal
+    if (labels && !validLearningLabel(subject.trim(),40)) {setError(new AuthError(400,'请输入 40 个字符以内的学科名称，留空表示待归类。'));return}
     setTouched({ title: true, description: true, deadline: true })
     let body
     try { body = validateCreate({ title, description, deadline: deadline ? new Date(deadline).toISOString() : '' }) }
     catch (e) { setError(new AuthError(400, e instanceof Error ? e.message : '请选择有效的截止时间。')); return }
     lock.current = true; setBusy(true); setError(undefined)
-    try { const a = await client.create(body, signal); if (!signal.aborted) navigate('/app/assignments/' + a.id) }
-    catch (e) { if (!signal.aborted) { const err = failure(e); setError(err); setUncertain([0, 401, 503, 504].includes(err.status)) } }
+    let id = created
+    try {
+      if (!id) {
+        id=(await client.create(body,signal)).id
+        if (signal.aborted) return
+        setCreated(id)
+      }
+      if(labels && subject.trim()) await labels.setSubject(id,'',subject.trim(),signal)
+      if(!signal.aborted) navigate('/app/assignments/'+id)
+    } catch (e) {
+      if(!signal.aborted) { const err=failure(e);setError(err);setUncertain(!id && [0,401,503,504].includes(err.status)) }
+    }
     finally { lock.current = false; if (!signal.aborted) setBusy(false) }
   }
   if (principal.role !== 'teacher') return <><h1>当前不可操作</h1><p>只有本班教师可以布置作业。</p><Link to="/app/assignments">返回{roleCopy(principal.role).assignments}</Link></>
+  if(created) return <section className="section"><h1>作业已创建</h1><p role="status">{busy?'正在保存学科…':'学科标注尚未确认。'}</p>
+    <ErrorSummary id="assignment-subject-error" error={error} wait={wait}/><form onSubmit={submit}><button disabled={busy||wait>0}>重试保存学科</button></form><Link to={'/app/assignments/'+created}>打开已创建的作业</Link></section>
   return <div className="assignment-page"><Link to="/app/assignments">返回{roleCopy(principal.role).assignments}</Link><h1>布置作业</h1><p className="muted">发布给{className || '当前班级'}。</p>
     <form className="panel assignment-form" noValidate onSubmit={submit} aria-busy={busy}>
+      {labels && <SubjectField value={subject} change={setSubject} disabled={busy||uncertain}/>}
       <label htmlFor="assignment-title">标题（必填）</label><input id="assignment-title" required value={title} disabled={busy || uncertain} onChange={e => setTitle(e.target.value)} onBlur={() => setTouched(t => ({ ...t, title: true }))} aria-invalid={!!titleError} aria-describedby="title-help title-error" /><p id="title-help" className="help muted">1–200 个字符。</p><p id="title-error" className="error-message">{titleError}</p>
       <label htmlFor="assignment-description">作业说明（必填）</label><textarea id="assignment-description" rows={8} required value={description} disabled={busy || uncertain} onChange={e => setDescription(e.target.value)} onBlur={() => setTouched(t => ({ ...t, description: true }))} aria-invalid={!!descriptionError} aria-describedby="description-help description-error" /><p id="description-help" className="help muted">1–20000 个字符，请说明题目和提交要求。</p><p id="description-error" className="error-message">{descriptionError}</p>
       <label htmlFor="assignment-deadline">截止时间（必填）</label><input id="assignment-deadline" type="datetime-local" required value={deadline} disabled={busy || uncertain} onChange={e => setDeadline(e.target.value)} onBlur={() => setTouched(t => ({ ...t, deadline: true }))} aria-invalid={!!deadlineError} aria-describedby="deadline-help deadline-error" /><p id="deadline-help" className="help muted">按本地时区 {Intl.DateTimeFormat().resolvedOptions().timeZone} 填写。{deadline && Number.isFinite(Date.parse(deadline)) ? '截止 ' + localTime(new Date(deadline).toISOString()) : ''}</p><p id="deadline-error" className="error-message">{deadlineError}</p>
@@ -234,6 +252,8 @@ export function SubmissionView({ client, principal, id, learning }: { client: As
     {result.data && <>{teacher&&learning&&<ReviewNavigation client={learning} assignment={result.data.assignment_id} current={id}/>}<p role="status">答案已受理</p><dl className="submission-meta"><div><dt>提交编号</dt><dd>{result.data.id}</dd></div><div><dt>学生编号</dt><dd>{result.data.student_id}</dd></div><div><dt>提交时间</dt><dd>{localTime(result.data.created_at)}</dd></div></dl>
       <Link to={'/app/assignments/' + result.data.assignment_id}>返回所属作业与提交记录</Link><nav className="review-mobile-tabs" aria-label={teacher ? '批阅面板' : '作答与反馈'}><button aria-pressed={panel==='original'} onClick={()=>setPanel('original')}>原件与答案</button><button aria-pressed={panel==='feedback'} onClick={()=>setPanel('feedback')}>{teacher ? '批改与复核' : '成绩与反馈'}</button></nav><div className="assignment-detail-grid submission-detail-grid" data-active-panel={panel}><section className="panel"><h2>{teacher ? '学生作答' : '我的作答'}</h2><p className="muted">以下包含提交文字与附件识别文字，请以原文件为准。</p><div className="assignment-body submission-answer">{result.data.answer}</div><SubmittedFiles client={client} id={result.data.id}/></section><div className="assignment-work">
       <TaskStatus key={result.data.id} client={client} principal={principal} submission={result.data} />
+      {learning && teacher && owner.data?.teacher_id === principal.user_id &&
+        <Link to={'/app/assignments/' + result.data.assignment_id}>标注本作业的学科与评分项知识点</Link>}
       {learning && <FeedbackPanel key={id} client={learning} principal={principal} submission={id}
         canReview={teacher ? owner.data?.teacher_id === principal.user_id : undefined} />}</div></div></>}
   </div>

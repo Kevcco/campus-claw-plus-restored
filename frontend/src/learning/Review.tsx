@@ -12,6 +12,8 @@ import type { JourneyPage, ProgressRecord, ReviewRecord } from './journeys'
 import { CorrectionForm } from './Feedback'
 import {RecheckPanel} from './RecheckPanel'
 import './journeys.css'
+import { InsightsPage, useLocationQuery } from './InsightsPage'
+import { currentMistake, helpURL } from './insights'
 
 const points=(n:number)=>(n/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
 const date=classroomTime
@@ -20,7 +22,14 @@ function selection(q:URLSearchParams){
  const submission=q.get('submission'),criterion=q.get('criterion'),publication=q.get('publication')
  return validId(submission)&&validId(criterion)&&publication&&/^[1-9]\d{0,14}$/.test(publication)&&Number(publication)>=2?{submission,criterion,publication:Number(publication)}:undefined
 }
-export function ReviewPage({client,assignments,principal}:{client:LearningClient;assignments:AssignmentClient;principal:Principal}){
+type ReviewProps={client:LearningClient;assignments:AssignmentClient;principal:Principal}
+export function ReviewPage(props:ReviewProps){
+ const search=useLocationQuery(),view=new URLSearchParams(search).get('view')
+ if(props.principal.role==='student'&&(view==='notebook'||view==='insights'))return <InsightsPage client={props.client} principal={props.principal} search={search} view={view}
+   renderDetail={(v,url)=><ReviewDetail key={v.submission+':'+v.publication+':'+v.criterion} client={props.client} selection={v} returnURL={url}/>}/>
+ return <ReviewRecords {...props}/>
+}
+function ReviewRecords({client,assignments,principal}:ReviewProps){
  const [search,setSearch]=useState(location.search),[revision,reload]=useState(0)
  const [data,setData]=useState<JourneyPage<ReviewRecord|ProgressRecord>>(),[error,setError]=useState('')
  const [options,setOptions]=useState<Assignment[]>([]),[optionPage,setOptionPage]=useState(1),[more,setMore]=useState(false),[optionError,setOptionError]=useState('')
@@ -49,6 +58,7 @@ export function ReviewPage({client,assignments,principal}:{client:LearningClient
  const localDay=(v:string|null,end=false)=>v&&Number.isFinite(Date.parse(v))?new Date(Date.parse(v)+8*3600000-(end?86400000:0)).toISOString().slice(0,10):''
  return <div className="review-workspace">
   <header className="journey-heading"><div><h1>我的复习</h1><p>把老师的反馈变成下一次进步。从一个失分项开始。</p></div><button onClick={()=>reload(v=>v+1)}>刷新记录</button></header>
+  <nav className="insight-links" aria-label="查看学习记录"><Link to="/app/review?view=notebook">错题本</Link><Link to="/app/review?view=insights">学情分析与学科概览</Link></nav>
   <nav className="journey-tabs" aria-label="复习内容"><button aria-pressed={!progress} onClick={()=>{const next=new URLSearchParams(base);next.delete('view');next.delete('page');navigate('/app/review?'+next)}}>失分项与订正</button><button aria-pressed={progress} onClick={()=>{const next=new URLSearchParams(base);next.set('view','grades');next.delete('page');next.delete('state');navigate('/app/review?'+next)}}>成绩记录</button></nav>
   <form key={search} className="review-filters" onSubmit={filter}>
    <label>作业<select name="assignment_id" defaultValue={q.get('assignment_id')??''}><option value="">全部作业</option>{q.get('assignment_id')&&!options.some(a=>a.id===q.get('assignment_id'))&&<option value={q.get('assignment_id')!}>作业 {q.get('assignment_id')}</option>}{options.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label>
@@ -72,9 +82,9 @@ export function ReviewPage({client,assignments,principal}:{client:LearningClient
 }
 function ReviewDetail({client,selection:v,returnURL}:{client:LearningClient;selection:{submission:string;publication:number;criterion:string};returnURL:string}){
  const [publication,setPublication]=useState<Publication>(),[error,setError]=useState('')
- useEffect(()=>{const c=new AbortController();void client.grade(v.submission,c.signal).then(g=>{if(c.signal.aborted)return;if(!g.published||g.published.review.version!==v.publication||!g.published.review.items.some(i=>i.criterion_id===v.criterion&&i.score<i.max_score))throw new Error('changed');setPublication(g.published)}).catch(e=>{if(!c.signal.aborted)setError(e instanceof AuthError?e.message:'这份反馈已经更新，请返回列表并刷新记录。')});return()=>c.abort()},[client,v.submission,v.publication,v.criterion])
+ useEffect(()=>{const c=new AbortController();void client.grade(v.submission,c.signal).then(g=>{if(c.signal.aborted)return;const current=currentMistake(g,v);if(!current)throw new Error('changed');setPublication(current)}).catch(e=>{if(!c.signal.aborted)setError(e instanceof AuthError?e.message:'这份反馈已经更新，请返回列表并刷新记录。')});return()=>c.abort()},[client,v.submission,v.publication,v.criterion])
  return <section className="review-detail" aria-label="订正详情"><header><h2>理解这次失分</h2><Link to={returnURL}>返回列表</Link></header><Link to={'/app/submissions/'+v.submission}>查看完整答案、附件和反馈</Link>
-  {error?<p role="alert">{error}</p>:publication?<><p className="review-comment">教师反馈：{publication.review.reason}</p><CorrectionForm client={client} submission={v.submission} publication={v.publication} criterion={v.criterion}/></>:<p role="status">正在核对当前反馈…</p>}
+  {error?<p role="alert">{error}</p>:publication?<><p className="review-comment">教师反馈：{publication.review.reason}</p><Link to={helpURL(v)}>我卡住了</Link><CorrectionForm client={client} submission={v.submission} publication={v.publication} criterion={v.criterion}/></>:<p role="status">正在核对当前反馈…</p>}
   <RecheckPanel key={v.submission+':'+v.publication+':'+v.criterion} client={client.workspace.rechecks} submission={v.submission} publication={v.publication} criterion={v.criterion} sourceValid={!!publication&&!error}/>
  </section>
 }

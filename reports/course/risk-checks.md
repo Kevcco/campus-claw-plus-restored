@@ -16,19 +16,13 @@ python scripts/campus.py check
 
 新增 `backend/internal/integration/risk_load_test.go` 的 `TestRiskBoundedHTTPSLoad`，按25、50、100、200并发逐档执行，每档预热2秒、计量15秒，包含正常读取、跨班拒绝及幂等重放，另对首次提交做同步竞争。每档同时检查内容、错误数、延迟和四表计数。完整数字与内存上限见 [load-results.md](load-results.md)。
 
-## 并发
+## 三份独立验收记录
 
-文件：`backend/internal/integration/assignment_business_test.go`，`AT-SC06-concurrent-same-key-and-canonical-json`。
-
-同时发起 20 个请求，使用同一幂等键，并覆盖语义相同而表示不同的 JSON。断言每个请求均为 HTTP 202，返回的任务/提交回执一致；由 `atCounts` 计数的 `submissions`、`tasks`、`task_outbox`、`submission_idempotency` 四张表各增加一行。再次重放回执和数据保持不变。因此“20 次请求成功”必须连同“一份业务写入”一起判断，不能只看没有报错。
-
-## 事务
-
-同文件 `TestATBusinessWritePointRollbackAndControlledDeadline`，逐个在第 1–4 个写入点制造错误，断言 HTTP 503，所有被计数表回到原计数；移除故障后使用同一幂等键可以成功。另有截止时间冲突与受控数据库超时反例。此处验证的是多表提交原子性，不声称覆盖所有可能的操作系统掉电情况。
-
-## 权限
-
-同文件 `AT-SC03-resource-chain-and-own-only-pages`：本人学生、授权教师可以读取；同班其他学生、外班学生与外班教师访问相同提交/任务均为 404。将随机 `request_id` 归一后，比较越权与不存在资源的错误体，要求一致，避免泄漏资源是否存在。同班其他学生的列表总数为 0；教师操作学生专属取消接口返回 403。这里的 403 是角色操作拒绝，私有资源不可见使用 404，两者不能混写成所有拒绝都返回同一码。
+| 风险 | 核查问题 | 验收记录 |
+| --- | --- | --- |
+| 并发 | 同键并发重放能否只生成一份提交及任务？ | [同键并发与分档负载](../risk-concurrency.md) |
+| 事务 | 在四个写入点中断后，能否完整回滚并以原键重试？ | [写入故障与回滚](../risk-transaction.md) |
+| 权限 | 同班他人和外班师生能否通过私有资源或列表看到提交？ | [角色与资源范围](../risk-authz.md) |
 
 ## 真实结果与证据范围
 

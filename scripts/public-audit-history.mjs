@@ -15,9 +15,26 @@ inputs['backend/internal/migrations/assignments.go'] = {
   after_sha256: '59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2',
 }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+const insightsCandidates = JSON.parse(readFileSync('reports/changes/learning-insights-20261204/historical-current-bindings.json')).inputs
+export function readBeforeLearningInsights(path, read = readFileSync) {
+  const current = read(path)
+  if (path === 'package.json') {
+    // Reconstruct the exact pre-maintenance manifest for historical audits.
+    assert.equal(digest(current), '675119b4f5c2dea1eeb98ea1d862c9bd3a37ce7258997c7b99d8a57cded0a1df', 'Changed classroom candidate: ' + path)
+    const previous = Buffer.from(current.toString('utf8').replace('"cross-spawn": "7.1.1"', '"cross-spawn": "7.1.0"'))
+    assert.equal(digest(previous), materialSelectionCandidates[path].current_sha256, 'Changed pre-maintenance manifest: ' + path)
+    return previous
+  }
+  const entry = insightsCandidates[path]
+  if (!entry) return current
+  assert.equal(digest(current), entry.current_sha256, (entry.current_error ?? 'Changed learning insights candidate: ')+path)
+  const previous = read(entry.snapshot)
+  assert.equal(digest(previous), entry.previous_sha256, (entry.snapshot_error ?? 'Changed pre-learning-insights snapshot: ')+path)
+  return previous
+}
 const materialSelectionCandidates = JSON.parse(readFileSync('reports/changes/assistant-material-selection-review-20261204/historical-current-bindings.json')).inputs
 export function readBeforeMaterialSelection(path, read = readFileSync) {
-  const current = read(path), entry = materialSelectionCandidates[path]
+  const current = readBeforeLearningInsights(path, read), entry = materialSelectionCandidates[path]
   if (!entry) return current
   assert.equal(digest(current), entry.current_sha256, 'Changed classroom candidate: '+path)
   const before = read(entry.snapshot)

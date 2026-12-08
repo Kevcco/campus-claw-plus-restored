@@ -66,8 +66,13 @@ test('DO-SC-13 exact two signed curl RPM increment preserves all six previous pa
 test('PMC frontend OpenSSL patch preserves all 71 identities and rejects rollback or unrelated drift',()=>{
  loadOpenSSLSecurity()
  const rows=JSON.parse(readFileSync('docs/contracts/frontend-system-inventory-20261202.json'))
+ const original=structuredClone(rows)
+ rows.find(row=>row[2]==='xz-libs')[3]='5.8.5-r0'
  const report=xs=>({Results:[{Class:'os-pkgs',Type:'alpine',Packages:xs.map(r=>({Name:r[2],Version:r[3],Release:r[4],Epoch:r[5],Arch:r[6]}))}]})
  validateFrontendInventory(report(rows))
+ assert.throws(()=>validateFrontendInventory(report(original)))
+ validateFrontendInventory(report(original),{historical:true})
+ assert.throws(()=>validateFrontendInventory(report(rows),{historical:true}))
  for(const mutate of [r=>r.pop(),r=>r.push(r[0]),r=>r.find(x=>x[2]==='libssl3')[3]='3.5.9-r0',r=>r.find(x=>x[2]==='zlib')[3]='other']){
   const bad=structuredClone(rows);mutate(bad);assert.throws(()=>validateFrontendInventory(report(bad)))
  }
