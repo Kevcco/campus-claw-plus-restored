@@ -1,28 +1,30 @@
-# 项目报告 · CampusClawPlus · 第【待补】组
+# 小组项目报告 · CampusClawPlus
 
-- 成员与分工：张文豪，本机实现与集成（`backend/`、`frontend/`、`scripts/`；授权分工见 `docs/standards/collaboration.md`）。其他成员及实际分工待补。
-- 仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。历史开发记录中的旧仓库链接保留。
-- 演示视频下载地址：**待补百度网盘或北大网盘链接**。
-- 使用工具：Codex 桌面端；本轮代理基于 GPT-6。支撑记录：`reports/course/`、`reports/changes/`。日期：2026-12-03。
+- 仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。报告中的测试结果按运行日期标注，提交版本的检查结果可在对应 PR 的 Checks 中核对。
+- 演示视频：[12月8日.mp4（百度网盘）](https://pan.baidu.com/s/1vUheZGYGDmRvajFed830hA?pwd=8888)，提取码 **8888**。
+- 工具与日期：Codex 桌面端，2026年12月8日。验证材料见 `reports/course/` 和 `reports/changes/`。
+
+| 成员 | 承担角色 | 具体职责与主要交付物 |
+| --- | --- | --- |
+| 张文豪 | 制定规约 | 梳理师生场景、权限与验收标准。资料上传和检索的规约明确了功能边界及失败处理。[规约起草与评审分工](reports/changes/04/spec-review-2026-11-10.md) |
+| 陈云龙 | 开发系统 | 按规约衔接服务、数据库和前端。资料服务覆盖上传、检索、原文回查和班级隔离。[资料后端实现与联验](reports/changes/04/backend/implementation.md) |
+| 葛军靖 | 项目验收 | 复核规约与实现、验证失败路径并跟踪修复。公共契约终审记录保留审查账号、提交版本与复查结论。[终审记录](reports/changes/00/ge-final-review-2026-11-05.md) |
 
 ## 1 功能
 
-CampusClawPlus 供教师和学生使用：学生交作业，AI 给出批改建议，教师核对后发布成绩，学生查看反馈、订正和复测；答疑时可以查找本班资料并回看原文。
+CampusClawPlus 帮助高中师生连起答疑、作业和复习。学生提问时可选用班级资料、个人笔记和学习技能，助手支持提示词配置、技能导入和 MCP 工具。教师核对 AI 建议并发布反馈后，学生可从错题查看原作答、提交订正，再按学科回顾薄弱点。[资料选择](openspec/changes/add-assistant-material-selection/proposal.md) · [助手功能](reports/course/code-guide.md) · [错题与学情](openspec/changes/add-mistake-notebook-and-subject-analytics/proposal.md)
 
 ## 2 用 AI 写了什么，怎么检查
 
-代码和规约由 AI 编写，全组历史产出的归属还需成员最后核对。代码、规约之外的产出如下。
+项目使用 Codex 辅助编写代码、规约、测试和文档。成员按上述分工组织需求、检查结果与验收；具体执行以提交和回执为准。其他产出如下。
 
 | 产出 | 内容及位置 |
 | --- | --- |
-| 工作规则 | `AGENTS.md`、`.agents/skills/`：修改范围、测试要求、部署和资源限制 |
-| 检查用例 | `backend/internal/integration/`、`frontend/tests/`：正常请求、重复提交、非法输入、越权和故障注入 |
-| 审核与三查记录 | `reports/course/review-records.md`、`risk-checks.md`：查什么、判据、发现的问题和结果；原始交付记录在 `reports/changes/` |
-| 压测工具与结果 | `scripts/campus.py check`、`scripts/verify_risk.py`；`reports/course/risk-results.json`、`load-results.md` |
-| 检查命令编排 | `package.json`、`scripts/gate.mjs`：自动运行检查、扫描和容器验证，失败返回非零退出码 |
-| 使用与交接说明 | `INSTALL.md`、`README.md`、`docs/current-version.md`、`reports/course/code-guide.md`：如何使用、当前限制和代码各部分的用途 |
+| 规则与规约 | `AGENTS.md`、`.agents/skills/`、`openspec/`，约定修改范围、需求、权限与验收场景。 |
+| 用例与证据 | `backend/internal/integration/`、`frontend/tests/`、`reports/changes/`，保留正反例、故障注入、审核记录及实际结果。 |
+| 工具与说明 | `scripts/`、`INSTALL.md`、`reports/course/code-guide.md`，提供检查编排、压测、安装和代码导读。 |
 
-七类检查的文件、命令和断言列在 `reports/course/ai-checklist.md`。无需 Node.js 时用 `python scripts/campus.py check`，与 `verify:risk` 执行同一套检查。
+各类检查的完整命令、断言和证据见[七类核查清单](reports/course/ai-checklist.md)。三项风险检查也可用 `python scripts/campus.py check` 执行。
 
 | 类别 | 检查内容 | 手段 / 命令 |
 | --- | --- | --- |
@@ -36,20 +38,20 @@ CampusClawPlus 供教师和学生使用：学生交作业，AI 给出批改建�
 
 ## 3 审核记录
 
-详细依据见 `reports/course/review-records.md`。前三条由程序诊断或测试发现，最后一条由持有人确认需求，再写入规则和测试。
+以下四份记录分别列出检查手段、对象、通过判据和实际结果，附原始回执或用例。前三份来自程序诊断、联验或脚本扫描，第四份是持有人确认后的规则与回归。[完整汇总](reports/course/review-records.md)
 
-| 手段 | 查了什么 | 判据 | 结果 |
-| --- | --- | --- | --- |
-| 解析器与测试 | 手机 JPEG 上传成功，但视觉处理失败 | 合法主体可读，原件不变，损坏文件拒绝 | 原因是末尾多了24字节；旧镜像新用例失败，修复后四组通过，60份历史派生图相同 |
-| 助手联验与故障注入 | 助手把自己的比例尺错误记为学生薄弱点 | 记忆必须有学生本人原话作依据 | 补充来源检查；错误输出不再产生误记或虚假保存提示，正常困难表述仍可保存 |
-| 漏洞扫描 | 固定镜像中的系统包 | 高危或严重漏洞非零就阻断 | 一轮扫描失败；更新受影响包后，七个扫描对象均为0，失败记录保留 |
-| 持有人确认 | 个人模型失败是否切回平台密钥 | 明确报错；作业批改使用布置教师的配置 | 写入个人配置规约和 `AGENTS.md`，账号归属、失败不回退纳入回归 |
+| 独立记录 | 审核手段 | 问题与结果 |
+| --- | --- | --- |
+| [01 手机 JPEG 批改失败](reports/review-01.md) | 脚本（解析边界用例） | 定位到结束标记后的 24 字节，修复后四组原生测试通过，60 份历史派生图逐字节一致。 |
+| [02 助手误记学生薄弱点](reports/review-02.md) | AI 自审与脚本（联验发现后查代码并注入故障） | 补上学生本人原话校验，故障注入后的错误输出无记忆写入，正向场景仍可保存。 |
+| [03 交付镜像漏洞](reports/review-03.md) | 脚本（门禁镜像扫描） | 扫描失败阻断交付，更新受影响的包后七个交付扫描对象高危和严重项均为 0。 |
+| [04 个人模型配置归属](reports/review-04.md) | 人工确认与脚本回归 | 持有人确认按账号使用模型配置及失败处理规则，结论已进入规约、工程规则与回归。 |
 
 ## 4 高并发、越权和事务检查
 
-仓库根目录执行 **`python scripts/campus.py check`** 即可完成（也支持 `npm run verify:risk`）。脚本先检查本机容量，再创建隔离 MySQL 和测试容器，结束后清理；无需手动启动另一套课堂。越权场景要求同班其他学生、外班师生读不到私有提交；事务场景在四个写入点中断，要求无部分写入，同键重试可成功。两项本轮均通过。
+在仓库根目录执行 **`python scripts/campus.py check`**，可一次复跑三项：同键并发提交只写一份、四个写入点中断后完整回滚、同班其他学生及外班师生访问私有提交均返回 404。三项分别给出了用例、判据与实测结果。[并发记录](reports/risk-concurrency.md) · [事务记录](reports/risk-transaction.md) · [权限记录](reports/risk-authz.md)
 
-压测运行真实 HTTPS、鉴权和 MySQL。每档预热2秒、计量15秒，持续请求各约四分之一为提交读取、任务读取、外班拒绝和同键重放；每档另做一次并发首次提交，检查四张关联表各只增加一行。
+以下为 2026年12月3日独立安装验收数据。测试运行真实 HTTPS、鉴权和 MySQL，每档预热2秒、计量15秒，混合执行提交读取、任务读取、跨班拒绝及同键重放。[原始回执](reports/course/risk-results.json)
 
 <!-- risk-load-table:start -->
 | 并发 | 计量请求数 | 请求/秒 | p95（ms） | p99（ms） | 错误数 |
@@ -61,16 +63,18 @@ CampusClawPlus 供教师和学生使用：学生交作业，AI 给出批改建�
 <!-- risk-load-table:end -->
 
 <!-- risk-load-summary:start -->
-命令总耗时139.824秒（镜像准备好后的运行），计量阶段共36146次请求，错误为0。MySQL与测试容器的内存硬限额分别为1024、1536MiB，采样峰值约291、127MiB；无OOM，结束后原课堂8个运行容器及123个停止容器状态不变。此轮吞吐约564—616请求/秒，不据此推断最大容量。
+运行耗时139.824秒（不含首次镜像准备），计量阶段共36146次请求，错误0。MySQL与测试容器内存硬限额为1024、1536MiB，采样峰值约291、127MiB，无OOM；原有容器状态保持。
 <!-- risk-load-summary:end -->
 
-这是本机小数据集的闭环压测，客户端和服务共用受限容器。200并发指同时发请求的执行单元，不是200个独立账号；未测试模型生成、OCR、文件上传或公网链路，也没有测出系统的最大容量。方法、每档判据与完整结果见 `reports/course/load-results.md`。
+该批次采用本机小数据集与闭环负载，200并发表示200个请求执行单元。模型生成、OCR、上传及公网链路的容量仍需另测。方法与边界见 `reports/course/load-results.md`。
 
 ## 5 门禁与演示
 
-原课堂最近一次完整检查使用 `npm run gate`：check、audit、secret-scan、verify 全部退出0，耗时658.648、13.109、146.922、691.324秒；依据为 `reports/changes/trial-experience-20261203/final-gate.json`，前两轮失败保留。上节三风险数据来自独立安装批次，不能代替整站门禁。自动选择批改方式仍关闭，新正式AI质量评测尚未完成。
+在仓库根目录运行 `npm run gate`。2026年12月8日16:39（北京时间）的本地演示工作区中，`check`、`audit`、`secret-scan`、`verify` 四项退出码均为0，无跳过项。该回执对应当时的本地源码和环境，本报告 PR 的检查结果由 GitHub 对该提交另行生成。[本地回执](reports/course/gate-results-20261208.json) · [CI 工作流](.github/workflows/check.yml)
 
-三分钟录屏按 `reports/course/demo-plan.md`：简短介绍，实际运行命令并快进等待，再展示学生提交、教师核对发布和学生查看反馈。页面入口 `https://localhost:32821/app`，更新后按 Ctrl + F5。视频尚未上传，课堂派第11课尚未提交。
+本仓库 PR #4 的必需检查曾失败。修订并同步主干后，同一 PR 的检查通过，随后合入。可以对照两次运行的提交和结论查验。自动批改选路保持关闭，新一轮正式 AI 质量评测仍待验。[失败运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47252686125) · [通过运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47288703916) · [合入记录](https://github.com/Kevcco/campus-claw-plus-restored/pull/4)
+
+演示视频由成员提供，网盘链接与提取码列于报告开头。课堂派提交尚待完成。当前演示入口为 `https://localhost:34443/app`。录屏与复跑说明见 `reports/course/demo-plan.md`。
 
 ## 6 复盘
 

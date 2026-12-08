@@ -1,33 +1,37 @@
 {
-  "date": "2026-12-03",
-  "scope": "Documentation synchronized with the deployed classroom trial fixes; no new runtime or paid-model evaluation in this documentation pass.",
-  "previous_validation": "reports/changes/trial-experience-20261203/course-validation-before-doc-sync.json",
+  "date": "2026-12-08",
+  "scope": "Course report, its supporting records and two-page PDF.",
   "render": {
     "source": "report.md",
-    "source_sha256": "a5371f9d4b76fbcab1cad38885d1cd15bb74b5ddb5b3d8c9d19b08bf4b09fe77",
+    "source_sha256": "27df80ed91e4a8c5463d1466dac716331267abadaff4b7f73d74690073b6fa07",
     "pages": 2,
     "six_sections_present": true,
     "rendered_images": [
       "output/course-report-preview/page-1.png",
       "output/course-report-preview/page-2.png"
     ],
-    "pdf_sha256": "f60e1b16a2476d5348809de0864db4de7e60de0182bb31a12678538c86585f1d"
+    "pdf_sha256": "daa422705563efef58c74582fda6b2bd5aae7745fd32914e41e72ebcf3118125",
+    "https_links": 29,
+    "relative_links_pinned_to_commit": "d995801a99edfa782de660544b0754cd7f8a85fe"
   },
-  "visual_review": "Both rendered A4 pages inspected; all six sections present, no clipping.",
+  "visual_review": "Both pages reviewed for legibility and clipping.",
+  "local_markdown_links_checked": 74,
   "runtime_evidence": {
-    "gate": "reports/changes/trial-experience-20261203/final-gate.json",
-    "deployment": "reports/changes/trial-experience-20261203/deployment.json",
-    "browser": "reports/changes/trial-experience-20261203/deployed-browser.json"
+    "local_gate": "reports/course/gate-results-20261208.json",
+    "batch_date": "2026-12-08",
+    "exit_code": 0,
+    "scope": "Local demonstration checkout, not the PR build."
   },
   "risk_evidence": {
     "path": "reports/course/risk-results.json",
-    "measured_requests": 36146,
-    "rerun_this_pass": false
+    "batch_date": "2026-12-03"
+  },
+  "video": {
+    "file": "12月8日.mp4",
+    "delivery": "User-provided share URL and extraction code in report.md."
   },
   "remaining": [
-    "group number and verified member contributions",
-    "actual video recording and cloud download link",
-    "course submission",
-    "remote synchronization after owner experience"
+    "Review the final video duration and demonstration content.",
+    "Submit the same report.md to the course platform and deliver the group presentation."
   ]
 }

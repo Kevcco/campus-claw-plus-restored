@@ -4,9 +4,11 @@ Run from the repository root: python -X utf8 reports/course/render-preview.py
 Dependencies: markdown-it-py, playwright, PyMuPDF. No network or model calls.
 The Markdown file remains the authoritative submission artifact.
 """
-from pathlib import Path
 import hashlib
+from html import escape
 import json
+import os
+from pathlib import Path
 import re
 
 import fitz
@@ -20,7 +22,10 @@ RENDER.mkdir(parents=True, exist_ok=True)
 source = (ROOT / "report.md").read_text(encoding="utf-8")
 body = MarkdownIt("commonmark").enable("table").render(source)
 body = body.replace("<h2>3 ", '<h2 class="newpage">3 ')
-html = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+blob_base = "https://github.com/Kevcco/campus-claw-plus-restored/blob/"
+report_ref = os.environ.get("COURSE_REPORT_GIT_REF", "codex/final-course-report-dec08")
+base_tag = f'<base href="{escape(blob_base + report_ref.strip("/") + "/", quote=True)}">'
+html = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">""" + base_tag + """
 <title>CampusClawPlus 项目报告</title><style>
 @page { size: A4; margin: 13mm 14mm 14mm; }
 body { font-family: "Microsoft YaHei", sans-serif; font-size: 10.3pt;
