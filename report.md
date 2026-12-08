@@ -1,14 +1,17 @@
 # 小组项目报告 · CampusClawPlus
 
-- 仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。报告中的测试结果按运行日期标注，提交版本的检查结果可在对应 PR 的 Checks 中核对。
+- 项目：CampusClawPlus——面向高中师生的资料答疑、作业批阅与错题复习系统。
+- 仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。
 - 演示视频：[12月8日.mp4（百度网盘）](https://pan.baidu.com/s/1vUheZGYGDmRvajFed830hA?pwd=8888)，提取码 **8888**。
 - 工具与日期：Codex 桌面端，2026年12月8日。验证材料见 `reports/course/` 和 `reports/changes/`。
 
-| 成员 | 承担角色 | 具体职责与主要交付物 |
+| 成员 | 分工与主要路径 | 提交与记录 |
 | --- | --- | --- |
-| 张文豪 | 制定规约 | 梳理师生场景、权限与验收标准。资料上传和检索的规约明确了功能边界及失败处理。[规约起草与评审分工](reports/changes/04/spec-review-2026-11-10.md) |
-| 陈云龙 | 开发系统 | 按规约衔接服务、数据库和前端。资料服务覆盖上传、检索、原文回查和班级隔离。[资料后端实现与联验](reports/changes/04/backend/implementation.md) |
-| 葛军靖 | 项目验收 | 复核规约与实现、验证失败路径并跟踪修复。公共契约终审记录保留审查账号、提交版本与复查结论。[终审记录](reports/changes/00/ge-final-review-2026-11-05.md) |
+| 张文豪 | 开发身份后端、文档/OCR与检索、学习助手、作业批阅与复习、个人模型；负责规约、前后端接线、界面优化、风险测试及 Docker 交付。`backend/`、`document-parser/`、`scripts/campus.py`。 | [5575b9d](https://github.com/Kevcco/campus-claw-plus-restored/commit/5575b9d) · [规约分工](reports/changes/04/spec-review-2026-11-10.md)、[交付记录](reports/changes/github-delivery-20261203/README.md) |
+| 陈云龙 | 编写身份与作业规约；开发资料上传、检索、原文回查与班级隔离，完成 MySQL/HTTPS 接线及统一检查脚本；负责交付复核、升级修复与 CI 说明。`backend/internal/materials/`、`scripts/gate.mjs`。 | [636f0a4](https://github.com/Kevcco/campus-claw-plus-restored/commit/636f0a4)、[e51a1ba](https://github.com/Kevcco/campus-claw-plus-restored/commit/e51a1ba) · [资料实现](reports/changes/04/backend/implementation.md)、[门禁交付](reports/changes/10/A/README.md) |
+| 葛军靖 | 起草公共契约与交付规约；开发登录和资料页面、个人笔记与资料选择、错题与师生学情；负责验收、失败复查、浏览器布局测试、报告及 CI 修复。`frontend/src/`、`backend/internal/assistant/`、`reports/course/`。 | [2ff02b9](https://github.com/Kevcco/campus-claw-plus-restored/commit/2ff02b9)、[be8be42](https://github.com/Kevcco/campus-claw-plus-restored/commit/be8be42) · [资料页面](reports/changes/06/implementation-2026-11-11.md)、[学情验证](reports/changes/learning-insights-20261204/README.md) |
+
+完整对应关系见[分工核对表](reports/course/contributions.md)。
 
 ## 1 功能
 

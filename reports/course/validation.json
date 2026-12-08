@@ -1,21 +1,22 @@
 {
   "date": "2026-12-08",
-  "scope": "Course report, its supporting records and two-page PDF.",
+  "scope": "Member contribution evidence, report introduction and matching two-page PDF. No business or model tests rerun.",
   "render": {
     "source": "report.md",
-    "source_sha256": "27df80ed91e4a8c5463d1466dac716331267abadaff4b7f73d74690073b6fa07",
+    "source_sha256": "e1dea5ba366b802bce1fb701ed999f34afdc4b04689bdf3ef77480a286938190",
     "pages": 2,
     "six_sections_present": true,
     "rendered_images": [
       "output/course-report-preview/page-1.png",
       "output/course-report-preview/page-2.png"
     ],
-    "pdf_sha256": "daa422705563efef58c74582fda6b2bd5aae7745fd32914e41e72ebcf3118125",
-    "https_links": 29,
-    "relative_links_pinned_to_commit": "d995801a99edfa782de660544b0754cd7f8a85fe"
+    "https_links": 39,
+    "pdf_sha256": "28e27500bfed018c27b3a40d2629ff3ca8399fee3c384e1bae258ddcec36d1cf",
+    "relative_links_ref": "codex/report-contributions-20261208",
+    "links_note": "PDF repository links use codex/report-contributions-20261208, the report delivery branch, so the new contributions document is included in the linked version."
   },
   "visual_review": "Both pages reviewed for legibility and clipping.",
-  "local_markdown_links_checked": 74,
+  "local_markdown_links_checked": 84,
   "runtime_evidence": {
     "local_gate": "reports/course/gate-results-20261208.json",
     "batch_date": "2026-12-08",
@@ -33,5 +34,182 @@
   "remaining": [
     "Review the final video duration and demonstration content.",
     "Submit the same report.md to the course platform and deliver the group presentation."
-  ]
+  ],
+  "local_markdown_link_scope": [
+    "report.md",
+    "reports/course/contributions.md",
+    "reports/course/README.md"
+  ],
+  "contribution_audit": {
+    "baseline": "a271fc3e00f58eaaa927b35fc246abf7a9dbfc78",
+    "commits": [
+      {
+        "commit": "5575b9da203730487cc011c61a713b2a29c864f8",
+        "author": "张文豪",
+        "paths": [
+          "frontend/src/learning/Assistant.tsx",
+          "frontend/src/assignments/Pages.tsx",
+          "backend/internal/teachingskills/grading.go",
+          "openspec/changes/add-personal-model-credentials/",
+          "backend/internal/assistant/personal_models.go",
+          "backend/internal/httpserver/personal_models.go",
+          "scripts/campus.py",
+          "scripts/verify_risk.py",
+          "frontend/src/learning/Review.tsx",
+          "frontend/src/learning/TeachingActivity.tsx"
+        ]
+      },
+      {
+        "commit": "636f0a462c8ddffe11d866044c23ddf2aefbd2f8",
+        "author": "kevco",
+        "paths": [
+          "backend/internal/materials/materials.go",
+          "backend/internal/mysqlstore/materials.go",
+          "backend/internal/httpserver/materials.go"
+        ]
+      },
+      {
+        "commit": "f0fa368c30dd820250c72413d5e0b76396aa60e0",
+        "author": "kevco",
+        "paths": [
+          "scripts/campus.py",
+          "frontend/src/learning/Assistant.tsx",
+          "frontend/src/learning/MaterialPicker.tsx"
+        ]
+      },
+      {
+        "commit": "ab6491f8db796b8d8af271d80e7a8cbda855a2e8",
+        "author": "kevco",
+        "paths": [
+          "report.md"
+        ]
+      },
+      {
+        "commit": "f1052f07416e93237e1a16e0ba7b8d1961f6411a",
+        "author": "gjj",
+        "paths": [
+          "reports/changes/00/ge-final-review-2026-11-05.md"
+        ]
+      },
+      {
+        "commit": "6954d6eb57cb7b0fad761f83773a0443581b306f",
+        "author": "gjj",
+        "paths": [
+          "backend/internal/assistant/personal_materials.go",
+          "frontend/src/learning/MaterialPicker.tsx"
+        ]
+      },
+      {
+        "commit": "be8be4215948872fbbf034e9a763540bb8b8b761",
+        "author": "gjj",
+        "paths": [
+          "backend/internal/assistant/learning_insights.go",
+          "frontend/src/learning/Review.tsx",
+          "frontend/src/learning/InsightsPage.tsx"
+        ]
+      },
+      {
+        "commit": "d995801a99edfa782de660544b0754cd7f8a85fe",
+        "author": "gjj",
+        "paths": [
+          "report.md",
+          "reports/course/"
+        ]
+      },
+      {
+        "commit": "a30cde34250019eae1a91fdfd258d151a031b5e9",
+        "author": "gjj",
+        "paths": [
+          "package.json",
+          "package-lock.json"
+        ]
+      },
+      {
+        "commit": "637986f46e826c04f9e57b8fda8650d5cccc852c",
+        "author": "张文豪",
+        "paths": [
+          "backend/internal/identity/service.go"
+        ]
+      },
+      {
+        "commit": "0857354c17a10e46e25ac4e90ec614a874a83579",
+        "author": "张文豪",
+        "paths": [
+          "backend/internal/assignments/worker.go"
+        ]
+      },
+      {
+        "commit": "36f1d1ed3c46ceab1690f5b1d1e799e1c684dd05",
+        "author": "张文豪",
+        "paths": [
+          "document-parser/core.py"
+        ]
+      },
+      {
+        "commit": "fd61d48f1d36799993a58b05886c1f92c1243f32",
+        "author": "张文豪",
+        "paths": [
+          "reports/changes/04E/ocr-pdf-development/README.md"
+        ]
+      },
+      {
+        "commit": "dcbd60530326444b0ac585238fe25bf7e3490143",
+        "author": "kevco",
+        "paths": [
+          "reports/changes/01/preparation.md"
+        ]
+      },
+      {
+        "commit": "e5806a95ad5cf49fe1e479c9094ebab88ab11363",
+        "author": "kevco",
+        "paths": [
+          "reports/changes/05/spec-review-ready-2026-11-12.md"
+        ]
+      },
+      {
+        "commit": "c87d29eb469716e27fd93b58a85f871b136549a0",
+        "author": "kevco",
+        "paths": [
+          "scripts/identity-compose.mjs",
+          "scripts/verify-identity-wiring.mjs"
+        ]
+      },
+      {
+        "commit": "e51a1ba9c4c68238230462574acf50a889f5f20c",
+        "author": "kevco",
+        "paths": [
+          "scripts/gate.mjs"
+        ]
+      },
+      {
+        "commit": "5797173e27dadfd0156e30f969f801a70e0aa985",
+        "author": "kevco",
+        "paths": [
+          "scripts/verify-service-batches.mjs"
+        ]
+      },
+      {
+        "commit": "93c5431c5422e28f76e7bdbd07967dc0e886b24b",
+        "author": "gjj",
+        "paths": [
+          "reports/changes/00/spec-review-handoff.md"
+        ]
+      },
+      {
+        "commit": "253cdf8c8b9a61f272b7ec8618880e5b0a125bec",
+        "author": "gjj",
+        "paths": [
+          "frontend/src/pages/App.tsx"
+        ]
+      },
+      {
+        "commit": "2ff02b9af75df572dcd389f2d03ba14feff60365",
+        "author": "gjj",
+        "paths": [
+          "frontend/src/materials/Pages.tsx"
+        ]
+      }
+    ],
+    "uncommitted_ai_quality_work_excluded": true
+  }
 }

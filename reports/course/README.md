@@ -6,6 +6,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
+| [contributions.md](contributions.md) | 成员职责、代码路径、代表提交及历史记录的逐项对应 |
 | [ai-checklist.md](ai-checklist.md) | 七类核查问题、方法、命令及证据 |
 | [review-records.md](review-records.md) | 三条机器发现与一条真实需求确认 |
 | [并发](../risk-concurrency.md)、[事务](../risk-transaction.md)、[权限](../risk-authz.md) | 三份独立记录；[共同环境与复跑入口](risk-checks.md) |
