@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-08T08:39:12.256Z",
+  "node": "v24.19.0",
+  "profile": "local",
+  "limits_ms": {
+    "check": 1500000,
+    "audit": 180000,
+    "secret-scan": 300000,
+    "verify": 900000
+  },
+  "exitCode": 0,
+  "results": [
+    {
+      "name": "check",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 985593
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 3769
+    },
+    {
+      "name": "secret-scan",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 83702
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "reason": "passed",
+      "signal": null,
+      "durationMs": 640459
+    }
+  ],
+  "notRun": []
+}
