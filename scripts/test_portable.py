@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import tempfile
 import sys
@@ -53,6 +54,16 @@ class PortableBoundaries(unittest.TestCase):
             self.assertLessEqual(service['cpus'],2)
             self.assertNotIn('privileged',service)
         self.assertEqual(spec['services']['frontend']['ports'],['127.0.0.1:44443:443'])
+        volumes = spec['services']['frontend']['volumes']
+        mounts = {m['target']: Path(m['source']) for m in volumes}
+        nginx = mounts['/etc/nginx/templates/nginx.conf.template'].read_text(encoding='utf-8')
+        defaults = mounts['/etc/nginx/templates/identity-proxy.conf.template'].read_text(encoding='utf-8')
+        self.assertIn('proxy_read_timeout 11s;', defaults)
+        routes = re.findall(r'location ~ (\^[^\s]+) \{\s*proxy_pass [^;]+;\s*proxy_read_timeout (\d+)s;', nginx)
+        for path, wait in [('practice/drafts/2/generate', '65'), ('practice/drafts/2', None),
+                           ('practice/drafts/2/generate/extra', None), ('practice/drafts/0/generate', None)]:
+            actual = next((timeout for pattern, timeout in routes if re.fullmatch(pattern, '/api/v1/learning-workspace/'+path)), None)
+            self.assertEqual(actual, wait, path)
         self.assertEqual(spec['services']['admin']['profiles'],['tools'])
         self.assertEqual(spec['services']['model-gateway']['env_file'],[str(Path('/new install/gateway.env'))])
         self.assertNotIn('classroom-local',json.dumps(spec))
@@ -77,6 +88,8 @@ class PortableBoundaries(unittest.TestCase):
                 old_image = 'sha256:' + 'a'*64
                 new_image = 'sha256:' + 'b'*64
                 prior = {'services': {name: {'image': old_image} for name in names}, 'volumes': {'mysql-data': {}}}
+                frontend_template = '/etc/nginx/templates/nginx.conf.template'
+                prior['services']['frontend']['volumes'] = [campus.bind(campus.ROOT/'deploy/identity/nginx.conf.template', frontend_template)]
                 campus.json_write(path/'compose.json', prior)
                 site = dict(ready=True, installed=True, owner='a'*16, project='campus-portable-'+'a'*16,
                             images=dict.fromkeys(names, old_image), compose_sha256=campus.digest(path/'compose.json'))
@@ -91,6 +104,8 @@ class PortableBoundaries(unittest.TestCase):
                     if label == 'upgrade-assistant-install':
                         self.assertEqual(args[-2:], ['admin', 'assistant-install'])
                         self.assertEqual(current['services']['admin']['image'], new_image)
+                        self.assertEqual(current['services']['frontend']['volumes'],
+                                         [campus.bind(campus.ROOT/'deploy/identity/learning-nginx.conf.template', frontend_template)])
                         if outcome == 'migration failed':
                             raise RuntimeError(outcome)
                     if label == 'upgrade-start' and outcome == 'startup failed':
