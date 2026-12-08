@@ -12,7 +12,7 @@ FROM nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba85
 ADD --checksum=sha256:b7d56295eab909875e724992b53ccc242fa792b40d682f303595f958a97b0224 https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxml2-2.13.9-r5.apk /security-apks/libxml2.apk
 
 FROM nginx@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598
-RUN apk add --no-cache --upgrade libxslt=1.1.43-r4 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32
+RUN apk add --no-cache --upgrade libxslt=1.1.43-r4 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 xz-libs=5.8.5-r0
 RUN --network=none --mount=type=bind,from=security-apks,source=/security-apks,target=/security-apks \
     apk add --no-network --no-cache /security-apks/libxml2.apk \
     && apk --no-network info --exists libxml2=2.13.9-r5

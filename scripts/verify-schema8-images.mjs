@@ -101,7 +101,7 @@ async function main(args){
       const image=r.services[service].image,path=dir+'/'+service+'.json'
       docker('export exact8 '+service+' without scanner socket',['image','save','--output',dir+'/scan-image.tar',image])
       docker('strict HIGH/CRITICAL exact8 '+service,['run','--rm','--name',id+'-scanner','--label','campus.schema8.audit='+id,'--network','none','--mount',`type=bind,source=${dir},target=/reports`,'-v',cache.volume+':/root/.cache/trivy',scanner,'image','--input','/reports/scan-image.tar',...databaseArgs,'--skip-db-update','--cache-backend','memory','--scanners','vuln','--severity','HIGH,CRITICAL','--exit-code','1','--list-all-pkgs','--no-progress','--timeout','3m','--format','json','--output','/reports/'+service+'.json'],{timeout:210000})
-      const raw=readFileSync(path),scan=JSON.parse(raw);validateApplicationScan(scan,service);if(service==='frontend')validateFrontendInventory(scan)
+      const raw=readFileSync(path),scan=JSON.parse(raw);validateApplicationScan(scan,service);if(service==='frontend')validateFrontendInventory(scan,{historical:true})
       r.scans.push({service,image_id:image,raw_file:path,raw_sha256:checksum(raw),HIGH:0,CRITICAL:0})
     }
     copyFileSync(dir+'/scan-image.tar',dir+'/safe8-frontend-image.tar')
