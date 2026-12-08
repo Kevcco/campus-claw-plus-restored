@@ -1,6 +1,6 @@
 # 课程报告支撑记录
 
-日期：2026-12-03。正文为仓库根目录 [report.md](../../report.md)。本目录把已有真实证据整理成课程要求的六节，不重新生成付费模型评测。本次另按要求实现并实跑三风险单命令，方法与数字见 load-results.md。
+2026 年 12 月 8 日更新。仓库根目录的[项目报告](../../report.md)列出小组分工、各项证据和[演示视频](https://pan.baidu.com/s/1vUheZGYGDmRvajFed830hA?pwd=8888)（提取码 8888）。课堂派提交与视频时长、内容由小组确认。
 
 ## 阅读入口
 
@@ -8,13 +8,13 @@
 | --- | --- |
 | [ai-checklist.md](ai-checklist.md) | 七类核查问题、方法、命令及证据 |
 | [review-records.md](review-records.md) | 三条机器发现与一条真实需求确认 |
-| [risk-checks.md](risk-checks.md) | 并发、事务、权限的实际用例与单命令入口 |
+| [并发](../risk-concurrency.md)、[事务](../risk-transaction.md)、[权限](../risk-authz.md) | 三份独立记录；[共同环境与复跑入口](risk-checks.md) |
 | [load-results.md](load-results.md) | 25/50/100/200并发实测、方法、内存保护与限制 |
 | [writing-references.md](writing-references.md) | 本次重写参考的公开课程报告与系统评测 |
 | [code-guide.md](code-guide.md) | 目录、服务、数据流、数据库与修改入口说明 |
 | [demo-plan.md](demo-plan.md) | 三分钟录屏脚本及提交前待办 |
 | [report-preview.pdf](report-preview.pdf) | 同一正文的两页 A4 预览，提交文件仍为根目录 Markdown |
-| [validation.json](validation.json) | 本批文档路径、规约和公开密钥检查结果 |
+| [validation.json](validation.json) | 本批正文和 PDF 的摘要、页数及交付范围 |
 
 ## AI 产出索引
 
@@ -35,6 +35,8 @@
 
 ## 验收来源与时间
 
+- 12 月 8 日本地完整门禁四个阶段均退出 0，适用于当时的本机工作树。[本机回执](gate-results-20261208.json)。PR #4 的[失败运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47252686125)和[修正后通过运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47288703916)保留了先红后绿的记录。报告提交版本的检查结果以其 GitHub Actions 运行为准。
+
 - 本次三风险检查：`python scripts/campus.py check`（兼容 `npm run verify:risk`），最终139.824秒退出0；25/50/100/200并发、越权、事务通过，原容器状态不变。详见 [load-results.md](load-results.md)。
 
 - 原课堂部署对应的完整门禁：[gate-v5](../changes/retire-optional-workspaces-20261202/gate-v5.json)，源文件 1804 个，执行前后未变，四阶段退出 0；北京时间 12 月 3 日完成，目录仍用 12 月 2 日启动批次名。
@@ -46,10 +48,10 @@
 
 ## 提交口径
 
-本机版本在 `d005b5e` 之后有大量未提交变更。报告据本机文件和实际部署撰写；远端仓库不代表当前完整交付。不执行 Git 暂存、提交、推送，也不代替成员确认实际分工、录制视频或在课堂派提交。组号、其他成员、视频地址和全组历史 AI 生成声明待补。
+汇报当天将仓库根目录的 `report.md` 原文提交课堂派。报告中记录了三人的角色与可查证据，视频通过正文开头的网盘链接交付。
 
 不要将 `output/` 整体上传：其中包含私有配置、会话、备份及模型记录。公开证据使用本目录和 `reports/changes/` 已整理的脱敏文件。
 
-排版复现：`python -X utf8 reports/course/render-preview.py`。使用本机 Edge、markdown-it-py、Playwright 与 PyMuPDF，从根目录正文生成预览，不另维护一份改写后的正文。
+在安装了 Edge、markdown-it-py、Playwright 和 PyMuPDF 的 Windows 机器上，运行 `python -X utf8 reports/course/render-preview.py` 可从根目录正文生成预览。PDF 中的仓库链接默认指向报告提交分支。指定其他版本时，将环境变量 `COURSE_REPORT_GIT_REF` 设为包含正文及支撑文件的提交 SHA 或分支名。
 
 独立 Docker 安装入口见 [INSTALL.md](../../INSTALL.md)，无私有配置的源码副本实装、重启和资源清理证据见 [安装验收](../changes/portable-docker-20261203/README.md)。
