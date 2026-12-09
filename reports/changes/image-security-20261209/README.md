@@ -31,3 +31,11 @@ node --test scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.t
 测试客户端与被停服务共用 PID 命名空间，会在 PID1 退出时被容器运行时终止，不能稳定观察服务已发出的响应。按 DI-SC-14/19 改成独立只读客户端容器，仅共享被测服务的无外网网络命名空间；64MiB、0.25 CPU、16 PID、1MiB 临时空间。无宿主端口或业务卷。服务五场景、4/9秒停机检查、18秒客户端总期限和 503/worker_interrupted 断言不变，另显式检查客户端退出 0 及完整响应；双方均按实际创建资源清理。
 
 新增脚本反例覆盖客户端 137、服务 137、错误响应、清理失败，均必须阻断。`node --test scripts/independent-checks.test.mjs scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.test.mjs` 19 项通过；真实五场景和整轮门禁仍待新的 Linux CI，不将注入测试当实际容器结果。
+
+## 完整 CI 第二轮：停机通过，构建目录引用遗漏阻断
+
+运行 48215885641（493b1d0）实测五种停机场景全部通过；active 为 158ms、503/worker_interrupted，客户端与服务正常退出且清理成功。原件摘录见 ci-second-result.json。
+
+该轮整体仍失败：本次补丁生成了新 OCR 上下文，但遗漏 compose.yaml 和 deploy/service-batches.json 的旧路径引用。补齐后在独立工作树按原摘要逐个核验并展开 109 个归档输入，生成当前 Dockerfile 和模型网关上下文；同一检查还发现网关的旧摘要目录引用，已一并同步。这些引用只改构建输入，不启动课堂服务。
+
+实际执行 `node scripts/check-service-batches.mjs` 退出0（当前7默认服务、8课堂服务及历史证据全部校验）；`node --test scripts/independent-checks.test.mjs scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.test.mjs scripts/audited-ocr-image.test.mjs` 20项通过。完整 Linux CI 待第三轮，仍不称镜像扫描或全量已通过。

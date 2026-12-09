@@ -191,7 +191,7 @@ services:
       start_period: 2s
   document-ocr:
     build:
-      context: ./output/ocr-default-runtime/production/context-f322fe18275a-system-20261202
+      context: ./output/ocr-default-runtime/production/context-f322fe18275a-sqlite-20261209
     environment:
       DOCUMENT_OCR_TOKEN: ${DOCUMENT_OCR_TOKEN:?Provide DOCUMENT_OCR_TOKEN}
     networks:
@@ -222,7 +222,7 @@ services:
       start_period: 2s
   model-gateway:
     build:
-      context: output/model-gateway-default-runtime/context-6664c3148353
+      context: output/model-gateway-default-runtime/context-4f5be3787dda
     env_file:
       - ${IDENTITY_STATE_DIR:?Provide IDENTITY_STATE_DIR}/model-gateway.env
     networks:
