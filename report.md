@@ -1,4 +1,4 @@
-# 小组项目报告 · CampusClawPlus
+# 小组项目报告 · CampusClawPlus · 第十一组
 
 - 项目：CampusClawPlus——面向高中师生的资料答疑、作业批阅与错题复习系统。
 - 仓库：[Kevcco/campus-claw-plus-restored](https://github.com/Kevcco/campus-claw-plus-restored)。
@@ -79,7 +79,7 @@ CampusClawPlus 帮助高中师生连起答疑、作业和复习。学生提问�
 
 本仓库 PR #4 的必需检查曾失败。修订并同步主干后，同一 PR 的检查通过，随后合入。可以对照两次运行的提交和结论查验。自动批改选路保持关闭，新一轮正式 AI 质量评测仍待验。[失败运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47252686125) · [通过运行](https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/47288703916) · [合入记录](https://github.com/Kevcco/campus-claw-plus-restored/pull/4)
 
-演示视频由成员提供，网盘链接与提取码列于报告开头。课堂派提交尚待完成。当前演示入口为 `https://localhost:34443/app`。录屏与复跑说明见 `reports/course/demo-plan.md`。
+演示视频由成员提供，网盘链接与提取码列于报告开头。当前演示入口为 `https://localhost:34443/app`。录屏与复跑说明见 `reports/course/demo-plan.md`。
 
 ## 6 复盘
 
