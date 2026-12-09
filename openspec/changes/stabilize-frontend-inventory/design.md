@@ -11,3 +11,7 @@
 ## Risks / Trade-offs
 
 在线包源仍是构建依赖，缺少固定版本时构建失败。其他包发生变化时保持失败并调查。
+
+## Windows build preparation
+
+2026-12-08 实跑确认镜像审计子阶段因重复解析远端基础镜像超过 590 秒。Windows 镜像构建使用既有 `portable_images.local_base` 将 Docker 内已固定摘要的公开基础镜像导出为经过内容 SHA-256 验证的 OCI 缓存。通过原始 FROM 引用对应的 `--build-context` 读取同一摘要，Dockerfile 原字节及完整构建、导出、扫描均保留。缓存仅包含公开基础镜像，不缓存测试结论；缺失时正常拉取固定摘要。Linux 继续使用原构建路径。

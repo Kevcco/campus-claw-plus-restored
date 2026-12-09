@@ -257,4 +257,6 @@ func testLearningInsights(t *testing.T, base assistant.Store) {
 	if first.Total != 24 || last.Total != 24 || len(first.Items) != 20 || len(last.Items) != 4 || last.Items[0].SubmissionID != "9790" || last.Items[0].CriterionID != "5" {
 		t.Fatal("unstable detail pagination", first, last)
 	}
+	t.Run("targeted practice", func(t *testing.T) { testPracticeFlow(t, base, auth) })
+	t.Run("targeted practice HTTP lifecycle", func(t *testing.T) { testPracticeHTTP(t, base, auth) })
 }

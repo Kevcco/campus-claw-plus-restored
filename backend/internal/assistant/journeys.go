@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
 
@@ -228,7 +229,8 @@ func (s Store) journeyTx(ctx context.Context, p identity.Principal, f ReviewFilt
 	}
 	if f.Assignment != "" {
 		var id string
-		err = tx.QueryRowContext(ctx, "SELECT CAST(id AS CHAR) FROM assignments WHERE id=? AND class_id=?", f.Assignment, p.ClassID).Scan(&id)
+		visible, args := assignmentaccess.Scope(p)
+		err = tx.QueryRowContext(ctx, "SELECT CAST(a.id AS CHAR) FROM assignments a WHERE "+visible+" AND a.id=?", append(args, f.Assignment)...).Scan(&id)
 		if err != nil {
 			return fail(readError(err))
 		}

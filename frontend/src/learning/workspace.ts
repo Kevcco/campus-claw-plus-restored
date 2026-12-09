@@ -4,11 +4,13 @@ import type { SessionJSONRequest } from '../auth/client.ts'
 import { object, validId } from '../shared/values.ts'
 import { journeysClient } from './journeys.ts'
 import { insightsClient } from './insights.ts'
+import { practiceClient } from './practice.ts'
 import { rechecksClient } from './rechecks.ts'
 import { parseEvidence } from './evidence.ts'
 import type { AnswerCorrection } from './evidence.ts'
 import { personalMaterialsClient } from '../materials/personal-materials.ts'
 import { assignmentLabelsClient } from './assignment-labels.ts'
+import { subjectCatalogClient } from './subjects.ts'
 
 export type SkillPackage = { id: string; version: number; equipped_version: number; description: string; example: string; output: string; resources: Array<{path:string;text:string}>;required_tools?:string[] }
 export type Preference = { name: string; value: string; enabled: boolean; package?: SkillPackage }
@@ -48,6 +50,7 @@ export function workspaceClient(request: SessionJSONRequest) {
   return {
     personalMaterials: personalMaterialsClient(request),
     assignmentLabels: assignmentLabelsClient(request),
+    subjects: subjectCatalogClient(request),
     rechecks: rechecksClient(request),
     async evidenceReview(conversation:string,turn:string,signal?:AbortSignal){
       if(!validId(conversation)||!validId(turn))throw invalid()
@@ -66,6 +69,7 @@ export function workspaceClient(request: SessionJSONRequest) {
     async modelAction(model:PersonalModel,action:'test'|'enable'|'disable'|'delete',signal:AbortSignal) {return parsePersonalModel(await call('models/'+model.purpose+'/'+action,'POST',signal,{version:model.version,...(action==='test'?{request_id:crypto.randomUUID().replaceAll('-','')}:{})}))},
     journeys: journeysClient(request),
     insights: insightsClient(request),
+    practice: practiceClient(request),
     async connections(signal?:AbortSignal){const v=await call('connections','GET',signal);if(!Array.isArray(v))throw invalid();return v.map(connection)},
     async saveConnection(input:ConnectionInput){return connection(await call('connections','PUT',undefined,input))},
     async testConnection(c:ExternalConnection){return connection(await call('connections/'+c.id+'/test','POST',undefined,{version:c.version}))},

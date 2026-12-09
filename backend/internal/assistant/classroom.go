@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"strings"
 
+	"github.com/zwh9616/campus-claw-plus/backend/internal/assignmentaccess"
 	"github.com/zwh9616/campus-claw-plus/backend/internal/identity"
 )
 
@@ -40,18 +41,20 @@ func (s Store) Overview(ctx context.Context, p identity.Principal) (Overview, er
 		return out, identity.ErrForbidden
 	}
 	teacher := role == "teacher"
-	err = tx.QueryRowContext(ctx, `SELECT
+	visible, scopeArgs := assignmentaccess.Scope(p)
+	args := append(append([]any{}, scopeArgs...), p.ClassID, p.ClassID, p.ClassID, teacher, p.UserID, teacher, p.UserID, teacher, p.ClassID)
+	err = tx.QueryRowContext(ctx, `WITH visible_assignments AS (SELECT a.id,a.deadline FROM assignments a WHERE `+visible+`) SELECT
  (SELECT COUNT(*) FROM materials WHERE class_id=?)+(SELECT COUNT(*) FROM documents WHERE class_id=?),
- (SELECT COUNT(*) FROM assignments WHERE class_id=?),
+ (SELECT COUNT(*) FROM visible_assignments),
  (SELECT COUNT(*) FROM submissions WHERE class_id=? AND (? OR student_id=?)),
- (SELECT COUNT(*) FROM assignments a WHERE a.class_id=? AND a.deadline>UTC_TIMESTAMP() AND (? OR NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id=a.id AND s.student_id=?))),
- (SELECT COUNT(*) FROM class_memberships m JOIN users u ON u.id=m.user_id WHERE ? AND m.class_id=? AND m.active AND u.enabled AND u.role='student')`, p.ClassID, p.ClassID, p.ClassID, p.ClassID, teacher, p.UserID, p.ClassID, teacher, p.UserID, teacher, p.ClassID).Scan(&out.Materials, &out.Assignments, &out.Submissions, &out.Outstanding, &out.Students)
+ (SELECT COUNT(*) FROM visible_assignments a WHERE a.deadline>UTC_TIMESTAMP() AND (? OR NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id=a.id AND s.student_id=?))),
+ (SELECT COUNT(*) FROM class_memberships m JOIN users u ON u.id=m.user_id WHERE ? AND m.class_id=? AND m.active AND u.enabled AND u.role='student')`, args...).Scan(&out.Materials, &out.Assignments, &out.Submissions, &out.Outstanding, &out.Students)
 	if err != nil {
 		return out, err
 	}
 	rows, err := tx.QueryContext(ctx, `SELECT a.id,a.title,DATE_FORMAT(a.deadline,'%Y-%m-%dT%H:%i:%sZ'),
  (SELECT COUNT(*) FROM submissions s WHERE s.assignment_id=a.id AND (? OR s.student_id=?))
- FROM assignments a WHERE a.class_id=? ORDER BY a.created_at DESC,a.id DESC LIMIT 6`, teacher, p.UserID, p.ClassID)
+ FROM assignments a WHERE `+visible+` ORDER BY a.created_at DESC,a.id DESC LIMIT 6`, append([]any{teacher, p.UserID}, scopeArgs...)...)
 	if err != nil {
 		return out, err
 	}

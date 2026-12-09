@@ -40,7 +40,15 @@ try {
   for (const { service, context, dockerfile, args } of inputs) {
     const image = id + '-' + service + ':verification'
     images.push(image)
-    run(`build production ${service}`, ['build', '--tag', image, '--file', dockerfile, ...args, context])
+    let baseContexts = []
+    if (process.platform === 'win32') {
+      const prepared = spawnSync('python', ['-B', 'scripts/pinned_build_contexts.py', dockerfile], {
+        encoding: 'utf8', timeout: 240000, maxBuffer: 1 << 20,
+      })
+      if (prepared.error || prepared.status !== 0) throw new Error('Pinned base preparation failed for ' + service)
+      baseContexts = JSON.parse(prepared.stdout)
+    }
+    run(`build production ${service}`, ['build', '--tag', image, '--file', dockerfile, ...baseContexts, ...args, context])
     const imageId = run(`record immutable ${service} artifact`, ['image', 'inspect', '--format', '{{.Id}}', image]).trim()
     if (!/^sha256:[a-f0-9]{64}$/.test(imageId)) throw new Error('Image digest unavailable')
     if(service==='model-gateway'){

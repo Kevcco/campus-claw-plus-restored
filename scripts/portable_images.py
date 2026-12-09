@@ -5,6 +5,7 @@ Classic Docker archives without OCI blobs fall back to normal registry loading.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -71,5 +72,10 @@ def build_contexts(dockerfile,directory,run,ensure_image):
             name='portable-base-'+str(index)
             text=text.replace('FROM '+image,'FROM '+name)
             # Explicit tag avoids digest-only parsing regressions in Buildx 0.33.
-            flags+=['--build-context',name+'=oci-layout://'+path.resolve().as_posix()+':base']
+            # Buildx treats a Windows drive colon as the OCI tag separator.
+            # The portable builder runs with the repository as its working directory.
+            layout=path.resolve()
+            if os.name=='nt':
+                layout=layout.relative_to(Path(__file__).resolve().parents[1])
+            flags+=['--build-context',name+'=oci-layout://'+layout.as_posix()+':base']
     return text,flags

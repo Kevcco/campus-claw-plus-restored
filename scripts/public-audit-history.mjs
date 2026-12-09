@@ -15,16 +15,35 @@ inputs['backend/internal/migrations/assignments.go'] = {
   after_sha256: '59154fdc47a2bf0991da2fa2dabe348187ef4d638f32a1d86f27c2d86f0faed2',
 }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+const classroomCurrentCandidates = JSON.parse(readFileSync('reports/changes/classroom-subjects-20261208/historical-current-bindings.json')).inputs
+export function readBeforeClassroomUpdates(path, read = readFileSync) {
+  const current = read(path)
+  const entry = classroomCurrentCandidates[path]
+  if (!entry) return current
+  assert.equal(digest(current), entry.current_sha256, entry.current_error + path)
+  const previous = read(entry.snapshot)
+  assert.equal(digest(previous), entry.previous_sha256, 'Changed pre-classroom-updates snapshot: ' + path)
+  if (path === 'package.json') {
+    // The dependency update is the only permitted change to the frozen manifest.
+    assert.equal(digest(current), '675119b4f5c2dea1eeb98ea1d862c9bd3a37ce7258997c7b99d8a57cded0a1df', 'Changed classroom candidate: ' + path)
+    const expected = previous.toString('utf8').replace('"cross-spawn": "7.1.0"', '"cross-spawn": "7.1.1"')
+    assert.equal(current.toString('utf8'), expected, 'Changed pre-maintenance manifest: ' + path)
+  }
+  return previous
+}
+const practiceCandidates = JSON.parse(readFileSync('reports/changes/knowledge-point-practice-20261206/historical-current-bindings.json')).inputs
+export function readBeforeKnowledgePointPractice(path, read = readFileSync) {
+  const current = readBeforeClassroomUpdates(path, read)
+  const entry = practiceCandidates[path]
+  if (!entry) return current
+  assert.equal(digest(current), entry.current_sha256, entry.current_error + path)
+  const previous = read(entry.snapshot)
+  assert.equal(digest(previous), entry.previous_sha256, entry.snapshot_error + path)
+  return previous
+}
 const insightsCandidates = JSON.parse(readFileSync('reports/changes/learning-insights-20261204/historical-current-bindings.json')).inputs
 export function readBeforeLearningInsights(path, read = readFileSync) {
-  const current = read(path)
-  if (path === 'package.json') {
-    // Reconstruct the exact pre-maintenance manifest for historical audits.
-    assert.equal(digest(current), '675119b4f5c2dea1eeb98ea1d862c9bd3a37ce7258997c7b99d8a57cded0a1df', 'Changed classroom candidate: ' + path)
-    const previous = Buffer.from(current.toString('utf8').replace('"cross-spawn": "7.1.1"', '"cross-spawn": "7.1.0"'))
-    assert.equal(digest(previous), materialSelectionCandidates[path].current_sha256, 'Changed pre-maintenance manifest: ' + path)
-    return previous
-  }
+  const current = readBeforeKnowledgePointPractice(path, read)
   const entry = insightsCandidates[path]
   if (!entry) return current
   assert.equal(digest(current), entry.current_sha256, (entry.current_error ?? 'Changed learning insights candidate: ')+path)

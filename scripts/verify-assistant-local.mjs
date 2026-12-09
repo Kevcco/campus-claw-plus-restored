@@ -166,6 +166,7 @@ try {
     assert.equal(images,'1\t1\t0')
     console.log('Unrecognized image original and manual submission binding survived restore')
     const p1Tables = {
+      practice_generation_attempts:['draft_id','request_id','expected_version','attempt_id','state','suggestion'],
       assistant_answer_evidence:['turn_id','sources','source_digest'],
       assistant_answer_corrections:['turn_id','teacher_id','class_id','answer_digest','source_digest','reason','correction','version','state'],
       student_review_rechecks:['id','user_id','class_id','submission_id','publication_version','criterion_id','request_id','question','reference_answer','review_rule','student_answer','evidence','feedback','next_step','state','result','version','generation_attempt','assessment_attempt','answer_request','answer_version','deadline_at','created_at','updated_at'],
@@ -175,6 +176,10 @@ try {
       assistant_personal_materials:['id','user_id','class_id','name','body','upload_digest'],
       learning_assignment_subjects:['assignment_id','class_id','subject'],
       learning_criterion_topics:['assignment_id','class_id','assignment_version','rubric_version','criterion_id','topic'],
+      practice_drafts:['id','teacher_id','class_id','version','body','assignment_id','publish_key'],
+      practice_assignments:['assignment_id','class_id'],
+      practice_recipients:['assignment_id','class_id','student_id'],
+      practice_origins:['assignment_id','class_id','student_id','submission_id','publication_version','criterion_id','rubric_version'],
       teacher_instruction_drafts:['id','user_id','class_id','request_id','request_digest','kind','goal','sources','title','body','exercise','criteria','deadline','version','state','attempt_id','converted','assignment_id','publish_request','publish_version','created_at','updated_at'],
       teacher_instruction_attempts:['id','draft_id','request_id','expected_version','state','deadline_at','created_at'],
       assistant_external_connections:['user_id','class_id','connection_id','version','name','endpoint','credential','auth_mode','state','enabled','catalogue','catalogue_digest','selected_tools'],
@@ -184,7 +189,7 @@ try {
     }
     for (const [table,columns] of Object.entries(p1Tables)) {
       const select='SELECT '+columns.map(c=>'HEX(CAST('+c+' AS BINARY))').join(',')+' FROM '
-      const read=(schema)=>docker(['exec',name,'/bin/sh','-ec','mysql --defaults-extra-file=/run/mysql-tls/assistant-backup.cnf --batch --skip-column-names -e "'+select+schema+'.'+table+' ORDER BY '+columns.slice(0,table==='assistant_agent_steps'?2:3).join(',')+';"'])
+      const read=(schema)=>docker(['exec',name,'/bin/sh','-ec','mysql --defaults-extra-file=/run/mysql-tls/assistant-backup.cnf --batch --skip-column-names -e "'+select+schema+'.'+table+' ORDER BY '+columns.slice(0,table==='practice_origins'?6:table==='assistant_agent_steps'?2:3).join(',')+';"'])
       const source=read('idf_test_0'),target=read('idf_test_1')
       assert.ok(source.length>0,'New P1 restore fixture must contain rows: '+table)
       assert.equal(target,source,'New P1 logical rows changed during restore: '+table)

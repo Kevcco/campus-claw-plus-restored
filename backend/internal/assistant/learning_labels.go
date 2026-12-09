@@ -32,6 +32,10 @@ func validLearningLabel(value string, max int) bool {
 	return value == strings.TrimSpace(value) && value != "待归类" && materials.Text(value, 0, max)
 }
 
+func ValidSubject(value string) bool {
+	return validLearningLabel(value, 40)
+}
+
 // Lock the owning assignment before comparing a prior label, including absent
 // labels. A retry after a lost response succeeds when the desired value matches.
 func (s Store) AssignmentLabels(ctx context.Context, p identity.Principal, assignment, rubric, criterion string, change *LabelChange) (any, error) {

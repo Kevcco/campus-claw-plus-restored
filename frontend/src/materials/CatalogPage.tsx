@@ -17,6 +17,8 @@ import { IndexPanel } from '../semantic/IndexPanel'
 import type { SearchMode, SemanticMode } from '../semantic/contracts'
 import type { PersonalMaterialsClient } from './personal-materials'
 import { PersonalNotes } from './PersonalNotes'
+import { SubjectBrowser } from '../learning/SubjectBrowser'
+import type { SubjectCatalogClient } from '../learning/subjects'
 
 type View =
   | { kind: 'list'; catalog: ReturnType<typeof initialCatalog> }
@@ -27,7 +29,7 @@ const initialView = (): View => ({ kind: 'list', catalog: initialCatalog() })
 const formatSize = (bytes: number) => bytes < 1024 ? bytes + ' B' : (bytes / 1024).toFixed(1) + ' KiB'
 const formatDate = classroomTime
 
-type CatalogProps = { client: CatalogClient; principal: Principal; onOpen: (match?: Match) => void; personal?: PersonalMaterialsClient }
+type CatalogProps = { client: CatalogClient; principal: Principal; onOpen: (match?: Match) => void; personal?: PersonalMaterialsClient; subjects?: SubjectCatalogClient }
 
 export function CatalogPage({ personal, ...props }: CatalogProps) {
   const [mine, setMine] = useState(false)
@@ -44,7 +46,7 @@ export function CatalogPage({ personal, ...props }: CatalogProps) {
   </div>
 }
 
-function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
+function ClassCatalog({ client, principal, onOpen, subjects }: CatalogProps) {
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<SearchMode>('keyword')
   const [view, setView] = useState<View>(initialView)
@@ -62,6 +64,10 @@ function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
     setBusy(true)
     setInvalid(undefined)
     setView(next)
+    if (next.kind === 'list' && subjects) {
+      setBusy(false)
+      return
+    }
     try {
       const updated: View = next.kind === 'list'
         ? { kind: 'list', catalog: await loadCatalog(client, next.catalog, controller.signal, retry) }
@@ -84,7 +90,7 @@ function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
   useEffect(() => {
     void run(initialView(), false, false)
     return () => active.current?.abort()
-  }, [client])
+  }, [client, subjects])
 
   const nextToRefresh = useRef(0)
   useEffect(() => {
@@ -138,6 +144,7 @@ function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
   const rows = view.kind === 'list' ? view.catalog.rows : []
   const matches = view.kind === 'semantic' ? view.items : view.kind === 'search' ? searchRows(view.results) : []
   const empty = !busy && !invalid && !failures.length && !rows.length && !matches.length
+  const grouped = view.kind === 'list' && subjects
 
   return <>
     {teacher && client.semantic && <details className="search-management"><summary><Icon name="settings"/>搜索管理</summary><IndexPanel client={client.semantic} /></details>}
@@ -158,7 +165,7 @@ function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
     {client.semantic && mode !== 'keyword' && <p className="muted">语义与混合检索覆盖已解析资料和已发布的扫描校对内容；TXT 资料请使用关键词检索。</p>}
     <ErrorSummary id="material-list-error" error={invalid} wait={wait} />
     {view.kind === 'semantic' && invalid && <button type="button" onClick={() => { setMode('keyword'); void run({ kind: 'search', query: view.query, results: initialSearch() }) }}>改用关键词搜索</button>}
-    <section className="material-results" aria-busy={busy}>
+    {grouped ? <SubjectBrowser api={grouped} catalog="materials" teacher={teacher} onOpen={() => onOpen()}/> : <section className="material-results" aria-busy={busy}>
       <h2 ref={resultsHeading} tabIndex={-1}>{view.kind === 'semantic' ? (view.mode === 'vector' ? '语义检索结果' : '混合检索结果') : view.kind === 'search' ? '检索结果' : '本班资料'}</h2>
       {busy && !rows.length && !matches.length && <p className="material-state" role="status">{view.kind === 'semantic' ? '正在检索…' : '正在加载资料…'}</p>}
       {rows.length > 0 && <ul className="material-list">{rows.map(row =>
@@ -178,7 +185,7 @@ function ClassCatalog({ client, principal, onOpen }: CatalogProps) {
       {view.kind === 'list' && canLoadMore(view.catalog) && <div className="material-pagination">
         <button type="button" disabled={busy} onClick={() => void run(view, false, false)}>{busy ? '正在加载…' : '加载更多'}</button>
       </div>}
-    </section>
+    </section>}
 
   </>
 }
