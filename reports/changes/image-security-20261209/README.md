@@ -23,3 +23,11 @@ node --test scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.t
 首次 14/15：历史签名计数负例仍寻找 11，新源为 13，替换没有发生，测试正确报 Missing expected exception。已改为针对当前 13 计数破坏，仍断言签名缺失必须失败，没有删除负例。
 
 修正后连同 scripts/audited-ocr-image.test.mjs、scripts/gate.test.mjs 共 31 项通过，退出 0。Windows 无 GNU Make，真实 Make 执行留给 Linux CI；不将该平台局限记为已验证。远端完整 CI、实际合并状态待验，不能称已全量通过。
+
+## 完整 CI 第一轮：进程测试失败，未进入镜像扫描
+
+运行 48214958450（025bd91）在 check 阶段阻断；解析核心、40 份语料、HTTP、健康和子进程取消通过。active 停机场景服务 PID1 在 152ms 正常退出 0、非 OOM，但同容器 docker exec 客户端退出 137。原件摘录见 ci-first-failure.json；audit/secret-scan/verify 未执行。
+
+测试客户端与被停服务共用 PID 命名空间，会在 PID1 退出时被容器运行时终止，不能稳定观察服务已发出的响应。按 DI-SC-14/19 改成独立只读客户端容器，仅共享被测服务的无外网网络命名空间；64MiB、0.25 CPU、16 PID、1MiB 临时空间。无宿主端口或业务卷。服务五场景、4/9秒停机检查、18秒客户端总期限和 503/worker_interrupted 断言不变，另显式检查客户端退出 0 及完整响应；双方均按实际创建资源清理。
+
+新增脚本反例覆盖客户端 137、服务 137、错误响应、清理失败，均必须阻断。`node --test scripts/independent-checks.test.mjs scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.test.mjs` 19 项通过；真实五场景和整轮门禁仍待新的 Linux CI，不将注入测试当实际容器结果。
