@@ -107,3 +107,12 @@ test('DO-SC-13 December image patches reject rollback, trust bypass and unrelate
   assert.throws(()=>path.startsWith('deploy/')?loadZstdSecurity(read):loadPythonSqliteSecurity(read))
  }
 })
+
+test('DO-SC-13 historical projections bind exact new contexts and reject unrelated drift',async()=>{
+ const {readBeforeImageSecurity}=await import('./image-security-20261209.mjs')
+ for(const path of ['compose.yaml','deploy/service-batches.json','deploy/identity/mysql/Dockerfile','model-service/Dockerfile','document-parser/Dockerfile']) {
+   const previous=readBeforeImageSecurity(path)
+   assert.notDeepEqual(previous,readFileSync(path))
+   assert.throws(()=>readBeforeImageSecurity(path,p=>p===path?Buffer.concat([readFileSync(p),Buffer.from('changed')]):readFileSync(p)),/Changed image-security candidate/)
+ }
+})

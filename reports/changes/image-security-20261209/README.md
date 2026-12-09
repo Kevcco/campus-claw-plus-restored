@@ -39,3 +39,9 @@ node --test scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.t
 该轮整体仍失败：本次补丁生成了新 OCR 上下文，但遗漏 compose.yaml 和 deploy/service-batches.json 的旧路径引用。补齐后在独立工作树按原摘要逐个核验并展开 109 个归档输入，生成当前 Dockerfile 和模型网关上下文；同一检查还发现网关的旧摘要目录引用，已一并同步。这些引用只改构建输入，不启动课堂服务。
 
 实际执行 `node scripts/check-service-batches.mjs` 退出0（当前7默认服务、8课堂服务及历史证据全部校验）；`node --test scripts/independent-checks.test.mjs scripts/toolchain-maintenance.test.mjs scripts/ocr-runtime-context.test.mjs scripts/audited-ocr-image.test.mjs` 20项通过。完整 Linux CI 待第三轮，仍不称镜像扫描或全量已通过。
+
+## 完整 CI 第三轮及本地补验
+
+运行 48216613168（0dc7fee）在历史合同校验中拒绝新的 compose.yaml 摘要，原 check 阻断，后续三阶段未执行。这是安全补丁与历史投影未同步的遗漏，不是报告正文问题。新增 image-context-bindings-20261209 合同：只允许两个构建路径替换，并对替换前后完整字节摘要核对；Dockerfile 的历史读取只反向还原已冻结的补丁，旧快照与摘要不改。实际运行入口继续读取当前文件。
+
+补验结果：`npm run check:contracts` 64 项通过；`node --test scripts/semantic-lifecycle.test.mjs scripts/toolchain-maintenance.test.mjs` 29 项通过，覆盖当前/历史漂移拒绝。check:gate、check:service-batches、check:identity-wiring、check:frontend-auth、typecheck、build、check:sample-isolation 全部退出0。本机尝试 check:application-regressions 在 SDK 容器测试处因 Docker Desktop 未运行而停止，没有启动 Docker；不冒称本机完整门禁通过。Linux 完整门禁待后续运行。

@@ -46,3 +46,26 @@ export function secureOcrSqlite(previous, read = p => readFileSync(p)) {
  assert.equal(secured.length, patch.ocr.after_bytes)
  return secured
 }
+
+// Only historical comparisons use these byte-exact reverse projections.
+// Runtime/build validators continue to read the current paths and source bytes.
+export function readBeforeImageSecurity(path, read = p => readFileSync(p)) {
+ try {
+  if (path === 'deploy/identity/mysql/Dockerfile') return Buffer.from(loadZstdSecurity(read).before)
+  if (path === 'model-service/Dockerfile' || path === 'document-parser/Dockerfile') {
+    const patch = loadPythonSqliteSecurity(read)
+    return Buffer.from(read(path).toString('utf8').replace(patch.install, ''))
+  }
+  if (!['compose.yaml','deploy/service-batches.json'].includes(path)) return read(path)
+  const binding = contract('docs/contracts/image-context-bindings-20261209.json', '8bf862de46387c5bf0af7a802e2a97df15ba831c5f0201d6538c3043781fc668', read)
+  const source = binding.sources.find(s => s.path === path)
+  let before = read(path).toString('utf8')
+  assert.equal(sha(before), source.after_sha256)
+  for (const c of source.replacements) {
+    assert.ok(before.includes(c.after))
+    before = before.replaceAll(c.after, c.before)
+  }
+  assert.equal(sha(before), source.before_sha256)
+  return Buffer.from(before)
+ } catch (cause) { throw new Error('Changed image-security candidate: ' + path, {cause}) }
+}
