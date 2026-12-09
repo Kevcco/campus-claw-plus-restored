@@ -1,3 +1,4 @@
+import {readBeforeImageSecurity} from './image-security-20261209.mjs'
 // Historical test input only. Execution entry points keep reading the live application.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -17,7 +18,7 @@ inputs['backend/internal/migrations/assignments.go'] = {
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const classroomCurrentCandidates = JSON.parse(readFileSync('reports/changes/classroom-subjects-20261208/historical-current-bindings.json')).inputs
 export function readBeforeClassroomUpdates(path, read = readFileSync) {
-  const current = read(path)
+  const current = readBeforeImageSecurity(path, read)
   const entry = classroomCurrentCandidates[path]
   if (!entry) return current
   assert.equal(digest(current), entry.current_sha256, entry.current_error + path)

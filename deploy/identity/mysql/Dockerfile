@@ -23,13 +23,16 @@ ADD --checksum=sha256:f659af5819a46f3fe6ab23ed7b7c0a3429bd8727eb5847d939cc927532
 
 ADD --checksum=sha256:8ba774bbc930c441df492a80c894b37ed69729dcc6751ed096bfb5e434faddc9 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/sqlite-libs-3.34.1-12.el9_9.x86_64.rpm /security-rpms/sqlite-libs.rpm
 
+ADD --checksum=sha256:94288bd06c95526f4ab4db902c00778dea12386fd7b0b9ec92ffd34218b247bf https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libzstd-1.5.5-1.el9_9.1.x86_64.rpm /security-rpms/libzstd.rpm
+ADD --checksum=sha256:b03b465e102b068b95c59be1972aad94290a84d962412bce86b4cec170a655f7 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/zstd-1.5.5-1.el9_9.1.x86_64.rpm /security-rpms/zstd.rpm
+
 FROM mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 AS runtime
 RUN --network=none --mount=type=bind,from=security-rpms,source=/security-rpms,target=/security-rpms \
     test "$(uname -m)" = x86_64 \
     && rpm -Kv /security-rpms/*.rpm > /tmp/campus-rpm-signatures \
     && cat /tmp/campus-rpm-signatures \
     && ! grep -E 'NOKEY|NOT OK|NOTTRUSTED' /tmp/campus-rpm-signatures \
-    && test "$(grep -c 'Signature, key ID 8d8b756f: OK' /tmp/campus-rpm-signatures)" = 11 \
+    && test "$(grep -c 'Signature, key ID 8d8b756f: OK' /tmp/campus-rpm-signatures)" = 13 \
     && rpm -Uvh /security-rpms/*.rpm \
     && for package in libblkid libmount libsmartcols libuuid; do \
         test "$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' "$package")" = 2.37.4-28.0.1.el9_9.1.x86_64 || exit 1; \
@@ -43,6 +46,9 @@ RUN --network=none --mount=type=bind,from=security-rpms,source=/security-rpms,ta
         test "$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' "$package")" = 3.5.9-1.0.1.el9_9.x86_64 || exit 1; \
        done \
     && test "$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' sqlite-libs)" = 3.34.1-12.el9_9.x86_64 \
+    && for package in libzstd zstd; do \
+        test "$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' "$package")" = 1.5.5-1.el9_9.1.x86_64 || exit 1; \
+       done \
     && rm /tmp/campus-rpm-signatures
 # mysqlsh and its bundled Python packages are unused by the official entrypoint,
 # our offline Go admin, and the mysql/mysqladmin clients. Remove the actual RPM,

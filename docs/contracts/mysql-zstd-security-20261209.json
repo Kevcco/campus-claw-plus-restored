@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-09",
+  "requirement": "DO-SC-13",
+  "failure_run": 48210454203,
+  "packages": [
+    {
+      "name": "libzstd",
+      "version": "1.5.5-1.el9_9.1",
+      "architecture": "x86_64",
+      "bytes": 301098,
+      "sha256": "94288bd06c95526f4ab4db902c00778dea12386fd7b0b9ec92ffd34218b247bf",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libzstd-1.5.5-1.el9_9.1.x86_64.rpm"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.5-1.el9_9.1",
+      "architecture": "x86_64",
+      "bytes": 485623,
+      "sha256": "b03b465e102b068b95c59be1972aad94290a84d962412bce86b4cec170a655f7",
+      "url": "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/zstd-1.5.5-1.el9_9.1.x86_64.rpm"
+    }
+  ],
+  "source_transition": {
+    "path": "deploy/identity/mysql/Dockerfile",
+    "before_sha256": "8345e2b4fb62d40e4f1022d9459265459e3a422ce1972f9c10de4c775a5f1768",
+    "after_sha256": "952fee398dbb5746e2aa11f60ac29a946d6f312d96ca6b8070ee0f66e885e5ee",
+    "replacements": [
+      {
+        "before": "FROM mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 AS runtime",
+        "after": "ADD --checksum=sha256:94288bd06c95526f4ab4db902c00778dea12386fd7b0b9ec92ffd34218b247bf https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libzstd-1.5.5-1.el9_9.1.x86_64.rpm /security-rpms/libzstd.rpm\nADD --checksum=sha256:b03b465e102b068b95c59be1972aad94290a84d962412bce86b4cec170a655f7 https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/zstd-1.5.5-1.el9_9.1.x86_64.rpm /security-rpms/zstd.rpm\n\nFROM mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 AS runtime"
+      },
+      {
+        "before": "campus-rpm-signatures)\" = 11",
+        "after": "campus-rpm-signatures)\" = 13"
+      },
+      {
+        "before": "    && rm /tmp/campus-rpm-signatures",
+        "after": "    && for package in libzstd zstd; do \\\n        test \"$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' \"$package\")\" = 1.5.5-1.el9_9.1.x86_64 || exit 1; \\\n       done \\\n    && rm /tmp/campus-rpm-signatures"
+      }
+    ]
+  },
+  "expected_inventory": {
+    "identities": 120,
+    "before_sha256": "7f8bb4494aaa09a5b1d6f680c1429635b901c998ee25fbc53bfc34945172c7ba",
+    "after_sha256": "2a2a08cf0b3a7021be84d9d3049ca56c57aee7a6f622ca3348d5a96607697e88",
+    "allowed_changes": [
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "libzstd",
+          "1.5.5",
+          "1.el9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "libzstd",
+          "1.5.5",
+          "1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      },
+      {
+        "before": [
+          "os-pkgs",
+          "oracle",
+          "zstd",
+          "1.5.5",
+          "1.el9",
+          null,
+          "x86_64"
+        ],
+        "after": [
+          "os-pkgs",
+          "oracle",
+          "zstd",
+          "1.5.5",
+          "1.el9_9.1",
+          null,
+          "x86_64"
+        ]
+      }
+    ]
+  }
+}

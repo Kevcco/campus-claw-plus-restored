@@ -1,3 +1,4 @@
+import {loadZstdSecurity} from './image-security-20261209.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -64,6 +65,7 @@ export function loadMySQLMaintenance(read=path=>readFileSync(path)){
 }
 
 export function loadSqliteSecurity(read=path=>readFileSync(path)) {
+ const supplied=read,zstd=loadZstdSecurity(supplied);read=p=>p===zstd.source_transition.path?Buffer.from(zstd.before):supplied(p)
  const sha=b=>createHash('sha256').update(b).digest('hex')
  const patch=JSON.parse(read('docs/contracts/mysql-sqlite-security-20261201.json'))
  assert.equal(patch.package.name,'sqlite-libs');assert.equal(patch.package.version,'3.34.1-12.el9_9')
@@ -84,7 +86,7 @@ export function loadSqliteSecurity(read=path=>readFileSync(path)) {
  return {...patch,before}
 }
 export function loadCurrentMySQLMaintenance(read=path=>readFileSync(path)) {
- const prior=loadMySQLMaintenance(read),patch=loadSqliteSecurity(read)
+ const prior=loadMySQLMaintenance(read),patch=loadSqliteSecurity(read),zstd=loadZstdSecurity(read)
  assert.equal(patch.source_transition.before_sha256,prior.security.source_transition.after_sha256)
- return {...prior,security:{...prior.security,packages:[...prior.security.packages,patch.package],expected_inventory:patch.expected_inventory},filesystem:{...prior.filesystem,expected_inventory:patch.expected_inventory}}
+ return {...prior,security:{...prior.security,packages:[...prior.security.packages,patch.package,...zstd.packages],expected_inventory:zstd.expected_inventory},filesystem:{...prior.filesystem,expected_inventory:zstd.expected_inventory}}
 }

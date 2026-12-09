@@ -1,0 +1,107 @@
+{
+  "run_url": "https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/48214958450",
+  "head": "025bd9136b41805b95ed426a7b16c52344d5203f",
+  "gate": {
+    "time": "2026-12-09T02:44:13.415Z",
+    "node": "v22.23.5",
+    "profile": "ci",
+    "limits_ms": {
+      "check": 900000,
+      "audit": 180000,
+      "secret-scan": 300000,
+      "verify": 900000
+    },
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 167652
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "private_shutdown": {
+    "exit_code": 1,
+    "image_id": "sha256:896939a8d1e139e711569bc846fafbe646d07673e5f056a910c8e3f10e9457b7",
+    "groups": 5,
+    "results": [
+      {
+        "mode": "idle",
+        "container": "campus-parser-stop-936f9be23582",
+        "exit_code": 0,
+        "stop_duration_ms": 212,
+        "process_exit": 0,
+        "oom": false,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "active",
+        "container": "campus-parser-stop-5f66612aff8a",
+        "exit_code": 1,
+        "stop_duration_ms": 152,
+        "process_exit": 0,
+        "oom": false,
+        "error": "In-flight request did not terminate with its required response\n\n137 !== 0\n",
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "closed-stdout",
+        "container": "campus-parser-stop-762a343ac9d2",
+        "exit_code": 0,
+        "stop_duration_ms": 120,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 503,
+          "payload": {
+            "status": "failed",
+            "failure_reason": "worker_interrupted"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-header",
+        "container": "campus-parser-stop-3ab9b504a9dc",
+        "exit_code": 0,
+        "stop_duration_ms": 4940,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-body",
+        "container": "campus-parser-stop-51784d8b6c2e",
+        "exit_code": 0,
+        "stop_duration_ms": 4971,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "cleanup_exit": 0
+      }
+    ],
+    "scope": "actual PID1 shutdown, controlled real worker cancellation and slow sockets; not OCR quality or full gate"
+  },
+  "scope": "Exact extracted shutdown and gate fields; full originals remain in GitHub artifact 16241409604."
+}

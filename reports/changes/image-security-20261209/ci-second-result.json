@@ -1,0 +1,118 @@
+{
+  "run_url": "https://github.com/Kevcco/campus-claw-plus-restored/actions/runs/48215885641",
+  "head": "493b1d05f1c82943e02809ccc677fb85cf515bc4",
+  "gate": {
+    "time": "2026-12-09T02:50:46.368Z",
+    "node": "v22.23.5",
+    "profile": "ci",
+    "limits_ms": {
+      "check": 900000,
+      "audit": 180000,
+      "secret-scan": 300000,
+      "verify": 900000
+    },
+    "exitCode": 1,
+    "results": [
+      {
+        "name": "check",
+        "exitCode": 1,
+        "reason": "failed",
+        "signal": null,
+        "durationMs": 147108
+      }
+    ],
+    "notRun": [
+      "audit",
+      "secret-scan",
+      "verify"
+    ]
+  },
+  "private_shutdown": {
+    "exit_code": 0,
+    "image_id": "sha256:ca496a6109ca670b2395936637595a6ca3005b50a878a7d8b363faf336fa3e90",
+    "groups": 5,
+    "results": [
+      {
+        "mode": "idle",
+        "container": "campus-parser-stop-fa972bd816b2",
+        "exit_code": 0,
+        "stop_duration_ms": 237,
+        "process_exit": 0,
+        "oom": false,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "active",
+        "container": "campus-parser-stop-212cd2bd1f87",
+        "exit_code": 0,
+        "stop_duration_ms": 158,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 503,
+          "payload": {
+            "status": "failed",
+            "failure_reason": "worker_interrupted"
+          },
+          "safe_response": true
+        },
+        "client_cleanup_exit": 0,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "closed-stdout",
+        "container": "campus-parser-stop-f497dd13ee5a",
+        "exit_code": 0,
+        "stop_duration_ms": 109,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 503,
+          "payload": {
+            "status": "failed",
+            "failure_reason": "worker_interrupted"
+          },
+          "safe_response": true
+        },
+        "client_cleanup_exit": 0,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-header",
+        "container": "campus-parser-stop-5205e60825c3",
+        "exit_code": 0,
+        "stop_duration_ms": 5036,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "client_cleanup_exit": 0,
+        "cleanup_exit": 0
+      },
+      {
+        "mode": "slow-body",
+        "container": "campus-parser-stop-de9d47a289f5",
+        "exit_code": 0,
+        "stop_duration_ms": 5036,
+        "process_exit": 0,
+        "oom": false,
+        "response": {
+          "status": 400,
+          "payload": {
+            "error": "invalid_request"
+          },
+          "safe_response": true
+        },
+        "client_cleanup_exit": 0,
+        "cleanup_exit": 0
+      }
+    ],
+    "scope": "actual PID1 shutdown, controlled real worker cancellation and slow sockets; not OCR quality or full gate"
+  },
+  "other_failure": "service-batches.mjs attempted old context-f322fe18275a-system-20261202/Dockerfile; new context suffix not synchronized to compose.yaml and deploy/service-batches.json."
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "requirement": "DO-SC-13",
+  "sources": [
+    {
+      "path": "compose.yaml",
+      "before_sha256": "1d3284b5acdfbebfc122b68b7322601b32a40f49a6f7fb119bcb4a6f37b9ce7a",
+      "after_sha256": "c137697be5f7c87cb771d8363c3beb6b2d5ddc65ab217d081d5fe52dc93738b2",
+      "replacements": [
+        {
+          "before": "context-f322fe18275a-system-20261202",
+          "after": "context-f322fe18275a-sqlite-20261209"
+        },
+        {
+          "before": "context-6664c3148353",
+          "after": "context-4f5be3787dda"
+        }
+      ]
+    },
+    {
+      "path": "deploy/service-batches.json",
+      "before_sha256": "3c283b9a1bf1b4e35ccb22d532ecd44f7f9dfbbe1ac1036df3aa2f25c4f0d463",
+      "after_sha256": "01b0d9e30331f78c293e7b0abe136551489850af8ceb4a683b033e35f5c1f7f7",
+      "replacements": [
+        {
+          "before": "context-f322fe18275a-system-20261202",
+          "after": "context-f322fe18275a-sqlite-20261209"
+        },
+        {
+          "before": "context-6664c3148353",
+          "after": "context-4f5be3787dda"
+        }
+      ]
+    }
+  ]
+}
