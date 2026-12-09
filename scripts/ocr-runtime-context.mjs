@@ -1,3 +1,4 @@
+import {secureOcrSqlite} from './image-security-20261209.mjs'
 import assert from 'node:assert/strict'
 import {createHash,randomBytes} from 'node:crypto'
 import {readFileSync,writeFileSync,lstatSync,readdirSync,existsSync,realpathSync,mkdirSync,chmodSync} from 'node:fs'
@@ -75,10 +76,11 @@ export function loadRuntimeInputContract() {
   assert.equal(system.packages,'libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32')
   secured=Buffer.from(secured.toString().replace('libcrypto3=3.5.9-r2 libssl3=3.5.9-r2',system.packages))
   assert.equal(sha(secured),system.source_sha256);assert.equal(secured.length,system.source_bytes)
+  secured=secureOcrSqlite(secured)
   const originalMembers=structuredClone(profile.members)
   profile.total_expanded_bytes+=secured.length-profile.members.Dockerfile.bytes
   profile.members.Dockerfile={bytes:secured.length,sha256:sha(secured)}
-  return {profile,context:baseContext+'-system-20261202',archive:path,baseContext,originalMembers,secured}
+  return {profile,context:baseContext+'-sqlite-20261209',archive:path,baseContext,originalMembers,secured}
 
 }
 

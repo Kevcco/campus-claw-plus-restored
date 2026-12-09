@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "requirement": "DO-SC-13",
+  "package": {
+    "name": "sqlite-libs",
+    "version": "3.54.1-r0",
+    "bytes": 891644,
+    "sha256": "af2609a06b57442f410b6e49d8037243d6fd4a5d9810449ba29f7f00383217a9",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/sqlite-libs-3.54.1-r0.apk"
+  },
+  "install": "ADD --checksum=sha256:af2609a06b57442f410b6e49d8037243d6fd4a5d9810449ba29f7f00383217a9 https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/sqlite-libs-3.54.1-r0.apk /tmp/campus-sqlite.apk\nRUN --network=none apk add --no-network --no-cache /tmp/campus-sqlite.apk \\\n    && apk --no-network info --exists sqlite-libs=3.54.1-r0 \\\n    && rm /tmp/campus-sqlite.apk\n",
+  "sources": [
+    {
+      "path": "document-parser/Dockerfile",
+      "before_sha256": "c7dd44ba91aa5e7de9a931877cb921aad9e9547a2a86ffa966240c705de55587",
+      "after_sha256": "203a43264353f1c174ced759db493e871c5349508ed562512b9fb8d4749a4d61"
+    },
+    {
+      "path": "model-service/Dockerfile",
+      "before_sha256": "2f8ecfe952fc97be5317334786c9afd91a7437eaa73d4985513152544a473f53",
+      "after_sha256": "85582ffa87655eb26e9fade6283555f499638d9b83744a25dfe2e11910e50b76"
+    }
+  ],
+  "ocr": {
+    "anchor": "RUN --network=none python -B /tools/runtime_inside.py install\n",
+    "before_sha256": "afb7450f7eadc0901ee053545fcb6c03a14f669311f20529b4de59e73cc0a86f",
+    "after_sha256": "e3f97b49e963b9e00648f94a53d6c15d995bdbea50e4fc5bba7828718a4a441e",
+    "after_bytes": 1486,
+    "unchanged_members": 108
+  }
+}

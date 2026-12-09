@@ -58,7 +58,7 @@ test('DO-SC-13 exact two signed curl RPM increment preserves all six previous pa
  for(const mutate of [
  (p,b)=>p.endsWith('mysql-security-maintenance-20261122-v2.json')?Buffer.from(b.toString().replace('311669','311670')):b,
  (p,b)=>p.endsWith('mysql-runtime-filesystem-20261122-v2.json')?Buffer.from(b.toString().replace('"identities": 120','"identities": 119')):b,
- (p,b)=>p.endsWith('Dockerfile')?Buffer.from(b.toString().replace('= 11','= 6')):b,
+ (p,b)=>p.endsWith('Dockerfile')?Buffer.from(b.toString().replace('= 13','= 6')):b,
  (p,b)=>p.endsWith('Dockerfile')?Buffer.from(b.toString().replace('7.76.1-44.el9_9.1','7.76.1-40.el9_8.9')):b,
  ])assert.throws(()=>loadMySQLMaintenance(p=>mutate(p,readFileSync(p))))
 })
@@ -81,7 +81,7 @@ test('PMC frontend OpenSSL patch preserves all 71 identities and rejects rollbac
 
  test('PMC signed SQLite security update rejects signature bypass, rollback and package loss',async()=>{
  const {loadCurrentMySQLMaintenance}=await import('./mysql-maintenance-current.mjs')
- const current=loadCurrentMySQLMaintenance();assert.equal(current.security.packages.length,11);assert.equal(current.filesystem.expected_inventory.identities,120)
+ const current=loadCurrentMySQLMaintenance();assert.equal(current.security.packages.length,13);assert.equal(current.filesystem.expected_inventory.identities,120)
  for(const mutate of [
  (p,b)=>p.endsWith('Dockerfile')?Buffer.from(b.toString().replace('rpm -Kv','true # rpm -Kv')):b,
  (p,b)=>p.endsWith('Dockerfile')?Buffer.from(b.toString().replace('12.el9_9','11.el9_8')):b,
@@ -89,3 +89,21 @@ test('PMC frontend OpenSSL patch preserves all 71 identities and rejects rollbac
  (p,b)=>p.endsWith('mysql-sqlite-inventory-20261201.json')?Buffer.from(JSON.stringify(JSON.parse(b).slice(1))):b,
  ])assert.throws(()=>loadCurrentMySQLMaintenance(p=>mutate(p,readFileSync(p))))
  })
+
+// DO-SC-13: rollback, trust bypass, missing package and source drift must fail closed.
+test('DO-SC-13 December image patches reject rollback, trust bypass and unrelated source drift',async()=>{
+ const {loadZstdSecurity,loadPythonSqliteSecurity}=await import('./image-security-20261209.mjs')
+ loadZstdSecurity();loadPythonSqliteSecurity()
+ for(const [path,from,to] of [
+  ['deploy/identity/mysql/Dockerfile','1.5.5-1.el9_9.1','1.5.5-1.el9'],
+  ['deploy/identity/mysql/Dockerfile','rpm -Kv','true # rpm -Kv'],
+  ['deploy/identity/mysql/Dockerfile','campus-rpm-signatures)" = 13','campus-rpm-signatures)" = 11'],
+  ['document-parser/Dockerfile','--no-network --no-cache','--allow-untrusted --no-cache'],
+  ['model-service/Dockerfile','sqlite-libs=3.54.1-r0','sqlite-libs=3.53.4-r0'],
+  ['model-service/Dockerfile','USER 65532:65532','USER root'],
+ ]) {
+  const original=readFileSync(path,'utf8');assert.ok(original.includes(from))
+  const read=p=>p===path?Buffer.from(original.replace(from,to)):readFileSync(p)
+  assert.throws(()=>path.startsWith('deploy/')?loadZstdSecurity(read):loadPythonSqliteSecurity(read))
+ }
+})

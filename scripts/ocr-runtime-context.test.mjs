@@ -19,7 +19,7 @@ test('DI-SC-19 frozen public bundle matches the exact current 12 application sou
   const {profile,context,baseContext,originalMembers}=loadRuntimeInputContract()
   assert.equal(profile.member_count,109)
   assert.equal(baseContext,'output/ocr-default-runtime/production/context-f322fe18275a')
-  assert.equal(context,baseContext+'-system-20261202')
+  assert.equal(context,baseContext+'-sqlite-20261209')
   for(const [name,spec] of Object.entries(originalMembers))if(name!=='Dockerfile')assert.deepEqual(profile.members[name],spec)
   assert.notEqual(profile.members.Dockerfile.sha256,originalMembers.Dockerfile.sha256)
 })
